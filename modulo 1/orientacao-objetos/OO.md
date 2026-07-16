@@ -1,0 +1,1087 @@
+```java
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello World");
+        System.out.println("Teste de execução");
+    }
+}
+```
+
+## Aula 02 - Variáveis e Tipos Primitivos
+
+```java
+public class Exemplo {
+    public static void main(String[] args) {
+        int idade = 25;
+        System.out.println(idade);
+        idade = 29;
+        System.out.println(idade);
+    }
+}
+```
+
+### Comentários
+
+```java
+// Este é um comentário de uma linha
+/* Este é um comentário
+de múltiplas linhas */
+```
+
+`Tipos Primitivos em Java
+int: Números inteiros.
+double: Números com casas decimais.
+boolean: Valores verdadeiros ou falsos.
+char: Um único caractere.`
+
+```java
+public class Exemplo {
+    public static void main(String[] args) {
+        int ladoA = 2;
+        int ladoB = 3;
+        int area = ladoA * ladoB;
+        System.out.println(area);
+    }
+}
+```
+
+### Cópia de Valores entre Variáveis
+
+```java
+public class Exemplo {
+    public static void main(String[] args) {
+        int i = 2;
+        int j = i;
+        i = 3;
+        System.out.println(i);
+        System.out.println(j);
+    }
+}
+``` 
+
+### Conversão de Tipos
+
+```java
+public class Exemplo {
+    public static void main(String[] args) {
+        double pi = 3.14159;
+        int piInteiro = (int) pi;
+        System.out.println(pi);
+        System.out.println(piInteiro);
+    }
+}
+```
+
+### Trabalhando com Strings
+
+```java
+public class Exemplo {
+    public static void main(String[] args) {
+        String nome = "Pablo Oliveira";
+        System.out.println(nome);
+    }
+}
+
+
+public class Exemplo {
+    public static void main(String[] args) {
+        // 1. Teste de Atribuição de Valores
+        int idade = 25;
+        System.out.println(idade);
+        idade = 29;
+        System.out.println(idade);
+        
+        // 2. Teste de Conversão de Tipos (Casting)
+        double pi = 3.14159;
+        int piInteiro = (int) pi;
+        System.out.println(pi);
+        System.out.println(piInteiro);
+        
+        // 3. Teste de Cálculo com Variáveis
+        int ladoA = 2;
+        int ladoB = 3;
+        int area = ladoA * ladoB;
+        System.out.println(area);
+    }
+}
+```
+
+## Aula 03 - Operadores Aritméticos
+
+### Constantes em Java
+
+**final double PI = 3.14;**
+
+**PI = 2; // Erro: não é possível atribuir um valor a uma variável final**
+
+Convenções de Nomenclatura
+Por convenção, nomes de constantes são escritos em letras maiúsculas, como PI.
+
+
+### Operadores Aritméticos
+Os operadores aritméticos em Java incluem:
+
+`Soma (+)
+Subtração (-)
+Multiplicação (*)
+Divisão (/)
+Módulo (%)`
+
+```java
+public class OperadoresAritmeticos {
+    public static void main(String[] args) {
+        int a = 8;
+        int b = 3;
+        System.out.println("Soma: " + (a + b));
+        System.out.println("Subtração: " + (a - b));
+        System.out.println("Multiplicação: " + (a * b));
+        System.out.println("Divisão: " + (a / b));
+        System.out.println("Módulo: " + (a % b));
+    }
+}
+```
+
+### Trabalhando com Números Decimais
+
+```java
+public class OperadoresAritmeticosDouble {
+    public static void main(String[] args) {
+        double x = 2.1;
+        double y = 3.2;
+        System.out.println("Soma: " + (x + y));
+        System.out.println("Subtração: " + (x - y));
+        System.out.println("Multiplicação: " + (x * y));
+        System.out.println("Divisão: " + (x / y));
+        System.out.println("Módulo: " + (y % x));
+    }
+}
+
+
+public class TesteOperadores {
+    public static void main(String[] args) {
+        // 1. Teste com Operadores Inteiros (int)
+        System.out.println("--- TESTE COM INTEIROS (int) ---");
+        int a = 8;
+        int b = 3;
+        System.out.println("Soma (8 + 3): " + (a + b));
+        System.out.println("Subtração (8 - 3): " + (a - b));
+        System.out.println("Multiplicação (8 * 3): " + (a * b));
+        System.out.println("Divisão Inteira (8 / 3): " + (a / b));
+        System.out.println("Módulo/Resto (8 % 3): " + (a % b));
+        
+        System.out.println(); // Linha em branco para separar as saídas
+        
+        // 2. Teste com Operadores Decimais (double)
+        System.out.println("--- TESTE COM DECIMAIS (double) ---");
+        double x = 2.1;
+        double y = 3.2;
+        System.out.println("Soma (2.1 + 3.2): " + (x + y));
+        System.out.println("Subtração (2.1 - 3.2): " + (x - y));
+        System.out.println("Multiplicação (2.1 * 3.2): " + (x * y));
+        System.out.println("Divisão Precisa (2.1 / 3.2): " + (x / y));
+        System.out.println("Módulo Decimal (3.2 % 2.1): " + (y % x));
+    }
+}
+```
+
+## Aula 04 - Operadores Aritméticos
+
+Estrutura do teste unitário
+Vamos utilizar um padrão chamado AAA para organizar nossos testes:
+
+`Arrange: Preparação dos dados necessários.
+Act: Ação que queremos testar.
+Assert: Validação do resultado.`
+
+Exemplo prático: Testando uma soma
+Código do método de soma
+
+```java
+public class Calculadora {
+    public int soma(int valorA, int valorB) {
+        return valorA + valorB;
+    }
+}
+
+import org.junit.Assert;
+import org.junit.Test;
+
+public class CalculadoraTest {
+    @Test
+    public void deveSomarCorretamenteQuandoNumerosInteiros() {
+        // Arrange
+        Calculadora calculadora = new Calculadora();
+        int valorA = 2;
+        int valorB = 2;
+        int resultadoEsperado = 4;
+
+        // Act
+        int soma = calculadora.soma(valorA, valorB);
+
+        // Assert
+        Assert.assertEquals(resultadoEsperado, soma);
+    }
+}
+
+Código de teste com delta
+
+import org.junit.Assert;
+import org.junit.Test;
+
+public class CalculadoraTest {
+    @Test
+    public void deveSomarCorretamenteQuandoNumerosDecimais() {
+        // Arrange
+        Calculadora calculadora = new Calculadora();
+        double valorA = 1.5;
+        double valorB = 2.0;
+        double resultadoEsperado = 3.5;
+        double delta = 0.01;
+
+        // Act
+        double soma = calculadora.soma(valorA, valorB);
+
+        // Assert
+        Assert.assertEquals(resultadoEsperado, soma, delta);
+    }
+}
+
+
+import org.junit.Assert;
+import org.junit.Test;
+import org.junit.runner.JUnitCore;
+import org.junit.runner.Result;
+import org.junit.runner.notification.Failure;
+
+// 1. CLASSE DE PRODUÇÃO (Calculadora com Sobrecarga de Métodos)
+class Calculadora {
+    public int soma(int valorA, int valorB) {
+        return valorA + valorB;
+    }
+
+    public double soma(double valorA, double valorB) {
+        return valorA + valorB;
+    }
+}
+
+// 2. CLASSE DE EXECUÇÃO PRINCIPAL
+public class ExecutaTestes {
+    public static void main(String[] args) {
+        System.out.println("--- INICIANDO EXECUÇÃO DO JUNIT ---");
+        
+        // Dispara os testes contidos na classe interna de forma automatizada
+        Result resultadoSuite = JUnitCore.runClasses(CalculadoraTest.class);
+        
+        System.out.println("\n--- RESULTADO CONSOLIDADO ---");
+        System.out.println("Total de testes rodados: " + resultadoSuite.getRunCount());
+        System.out.println("Total de falhas: " + resultadoSuite.getFailureCount());
+        
+        if (resultadoSuite.wasSuccessful()) {
+            System.out.println(" STATUS: Todos os testes passaram com SUCESSO! (Green Bar)");
+        } else {
+            System.out.println(" STATUS: Falha encontrada nos testes (Red Bar):");
+            for (Failure falha : resultadoSuite.getFailures()) {
+                System.out.println(" -> " + falha.toString());
+            }
+        }
+    }
+    
+    // 3. SUÍTE DE TESTES UNITÁRIOS COM PADRÃO AAA
+    public static class CalculadoraTest {
+        
+        @Test
+        public void deveSomarCorretamenteQuandoNumerosInteiros() {
+            // Arrange
+            Calculadora calculadora = new Calculadora();
+            int valorA = 2;
+            int valorB = 2;
+            int resultadoEsperado = 4;
+
+            // Act
+            int soma = calculadora.soma(valorA, valorB);
+
+            // Assert
+            Assert.assertEquals(resultadoEsperado, soma);
+        }
+
+        @Test
+        public void deveSomarCorretamenteQuandoNumerosDecimais() {
+            // Arrange
+            Calculadora calculadora = new Calculadora();
+            double valorA = 1.5;
+            double valorB = 2.0;
+            double resultadoEsperado = 3.5;
+            double delta = 0.01;
+
+            // Act
+            double soma = calculadora.soma(valorA, valorB);
+
+            // Assert
+            Assert.assertEquals(resultadoEsperado, soma, delta);
+        }
+    }
+}
+```
+
+
+## Aula 05 - Operadores Lógicos com Testes Unitários
+
+
+Revisão de Variáveis Booleanas
+
+```java
+public class ExemploBoolean {
+    public static void main(String[] args) {
+        boolean valor1 = true;
+        boolean valor2 = false;
+        System.out.println(valor1);
+        System.out.println(valor2);
+    }
+}
+```
+
+`Tabela Verdade dos Operadores Lógicos
+Operador AND (E)
+O operador AND é representado por && e retorna true somente se ambas as condições forem verdadeiras. A tabela verdade é:`
+
+| Condição 1	| Condição 2	| Resultado |
+| :--- | :--- | :--- |
+| TRUE	        | TRUE	        | TRUE
+| TRUE	        | FALSE     	| FALSE
+| FALSE	        | TRUE	        | FALSE
+| FALSE	        | FALSE	        | FALSE
+
+```java
+public class ExemploAnd {
+    public static void main(String[] args) {
+        boolean cond1 = (1 > 0);
+        boolean cond2 = (1 > -1);
+        boolean resultado = cond1 && cond2;
+        System.out.println(resultado); // TRUE
+    }
+}
+```
+
+`Operador OR (OU)
+O operador OR é representado por || e retorna true se pelo menos uma das condições for verdadeira. A tabela verdade é:`
+
+| Condição 1	| Condição 2	| Resultado |
+| :--- | :--- | :--- |
+| TRUE	        | TRUE	        | TRUE
+| TRUE	        | FALSE     	| TRUE
+| FALSE	        | TRUE	        | TRUE
+| FALSE	        | FALSE	        | FALSE
+
+
+```java
+public class ExemploOr {
+    public static void main(String[] args) {
+        boolean cond1 = (2 > 1);
+        boolean cond2 = (2 > 2);
+        boolean resultado = cond1 || cond2;
+        System.out.println(resultado); // TRUE
+    }
+}
+```
+
+
+`Operador XOR (OU Exclusivo)
+O operador XOR é representado por ^ e retorna true se exatamente uma das condições for verdadeira. A tabela verdade é:`
+
+| Condição 1	| Condição 2	| Resultado |
+| :--- | :--- | :--- |
+| TRUE	        | TRUE	        | FALSE
+| TRUE	        | FALSE     	| TRUE
+| FALSE	        | TRUE	        | TRUE
+| FALSE	        | FALSE	        | FALSE
+
+
+```java
+public class ExemploXor {
+    public static void main(String[] args) {
+        boolean cond1 = (2 > 1);
+        boolean cond2 = (2 > 2);
+        boolean resultado = cond1 ^ cond2;
+        System.out.println(resultado); // TRUE
+    }
+}
+```
+
+
+`Operador NOT (NEGAÇÃO)
+O operador NOT é representado por ! e inverte o valor da condição. A tabela verdade é:`
+
+| Condição	| Resultado |
+| :--- | :--- |
+|   TRUE	| FALSE     
+|  FALSE	| TRUE
+
+
+
+```java
+public class ExemploNot {
+    public static void main(String[] args) {
+        boolean cond = (2 > 1);
+        boolean resultado = !cond;
+        System.out.println(resultado); // FALSE
+    }
+}
+
+
+public class TesteOperadoresLogicos {
+    public static void main(String[] args) {
+        System.out.println("--- TESTE DE OPERADORES LÓGICOS ---");
+        
+        // Arrange (Preparação das variáveis)
+        boolean a = true;
+        boolean b = false;
+        
+        System.out.println("Valores Iniciais:");
+        System.out.println("Variável 'a' = " + a);
+        System.out.println("Variável 'b' = " + b);
+        System.out.println("-----------------------------------");
+        
+        // Act & Assert (Ação e exibição)
+        System.out.println("1. AND (&&) - Ambos precisam ser verdadeiros:");
+        System.out.println("a && b -> " + (a && b)); // Esperado: FALSE
+        
+        System.out.println("\n2. OR (||) - Pelo menos um precisa ser verdadeiro:");
+        System.out.println("a || b -> " + (a || b)); // Esperado: TRUE
+        
+        System.out.println("\n3. XOR (^) - Apenas um pode ser verdadeiro (exclusivo):");
+        System.out.println("a ^ b -> " + (a ^ b));   // Esperado: TRUE
+        
+        System.out.println("\n4. NOT (!) - Inverte o valor booleano:");
+        System.out.println("!a (negação de true)  -> " + (!a)); // Esperado: FALSE
+        System.out.println("!b (negação de false) -> " + (!b)); // Esperado: TRUE
+    }
+}
+```
+
+
+## Aula 06 - Operadores Relacionais com Testes Unitários
+
+O que são Operadores Relacionais?
+Os operadores relacionais são utilizados para comparar dois valores e retornar um resultado booleano (verdadeiro ou falso). Os principais operadores relacionais são:
+
+> : maior que
+>= : maior ou igual a
+< : menor que
+<= : menor ou igual a
+== : igual a
+!= : diferente de
+Exemplos de Operadores Relacionais
+Vamos ver alguns exemplos práticos com operadores relacionais. 
+
+
+`Análise dos Resultados`
+**3 > 7 retorna false porque 3 não é maior que 7.
+3 >= 7 retorna false porque 3 não é maior nem igual a 7.
+3 < 4 retorna true porque 3 é menor que 4.
+3 <= 3 retorna true porque 3 é igual a 3.
+4 != 5 retorna true porque 4 é diferente de 5.
+4 != 4 retorna false porque 4 é igual a 4.
+4 == 4 retorna true porque 4 é igual a 4.**
+
+```java
+public class OperadoresRelacionais {
+    public static void main(String[] args) {
+        System.out.println("--- TESTE DE OPERADORES RELACIONAIS ---");
+        
+        System.out.println("1. Maior que (>):");
+        System.out.println("3 > 7  -> " + (3 > 7));   // false
+        
+        System.out.println("\n2. Maior ou igual (>=):");
+        System.out.println("3 >= 7 -> " + (3 >= 7));  // false
+        
+        System.out.println("\n3. Menor que (<):");
+        System.out.println("3 < 4  -> " + (3 < 4));   // true
+        
+        System.out.println("\n4. Menor ou igual (<=):");
+        System.out.println("3 <= 3 -> " + (3 <= 3));  // true
+        
+        System.out.println("\n5. Diferente de (!=):");
+        System.out.println("4 != 5 -> " + (4 != 5));  // true
+        System.out.println("4 != 4 -> " + (4 != 4));  // false
+        
+        System.out.println("\n6. Igual a (==):");
+        System.out.println("4 == 4 -> " + (4 == 4));  // true
+    }
+}
+```
+
+
+## Aula 07 - Paradigma e Pilares de OO
+
+### O Paradigma de Orientação a Objetos
+
+`No contexto da programação, o paradigma de orientação a objetos foi definido por Alan Kay como o desenvolvimento de sistemas que funcionam como seres vivos. Cada objeto é uma unidade autônoma que se comunica com outros objetos através de mensagens, permitindo a abstração de elementos do mundo real em código.`
+
+Exemplos de Abstração
+Podemos abstrair diversos elementos do cotidiano, como:
+
+`Uma pessoa: Com características como nome, idade e comportamentos como caminhar e falar.
+Um produto: Que pode ter atributos como preço e descrição.
+Os Quatro Pilares da Orientação a Objetos
+A orientação a objetos é sustentada por quatro pilares fundamentais:`
+
+**1. Abstração8** 
+`A abstração envolve pensar sobre o problema a ser resolvido e definir as estruturas de dados necessárias. Por exemplo, ao realizar um cálculo financeiro, devemos identificar quais dados e comportamentos são necessários para representar contas e transações.`
+
+**2. Encapsulamento**
+`O encapsulamento refere-se à organização de objetos e suas informações, garantindo que um objeto não interfira no comportamento de outro, mas que ainda possam se comunicar através de mensagens.`
+
+**3. Herança**
+`A herança permite a especialização de comportamentos. Uma classe pai pode ter classes filhas que herdam comportamentos, mas também possuem características específicas.`
+
+**4. Polimorfismo**
+`O polimorfismo permite a alteração de comportamentos dentro das relações de herança, possibilitando que objetos diferentes respondam de maneira distinta a uma mesma mensagem.`
+
+```java
+public class ExemploAbstracao {
+    public static void main(String[] args) {
+        System.out.println("--- TESTE DE ABSTRAÇÃO DE OBJETOS ---");
+        
+        // Instanciando objetos baseados nas nossas abstrações (Classes)
+        Pessoa pessoa = new Pessoa("João", 30);
+        Produto produto = new Produto("Laptop", 2500.00);
+        
+        System.out.println("\nExibindo os objetos criados na memória:");
+        System.out.println(pessoa.toString());
+        System.out.println(produto.toString());
+    }
+}
+
+// 1. Abstração do mundo real: Classe Pessoa
+class Pessoa {
+    // Encapsulamento (atributos privados)
+    private String nome;
+    private int idade;
+
+    // Construtor
+    public Pessoa(String nome, int idade) {
+        this.nome = nome;
+        this.idade = idade;
+    }
+
+    // Comportamento
+    @Override
+    public String toString() {
+        return "Objeto Pessoa -> Nome: " + nome + " | Idade: " + idade;
+    }
+}
+```
+
+## Aula 08 - Pilar de Abstração
+
+### O que é Abstração?
+A abstração é a capacidade de simplificar a complexidade de um problema, focando nos aspectos mais relevantes. Cada observador pode perceber a abstração de maneira diferente, como demonstrado em um exercício com um desenho que gerou diversas interpretações.
+
+### Perguntas Centrais para Abstração
+Para aplicar a abstração na programação, utilizamos três perguntas centrais:
+
+**Qual o problema a ser resolvido?**  
+**Quais são os dados necessários para resolver este problema?**  
+**Quais são as funções que precisam ser implementadas com esses dados?**  
+
+### Exemplo Prático
+Vamos considerar o exemplo de cuidar de um gato. Para diferentes pessoas, a abstração desse problema pode variar:
+
+`Uma dona de gato pode pensar em cuidados como alimentação e higiene.`
+
+`Um veterinário pode focar na anatomia e saúde do animal.`
+
+### *Estrutura da Classe Pessoa*
+
+```java 
+public class Pessoa {
+    public String nome;
+    public int idade;
+    public double altura;
+    public char sexo;
+    public boolean possuiDeficiencia;
+
+    public void apresentar() {
+        System.out.println("Meu nome é " + nome + " e tenho " + idade + " anos.");
+    }
+}
+```
+### *Criando Objetos*
+
+```java 
+public class Exemplo {
+    public static void main(String[] args) {
+        Pessoa pablo = new Pessoa();
+        pablo.nome = "Pablo";
+        pablo.idade = 18;
+        pablo.apresentar();
+
+        Pessoa maria = new Pessoa();
+        maria.nome = "Maria";
+        maria.idade = 20;
+        maria.apresentar();
+    }
+}
+```
+
+### Diferença entre Classe e Objeto
+*Classe: É um molde que define a estrutura e o comportamento (atributos e métodos).*  
+*Objeto: É uma instância da classe, representando dados específicos.*
+
+### *Exemplo de Cálculo de Comissão*
+
+```java 
+public class CalculadorComissao {
+    public double valorVendido;
+    public double percentualComissao;
+
+    public double calcularComissao() {
+        return (valorVendido * percentualComissao) / 100;
+    }
+}
+```
+
+```java 
+public class TesteAbstracao {
+    public static void main(String[] args) {
+        System.out.println("--- TESTE DE ABSTRAÇÃO: CLASSE PESSOA ---");
+        
+        // Criando a primeira instância (Objeto)
+        Pessoa pablo = new Pessoa();
+        pablo.nome = "Pablo";
+        pablo.idade = 18;
+        pablo.apresentar();
+
+        // Criando a segunda instância (Objeto diferente, mesmo molde)
+        Pessoa maria = new Pessoa();
+        maria.nome = "Maria";
+        maria.idade = 20;
+        maria.apresentar();
+
+        System.out.println("\n--- TESTE DE ABSTRAÇÃO: CÁLCULO DE COMISSÃO ---");
+        
+        // Criando a instância da nossa abstração de negócio
+        CalculadorComissao calculador = new CalculadorComissao();
+        calculador.valorVendido = 1000.0;
+        calculador.percentualComissao = 10.0;
+        
+        double valorComissao = calculador.calcularComissao();
+        
+        System.out.println("Valor da Venda: R$ " + calculador.valorVendido);
+        System.out.println("Percentual de Comissão: " + calculador.percentualComissao + "%");
+        System.out.println("Comissão Calculada: R$ " + valorComissao);
+    }
+}
+
+// Classe que abstrai uma pessoa do mundo real
+class Pessoa {
+    public String nome;
+    public int idade;
+    public double altura;
+    public char sexo;
+    public boolean possuiDeficiencia;
+
+    public void apresentar() {
+        System.out.println("Meu nome é " + nome + " e tenho " + idade + " anos.");
+    }
+}
+
+// Classe que abstrai a regra de negócio de uma comissão
+class CalculadorComissao {
+    public double valorVendido;
+    public double percentualComissao;
+
+    public double calcularComissao() {
+        return (valorVendido * percentualComissao) / 100.0;
+    }
+}
+```
+
+## Aula de Projeto
+### Criando um projeto para implementar o exercício
+
+### *Criando o Projeto Maven*
+**Inicie o IDE:** Abra seu ambiente de desenvolvimento.  
+**Novo Projeto:** Vá até o menu File e selecione New Project.
+**Selecione Maven:** Na janela que se abre, escolha a opção Maven, que deve estar marcada por padrão. Clique em Next para avançar.  
+**Estrutura Padrão:** O Maven criará uma estrutura de projeto padrão, que inclui um arquivo chamado pom.xml.
+
+### *Estrutura do Projeto*
+Ao comparar um projeto Maven com um projeto convencional, você notará algumas diferenças:
+
+**O projeto Maven contém a pasta src/main/java para o código-fonte e src/test/java para os testes.**  
+**O arquivo pom.xml é crucial para gerenciar dependências e configurações do projeto.**
+
+## Criando Classes e Testes
+
+**Criar Classe Exemplo:** Dentro da pasta `src/main/`java, crie uma nova classe chamada Exemplo:
+
+```java
+public class Exemplo {
+    public boolean getExemplo() {
+        return true;
+    }
+}
+```
+
+**Criar Classe de Teste:** Agora, crie uma classe de teste chamada ExemploTeste na pasta `src/test/java`:
+
+```java
+import static org.junit.Assert.assertTrue;
+import org.junit.Test;
+
+public class ExemploTeste {
+    @Test
+    public void deveRetornarTrueNoExemplo() {
+        Exemplo exemplo = new Exemplo();
+        assertTrue(exemplo.getExemplo());
+    }
+}
+```
+
+```java
+public class Exemplo {
+    public boolean getExemplo() {
+        return true;
+    }
+}
+
+public class ExemploTeste {
+    public static void main(String[] args) {
+        Exemplo exemplo = new Exemplo();
+        System.out.println(exemplo.getExemplo()); // Deve imprimir true
+    }
+}
+```
+
+
+
+
+## Primeiro Projeto
+
+### **Calculadora**
+Como exercício para a aula de hoje deve ser implementado uma calculadora. Todas as operações pedidas devem receber dois números e retornar o resultado da operação. As operações necessárias serão:
+
+`Subtração
+Soma
+Multiplicação
+Divisão`  
+
+ATENÇÃO:
+Exceto nos desafios, deve ser utilizado apenas o que foi visto em aula! Não se apressem, tudo terá seu tempo.
+Para os desafios, pesquisar sobre a classe Math.
+
+### Exemplo de Teste
+
+```Java
+public class CalculadoraTest {
+    @Test
+    public void deveSomarCorretamenteQuandoOsValoresForemInteiros(){
+        //Arrange
+        double valor1 = 2;
+        double valor2 = 2;
+        double resultadoEsperado = 4;
+        Calculadora calculadora = new Calculadora();
+
+        //Act
+        double valorCalculado = calculadora.soma(valor1, valor2);
+
+        //Assert
+        Assert.assertEquals(resultadoEsperado, valorCalculado, 0.01);
+    }
+}
+```
+
+### *Desafios Opcionais*
+
+>Desafio 1 (opcional) Quem achar que está muito fácil pode fazer também os métodos de raiz quadrada e exponenciação.
+
+>Desafio 2 (opcional) Quem tá vivendo no modo insane pode tentar desenvolver o método de bhaskara. O método deve receber os valores de a, b e c e retornar a soma de x' e x''.
+
+### *Classes Obrigatórias*
+
+Devem existir obrigatoriamente na solução entregue `arquivos .java em src/main/java` com os seguintes nomes de classe:
+
+**Calculadora**
+A pipeline de CI valida a presença desses arquivos conforme listado em expected_classes.txt na raiz do repositório.
+
+**Testes Obrigatórios**
+Devem existir obrigatóriamente na solução entregue testes unitários com os seguintes nomes:
+
+`deveSomarCorretamenteQuandoOsValoresForemInteiros`
+
+`deveDividirCorretamenteQuandoNumerosForemInteiros`
+
+`deveMultiplicarCorretamenteQuandoNumerosForemInteiros`
+
+`deveDividirCorretamenteQuandoNumerosPossuemPontosFlutuantes`
+
+
+## Aula 09 - Pilar de Encapsulamento, Condicionais e Construtor
+
+### **Organização do Projeto**
+É fundamental manter o projeto organizado, especialmente ao trabalhar com testes unitários. Cada classe deve ter sua própria classe de teste correspondente. Por exemplo, para a classe Conta, devemos criar uma classe de teste chamada `ContaTeste.`
+
+### *Exemplo de Estrutura de Teste*
+
+```java 
+import org.junit.Test;
+import static org.junit.Assert.assertEquals;
+
+public class ContaTeste {
+    @Test
+    public void deveAtualizarSaldoQuandoOcorrerUmSaque() {
+        // Arrange
+        Conta pablo = new Conta();
+        pablo.depositar(1000);
+        // Act
+        pablo.sacar(300);
+        // Assert
+        assertEquals(700, pablo.getSaldo(), 0.01);
+    }
+}
+```
+
+### **Encapsulamento**
+
+O encapsulamento é um conceito que permite ocultar a implementação interna de um objeto. Por exemplo, ao realizar uma operação de saque, o que acontece internamente não deve ser visível para o usuário.
+
+### *Exemplo de Método de Saque*
+
+```java 
+public void sacar(double valor) {
+    if (saldo >= valor) {
+        saldo -= valor;
+    }
+}
+```
+
+### **Testes Unitários**
+
+Os testes unitários são essenciais para garantir que cada parte do código funcione como esperado. Vamos criar um teste para a operação de transferência.
+
+### *Estrutura de Teste para Transferência*
+
+```java 
+import org.junit.Test;
+import static org.junit.Assert.assertEquals;
+
+public class ContaTeste {
+    @Test
+    public void deveAtualizarSaldoQuandoOcorrerUmaTransferencia() {
+        // Arrange
+        Conta pablo = new Conta();
+        Conta maria = new Conta();
+        pablo.depositar(1000);
+        // Act
+        pablo.transferir(maria, 500);
+        // Assert
+        assertEquals(500, pablo.getSaldo(), 0.01);
+    }
+}
+```
+
+### **Condicionais**
+As condicionais são usadas para verificar se certas condições são atendidas antes de executar uma ação. Por exemplo, ao sacar dinheiro, devemos verificar se o saldo é suficiente.
+
+### *Exemplo de Condicional no Método de Saque*
+
+```java
+public boolean sacar(double valor) {
+    if (saldo >= valor) {
+        saldo -= valor;
+        return true;
+    }
+    return false;
+}
+```
+
+```java
+public class TesteEncapsulamento {
+    public static void main(String[] args) {
+        System.out.println("--- TESTE 1: DEPÓSITO E SAQUE ---");
+        Conta conta = new Conta();
+        conta.depositar(1000);
+        System.out.println("Saldo inicial: R$ " + conta.getSaldo());
+        
+        // Tentativa de saque válido
+        boolean sucessoSaque = conta.sacar(300);
+        System.out.println("Saque de R$ 300 autorizado? " + sucessoSaque); 
+        System.out.println("Saldo após saque: R$ " + conta.getSaldo()); 
+        
+        // Tentativa de saque inválido (sem saldo)
+        boolean falhaSaque = conta.sacar(5000);
+        System.out.println("\nSaque de R$ 5000 autorizado? " + falhaSaque);
+        
+        System.out.println("\n--- TESTE 2: TRANSFERÊNCIA ---");
+        Conta pablo = new Conta();
+        Conta maria = new Conta();
+        pablo.depositar(1000);
+        
+        System.out.println("Transferindo R$ 500 de Pablo para Maria...");
+        pablo.transferir(maria, 500);
+        
+        System.out.println("Saldo de Pablo: R$ " + pablo.getSaldo()); // Deve ser 500
+        System.out.println("Saldo de Maria: R$ " + maria.getSaldo()); // Deve ser 500
+    }
+}
+
+// Implementação encapsulada da Conta
+class Conta {
+    // O modificador 'private' garante o Encapsulamento
+    private double saldo;
+
+    public void depositar(double valor) {
+        if (valor > 0) {
+            this.saldo += valor;
+        }
+    }
+
+    public boolean sacar(double valor) {
+        // Condicional que protege a integridade do dado
+        if (this.saldo >= valor && valor > 0) {
+            this.saldo -= valor;
+            return true;
+        }
+        return false;
+    }
+
+    public boolean transferir(Conta destino, double valor) {
+        // Reutilizando as lógicas encapsuladas
+        if (this.sacar(valor)) {
+            destino.depositar(valor);
+            return true;
+        }
+        return false;
+    }
+
+    // Método para leitura segura do saldo
+    public double getSaldo() {
+        return this.saldo;
+    }
+}
+```
+
+### **Criando Métodos Getters e Setters**
+Para acessar e modificar atributos privados, utilizamos métodos getters e setters. Vamos ver como isso funciona na prática:
+
+### *Exemplo de Getter*
+
+```java 
+public class Conta {
+    private double saldo;
+
+    public double getSaldo() {
+        return saldo;
+    }
+}
+```
+
+### *Exemplo de Setter*
+
+```java 
+public class Conta {
+    private int numero;
+
+    public void setNumero(int numero) {
+        this.numero = numero;
+    }
+}
+```
+
+### Construtores
+
+Os construtores são métodos especiais que permitem inicializar objetos. Podemos ter múltiplos construtores para diferentes cenários. Veja um exemplo:
+
+### *Exemplo de Construtor*
+
+```java 
+public class Conta {
+    private int numero;
+    private double saldo;
+
+    public Conta(int numero) {
+        this.numero = numero;
+    }
+
+    public Conta(int numero, double saldoInicial) {
+        this.numero = numero;
+        this.saldo = saldoInicial;
+    }
+}
+```
+
+### Importância do Encapsulamento
+O encapsulamento não apenas protege os dados, mas também melhora a legibilidade e a manutenção do código. Ao ocultar a implementação interna, garantimos que outras partes do código interajam com a classe apenas através de sua interface pública.
+
+### Considerações Finais
+Ao implementar getters e setters, use-os com sabedoria. Nem todos os atributos devem ser acessíveis ou modificáveis diretamente. O encapsulamento é uma ferramenta poderosa que, quando usada corretamente, pode levar a um design de software mais robusto e seguro.
+
+```java 
+public class TesteGettersSetters {
+    public static void main(String[] args) {
+        System.out.println("--- TESTE 1: CONSTRUTOR COM 1 PARÂMETRO ---");
+        Conta conta1 = new Conta(123);
+        System.out.println("Conta criada! Número: " + conta1.getNumero() + " | Saldo inicial: R$ " + conta1.getSaldo());
+
+        System.out.println("\n--- TESTE 2: CONSTRUTOR COM 2 PARÂMETROS ---");
+        Conta conta2 = new Conta(456, 500.0);
+        System.out.println("Conta criada! Número: " + conta2.getNumero() + " | Saldo inicial: R$ " + conta2.getSaldo());
+
+        System.out.println("\n--- TESTE 3: USO DO SETTER E GETTER ---");
+        System.out.println("Número antigo da conta 1: " + conta1.getNumero());
+        conta1.setNumero(999);
+        System.out.println("Número da conta 1 alterado para: " + conta1.getNumero());
+
+        System.out.println("\n--- TESTE 4: ENCAPSULAMENTO NA PRÁTICA ---");
+        conta1.depositar(1000);
+        System.out.println("Depósito de R$ 1000 realizado. Novo saldo: R$ " + conta1.getSaldo());
+        
+        conta1.depositar(-200); // Tentativa de depósito inválido
+        System.out.println("Tentativa de depositar R$ -200 (ignorado). Saldo atual: R$ " + conta1.getSaldo());
+    }
+}
+
+// Implementação da classe com seus métodos
+class Conta {
+    private int numero;
+    private double saldo;
+
+    // Construtor 1
+    public Conta(int numero) {
+        this.numero = numero;
+        this.saldo = 0.0;
+    }
+
+    // Construtor 2 (Sobrecarga)
+    public Conta(int numero, double saldoInicial) {
+        this.numero = numero;
+        this.saldo = saldoInicial;
+    }
+
+    // Getter para leitura do número
+    public int getNumero() {
+        return this.numero;
+    }
+
+    // Setter para alteração do número
+    public void setNumero(int numero) {
+        this.numero = numero;
+    }
+
+    // Getter para leitura do saldo
+    public double getSaldo() {
+        return this.saldo;
+    }
+
+    // Não criamos um setSaldo()! A alteração ocorre via regra de negócio:
+    public void depositar(double valor) {
+        if (valor > 0) {
+            this.saldo += valor;
+        }
+    }
+}
+```
+##  Segundo Projeto - Naruto - Batalha Ninja
+
+Neste exercício, vamos modelar e simular uma batalha entre dois nijas. Leia atentamente as regras e transforme tudo o que está sendo solicitado em classes Java respeitando os princípios da OO que vimos até aqui.
