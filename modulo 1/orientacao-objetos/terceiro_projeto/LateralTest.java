@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class LateralTest {
 
     @Test
-    public void deveCalcularCorretamenteOPrecoDoLateralComMenosDeVinteEOitoAnos() {
+    void deveCalcularCorretamenteOPrecoDoLateralComMenosDeVinteEOitoAnos() {
 
         // RN14: acrescimo de 2% por cruzamento certeiro sobre o calculo padrao (RN06).
         // Idade <= 28: nao ha desconto da RN15.
@@ -21,7 +21,7 @@ public class LateralTest {
     }
 
     @Test
-    public void deveCalcularCorretamenteOPrecoDoLateralComMaisDeVinteEOitoAnos() {
+    void deveCalcularCorretamenteOPrecoDoLateralComMaisDeVinteEOitoAnos() {
 
         // RN15: sobre o valor ja calculado com os acrescimos da RN14, incide
         // um desconto de 30%, mas apenas para atletas com mais de 28 anos.
@@ -35,7 +35,7 @@ public class LateralTest {
     }
 
     @Test
-    public void deveCalcularCorretamenteOPrecoDoLateralComApetiteMercenario() {
+    void deveCalcularCorretamenteOPrecoDoLateralComApetiteMercenario() {
 
         // RN03 (Mercenario = +80%) combinado com RN14 (lateral, +2% por cruzamento).
         // Idade <= 28: sem desconto da RN15.

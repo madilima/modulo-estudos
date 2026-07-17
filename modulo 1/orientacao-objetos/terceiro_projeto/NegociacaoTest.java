@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class NegociacaoTest {
 
     @Test
-    public void deveSerPossivelNegociarUmGoleiroComUmClubeQueTemSaldoEmCaixa() {
+    void deveSerPossivelNegociarUmGoleiroComUmClubeQueTemSaldoEmCaixa() {
 
         Negociacao negociacao = new Negociacao();
         Clube clube = new Clube("Gremio", 10, BigDecimal.valueOf(100000000));
@@ -21,7 +21,7 @@ public class NegociacaoTest {
     }
 
     @Test
-    public void naoDeveSerPossivelNegociarUmAtacanteComUmClubeQueTemReputacaoHistoricaMenorQueASua() {
+    void naoDeveSerPossivelNegociarUmAtacanteComUmClubeQueTemReputacaoHistoricaMenorQueASua() {
 
         Negociacao negociacao = new Negociacao();
         Clube clube = new Clube("Internacional", 3, BigDecimal.valueOf(100000000));
@@ -33,7 +33,7 @@ public class NegociacaoTest {
     }
 
     @Test
-    public void naoDeveSerPossivelNegociarPorFaltaDeCaixaDisponivel() {
+    void naoDeveSerPossivelNegociarPorFaltaDeCaixaDisponivel() {
 
         Negociacao negociacao = new Negociacao();
         // Clube com reputacao alta o suficiente para satisfazer o interesse do jogador (RN20),
@@ -47,7 +47,7 @@ public class NegociacaoTest {
     }
 
     @Test
-    public void naoDeveSerPossivelNegociarQuandoClubeTemReputacaoHistoricaMenorQueUmPonto() {
+    void naoDeveSerPossivelNegociarQuandoClubeTemReputacaoHistoricaMenorQueUmPonto() {
 
         Negociacao negociacao = new Negociacao();
         // RN04: por padrao, o jogador so tem interesse em um clube com reputacao
@@ -62,7 +62,7 @@ public class NegociacaoTest {
     }
 
     @Test
-    public void deveSerPossivelNegociarUmAtacanteComUmClubeQueTemReputacaoHistoricaMaiorQueASua() {
+    void deveSerPossivelNegociarUmAtacanteComUmClubeQueTemReputacaoHistoricaMaiorQueASua() {
 
         Negociacao negociacao = new Negociacao();
         // RN19: o atacante so tem interesse em mudar de clube quando a reputacao
@@ -76,7 +76,7 @@ public class NegociacaoTest {
     }
 
     @Test
-    public void deveAtualizarSaldoDoClubeAposUmaNegociacaoBemSucedida() {
+    void deveAtualizarSaldoDoClubeAposUmaNegociacaoBemSucedida() {
 
         Negociacao negociacao = new Negociacao();
         // RN23: apos a transferencia, o saldo em caixa do clube deve ser debitado

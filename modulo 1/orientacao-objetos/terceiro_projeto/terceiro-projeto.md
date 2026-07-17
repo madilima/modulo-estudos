@@ -132,3 +132,6 @@ naoDeveSerPossivelNegociarUmAtacanteComUmClubeQueTemReputacaoHistoricaMenorQueAS
 naoDeveSerPossivelNegociarPorFaltaDeCaixaDisponivel  
 deveCalcularCorretamenteOPrecoDoMeioCampoComMenosDeTrintaAnos  
 deveCalcularCorretamenteOPrecoDoMeioCampoComMaisDeTrintaAnos  
+
+
+`O que mudei: removi o public de todos os métodos @Test nos 5 arquivos (as classes continuam public, só os métodos ficaram package-private). É o padrão recomendado pelo JUnit 5 — o test runner acessa os métodos por reflection dentro do mesmo pacote, então o public era redundante.`

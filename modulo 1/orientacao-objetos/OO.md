@@ -1271,4 +1271,512 @@ public class PolimorfismoExemplo {
 ```
 
 ## Projeto - Mercado da Bola
+>Devem existir obrigatóriamente na solução entregue testes unitários com os seguintes nomes:  
+deveSerPossivelNegociarUmGoleiroComUmClubeQueTemSaldoEmCaixa  
+naoDeveSerPossivelNegociarUmAtacanteComUmClubeQueTemReputacaoHistoricaMenorQueASua  
+naoDeveSerPossivelNegociarPorFaltaDeCaixaDisponivel  
+deveCalcularCorretamenteOPrecoDoMeioCampoComMenosDeTrintaAnos  
+deveCalcularCorretamenteOPrecoDoMeioCampoComMaisDeTrintaAnos 
 
+
+## Aula 12 - Array e Debug
+
+### O que é um Array?
+
+Um Array é uma estrutura de dados que permite armazenar múltiplos valores do mesmo tipo em uma única variável. As principais características dos Arrays são:
+
+>1. Tamanho Fixo
+O tamanho de um Array é definido no momento de sua criação e não pode ser alterado posteriormente. Por exemplo, um Array de tamanho 5 pode armazenar 5 elementos.  
+
+>2. Acesso Posicional
+Os elementos são acessados por meio de índices, que começam em 0. Assim, para um Array de tamanho 5, os índices vão de 0 a 4.
+
+>3. Tipo Homogêneo
+Todos os elementos de um Array devem ser do mesmo tipo. Por exemplo, um Array de inteiros não pode conter Strings ou outros tipos de dados.
+
+### *Criando um Array em Java*
+Para criar um Array em Java, utilizamos a seguinte sintaxe:
+
+```java 
+char[] nomePablo = new char[5];
+```
+Neste exemplo, estamos criando um Array de caracteres com 5 posições.
+
+### *Atribuindo Valores*
+Para atribuir valores a um Array, utilizamos a seguinte sintaxe:
+```java 
+nomePablo[0] = 'P';
+nomePablo[1] = 'A';
+nomePablo[2] = 'B';
+nomePablo[3] = 'L';
+nomePablo[4] = 'O';
+```
+
+### *Imprimindo Valores*
+Para imprimir os valores de um Array, utilizamos:
+```java
+System.out.println(nomePablo[0]); // Imprime 'P'
+```
+
+### *Exemplo de Array de Inteiros*
+```java
+int[] numeros = new int[5];
+numeros[0] = 5;
+numeros[1] = 4;
+numeros[2] = 3;
+numeros[3] = 2;
+numeros[4] = 1;
+System.out.println(numeros[0]); // Imprime 5
+```
+
+### *Exemplo de Array de Strings*
+```java
+String[] nomes = new String[2];
+nomes[0] = "Pablo";
+nomes[1] = "Oliveira";
+System.out.println(nomes[0] + " " + nomes[1]); // Imprime 'Pablo Oliveira'
+```
+
+### Erros Comuns
+Um erro comum ao trabalhar com Arrays é acessar um índice que não existe:
+
+`ArrayIndexOutOfBoundsException`: Isso ocorre quando tentamos acessar um índice fora do tamanho definido do Array.
+
+### Utilizando Debug
+A funcionalidade de Debug permite que você execute seu código passo a passo, analisando o estado das variáveis em cada etapa. Para usar o Debug:
+
+`Coloque um breakpoint na linha desejada.` 
+`Execute o programa em modo Debug.`   
+`Utilize as opções de passo a passo para navegar pela execução.`
+
+```java
+public class ExemploArray {
+    public static void main(String[] args) {
+        char[] nomePablo = new char[5];
+        nomePablo[0] = 'P';
+        nomePablo[1] = 'A';
+        nomePablo[2] = 'B';
+        nomePablo[3] = 'L';
+        nomePablo[4] = 'O';
+        System.out.println(nomePablo[0]); // Imprime 'P'
+    }
+}
+```
+
+```java
+public class ExemploNumeros {
+    public static void main(String[] args) {
+        int[] numeros = new int[5];
+        numeros[0] = 5;
+        numeros[1] = 4;
+        numeros[2] = 3;
+        numeros[3] = 2;
+        numeros[4] = 1;
+        System.out.println(numeros[0]); // Imprime 5
+    }
+}
+```
+
+```java
+public class ExemploNomes {
+    public static void main(String[] args) {
+        String[] nomes = new String[2];
+        nomes[0] = "Pablo";
+        nomes[1] = "Oliveira";
+        System.out.println(nomes[0] + " " + nomes[1]); // Imprime 'Pablo Oliveira'
+    }
+}
+```
+
+
+## Aula 13 - Laço For e Debug
+
+### O que é um Laço For?
+`Um laço for é uma estrutura de repetição que permite executar um bloco de código várias vezes, enquanto uma condição for verdadeira. Ele é composto por três partes principais:`
+
+`Inicialização`: Define a variável de controle do laço.   
+`Condição`: Determina quando o laço deve parar.   
+`Incremento`: Atualiza a variável de controle após cada iteração.  
+Estrutura do Laço For
+A sintaxe básica do laço for é:
+
+```java
+for(inicialização; condição; incremento) {
+    // código a ser executado
+}
+```
+
+### Exemplo Básico de Laço For
+Vamos criar um exemplo simples de um laço for que imprime números de 1 a 5:
+
+```java
+public class TesteFor {
+    public static void main(String[] args) {
+        for(int i = 1; i &lt;= 5; i++) {
+            System.out.println(i);
+        }
+    }
+}
+```
+
+### Iterando sobre Arrays
+Agora, vamos aplicar o laço for para percorrer um array de caracteres. Suponha que temos um array com o nome "Pablo":
+
+```java
+char[] nome = {'P', 'a', 'b', 'l', 'o'};
+for(int i = 0; i &lt; nome.length; i++) {
+    System.out.println(nome[i]);
+}
+```
+
+### `Importante`: Acesso aos Índices
+É crucial lembrar que os índices de arrays começam em 0. Portanto, ao iterar sobre um array, devemos garantir que a condição do laço não ultrapasse o tamanho do array.
+
+### Debugging do Laço For
+Utilizar o debug é uma excelente maneira de entender como o laço for funciona. Você pode adicionar breakpoints e acompanhar a execução do código passo a passo. Isso ajuda a identificar problemas, como acessar índices fora dos limites do array.
+
+### Exemplo de Debug
+Ao debugar o laço for, você pode observar:
+
+`O valor da variável de controle em cada iteração.`  
+`A condição que determina a continuidade do laço.`  
+`O que acontece quando a condição não é mais verdadeira.`
+
+```java
+public class TesteFor {
+    public static void main(String[] args) {
+        for(int i = 1; i &lt;= 5; i++) {
+            System.out.println(i);
+        }
+    }
+}
+```
+
+```java
+public class IterarArray {
+    public static void main(String[] args) {
+        char[] nome = {'P', 'a', 'b', 'l', 'o'};
+        for(int i = 0; i &lt; nome.length; i++) {
+            System.out.println(nome[i]);
+        }
+    }
+}
+```
+
+
+## Aula 14 - Laço while e Debug
+
+### Laço WHILE Determinado
+O laço WHILE pode ser utilizado de forma semelhante ao FOR, mas possui uma estrutura diferente. Vamos ver um exemplo de um WHILE determinado:
+
+### *Exemplo de WHILE Determinado*
+
+```java 
+int indiceWhile = 0;
+while (indiceWhile &lt; 5) {
+    System.out.println(indiceWhile);
+    indiceWhile++;
+}
+```
+Neste exemplo, o laço WHILE imprime o valor do índice enquanto ele for menor que 5. É importante lembrar que, se não incrementarmos o índice, o laço entrará em um loop infinito.
+
+### Laço WHILE Indeterminado
+O WHILE é ideal para situações onde o número de iterações não é conhecido previamente. Um exemplo clássico é a geração da sequência Fibonacci.
+
+### *Exemplo de WHILE Indeterminado*
+
+```java 
+int anterior1 = 0;
+int anterior2 = 1;
+int proximo = 0;
+int limite = 100;
+
+System.out.println(anterior1);
+System.out.println(anterior2);
+
+while (proximo &lt; limite) {
+    proximo = anterior1 + anterior2;
+    System.out.println(proximo);
+    anterior1 = anterior2;
+    anterior2 = proximo;
+}
+```
+Neste código, imprimimos a sequência Fibonacci até que o próximo número seja maior que 100. O laço continua até que a condição seja satisfeita, demonstrando sua natureza indeterminada.
+
+### Debugging
+
+Ao utilizar debug, podemos acompanhar a execução do laço e entender como as variáveis mudam em cada iteração. É uma ferramenta essencial para identificar problemas, como loops infinitos.
+
+```jav
+public class WhileDeterminado {
+    public static void main(String[] args) {
+        int indiceWhile = 0;
+        while (indiceWhile &lt; 5) {
+            System.out.println(indiceWhile);
+            indiceWhile++;
+        }
+    }
+}
+```
+
+```java
+public class WhileIndeterminado {
+    public static void main(String[] args) {
+        int anterior1 = 0;
+        int anterior2 = 1;
+        int proximo = 0;
+        int limite = 100;
+
+        System.out.println(anterior1);
+        System.out.println(anterior2);
+
+        while (proximo &lt; limite) {
+            proximo = anterior1 + anterior2;
+            System.out.println(proximo);
+            anterior1 = anterior2;
+            anterior2 = proximo;
+        }
+    }
+}
+```
+
+## Aula 15 - Listas e Debug
+
+### *Criando uma Lista*
+
+Para começar, vamos criar uma lista de strings. Em Java, utilizamos a classe `ArrayList` para isso:
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class ExemplosListas {
+    public static void main(String[] args) {
+        List<string> nomes = new ArrayList&lt;&gt;();
+    }
+}
+```
+
+### Adicionando Elementos
+Para adicionar elementos à lista, utilizamos o método `add`:
+
+```java
+nomes.add("Pablo");
+nomes.add("César");
+```
+
+Podemos verificar o tamanho da lista com o método `size`:
+```java
+System.out.println(nomes.size()); // Saída: 2
+```
+### *Imprimindo Elementos*
+Para imprimir um elemento específico, usamos o método `get`, que recebe o índice do elemento:
+
+```java
+System.out.println(nomes.get(1)); // Saída: César
+```
+
+### *Usando Loop para Impressão*
+Para imprimir todos os elementos da lista, podemos utilizar um loop `for`:
+
+```java 
+for (int i = 0; i &lt; nomes.size(); i++) {
+    System.out.println(nomes.get(i));
+}
+```
+Ou, de forma mais elegante, podemos usar o loop `for-each`:
+
+```java
+for (String nome : nomes) {
+    System.out.println(nome);
+}
+```
+
+### *Removendo Elementos*
+Para remover um elemento, utilizamos o método `remove`, passando o índice do elemento a ser removido:
+
+```java
+nomes.remove(1); // Remove o elemento na posição 1
+```
+
+### *Limpando a Lista*
+Podemos limpar todos os elementos da lista com o método `clear`:
+
+```java 
+nomes.clear();
+```
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class ExemplosListas {
+    public static void main(String[] args) {
+        List<string> nomes = new ArrayList&lt;&gt;();
+        nomes.add("Pablo");
+        nomes.add("César");
+        System.out.println(nomes.size()); // Saída: 2
+        System.out.println(nomes.get(1)); // Saída: César
+        for (String nome : nomes) {
+            System.out.println(nome);
+        }
+        nomes.remove(1); // Remove o elemento na posição 1
+        System.out.println(nomes.size()); // Saída: 1
+    }
+}
+```</string></string>
+```
+
+## Aula 16 - Map e Debug
+
+### O que é um Mapa?
+
+Um mapa é uma estrutura de dados que associa chaves a valores. Em Java, a interface `Map` e suas implementações, como `HashMap`, são amplamente utilizadas para armazenar pares chave-valor.
+
+### Criando um Mapa
+
+Para criar um mapa, utilizamos a seguinte sintaxe:
+
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class ExemploMapa {
+    public static void main(String[] args) {
+        Map<integer, string=""> jogadores = new HashMap&lt;&gt;();
+    }
+}
+```
+Aqui, estamos criando um mapa onde a chave é do tipo `Integer` (número da camiseta) e o valor é do tipo `String` (nome do jogador).
+
+### *Adicionando Elementos*
+Para adicionar elementos a um mapa, usamos o método `put()`, que recebe uma chave e um valor:
+
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class ExemploMapa {
+    public static void main(String[] args) {
+        Map<integer, string=""> jogadores = new HashMap&lt;&gt;();
+        jogadores.put(1, "Tafarel");
+        jogadores.put(10, "D'Alessandro");
+        jogadores.put(9, "Fernandão");
+    }
+}
+```
+
+### *Buscando Elementos*
+Para buscar um elemento no mapa, utilizamos o método `get()`, passando a chave correspondente:
+
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class ExemploMapa {
+    public static void main(String[] args) {
+        Map<integer, string=""> jogadores = new HashMap&lt;&gt;();
+        jogadores.put(10, "D'Alessandro");
+        String nome = jogadores.get(10); // Retorna "D'Alessandro"
+    }
+}
+```
+
+### *Exemplo de Busca*
+
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class ExemploMapa {
+    public static void main(String[] args) {
+        Map<integer, string=""> jogadores = new HashMap&lt;&gt;();
+        jogadores.put(10, "D'Alessandro");
+        String nomeEsperado = "D'Alessandro";
+        String nomeCorrespondente = jogadores.get(10);
+        assert nomeEsperado.equals(nomeCorrespondente);
+    }
+}
+```
+
+### *Excluindo Elementos*
+Para remover um elemento do mapa, utilizamos o método `remove()`:
+
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class ExemploMapa {
+    public static void main(String[] args) {
+        Map<integer, string=""> jogadores = new HashMap&lt;&gt;();
+        jogadores.put(10, "D'Alessandro");
+        jogadores.remove(10); // Remove o jogador com a chave 10
+    }
+}
+```
+
+### *Iterando Sobre um Mapa*
+Para iterar sobre os elementos de um mapa, podemos usar um loop `for`:
+
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class ExemploMapa {
+    public static void main(String[] args) {
+        Map<integer, string=""> jogadores = new HashMap&lt;&gt;();
+        jogadores.put(1, "Tafarel");
+        jogadores.put(10, "D'Alessandro");
+        jogadores.put(9, "Fernandão");
+        for (Integer chave : jogadores.keySet()) {
+            System.out.println("Camisa " + chave + ", Nome: " + jogadores.get(chave));
+        }
+    }
+}
+```
+
+### *Métodos ContainsKey e ContainsValue*
+Podemos verificar se uma chave ou valor existe no mapa usando os métodos `containsKey()` e `containsValue()`:
+
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class ExemploMapa {
+    public static void main(String[] args) {
+        Map<integer, string=""> jogadores = new HashMap&lt;&gt;();
+        jogadores.put(9, "Fernandão");
+        boolean temJogador = jogadores.containsKey(9); // Retorna true
+        boolean temDali = jogadores.containsValue("D'Alessandro"); // Retorna false
+    }
+}
+```
+
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class ExemploMapa {
+    public static void main(String[] args) {
+        Map<integer, string=""> jogadores = new HashMap&lt;&gt;();
+        jogadores.put(1, "Tafarel");
+        jogadores.put(10, "D'Alessandro");
+        jogadores.put(9, "Fernandão");
+
+        // Buscando um jogador
+        String nome = jogadores.get(10);
+        System.out.println("Jogador da camisa 10: " + nome);
+
+        // Iterando sobre o mapa
+        for (Integer chave : jogadores.keySet()) {
+            System.out.println("Camisa " + chave + ", Nome: " + jogadores.get(chave));
+        }
+    }
+}
+```</integer,></integer,></integer,></integer,></integer,></integer,></integer,></integer,>
+```
+
+
+## Projeto - Exploração Espacial
+
+Devido a eventos trágicos ocorridos no planeta Terra a raça humana se deparou com uma escacez de recursos naturais em seu habitat de origem e se viu obrigada a explorar outros planetas atrás destes recursos. O objetivo do trabalho é simular este cenário caótico.
