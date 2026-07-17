@@ -1085,3 +1085,190 @@ class Conta {
 ##  Segundo Projeto - Naruto - Batalha Ninja
 
 Neste exercício, vamos modelar e simular uma batalha entre dois nijas. Leia atentamente as regras e transforme tudo o que está sendo solicitado em classes Java respeitando os princípios da OO que vimos até aqui.
+
+## Aula 10 - Pilar de Herança e Atributo de Composição
+
+**Revisão do Projeto**
+
+Antes de começarmos, vamos revisar rapidamente nosso projeto atual:
+
+Temos uma classe `Conta` com os atributos `número` e `saldo`.
+A classe `Conta` possui métodos para sacar, depositar e transferir.
+
+### Estrutura do Projeto
+### *Criando um Novo Projeto*
+
+Vá em `File > New > Project` e siga as instruções para criar um novo projeto.   
+Crie um diretório para as classes de teste e marque-o como tal.
+
+### *Classe Conta*
+
+A classe Conta deve ter os seguintes atributos:  
+`private int numero;`  
+`private double saldo;`  
+
+Construtores:
+Um que recebe apenas o número da conta.  
+Outro que recebe o número e o saldo inicial.  
+
+Métodos para operações:
+>sacar(), depositar(), transferir().
+
+### Introduzindo a Classe Pessoa
+
+Para representar o titular da conta, criaremos uma classe Pessoa:
+
+Atributos da Classe Pessoa:
+>private String nome;  
+private String cpf;  
+private String rg;
+
+### *Implementação da Classe Pessoa*
+
+```java 
+public class Pessoa {
+    private String nome;
+    private String cpf;
+    private String rg;
+
+    // Getters e Setters
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
+    public String getCpf() { return cpf; }
+    public void setCpf(String cpf) { this.cpf = cpf; }
+    public String getRg() { return rg; }
+    public void setRg(String rg) { this.rg = rg; }
+}
+```
+Atualizando a Classe Conta
+
+Agora, vamos atualizar a classe Conta para incluir um atributo do tipo Pessoa:
+
+Adicione `private Pessoa titular;`.
+
+Modifique os construtores para aceitar um objeto `Pessoa`.
+
+### Ajustes nos Testes
+Com a nova estrutura, será necessário ajustar os testes unitários da classe `Conta` para incluir o titular:
+
+Crie um objeto `Pessoa` para cada teste.
+
+### Implementando a Classe Funcionário
+
+Agora, vamos criar uma classe `Funcionário` que herda de Pessoa:
+
+### *Atributos da Classe Funcionário:*
+>private double salario;  
+private String matricula;
+
+### *Implementação da Classe Funcionário*
+
+```java
+public class Funcionario extends Pessoa {
+    private double salario;
+    private String matricula;
+
+    public double getSalarioComBonificacao() {
+        return salario * 1.1; // 10% de bonificação
+    }
+}
+```
+
+### Testando a Classe Funcionário
+Crie testes para validar o cálculo da bonificação:
+
+Cenário de Teste:
+Verifique se o salário com bonificação está correto.
+
+### Exemplo de Teste
+```java 
+@Test
+public void deveCalcularSalarioComBonificacao() {
+    Funcionario funcionario = new Funcionario();
+    funcionario.setSalario(1000);
+    double salarioComBonificacao = funcionario.getSalarioComBonificacao();
+    assertEquals(1100, salarioComBonificacao, 0.01);
+}
+```
+
+```java
+public class TesteFuncionario {
+    public static void main(String[] args) {
+        Funcionario funcionario = new Funcionario();
+        funcionario.setSalario(1000);
+        System.out.println("Salário com bonificação: " + funcionario.getSalarioComBonificacao());
+    }
+}
+```
+
+## Aula 11 - Polimorfismo
+
+### Revisão de Herança
+Na aula anterior, discutimos herança, onde a classe Funcionário herda da classe Pessoa, e as classes Gerente e Vendedor herdam de Funcionário. Essa estrutura permite que Gerente e Vendedor sejam tipos especializados de Funcionário.
+
+### Polimorfismo Estático
+Sobrecarga de Métodos
+O polimorfismo estático, também conhecido como sobrecarga, ocorre quando dois ou mais métodos têm o mesmo nome, mas diferentes assinaturas. Por exemplo:
+
+```java 
+public class Funcionario {
+    private double salario;
+
+    public double getSalarioComBonus() {
+        return salario + 100; // Bônus padrão
+    }
+
+    public double getSalarioComBonus(double percentual) {
+        return salario + (salario * percentual / 100); // Bônus dinâmico
+    }
+}
+```
+
+### Polimorfismo Dinâmico
+
+Sobrescrita de Métodos
+O polimorfismo dinâmico ocorre quando uma classe filha sobrescreve um método da classe pai. Por exemplo, um Gerente pode ter um cálculo de salário diferente:
+
+```java
+public class Gerente extends Funcionario {
+    private boolean gerenteRegional;
+
+    @Override
+    public double getSalarioComBonus() {
+        if (this.gerenteRegional) {
+            return super.getSalarioComBonus(20); // Bônus de 20% para gerentes regionais
+        }
+        return super.getSalarioComBonus(); // Bônus padrão
+    }
+}
+```
+### Exemplo de Uso em Relatórios
+
+Podemos criar um método que imprime dados de diferentes tipos de funcionários:
+
+```java 
+public void imprimirDados(Funcionario funcionario) {
+    System.out.println("Nome: " + funcionario.getNome());
+    System.out.println("Salário: " + funcionario.getSalario());
+    System.out.println("Salário com Bônus: " + funcionario.getSalarioComBonus());
+}
+```
+
+```java
+public class PolimorfismoExemplo {
+    public static void main(String[] args) {
+        Funcionario funcionario = new Funcionario();
+        funcionario.setSalario(1000);
+        System.out.println("Salário com Bônus Padrão: " + funcionario.getSalarioComBonus());
+        System.out.println("Salário com Bônus Dinâmico (15%): " + funcionario.getSalarioComBonus(15));
+
+        Gerente gerente = new Gerente();
+        gerente.setSalario(2000);
+        gerente.setGerenteRegional(true);
+        System.out.println("Salário com Bônus para Gerente Regional (20%): " + gerente.getSalarioComBonus());
+    }
+}
+```
+
+## Projeto - Mercado da Bola
+
