@@ -1780,3 +1780,465 @@ public class ExemploMapa {
 ## Projeto - Exploração Espacial
 
 Devido a eventos trágicos ocorridos no planeta Terra a raça humana se deparou com uma escacez de recursos naturais em seu habitat de origem e se viu obrigada a explorar outros planetas atrás destes recursos. O objetivo do trabalho é simular este cenário caótico.
+
+## Aula 17 - Interfaces
+
+### O que são Interfaces?
+Interfaces em Java são contratos que definem um conjunto de métodos que uma classe deve implementar. Elas permitem a abstração e a implementação de funcionalidades específicas sem se preocupar com os detalhes de implementação.
+
+### Criando o Projeto
+
+Para iniciar, criaremos um novo projeto Java:
+
+Abra o seu IDE e selecione `File &gt; New &gt; Project`.
+Escolha Java e clique em `Next` até criar um projeto chamado `exemplo_interface`.
+Crie um diretório `src` e um diretório `teste` para os testes unitários.
+
+### Estrutura da Classe Celular
+
+Vamos criar uma classe chamada Celular com os seguintes atributos e métodos:
+
+Atributos:
+`private String nome;`  
+`private double nivelBateria;` (inicializado em 100%)  
+
+Métodos:
+`public Celular(String nome)` - Construtor para inicializar o nome.  
+`public void chamar() `- Método que consome 2% da bateria ao realizar uma chamada.  
+`public String getNome()` - Método para obter o nome do celular.  
+`public double getNivelBateria()` - Método para obter o nível da bateria.
+
+### Exemplo de Implementação da Classe Celular
+
+```java
+public class Celular {
+    private String nome;
+    private double nivelBateria;
+    private static final double CUSTO_ENERGIA_LIGACAO = 2;
+
+    public Celular(String nome) {
+        this.nome = nome;
+        this.nivelBateria = 100;
+    }
+
+    public void chamar() {
+        this.nivelBateria -= CUSTO_ENERGIA_LIGACAO;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public double getNivelBateria() {
+        return nivelBateria;
+    }
+}
+```
+
+### Testes Unitários
+Criamos uma classe de teste chamada `CelularTeste` para validar o comportamento do método `chamar`. Os cenários a serem testados são:
+
+O nível da bateria deve reduzir ao realizar uma chamada.
+O nível da bateria deve reduzir proporcionalmente ao realizar múltiplas chamadas.
+### Exemplo de Teste Unitário
+
+```java 
+import static org.junit.Assert.*;
+import org.junit.Test;
+
+public class CelularTeste {
+    @Test
+    public void testChamar() {
+        Celular nokia = new Celular("Nokia 5120");
+        nokia.chamar();
+        assertEquals(98, nokia.getNivelBateria(), 0.01);
+    }
+}
+```
+
+### Implementando a Interface Câmera
+
+Agora, criaremos uma interface chamada `Camera` que define os métodos que um celular com câmera deve implementar:
+
+`void ativarCamera();`  
+`void desativarCamera();`  
+`void capturarFoto();`
+
+### Exemplo de Implementação da Interface Câmera
+
+```java
+public interface Camera {
+    void ativarCamera();
+    void desativarCamera();
+    void capturarFoto();
+}
+```
+
+### Classe Nokia com Câmera
+A classe `Nokia6101` irá estender `Celular` e implementar a interface `Camera`:
+
+Atributos:  
+`private boolean cameraAtiva;`  
+`private static final double CUSTO_ENERGIA_FOTO = 1;`  
+
+Métodos:
+Implementação dos métodos da interface `Camera`.
+
+### Testes Unitários para a Classe Nokia6101
+
+Na classe de teste para `Nokia6101`, devemos validar:
+
+Se a câmera é ativada e desativada corretamente.
+Se o nível da bateria é atualizado ao capturar fotos.
+
+### Exemplo de Implementação da Classe Nokia6101
+
+```java
+public class Nokia6101 extends Celular implements Camera {
+    private boolean cameraAtiva;
+
+    public Nokia6101(String nome) {
+        super(nome);
+    }
+
+    public void ativarCamera() {
+        cameraAtiva = true;
+    }
+
+    public void desativarCamera() {
+        cameraAtiva = false;
+    }
+
+    public void capturarFoto() {
+        if (cameraAtiva) {
+            this.nivelBateria -= CUSTO_ENERGIA_FOTO;
+        }
+    }
+}
+```
+
+
+### Exemplo de Teste Unitário para Nokia6101
+
+```java
+import static org.junit.Assert.*;
+import org.junit.Test;
+
+public class Nokia6101Teste {
+    @Test
+    public void testAtivarCamera() {
+        Nokia6101 nokia = new Nokia6101("Nokia 6101");
+        nokia.ativarCamera();
+        assertTrue(nokia.isCameraAtiva());
+    }
+}
+```
+
+```java
+public class TesteCelular {
+    public static void main(String[] args) {
+        Celular nokia = new Celular("Nokia 5120");
+        nokia.chamar();
+        System.out.println("Nível de bateria após chamada: " + nokia.getNivelBateria());
+    }
+}
+```
+
+```java
+public class TesteNokia6101 {
+    public static void main(String[] args) {
+        Nokia6101 nokia = new Nokia6101("Nokia 6101");
+        nokia.ativarCamera();
+        nokia.capturarFoto();
+        System.out.println("Nível de bateria após capturar foto: " + nokia.getNivelBateria());
+    }
+}
+```
+
+## Aula 18 - Classe Abstrata e Método Abstrato
+
+### O que é uma Classe Abstrata?
+
+Uma classe abstrata é uma classe que não pode ser instanciada diretamente. Ela serve como um modelo para outras classes, que herdarão suas características e comportamentos. No exemplo que utilizamos, a classe `Celular` é uma classe abstrata, enquanto `Galaxy S20` e `Nokia` são classes concretas que a estendem.
+
+### Exemplo de Classe Abstrata
+Para definir uma classe abstrata em Java, utilizamos a palavra-chave `abstract`:
+
+```java
+public abstract class Celular {
+    // Atributos e métodos comuns
+}
+```
+
+### Método Abstrato
+Um método abstrato é um método que não possui implementação na classe abstrata. As subclasses são obrigadas a implementar esse método. Por exemplo, podemos definir um método abstrato `conectarOperadora` na classe `Celular`:
+
+### Exemplo de Método Abstrato
+
+```java
+public abstract void conectarOperadora();
+```
+
+### Hierarquia de Classes
+Na hierarquia de classes, `Celular` é uma abstração, e as classes concretas, como `Galaxy` S20 e `Nokia`, devem implementar os métodos abstratos definidos na classe pai. Isso garante que todos os celulares tenham a funcionalidade de se conectar a uma operadora, mas cada um pode implementar isso de forma diferente.
+
+### Implementação em Subclasses
+
+```java 
+public class GalaxyS20 extends Celular {
+    @Override
+    public void conectarOperadora() {
+        // Implementação específica para Galaxy S20
+    }
+}
+
+public class Nokia extends Celular {
+    @Override
+    public void conectarOperadora() {
+        // Implementação específica para Nokia
+    }
+}
+```
+
+```java
+public abstract class Celular {
+    public abstract void conectarOperadora();
+}
+
+public class GalaxyS20 extends Celular {
+    @Override
+    public void conectarOperadora() {
+        System.out.println("Conectando Galaxy S20 à operadora.");
+    }
+}
+
+public class Nokia extends Celular {
+    @Override
+    public void conectarOperadora() {
+        System.out.println("Conectando Nokia à operadora.");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Celular galaxy = new GalaxyS20();
+        galaxy.conectarOperadora();
+        Celular nokia = new Nokia();
+        nokia.conectarOperadora();
+    }
+}
+```
+
+
+## Projeto - Army Manager
+
+Você será o responsavel por construir um sistema de simulação de custos de missoes militares, que deve atender as regras a seguir
+
+## Aula 19 - Enum
+
+### O que é Enum?
+
+Enum, ou enumerador, é uma estrutura de dados que permite definir um conjunto fixo de constantes. Em Java, isso é útil para representar tipos específicos de objetos, como tipos de aparelhos.
+
+### Estrutura da Classe Operadora
+
+A classe Operadora será responsável por conectar aparelhos e manter uma lista de quantos estão conectados. Vamos implementar a classe com os seguintes métodos:
+
+`conectarAparelho(Celular celular)`: conecta um aparelho à operadora.  
+`getQuantidadeAparelhos()`: retorna a quantidade de aparelhos conectados.
+
+### Implementação da Classe Operadora
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Operadora {
+    private List<celular> aparelhosComunsConectados;
+    private List<celular> smartphonesConectados;
+
+    public Operadora() {
+        this.aparelhosComunsConectados = new ArrayList&lt;&gt;();
+        this.smartphonesConectados = new ArrayList&lt;&gt;();
+    }
+
+    public void conectarAparelho(Celular celular) {
+        if (celular.getTipoAparelho() == TipoAparelho.COMUM) {
+            aparelhosComunsConectados.add(celular);
+        } else if (celular.getTipoAparelho() == TipoAparelho.SMARTPHONE) {
+            smartphonesConectados.add(celular);
+        }
+    }
+
+    public int getQuantidadeAparelhos() {
+        return aparelhosComunsConectados.size() + smartphonesConectados.size();
+    }
+}
+```
+
+### Criando a Classe Celular
+
+A classe Celular terá um método que informa o tipo do aparelho. Vamos definir um construtor que recebe o tipo do aparelho e um método `getTipoAparelho() `que retorna esse tipo.
+
+### Implementação da Classe Celular
+
+```java
+public class Celular {
+    private TipoAparelho tipoAparelho;
+
+    public Celular(TipoAparelho tipoAparelho) {
+        this.tipoAparelho = tipoAparelho;
+    }
+
+    public TipoAparelho getTipoAparelho() {
+        return tipoAparelho;
+    }
+}
+```
+### Definindo o Enum TipoAparelho
+Agora, vamos definir o Enum que representará os tipos de aparelhos.
+
+### Implementação do Enum TipoAparelho
+
+```java
+public enum TipoAparelho {
+    COMUM,
+    SMARTPHONE
+}
+```
+
+### Testando a Implementação
+Para garantir que nossa implementação está funcionando, podemos criar testes unitários que verifiquem se a quantidade de aparelhos conectados está correta após as conexões.
+
+### Exemplo de Teste
+
+```java
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class OperadoraTest {
+    @Test
+    public void testConectarAparelho() {
+        Operadora operadora = new Operadora();
+        Celular nokia = new Celular(TipoAparelho.COMUM);
+        Celular galaxy = new Celular(TipoAparelho.SMARTPHONE);
+
+        operadora.conectarAparelho(nokia);
+        operadora.conectarAparelho(galaxy);
+
+        assertEquals(2, operadora.getQuantidadeAparelhos());
+    }
+}
+```
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        Operadora operadora = new Operadora();
+        Celular nokia = new Celular(TipoAparelho.COMUM);
+        Celular galaxy = new Celular(TipoAparelho.SMARTPHONE);
+
+        operadora.conectarAparelho(nokia);
+        operadora.conectarAparelho(galaxy);
+
+        System.out.println("Quantidade de aparelhos conectados: " + operadora.getQuantidadeAparelhos());
+    }
+}
+```</celular></celular>
+```
+
+## Aula 20 - Exceptions
+
+### O que são Exceções?
+Exceções são erros que ocorrem durante a execução de um programa. Em Java, esses erros são tratados como exceções, e o tratamento adequado é essencial para evitar o encerramento inesperado do programa.
+
+### Exemplo de Código
+
+Vamos criar um exemplo simples para ilustrar como as exceções funcionam:
+
+### Criando a Classe
+
+```java
+public class ExemploExcecao {
+    public static void main(String[] args) {
+        metodo1();
+    }
+
+    public static void metodo1() {
+        System.out.println("Início do método 1");
+        metodo2();
+        System.out.println("Fim do método 1");
+    }
+
+    public static void metodo2() {
+        System.out.println("Início do método 2");
+        int resultado = 10 / 0; // Isso causará uma exceção
+        System.out.println("Resultado: " + resultado);
+    }
+}
+```
+
+### Tratando Exceções com Try-Catch
+Para tratar a exceção que ocorre ao tentar dividir por zero, utilizamos o bloco `try-catch`:
+
+```java
+public class ExemploExcecao {
+    public static void main(String[] args) {
+        metodo1();
+    }
+
+    public static void metodo1() {
+        System.out.println("Início do método 1");
+        try {
+            metodo2();
+        } catch (ArithmeticException e) {
+            System.out.println("Houve um erro ao calcular 10 / 0");
+        }
+        System.out.println("Fim do método 1");
+    }
+
+    public static void metodo2() {
+        System.out.println("Início do método 2");
+        int resultado = 10 / 0; // Isso causará uma exceção
+        System.out.println("Resultado: " + resultado);
+    }
+}
+```
+
+### Entendendo a Pilha de Chamadas  
+Quando ocorre uma exceção, o Java verifica se há um tratamento para ela na pilha de chamadas:
+
+Se não houver tratamento, a exceção é lançada para o método que chamou o atual.
+
+O processo continua até que um tratamento seja encontrado ou o programa seja encerrado.
+
+### Exemplo de Pilha de Chamadas
+Se o método `metodo2` lança uma exceção e não há tratamento, o controle volta para `metodo1`, e assim por diante. Se nenhum método na pilha tiver tratamento, o programa será encerrado.
+
+```java
+public class ExemploExcecao {
+    public static void main(String[] args) {
+        metodo1();
+    }
+
+    public static void metodo1() {
+        System.out.println("Início do método 1");
+        try {
+            metodo2();
+        } catch (ArithmeticException e) {
+            System.out.println("Houve um erro ao calcular 10 / 0");
+        }
+        System.out.println("Fim do método 1");
+    }
+
+    public static void metodo2() {
+        System.out.println("Início do método 2");
+        int resultado = 10 / 0; // Isso causará uma exceção
+        System.out.println("Resultado: " + resultado);
+    }
+}
+```
+
+## Projeto - Dicionário
+
+Neste exercício vamos modelar um dicionário que armazena palavras em Português e sua respectiva tradução para o Inglês, bem como palavras do Inglês e sua equivalente em Português.
