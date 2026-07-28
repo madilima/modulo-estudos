@@ -8,14 +8,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Testes do fluxo da Arena: posicionamento, deslocamento, ordem de
-// turnos, itens, trocas e fim de batalha. Cada teste monta um cenário
-// mínimo (com PokemonDeTeste, totalmente controlável) para deixar bem
-// claro o que está sendo verificado.
+// Tests of the Arena flow: positioning, movement, turn order,
+// items, switches, and end of battle. Each test sets up a
+// minimal scenario (with PokemonDeTeste, fully controllable) to make
+// clear what is being verified.
 class ArenaTest {
 
-    // Métodos auxiliares para não repetir a criação de movimentos e
-    // Pokémon "genéricos" em cada teste.
+    // Helper methods to avoid repeating the creation of moves and
+    // "generic" Pokémon in each test.
     private Movimento movimentoFisico(String nome, int poder) {
         return new MovimentoDano(nome, poder, Tipo.NORMAL, Categoria.FISICO);
     }
@@ -30,10 +30,10 @@ class ArenaTest {
         return new PokemonDeTeste(nome, Tipo.NORMAL, new Atributos(100, 50, 50, 50, 50, velocidade), List.of(fisico, especial), sorteador);
     }
 
-    // p1 (posição 0) e p2 (posição 9) começam a 9 posições de distância,
-    // bem fora do alcance de qualquer movimento (no máximo 3). Como
-    // p1 tem velocidade < 80, ele deve se deslocar exatamente 1 posição
-    // em direção a p2.
+    // p1 (position 0) and p2 (position 9) start 9 positions apart,
+    // well out of the range of any move (at most 3). Since
+    // p1 has speed < 80, it must move exactly 1 position
+    // toward p2.
     @Test
     void deveMoverPokemonEmDirecaoAoAdversarioForaDoAlcance() {
         SorteadorFalso sorteador = new SorteadorFalso(false);
@@ -50,8 +50,8 @@ class ArenaTest {
         assertEquals(1, arena.buscarPosicao(p1));
     }
 
-    // Tentar colocar p2 na posição 0 (já ocupada por p1) deve falhar, e
-    // nenhum dos dois deve ter sua posição alterada como efeito colateral.
+    // Trying to place p2 at position 0 (already occupied by p1) must fail, and
+    // neither of the two should have its position changed as a side effect.
     @Test
     void deveImpedirDoisPokemonNaMesmaPosicao() {
         SorteadorFalso sorteador = new SorteadorFalso(false);
@@ -70,9 +70,9 @@ class ArenaTest {
         assertEquals(9, arena.buscarPosicao(p2));
     }
 
-    // p1 tem velocidade alta (andaria até 2 posições), mas o adversário
-    // está a apenas 2 posições de distância: o deslocamento deve parar
-    // ANTES do adversário (1 posição), nunca ultrapassando-o.
+    // p1 has high speed (it would move up to 2 positions), but the opponent
+    // is only 2 positions away: the movement must stop
+    // BEFORE the opponent (1 position), never passing it.
     @Test
     void deveImpedirPokemonDeUltrapassarAdversario() {
         SorteadorFalso sorteador = new SorteadorFalso(false);
@@ -90,9 +90,9 @@ class ArenaTest {
         assertEquals(1, arena.buscarPosicao(p1));
     }
 
-    // Usa movimentos "contadores" (MovimentoContador) para provar que,
-    // mesmo com dois movimentos disponíveis e alcançáveis, o Pokémon só
-    // aplica UM efeito por rodada — nunca a soma dos dois.
+    // Uses "counter" moves (MovimentoContador) to prove that,
+    // even with two available and reachable moves, the Pokémon only
+    // applies ONE effect per round — never the sum of the two.
     @Test
     void devePermitirApenasUmaAcaoPorPokemonNaRodada() {
         SorteadorFalso sorteador = new SorteadorFalso(false);
@@ -114,11 +114,11 @@ class ArenaTest {
         assertEquals(1, m1.vezesUsado + m2.vezesUsado);
     }
 
-    // Cenário: "primeiro" tem pouquíssima vida e defesa, então é
-    // derrotado já na primeira rodada; "substituto" entra em seu lugar.
-    // A segunda rodada verifica que o substituto NÃO agiu (contadores
-    // continuam em 0) e nem se moveu (continua na posição em que entrou),
-    // exatamente porque acabou de entrar no mapa.
+    // Scenario: "primeiro" has very little health and defense, so it is
+    // defeated in the very first round; "substituto" enters in its place.
+    // The second round verifies that the substitute did NOT act (counters
+    // remain at 0) nor moved (it stays at the position where it entered),
+    // exactly because it just entered the map.
     @Test
     void deveImpedirPokemonRecemInseridoDeAgirNaMesmaRodada() {
         SorteadorFalso sorteador = new SorteadorFalso(false);
@@ -139,17 +139,17 @@ class ArenaTest {
         arena.moverPokemon(primeiro, 4);
         arena.moverPokemon(adversario, 5);
 
-        arena.executarRodada(); // "primeiro" é derrotado e "substituto" entra na posição inicial do time.
+        arena.executarRodada(); // "primeiro" is defeated and "substituto" enters at the team's starting position.
         assertTrue(primeiro.isDerrotado());
         assertEquals(0, arena.buscarPosicao(substituto));
 
-        arena.executarRodada(); // rodada em que "substituto" não pode agir.
+        arena.executarRodada(); // the round in which "substituto" cannot act.
         assertEquals(0, c1.vezesUsado + c2.vezesUsado);
         assertEquals(0, arena.buscarPosicao(substituto));
     }
 
-    // "fraco" é derrotado logo na primeira rodada; verifica que ele é
-    // imediatamente removido do mapa (buscarPosicao passa a devolver -1).
+    // "fraco" is defeated right in the first round; verifies that it is
+    // immediately removed from the map (buscarPosicao now returns -1).
     @Test
     void deveRemoverPokemonDerrotadoDoMapa() {
         SorteadorFalso sorteador = new SorteadorFalso(false);
@@ -171,11 +171,11 @@ class ArenaTest {
         assertEquals(-1, arena.buscarPosicao(fraco));
     }
 
-    // t1 é CAUTELOSO e tem no time um Pokémon com vantagem de tipo
-    // (Fogo) contra o adversário (Grama). Verifica que a troca
-    // voluntária realmente acontece E que, na rodada da troca, nem o
-    // Pokémon que saiu nem o que entrou chegam a atacar (a troca
-    // consome a ação inteira da rodada).
+    // t1 is CAUTELOSO and has in its team a Pokémon with a type advantage
+    // (Fire) against the opponent (Grass). Verifies that the voluntary
+    // switch really happens AND that, in the switch round, neither the
+    // Pokémon that left nor the one that entered gets to attack (the switch
+    // consumes the entire round's action).
     @Test
     void deveConsumirAcaoAoTrocarPokemon() {
         SorteadorFalso sorteador = new SorteadorFalso(false);
@@ -207,11 +207,11 @@ class ArenaTest {
         assertEquals(0, c3.vezesUsado + c4.vezesUsado);
     }
 
-    // Compara a rodada 1 (Poção ainda não foi usada, turno de
-    // acionamento é 2) com a rodada 2 (Poção já cura ANTES do ataque do
-    // inimigo). O valor esperado é calculado com a mesma fórmula do
-    // enunciado, provando que a cura entra em ação antes do dano — se
-    // fosse depois, o resultado final seria diferente.
+    // Compares round 1 (Potion not yet used, activation turn
+    // is 2) with round 2 (Potion heals BEFORE the enemy's
+    // attack). The expected value is computed with the same formula from the
+    // statement, proving that the healing takes effect before the damage — if
+    // it were after, the final result would be different.
     @Test
     void deveUsarItemAntesDasAcoesDaRodada() {
         SorteadorFalso sorteador = new SorteadorFalso(false);
@@ -233,20 +233,20 @@ class ArenaTest {
                 * MatrizEfetividade.getMultiplicador(golpe.getTipo(), alvo.getTipo())
                 * inimigo.getAtaque() / alvo.getDefesa());
 
-        arena.executarRodada(); // turno 1: Poção (turno de acionamento 2) ainda não é usada.
+        arena.executarRodada(); // turn 1: the Potion (activation turn 2) is not yet used.
         int hpAposTurno1 = alvo.getPontosDeSaudeAtuais();
         assertFalse(pocao.isUsado());
         assertEquals(100 - danoPorTurno, hpAposTurno1);
 
-        arena.executarRodada(); // turno 2: a Poção deve curar ANTES do ataque de "inimigo".
+        arena.executarRodada(); // turn 2: the Potion must heal BEFORE the "inimigo" attack.
         assertTrue(pocao.isUsado());
         int hpEsperado = Math.max(0, Math.min(100, hpAposTurno1 + 50) - danoPorTurno);
         assertEquals(hpEsperado, alvo.getPontosDeSaudeAtuais());
     }
 
-    // Cenário simples de ponta a ponta: "fraco" tem 1 de defesa e é
-    // eliminado no primeiro ataque de "forte" — batalhar() deve
-    // encerrar a batalha e devolver o treinador vencedor correto.
+    // Simple end-to-end scenario: "fraco" has 1 defense and is
+    // eliminated in the first attack from "forte" — batalhar() must
+    // end the battle and return the correct winning trainer.
     @Test
     void deveEncerrarBatalhaRetornandoTreinadorVencedor() {
         SorteadorFalso sorteador = new SorteadorFalso(false);

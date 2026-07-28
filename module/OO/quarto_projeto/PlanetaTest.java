@@ -38,7 +38,7 @@ public class PlanetaTest {
         Planeta planeta = new Planeta(1, listaOriginal);
 
         // Act
-        listaOriginal.add(Recurso.OURO); // alterar a lista original não deve afetar o planeta
+        listaOriginal.add(Recurso.OURO); // changing the original list must not affect the planet
 
         // Assert
         assertEquals(1, planeta.getRecursos().size());
@@ -61,9 +61,9 @@ public class PlanetaTest {
     void deveTerValorTotalQuandoExistirRecursosNoPlaneta() {
         // Arrange
         List<Recurso> recursos = new ArrayList<>();
-        recursos.add(Recurso.AGUA);       // valor 180
-        recursos.add(Recurso.OXIGENIO);   // valor 300
-        recursos.add(Recurso.OURO);       // valor 120
+        recursos.add(Recurso.AGUA);       // value 180
+        recursos.add(Recurso.OXIGENIO);   // value 300
+        recursos.add(Recurso.OURO);       // value 120
         Planeta planeta = new Planeta(5, recursos);
         int valorTotalEsperado = 180 + 300 + 120;
 

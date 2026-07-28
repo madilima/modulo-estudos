@@ -5,8 +5,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Testes dos quatro Pokémon concretos exigidos: confirmam que os
-// atributos batem exatamente com os valores do enunciado.
+// Tests of the four required concrete Pokémon: they confirm that the
+// attributes match exactly the values from the statement.
 class PokemonsConcretosTest {
 
     @Test
@@ -65,8 +65,8 @@ class PokemonsConcretosTest {
         assertEquals(2, pikachu.getMovimentos().size());
     }
 
-    // Confirma que o construtor com Sorteador do Charmander (usado nos
-    // testes) realmente injeta a aleatoriedade controlada.
+    // Confirms that Charmander's constructor with a Sorteador (used in the
+    // tests) really injects the controlled randomness.
     @Test
     void charmanderComSorteadorControladoDeveDobrarDanoEmAcertoCritico() {
         Pokemon charmander = new Charmander(new SorteadorFalso(true));

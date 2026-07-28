@@ -26,9 +26,9 @@ class SimulacaoFinanceiraTest {
         BigDecimal custoTotal = simulacao.getCustoTotalMissao();
 
         // Assert
-        // Pequenas diferenças de arredondamento são esperadas; ajuste este valor
-        // caso o cálculo de ponto flutuante do seu ambiente gere um resultado
-        // ligeiramente diferente.
+        // Small rounding differences are expected; adjust this value
+        // if your environment's floating-point calculation produces a
+        // slightly different result.
         assertEquals(BigDecimal.valueOf(213623.83), custoTotal);
         assertFalse(simulacao.todasTripulacoesValidas());
     }
@@ -45,9 +45,9 @@ class SimulacaoFinanceiraTest {
         BigDecimal custoCombustivel = simulacao.getCustoTotalComCombustivel();
 
         // Assert
-        // Calculamos em duas etapas (litros, depois multiplicar pelo preço), na mesma
-        // ordem que a implementação usa, para evitar diferenças de arredondamento de
-        // ponto flutuante entre uma expressão única e o cálculo feito passo a passo.
+        // We calculate in two steps (liters, then multiply by the price), in the same
+        // order the implementation uses, to avoid floating-point rounding differences
+        // between a single expression and the step-by-step calculation.
         BigDecimal gastoAviao = BigDecimal.valueOf(1137 / 0.14).multiply(BigDecimal.valueOf(10));
         BigDecimal gastoTanque = BigDecimal.valueOf(1137 / 0.22).multiply(BigDecimal.valueOf(3.46));
         BigDecimal esperado = gastoAviao.add(gastoTanque);
@@ -58,8 +58,8 @@ class SimulacaoFinanceiraTest {
     void deveCalcularOCustoTotalComSalariosCorretamente() {
         // Arrange
         List<Veiculo> veiculos = new ArrayList<>();
-        veiculos.add(criarAviao()); // piloto 7000 + tripulante 2500 = 9500
-        veiculos.add(criarTanque()); // piloto 3000 + tripulantes 2500+600+600 = 6700
+        veiculos.add(criarAviao()); // pilot 7000 + crew member 2500 = 9500
+        veiculos.add(criarTanque()); // pilot 3000 + crew members 2500+600+600 = 6700
         int duracao = 3;
         SimulacaoFinanceira simulacao = new SimulacaoFinanceira(1137, veiculos, duracao);
 
@@ -88,10 +88,10 @@ class SimulacaoFinanceiraTest {
         SimulacaoFinanceira umMes = new SimulacaoFinanceira(1000, veiculos, 1);
         SimulacaoFinanceira seisMeses = new SimulacaoFinanceira(1000, veiculos, 6);
 
-        // O custo com combustível não deve mudar com a duração da missão.
+        // The fuel cost must not change with the mission duration.
         assertEquals(0, umMes.getCustoTotalComCombustivel().compareTo(seisMeses.getCustoTotalComCombustivel()));
 
-        // O custo com salários deve ser exatamente 6x maior para 6 meses.
+        // The salary cost must be exactly 6x higher for 6 months.
         BigDecimal salarioUmMes = umMes.getCustoTotalComSalarios();
         BigDecimal salarioSeisMeses = seisMeses.getCustoTotalComSalarios();
         assertEquals(0, salarioUmMes.multiply(BigDecimal.valueOf(6)).compareTo(salarioSeisMeses));
@@ -112,7 +112,7 @@ class SimulacaoFinanceiraTest {
     void todasTripulacoesValidasDeveSerFalsoSeApenasUmVeiculoEstiverInvalido() {
         List<Veiculo> veiculos = new ArrayList<>();
         veiculos.add(criarTanqueValido());
-        veiculos.add(criarAviao()); // avião com licença vencida
+        veiculos.add(criarAviao()); // airplane with an expired license
 
         SimulacaoFinanceira simulacao = new SimulacaoFinanceira(500, veiculos, 1);
 

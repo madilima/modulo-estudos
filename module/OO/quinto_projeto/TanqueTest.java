@@ -64,9 +64,9 @@ class TanqueTest {
                         TestFixtures.militar(600)),
                 0.22, BigDecimal.valueOf(3.46));
 
-        // Importante: calcular em duas etapas (litros, depois multiplicar pelo preço),
-        // exatamente como a implementação faz, para evitar diferenças de arredondamento
-        // de ponto flutuante de uma expressão única (distancia / kmL * preco).
+        // Important: calculate in two steps (liters, then multiply by the price),
+        // exactly as the implementation does, to avoid floating-point rounding
+        // differences from a single expression (distance / kmL * price).
         BigDecimal litros = BigDecimal.valueOf(1137 / 0.22);
         BigDecimal esperado = litros.multiply(BigDecimal.valueOf(3.46));
         assertEquals(0, esperado.compareTo(tanque.getGastoCombustivel(1137)));

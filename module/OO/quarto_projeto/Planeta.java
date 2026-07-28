@@ -3,8 +3,8 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Representa um planeta a ser explorado. Possui uma posição e uma lista de
- * recursos, ambos definidos na criação e não podem ser alterados depois.
+ * Represents a planet to be explored. It has a position and a list of
+ * resources, both defined at creation and cannot be changed afterward.
  */
 public final class Planeta {
 
@@ -25,7 +25,7 @@ public final class Planeta {
     }
 
     /**
-     * Soma o valor de todos os recursos do planeta.
+     * Sums the value of all the planet's resources.
      */
     public int getValorTotal() {
         int valorTotal = 0;
@@ -36,7 +36,7 @@ public final class Planeta {
     }
 
     /**
-     * Soma o valor por peso (valor / peso) de cada recurso do planeta.
+     * Sums the value-per-weight (value / weight) of each of the planet's resources.
      */
     public int getValorPorPeso() {
         int valorPorPeso = 0;

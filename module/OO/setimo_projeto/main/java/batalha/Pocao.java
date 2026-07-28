@@ -1,8 +1,8 @@
 package batalha;
 
-// Cura 50 pontos de vida do Pokémon ativo (sem passar da vida inicial,
-// já que quem garante isso é o método Pokemon.curar()). Acionada
-// automaticamente pela Arena no turno 2 da batalha.
+// Heals 50 health points of the active Pokémon (without exceeding the initial health,
+// since that is guaranteed by the Pokemon.curar() method). Triggered
+// automatically by the Arena on turn 2 of the battle.
 public class Pocao extends ItemBase {
 
     private static final int CURA = 50;

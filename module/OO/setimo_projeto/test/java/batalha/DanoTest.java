@@ -8,16 +8,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Testes do CÁLCULO DE DANO em si (fórmula, efetividade, arredondamento
-// e acerto crítico), sem envolver a Arena ou fluxo de rodadas. Todos os
-// valores esperados são recalculados dentro do próprio teste, usando a
-// mesma fórmula do enunciado (nada de números "mágicos" soltos).
+// Tests of the DAMAGE CALCULATION itself (formula, effectiveness, rounding,
+// and critical hit), without involving the Arena or round flow. All the
+// expected values are recomputed inside the test itself, using the
+// same formula from the statement (no loose "magic" numbers).
 class DanoTest {
 
-    // Verifica que o multiplicador de MatrizEfetividade realmente entra
-    // na conta: o mesmo movimento de Fogo deve causar mais dano contra
-    // um defensor de Grama (fraco contra Fogo) do que contra um de Água
-    // (resistente a Fogo).
+    // Checks that the MatrizEfetividade multiplier really enters
+    // the calculation: the same Fire move must deal more damage against
+    // a Grass defender (weak against Fire) than against a Water one
+    // (resistant to Fire).
     @Test
     void deveAplicarMatrizDeEfetividadeNoCalculoDeDano() {
         Movimento golpeDeFogo = new MovimentoDano("GolpeDeFogo", 50, Tipo.FOGO, Categoria.FISICO);
@@ -42,8 +42,8 @@ class DanoTest {
         assertTrue(danoContraGrama > danoContraAgua);
     }
 
-    // Verifica que o dano é sempre arredondado PARA CIMA (Math.ceil),
-    // usando números que propositalmente geram um resultado fracionário.
+    // Checks that the damage is always rounded UP (Math.ceil),
+    // using numbers that deliberately produce a fractional result.
     @Test
     void deveArredondarDanoParaCima() {
         Movimento movimento = new MovimentoDano("Teste", 33, Tipo.NORMAL, Categoria.FISICO);
@@ -56,12 +56,12 @@ class DanoTest {
 
         int danoObtido = atacante.calcularDano(defensor, movimento);
 
-        assertNotEquals(valorBruto, Math.floor(valorBruto), "o valor bruto precisa ser fracionário para este teste fazer sentido");
+        assertNotEquals(valorBruto, Math.floor(valorBruto), "the raw value must be fractional for this test to make sense");
         assertEquals(esperado, danoObtido);
     }
 
-    // Com um Sorteador que sempre diz "sim" ao crítico, o dano final
-    // deve ser exatamente o dobro do dano base (sem crítico).
+    // With a Sorteador that always says "yes" to the critical, the final damage
+    // must be exactly double the base damage (without a critical).
     @Test
     void deveDobrarDanoQuandoOcorrerAcertoCritico() {
         Movimento movimento = new MovimentoDano("Teste", 60, Tipo.NORMAL, Categoria.FISICO);
@@ -75,8 +75,8 @@ class DanoTest {
         assertEquals(danoBase * 2, danoObtido);
     }
 
-    // Com um Sorteador que sempre diz "não" ao crítico, o dano final
-    // deve ser exatamente igual ao dano base.
+    // With a Sorteador that always says "no" to the critical, the final damage
+    // must be exactly equal to the base damage.
     @Test
     void deveManterDanoNormalQuandoNaoOcorrerAcertoCritico() {
         Movimento movimento = new MovimentoDano("Teste", 60, Tipo.NORMAL, Categoria.FISICO);
@@ -90,10 +90,10 @@ class DanoTest {
         assertEquals(danoBase, danoObtido);
     }
 
-    // Demonstra que a aleatoriedade é totalmente controlável nos testes:
-    // dois Pokémon idênticos, um com Sorteador "sempre crítico" e outro
-    // "nunca crítico", produzem exatamente o dobro de dano um do outro
-    // — e trocar o Sorteador em tempo de execução (setSorteador) também funciona.
+    // Demonstrates that the randomness is fully controllable in the tests:
+    // two identical Pokémon, one with an "always critical" Sorteador and another
+    // "never critical", produce exactly double the damage of each other
+    // — and swapping the Sorteador at runtime (setSorteador) also works.
     @Test
     void devePermitirControlarAleatoriedadeNosTestes() {
         Movimento movimento = new MovimentoDano("Teste", 60, Tipo.NORMAL, Categoria.FISICO);

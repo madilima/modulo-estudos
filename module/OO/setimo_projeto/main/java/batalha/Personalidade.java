@@ -2,17 +2,17 @@ package batalha;
 
 import java.util.List;
 
-// Define COMO um treinador escolhe seus movimentos e decide trocas
-// voluntárias durante a batalha. Cada personalidade é uma constante do
-// enum com seu próprio comportamento (enum com corpo por constante) —
-// isso evita qualquer if/else do tipo "if (personalidade == CAUTELOSO)"
-// espalhado pela Arena, e também evita decidir qualquer coisa olhando
-// para o nome de um Pokémon.
+// Defines HOW a trainer chooses their moves and decides voluntary
+// switches during the battle. Each personality is a constant of the
+// enum with its own behavior (enum with a body per constant) —
+// this avoids any if/else like "if (personalidade == CAUTELOSO)"
+// scattered across the Arena, and also avoids deciding anything by looking
+// at a Pokémon's name.
 public enum Personalidade {
 
-    // Nunca troca voluntariamente e escolhe o movimento físico ou
-    // especial que causa mais dano. Se só houver movimento de status
-    // disponível, usa o primeiro da lista.
+    // Never switches voluntarily and chooses the physical or
+    // special move that deals the most damage. If only a status move is
+    // available, it uses the first one in the list.
     IMPRUDENTE {
         @Override
         public Movimento escolherMovimento(List<Movimento> disponiveis, Pokemon atual, Pokemon adversario) {
@@ -26,9 +26,9 @@ public enum Personalidade {
         }
     },
 
-    // Pode trocar voluntariamente no máximo uma vez a cada cinco turnos.
-    // Quando possível, troca para um Pokémon com vantagem de tipo contra
-    // o adversário e, ao atacar, escolhe o movimento que causa mais dano.
+    // Can switch voluntarily at most once every five turns.
+    // When possible, it switches to a Pokémon with a type advantage against
+    // the opponent and, when attacking, chooses the move that deals the most damage.
     CAUTELOSO {
         @Override
         public Movimento escolherMovimento(List<Movimento> disponiveis, Pokemon atual, Pokemon adversario) {
@@ -38,15 +38,15 @@ public enum Personalidade {
 
         @Override
         public boolean podeTrocarVoluntariamente(int turnoAtual, int turnoUltimaTroca) {
-            // "a cada 5 turnos" = precisa ter passado ao menos 5 turnos
-            // desde a última troca voluntária deste treinador.
+            // "every 5 turns" = at least 5 turns must have passed
+            // since this trainer's last voluntary switch.
             return turnoAtual - turnoUltimaTroca >= 5;
         }
     },
 
-    // Quando o efeito ainda não foi usado, utiliza um movimento de
-    // status antes de movimentos que causam dano; depois disso, passa a
-    // escolher o movimento que causa mais dano, como as demais.
+    // When the effect has not yet been used, it uses a
+    // status move before damage-dealing moves; after that, it starts
+    // choosing the move that deals the most damage, like the others.
     ESTRATEGISTA {
         @Override
         public Movimento escolherMovimento(List<Movimento> disponiveis, Pokemon atual, Pokemon adversario) {
@@ -63,14 +63,14 @@ public enum Personalidade {
         }
     };
 
-    // Escolhe um movimento dentre os já filtrados pela Arena como
-    // "alcançáveis" nesta rodada (ela cuida de alcance e disponibilidade
-    // antes de chamar este método).
+    // Chooses a move from those already filtered by the Arena as
+    // "reachable" this round (it handles range and availability
+    // before calling this method).
     public abstract Movimento escolherMovimento(List<Movimento> disponiveis, Pokemon atual, Pokemon adversario);
 
-    // Indica se o treinador pode trocar voluntariamente de Pokémon neste
-    // turno. turnoUltimaTroca vem como -100 quando o treinador ainda
-    // nunca trocou voluntariamente (um valor bem distante o suficiente
-    // para nunca bloquear a primeira troca).
+    // Indicates whether the trainer can voluntarily switch Pokémon on this
+    // turn. turnoUltimaTroca comes as -100 when the trainer has still
+    // never switched voluntarily (a value far enough away
+    // to never block the first switch).
     public abstract boolean podeTrocarVoluntariamente(int turnoAtual, int turnoUltimaTroca);
 }

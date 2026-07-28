@@ -1,11 +1,11 @@
 package batalha;
 
-// Enum simples com os tipos elementais usados no exercício.
-// Cada Pokémon tem um Tipo, e cada Movimento também tem o seu próprio Tipo
-// (o tipo do movimento pode ser diferente do tipo de quem o usa).
-// Para adicionar um novo tipo (ex: VENENO), basta incluir a constante aqui
-// e registrar seus multiplicadores em MatrizEfetividade — nenhuma outra
-// classe precisa ser alterada.
+// Simple enum with the elemental types used in the exercise.
+// Each Pokémon has a Tipo, and each Movimento also has its own Tipo
+// (the move's type may differ from the type of whoever uses it).
+// To add a new type (e.g., VENENO), just include the constant here
+// and register its multipliers in MatrizEfetividade — no other
+// class needs to be changed.
 public enum Tipo {
     FOGO,
     AGUA,

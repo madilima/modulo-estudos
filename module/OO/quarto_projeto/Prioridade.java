@@ -1,10 +1,10 @@
 /**
- * Define qual critério a Nave deve usar para escolher a ordem de exploração
- * dos planetas.
+ * Defines which criterion the Nave should use to choose the exploration order
+ * of the planets.
  *
- * POSICAO: explora sempre o planeta mais próximo primeiro (ordem crescente de posição).
- * VALOR_TOTAL: explora primeiro o planeta com maior valor total de recursos.
- * VALOR_POR_PESO: explora primeiro o planeta com maior valor por peso de recursos.
+ * POSICAO: always explores the nearest planet first (ascending order of position).
+ * VALOR_TOTAL: explores the planet with the highest total resource value first.
+ * VALOR_POR_PESO: explores the planet with the highest resource value-per-weight first.
  */
 public enum Prioridade {
     POSICAO,

@@ -1,7 +1,7 @@
 package batalha;
 
-// Igual ao XAtaque, mas aumenta o ATAQUE ESPECIAL em vez do ataque
-// físico. Também é acionado no turno 1.
+// Same as XAtaque, but increases the SPECIAL ATTACK instead of the physical
+// attack. Also triggered on turn 1.
 public class XAtaqueEspecial extends ItemBase {
 
     private static final int BONUS = 200;

@@ -30,7 +30,7 @@ public class NaveTest {
     @Test
     void deveExplorarUmPlanetaEVoltarParaPosicaoInicial() {
         // Arrange
-        // [N _ _ _ _ P] -> ida: 5 * 3 = 15L, volta: 5 * 3 = 15L, total 30L
+        // [N _ _ _ _ P] -> outbound: 5 * 3 = 15L, return: 5 * 3 = 15L, total 30L
         Nave nave = new Nave(30);
         List<Recurso> recursosDoPlaneta = new ArrayList<>();
         recursosDoPlaneta.add(Recurso.AGUA);
@@ -51,7 +51,7 @@ public class NaveTest {
     @Test
     void deveExplorarVariosPlanetasEmOrdemDePosicaoEVoltarParaPosicaoInicial() {
         // Arrange
-        // [N _ _ P1 _ _ P2] -> ida a P1: 9L, P1 a P2: 9L, volta P2 a 0: 18L, total 36L
+        // [N _ _ P1 _ _ P2] -> to P1: 9L, P1 to P2: 9L, return P2 to 0: 18L, total 36L
         Nave nave = new Nave(36);
         List<Recurso> recursosP1 = new ArrayList<>();
         recursosP1.add(Recurso.FERRO);
@@ -77,8 +77,8 @@ public class NaveTest {
     @Test
     void deveFicarADerivaNoMeioDoCaminhoQuandoFaltarCombustivelParaOSegundoPlaneta() {
         // Arrange
-        // [N _ _ P1 _ _ P2]: chega em P1 (9L), sobram 5L, não dá pra ir até P2 (precisaria de 9L)
-        // com 5L consegue andar 1 posição (3L), ficando em 4, sobrando 2L
+        // [N _ _ P1 _ _ P2]: reaches P1 (9L), 5L left, not enough to reach P2 (would need 9L)
+        // with 5L it can move 1 position (3L), ending at 4, with 2L left
         Nave nave = new Nave(14);
         Planeta p1 = new Planeta(3, new ArrayList<>(List.of(Recurso.FERRO)));
         Planeta p2 = new Planeta(6, new ArrayList<>(List.of(Recurso.OURO)));
@@ -100,29 +100,29 @@ public class NaveTest {
     @Test
     void prioridadeDeveAlterarQuantidadeDeCombustivelRestanteAoFinalDaExploracao() {
         // Arrange
-        // Três planetas nas posições 2, 5 e 10. Os valores dos recursos são distribuídos
-        // de forma que a ordem de exploração por VALOR_TOTAL não seja a mesma ordem
-        // espacial, forçando a nave a "zigue-zaguear" entre eles (backtracking),
-        // o que consome mais combustível do que a rota direta usada pela prioridade POSICAO.
-        Planeta perto = new Planeta(2, new ArrayList<>(List.of(Recurso.OURO)));      // valor 120
-        Planeta medio = new Planeta(5, new ArrayList<>(List.of(Recurso.FERRO)));     // valor 30
-        Planeta longe = new Planeta(10, new ArrayList<>(List.of(Recurso.OXIGENIO))); // valor 300
+        // Three planets at positions 2, 5, and 10. The resource values are distributed
+        // so that the exploration order by VALOR_TOTAL is not the same as the
+        // spatial order, forcing the ship to "zig-zag" between them (backtracking),
+        // which consumes more fuel than the direct route used by the POSICAO priority.
+        Planeta perto = new Planeta(2, new ArrayList<>(List.of(Recurso.OURO)));      // value 120
+        Planeta medio = new Planeta(5, new ArrayList<>(List.of(Recurso.FERRO)));     // value 30
+        Planeta longe = new Planeta(10, new ArrayList<>(List.of(Recurso.OXIGENIO))); // value 300
 
         List<Planeta> planetas = new ArrayList<>();
         planetas.add(perto);
         planetas.add(medio);
         planetas.add(longe);
 
-        // Combustível suficiente para que AMBAS as naves completem toda a exploração
-        // e retornem à posição inicial, isolando o efeito da prioridade sobre a rota.
+        // Enough fuel for BOTH ships to complete the entire exploration
+        // and return to the starting position, isolating the effect of the priority on the route.
         int combustivel = 90;
         Nave navePorPosicao = new Nave(combustivel, Prioridade.POSICAO);
         Nave navePorValorTotal = new Nave(combustivel, Prioridade.VALOR_TOTAL);
 
         // Act
-        // Por POSICAO: rota 0 -> 2 -> 5 -> 10 -> 0 = 2+3+5+10 = 20 posições = 60L
+        // By POSICAO: route 0 -> 2 -> 5 -> 10 -> 0 = 2+3+5+10 = 20 positions = 60L
         navePorPosicao.explorar(planetas);
-        // Por VALOR_TOTAL: rota 0 -> 10(300) -> 2(120) -> 5(30) -> 0 = 10+8+3+5 = 26 posições = 78L
+        // By VALOR_TOTAL: route 0 -> 10(300) -> 2(120) -> 5(30) -> 0 = 10+8+3+5 = 26 positions = 78L
         navePorValorTotal.explorar(planetas);
 
         // Assert
@@ -130,7 +130,7 @@ public class NaveTest {
         assertEquals(12, navePorValorTotal.getQuantidadeDeCombustivel());
         assertTrue(
             navePorPosicao.getQuantidadeDeCombustivel() > navePorValorTotal.getQuantidadeDeCombustivel(),
-            "Esperava que priorizar por posição deixasse mais combustível restante do que priorizar por valor total"
+            "Expected that prioritizing by position would leave more fuel remaining than prioritizing by total value"
         );
     }
 
@@ -177,8 +177,8 @@ public class NaveTest {
     @Test
     void deveFicarADerivaNaViagemDeVoltaQuandoFaltarCombustivelParaRetornar() {
         // Arrange
-        // ida: distância 5 * 3L = 15L (sobram 3L); volta precisaria de 15L,
-        // mas com 3L a nave só consegue andar 1 posição de volta (3L)
+        // outbound: distance 5 * 3L = 15L (3L left); return would need 15L,
+        // but with 3L the ship can only move 1 position back (3L)
         Nave nave = new Nave(18);
         Planeta planeta = new Planeta(5, new ArrayList<>(List.of(Recurso.FERRO)));
 
@@ -211,9 +211,9 @@ public class NaveTest {
     @Test
     void deveOrdenarPlanetasPorValorPorPesoQuandoPrioridadeForValorPorPeso() {
         // Arrange
-        Planeta perto = new Planeta(2, new ArrayList<>(List.of(Recurso.SILICIO)));   // valorPorPeso = 60/16 = 3
-        Planeta medio = new Planeta(5, new ArrayList<>(List.of(Recurso.FERRO)));     // valorPorPeso = 30/32 = 0
-        Planeta longe = new Planeta(10, new ArrayList<>(List.of(Recurso.OXIGENIO))); // valorPorPeso = 300/2 = 150
+        Planeta perto = new Planeta(2, new ArrayList<>(List.of(Recurso.SILICIO)));   // valuePerWeight = 60/16 = 3
+        Planeta medio = new Planeta(5, new ArrayList<>(List.of(Recurso.FERRO)));     // valuePerWeight = 30/32 = 0
+        Planeta longe = new Planeta(10, new ArrayList<>(List.of(Recurso.OXIGENIO))); // valuePerWeight = 300/2 = 150
 
         List<Planeta> planetas = new ArrayList<>();
         planetas.add(perto);
@@ -223,7 +223,7 @@ public class NaveTest {
         Nave nave = new Nave(90, Prioridade.VALOR_POR_PESO);
 
         // Act
-        // rota: 0 -> longe(10) -> perto(2) -> medio(5) -> 0 = 10+8+3+5 = 26 posições = 78L
+        // route: 0 -> longe(10) -> perto(2) -> medio(5) -> 0 = 10+8+3+5 = 26 positions = 78L
         List<Recurso> recursos = nave.explorar(planetas);
 
         // Assert

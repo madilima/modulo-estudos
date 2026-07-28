@@ -1,17 +1,17 @@
 package batalha;
 
-// Um item pertence a um treinador (no máximo um por vez), pode ser
-// usado uma única vez, e afeta o Pokémon ativo no início do turno de
-// acionamento — antes de qualquer ataque, troca ou movimento na Arena.
+// An item belongs to a trainer (at most one at a time), can be
+// used only once, and affects the active Pokémon at the start of the
+// activation turn — before any attack, switch, or movement in the Arena.
 public interface Item {
 
-    // Aplica o efeito do item ao Pokémon informado (cura, buff, etc.).
+    // Applies the item's effect to the given Pokémon (heal, buff, etc.).
     void usarItem(Pokemon pokemon);
 
-    // Em qual turno da batalha este item deve ser automaticamente
-    // usado pela Arena (ex: Poção no turno 2, X Ataque no turno 1).
+    // On which turn of the battle this item should be automatically
+    // used by the Arena (e.g., Potion on turn 2, X Attack on turn 1).
     int getTurnoDeAcionamento();
 
-    // Indica se o item já foi utilizado (para a Arena não usá-lo de novo).
+    // Indicates whether the item has already been used (so the Arena doesn't use it again).
     boolean isUsado();
 }

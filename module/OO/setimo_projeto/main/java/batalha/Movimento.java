@@ -1,22 +1,22 @@
 package batalha;
 
-// Classe base de todo movimento (ataque ou status) que um Pokémon pode
-// usar. A ideia central deste projeto é que a Arena NUNCA decide nada
-// olhando para o nome de um movimento ou de um Pokémon: toda regra
-// especial (alcance, dano, efeito, disponibilidade) vive dentro da
-// própria hierarquia de Movimento. Assim, criar um movimento novo nunca
-// exige mexer na Arena.
+// Base class for every move (attack or status) that a Pokémon can
+// use. The central idea of this project is that the Arena NEVER decides anything
+// by looking at the name of a move or a Pokémon: every special
+// rule (range, damage, effect, availability) lives inside the
+// Movimento hierarchy itself. This way, creating a new move never
+// requires touching the Arena.
 public abstract class Movimento {
 
     private final String nome;
-    private final int poder;      // entre 0 e 100, conforme o enunciado
-    private final Tipo tipo;      // tipo elemental do movimento (pode ser diferente do tipo do Pokémon)
-    private final Categoria categoria; // FISICO, ESPECIAL ou STATUS
+    private final int poder;      // between 0 and 100, as per the statement
+    private final Tipo tipo;      // elemental type of the move (may differ from the Pokémon's type)
+    private final Categoria categoria; // FISICO, ESPECIAL, or STATUS
 
     protected Movimento(String nome, int poder, Tipo tipo, Categoria categoria) {
-        // Validação simples de acordo com o enunciado: poder sempre entre 0 e 100.
+        // Simple validation according to the statement: power always between 0 and 100.
         if (poder < 0 || poder > 100) {
-            throw new IllegalArgumentException("Poder deve estar entre 0 e 100");
+            throw new IllegalArgumentException("Power must be between 0 and 100");
         }
         this.nome = nome;
         this.poder = poder;
@@ -40,34 +40,34 @@ public abstract class Movimento {
         return categoria;
     }
 
-    // Alcance do movimento, em número de posições na arena.
-    // Regra do enunciado: FISICO alcança 1 posição; ESPECIAL e STATUS
-    // alcançam até 3 posições.
+    // Range of the move, in number of positions on the arena.
+    // Statement rule: FISICO reaches 1 position; ESPECIAL and STATUS
+    // reach up to 3 positions.
     public int getAlcance() {
         return categoria == Categoria.FISICO ? 1 : 3;
     }
 
-    // Diz se o movimento ainda pode ser usado nesta batalha.
-    // Por padrão sempre pode (movimentos de dano não têm limite de uso);
-    // MovimentoStatus sobrescreve isso para permitir uso único.
+    // Says whether the move can still be used in this battle.
+    // By default it always can (damage moves have no usage limit);
+    // MovimentoStatus overrides this to allow single use.
     public boolean isDisponivel() {
         return true;
     }
 
-    // Marca o movimento como "já usado". Sem efeito para a maioria dos
-    // movimentos; só importa para os de status de uso único.
+    // Marks the move as "already used". No effect for most
+    // moves; it only matters for single-use status ones.
     public void registrarUso() {
-        // Implementação padrão vazia: a maioria dos movimentos não tem limite de uso.
+        // Default empty implementation: most moves have no usage limit.
     }
 
-    // Diz se o efeito deve ser aplicado no PRÓPRIO usuário (ex: Amnesia,
-    // que buffa quem usa) ou no adversário (o padrão, usado por ataques
-    // e por movimentos como Rosnar).
+    // Says whether the effect should be applied to the USER themselves (e.g., Amnesia,
+    // which buffs the user) or to the opponent (the default, used by attacks
+    // and by moves like Rosnar).
     public boolean isAlvoProprio() {
         return false;
     }
 
-    // Aplica de fato o efeito do movimento: causa dano (delegando para
-    // Pokemon.calcularDano) ou altera atributos, dependendo da subclasse.
+    // Actually applies the move's effect: deals damage (delegating to
+    // Pokemon.calcularDano) or changes attributes, depending on the subclass.
     public abstract void aplicarEfeito(Pokemon usuario, Pokemon alvo);
 }

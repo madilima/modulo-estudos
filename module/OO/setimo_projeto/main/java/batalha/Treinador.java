@@ -5,46 +5,46 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-// Representa um treinador Pokémon: tem um nome, um time ordenado de
-// Pokémon, no máximo um item, uma personalidade e sabe qual é o seu
-// Pokémon ativo no momento.
+// Represents a Pokémon trainer: has a name, an ordered team of
+// Pokémon, at most one item, a personality, and knows which is its
+// active Pokémon at the moment.
 public class Treinador {
 
     private final String nome;
     private final List<Pokemon> time = new ArrayList<>();
-    private final Item item; // pode ser null (nem todo treinador precisa ter item)
+    private final Item item; // may be null (not every trainer needs to have an item)
     private final Personalidade personalidade;
-    private int indicePokemonAtivo = 0; // aponta para a posição do Pokémon ativo dentro de "time"
+    private int indicePokemonAtivo = 0; // points to the position of the active Pokémon within "time"
 
-    // Três construtores exigidos pelo enunciado, do mais simples ao mais completo.
+    // Three constructors required by the statement, from the simplest to the most complete.
 
-    // Só o nome: sem item, personalidade padrão IMPRUDENTE.
+    // Only the name: no item, default IMPRUDENTE personality.
     public Treinador(String nome) {
         this(nome, null, Personalidade.IMPRUDENTE);
     }
 
-    // Nome e item: personalidade continua sendo IMPRUDENTE.
+    // Name and item: personality is still IMPRUDENTE.
     public Treinador(String nome, Item item) {
         this(nome, item, Personalidade.IMPRUDENTE);
     }
 
-    // Nome, item e personalidade: os três construtores acima sempre
-    // "caem" neste, evitando repetir código (encadeamento de construtores).
+    // Name, item, and personality: the three constructors above always
+    // "fall into" this one, avoiding code repetition (constructor chaining).
     public Treinador(String nome, Item item, Personalidade personalidade) {
         this.nome = nome;
         this.item = item;
         this.personalidade = personalidade;
     }
 
-    // Adiciona um Pokémon ao final do time. O primeiro Pokémon
-    // adicionado se torna automaticamente o ativo, pois indicePokemonAtivo
-    // começa em 0.
+    // Adds a Pokémon to the end of the team. The first Pokémon
+    // added automatically becomes the active one, since indicePokemonAtivo
+    // starts at 0.
     public void adicionarAoTime(Pokemon pokemon) {
         time.add(pokemon);
     }
 
-    // Devolve o Pokémon atualmente em campo por este treinador, ou null
-    // se o índice estiver fora dos limites do time (por exemplo, time vazio).
+    // Returns the Pokémon currently on the field for this trainer, or null
+    // if the index is out of the team's bounds (for example, an empty team).
     public Pokemon getPokemonAtual() {
         if (indicePokemonAtivo < 0 || indicePokemonAtivo >= time.size()) {
             return null;
@@ -52,8 +52,8 @@ public class Treinador {
         return time.get(indicePokemonAtivo);
     }
 
-    // Verdadeiro quando TODOS os Pokémon do time foram derrotados —
-    // condição de derrota do treinador (e, na Arena, de fim de batalha).
+    // True when ALL of the team's Pokémon have been defeated —
+    // the trainer's defeat condition (and, in the Arena, the end-of-battle condition).
     public boolean perdeu() {
         return !time.isEmpty() && time.stream().allMatch(Pokemon::isDerrotado);
     }
@@ -70,17 +70,17 @@ public class Treinador {
         return personalidade;
     }
 
-    // List.copyOf devolve uma cópia imutável: quem chama pode ver o time,
-    // mas não pode alterá-lo por fora dos métodos do Treinador.
+    // List.copyOf returns an immutable copy: the caller can see the team,
+    // but cannot change it from outside the Treinador's methods.
     public List<Pokemon> getTime() {
         return List.copyOf(time);
     }
 
-    // Chamado pela Arena quando o Pokémon ativo é derrotado: avança para
-    // o próximo Pokémon VIVO do time (pulando os que já foram
-    // derrotados) e devolve o novo ativo, ou null se não sobrar nenhum.
-    // Pacote-privado: só a Arena deveria chamar isso, não é parte da
-    // "API pública" do Treinador pedida no enunciado.
+    // Called by the Arena when the active Pokémon is defeated: advances to
+    // the next LIVING Pokémon in the team (skipping the ones already
+    // defeated) and returns the new active one, or null if none is left.
+    // Package-private: only the Arena should call this, it is not part of the
+    // Treinador's "public API" required by the statement.
     Pokemon avancarParaProximoPokemon() {
         indicePokemonAtivo++;
         while (indicePokemonAtivo < time.size() && time.get(indicePokemonAtivo).isDerrotado()) {
@@ -89,9 +89,9 @@ public class Treinador {
         return getPokemonAtual();
     }
 
-    // Troca o Pokémon ativo para o informado (usado nas trocas
-    // voluntárias que a Arena decide, de acordo com a personalidade).
-    // Se o Pokémon não estava no time por algum motivo, ele é adicionado.
+    // Switches the active Pokémon to the given one (used in the voluntary
+    // switches that the Arena decides, according to the personality).
+    // If the Pokémon was not on the team for some reason, it is added.
     void trocarPokemonAtivo(Pokemon novo) {
         int indice = time.indexOf(novo);
         if (indice == -1) {
@@ -101,12 +101,12 @@ public class Treinador {
         this.indicePokemonAtivo = indice;
     }
 
-    // Usado pela personalidade CAUTELOSO: procura, entre os Pokémon do
-    // time que NÃO são o ativo e ainda não foram derrotados, um cujo
-    // tipo tenha vantagem (multiplicador > 1.0) contra o tipo do
-    // adversário informado. Repare que aqui usamos a MESMA
-    // MatrizEfetividade do cálculo de dano — não inventamos uma regra
-    // nova só para trocas.
+    // Used by the CAUTELOSO personality: looks, among the team's Pokémon
+    // that are NOT the active one and have not yet been defeated, for one whose
+    // type has an advantage (multiplier > 1.0) against the given
+    // opponent's type. Note that here we use the SAME
+    // MatrizEfetividade as the damage calculation — we do not invent a new
+    // rule just for switches.
     Optional<Pokemon> buscarPokemonComVantagem(Pokemon adversario) {
         Pokemon atual = getPokemonAtual();
         return time.stream()
@@ -116,9 +116,9 @@ public class Treinador {
                 .findFirst();
     }
 
-    // equals/hashCode/toString exigidos pelo enunciado. Dois Treinadores
-    // são considerados "iguais" se tiverem o mesmo nome — o time e a
-    // personalidade não entram na comparação.
+    // equals/hashCode/toString required by the statement. Two Treinadores
+    // are considered "equal" if they have the same name — the team and the
+    // personality are not part of the comparison.
     @Override
     public boolean equals(Object o) {
         if (this == o) {

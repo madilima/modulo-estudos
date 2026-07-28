@@ -8,8 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Testes dos itens: cura sem ultrapassar a vida inicial, bônus fixo de
-// ataque/ataque especial, e os turnos de acionamento corretos.
+// Item tests: healing without exceeding the initial health, fixed
+// attack/special-attack bonus, and the correct activation turns.
 class ItemTest {
 
     private Pokemon criarPokemon(int hp, int ataque, int ataqueEspecial) {
