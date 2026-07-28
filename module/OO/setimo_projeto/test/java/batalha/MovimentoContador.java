@@ -1,9 +1,9 @@
 package batalha;
 
-// Movimento de teste que conta quantas vezes foi efetivamente aplicado.
-// Usado para PROVAR que um Pokémon age no máximo uma vez por rodada:
-// basta somar vezesUsado de todos os movimentos de um Pokémon e
-// verificar que o total nunca passa de 1 após executarRodada().
+// Test move that counts how many times it was actually applied.
+// Used to PROVE that a Pokémon acts at most once per round:
+// just sum up vezesUsado of all of a Pokémon's moves and
+// check that the total never exceeds 1 after executarRodada().
 class MovimentoContador extends Movimento {
 
     int vezesUsado = 0;

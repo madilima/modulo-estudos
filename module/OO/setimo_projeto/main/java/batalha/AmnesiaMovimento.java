@@ -1,22 +1,22 @@
 package batalha;
 
-// Movimento de status "Amnesia" do Bulbasaur: aumenta a DEFESA e a
-// DEFESA ESPECIAL do PRÓPRIO usuário em 20%, até o fim da batalha.
+// Bulbasaur's "Amnesia" status move: increases the USER's own DEFENSE
+// and SPECIAL DEFENSE by 20%, until the end of the battle.
 public class AmnesiaMovimento extends MovimentoStatus {
 
-    // 1.2 porque aumentar 20% equivale a multiplicar por 120%.
+    // 1.2 because increasing by 20% is the same as multiplying by 120%.
     private static final double FATOR_AUMENTO = 1.2;
 
     public AmnesiaMovimento() {
-        // "true" = o alvo do efeito é o PRÓPRIO usuário, não o adversário.
+        // "true" = the target of the effect is the USER themselves, not the opponent.
         super("Amnesia", true);
     }
 
     @Override
     public void aplicarEfeito(Pokemon usuario, Pokemon alvo) {
-        // Como isAlvoProprio() é true, a Arena vai chamar este método
-        // passando o próprio "usuario" como "alvo" — por segurança,
-        // trabalhamos direto em cima de "usuario" aqui dentro.
+        // Since isAlvoProprio() is true, the Arena will call this method
+        // passing the "usuario" itself as the "alvo" — for safety,
+        // we work directly on "usuario" in here.
         usuario.setDefesa((int) Math.round(usuario.getDefesa() * FATOR_AUMENTO));
         usuario.setDefesaEspecial((int) Math.round(usuario.getDefesaEspecial() * FATOR_AUMENTO));
         registrarUso();

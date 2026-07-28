@@ -1,7 +1,7 @@
 package batalha;
 
-// Aumenta o ataque do Pokémon ativo em 200 pontos, valendo até o fim
-// da batalha. Acionado automaticamente pela Arena no turno 1.
+// Increases the active Pokémon's attack by 200 points, lasting until the end
+// of the battle. Triggered automatically by the Arena on turn 1.
 public class XAtaque extends ItemBase {
 
     private static final int BONUS = 200;

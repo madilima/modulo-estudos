@@ -1,18 +1,18 @@
 package batalha;
 
-// Esta interface existe para ISOLAR a aleatoriedade do resto do sistema.
-// Em vez de o Pokémon chamar "new Random()" diretamente dentro do cálculo
-// de dano (o que tornaria os testes imprevisíveis), ele recebe um
-// Sorteador já pronto e apenas pergunta "esse evento aconteceu ou não?".
+// This interface exists to ISOLATE randomness from the rest of the system.
+// Instead of the Pokémon calling "new Random()" directly inside the damage
+// calculation (which would make the tests unpredictable), it receives a
+// ready-made Sorteador and just asks "did this event happen or not?".
 //
-// Em produção usamos SorteadorAleatorio (que por baixo dos panos usa
-// Random de verdade). Nos testes, usamos um Sorteador falso que sempre
-// devolve true ou sempre false, permitindo testar separadamente:
-//   - o que acontece QUANDO ocorre acerto crítico;
-//   - o que acontece QUANDO NÃO ocorre acerto crítico.
+// In production we use SorteadorAleatorio (which under the hood uses a
+// real Random). In the tests, we use a fake Sorteador that always
+// returns true or always false, allowing us to test separately:
+//   - what happens WHEN a critical hit occurs;
+//   - what happens WHEN a critical hit does NOT occur.
 public interface Sorteador {
 
-    // Recebe uma probabilidade entre 0.0 (nunca) e 1.0 (sempre) e diz
-    // se, "nesta jogada", o evento deve ou não ocorrer.
+    // Takes a probability between 0.0 (never) and 1.0 (always) and says
+    // whether, "on this roll", the event should occur or not.
     boolean sortear(double probabilidade);
 }

@@ -1,11 +1,11 @@
 /**
- * Representa um recurso natural que pode ser encontrado em um planeta.
- * Todo recurso possui um valor e um peso, e nenhum dos dois pode ser
- * alterado depois que o recurso é criado (imutabilidade).
+ * Represents a natural resource that can be found on a planet.
+ * Every resource has a value and a weight, and neither can be
+ * changed after the resource is created (immutability).
  */
 public final class Recurso {
 
-    // Recursos pré-definidos, prontos para uso em qualquer parte do código.
+    // Predefined resources, ready to use anywhere in the code.
     public static final Recurso AGUA = new Recurso("Água", 180, 10);
     public static final Recurso OXIGENIO = new Recurso("Oxigênio", 300, 2);
     public static final Recurso SILICIO = new Recurso("Silício", 60, 16);
@@ -36,6 +36,6 @@ public final class Recurso {
 
     @Override
     public String toString() {
-        return nome + " (valor: " + valor + ", peso: " + peso + ")";
+        return nome + " (value: " + valor + ", weight: " + peso + ")";
     }
 }

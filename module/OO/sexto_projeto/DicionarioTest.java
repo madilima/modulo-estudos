@@ -7,32 +7,32 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Classe de teste da classe Dicionario.
+ * Test class for the Dicionario class.
  *
- * Por que os métodos de teste não têm o modificador "public"?
- * A partir do JUnit 5 (Jupiter), os métodos de teste podem ter visibilidade
- * "package-private" (ou seja, sem nenhum modificador de acesso). O próprio
- * framework, através de reflexão, consegue enxergar e executar esses
- * métodos mesmo sem eles serem public. Isso é diferente do JUnit 4, que
- * exigia "public void" em cada método de teste. Como o "public" aqui não
- * traz nenhum benefício (a classe de teste não é usada por outros pacotes),
- * removê-lo deixa o código mais limpo, sem alterar o comportamento.
+ * Why don't the test methods have the "public" modifier?
+ * As of JUnit 5 (Jupiter), test methods can have "package-private"
+ * visibility (that is, no access modifier at all). The
+ * framework itself, through reflection, can see and run these
+ * methods even without them being public. This is different from JUnit 4, which
+ * required "public void" on each test method. Since "public" here brings
+ * no benefit (the test class is not used by other packages),
+ * removing it makes the code cleaner, without changing the behavior.
  *
- * Por que a classe DicionarioTest também não é "public"?
- * Pelo mesmo motivo: o Maven Surefire (plugin que roda os testes) descobre
- * e executa a classe de teste independentemente de ela ser public, desde
- * que esteja no mesmo pacote/diretório de testes esperado.
+ * Why is the DicionarioTest class also not "public"?
+ * For the same reason: Maven Surefire (the plugin that runs the tests) discovers
+ * and runs the test class regardless of whether it is public, as long
+ * as it is in the expected test package/directory.
  */
 class DicionarioTest {
 
     /**
-     * Teste principal exigido pelo enunciado.
-     * Cadastra 2 palavras no dicionário "INGLES" (ou seja, cujas traduções
-     * estão em inglês) e 2 palavras no dicionário "PORTUGUES" (cujas
-     * traduções estão em português), e confirma que:
-     * - a busca funciona nos dois sentidos (Português->Inglês e vice-versa);
-     * - a busca ignora maiúsculas/minúsculas (ex.: "carro", "lIVRO", "pApEr",
-     *   "TIGER" são todos encontrados mesmo cadastrados com outra grafia).
+     * Main test required by the statement.
+     * Registers 2 words in the "INGLES" dictionary (that is, whose translations
+     * are in English) and 2 words in the "PORTUGUES" dictionary (whose
+     * translations are in Portuguese), and confirms that:
+     * - the search works in both directions (Portuguese->English and vice-versa);
+     * - the search ignores case (e.g., "carro", "lIVRO", "pApEr",
+     *   "TIGER" are all found even when registered with a different spelling).
      */
     @Test
     void deveTraduzirCarroELivroDoInglesParaPortuguesEDoPortuguesParaOIngles() {
@@ -49,12 +49,12 @@ class DicionarioTest {
     }
 
     /**
-     * Teste principal exigido pelo enunciado.
-     * Garante que, ao tentar traduzir uma palavra nunca cadastrada
-     * ("Caneta"), o método traduzir() lança PalavraNaoEncontradaException,
-     * exatamente como especificado.
-     * assertThrows() executa a lambda passada e falha o teste se a exceção
-     * esperada NÃO for lançada; se for lançada, o teste passa.
+     * Main test required by the statement.
+     * Ensures that, when trying to translate a word that was never registered
+     * ("Caneta"), the traduzir() method throws PalavraNaoEncontradaException,
+     * exactly as specified.
+     * assertThrows() runs the passed lambda and fails the test if the expected
+     * exception is NOT thrown; if it is thrown, the test passes.
      */
     @Test
     void deveLancarExceptionQuandoUmaPalavraNaoForEncontrada() {
@@ -67,11 +67,11 @@ class DicionarioTest {
     }
 
     /**
-     * Caso extra de borda: um Dicionario recém-criado (sem nenhuma palavra
-     * cadastrada) deve lançar a exceção em QUALQUER busca, tanto no mapa
-     * INGLES quanto no PORTUGUES. Isso cobre o "caminho feliz inverso":
-     * garantir que containsKey() retorna false corretamente quando o mapa
-     * está vazio, e não apenas quando tem itens mas falta a chave buscada.
+     * Extra edge case: a freshly created Dicionario (with no registered
+     * words) must throw the exception on ANY search, both in the
+     * INGLES map and in the PORTUGUES one. This covers the "inverse happy path":
+     * ensuring that containsKey() correctly returns false when the map
+     * is empty, and not only when it has items but is missing the searched key.
      */
     @Test
     void deveLancarExceptionQuandoODicionarioEstiverVazio() {
@@ -84,11 +84,11 @@ class DicionarioTest {
     }
 
     /**
-     * Verifica o CONTEÚDO da mensagem de erro, não apenas o tipo da exceção.
-     * Isso cobre a lógica interna de PalavraNaoEncontradaException (o
-     * construtor que monta a mensagem com base na palavra recebida),
-     * garantindo que a palavra pesquisada realmente aparece na mensagem —
-     * útil para quem for debugar um erro real em produção/logs.
+     * Checks the CONTENT of the error message, not just the exception type.
+     * This covers the internal logic of PalavraNaoEncontradaException (the
+     * constructor that builds the message based on the received word),
+     * ensuring that the searched word really appears in the message —
+     * useful for anyone debugging a real error in production/logs.
      */
     @Test
     void mensagemDaExcecaoDeveConterAPalavraNaoEncontrada() {
@@ -101,11 +101,11 @@ class DicionarioTest {
     }
 
     /**
-     * Confirma que o "case insensitive" também vale no momento do CADASTRO,
-     * não só na busca. Cadastramos "CACHORRO" (tudo maiúsculo) e conseguimos
-     * encontrá-lo buscando com grafias completamente diferentes
-     * ("cachorro", "CaChOrRo"). Isso valida a normalização feita com
-     * toLowerCase() tanto em adicionarPalavra() quanto em traduzir().
+     * Confirms that "case insensitive" also holds at REGISTRATION time,
+     * not only at search time. We register "CACHORRO" (all uppercase) and can
+     * find it by searching with completely different spellings
+     * ("cachorro", "CaChOrRo"). This validates the normalization done with
+     * toLowerCase() in both adicionarPalavra() and traduzir().
      */
     @Test
     void deveSerCaseInsensitiveAoCadastrarPalavraComLetrasMaiusculas() {
@@ -117,12 +117,12 @@ class DicionarioTest {
     }
 
     /**
-     * Testa o comportamento do HashMap ao usar put() com uma chave já
-     * existente: o valor antigo é substituído pelo novo. Aqui garantimos que
-     * cadastrar "Casa" duas vezes com traduções diferentes ("House" depois
-     * "Home") faz o dicionário "esquecer" a tradução antiga e manter só a
-     * mais recente — comportamento correto para um cadastro que permite
-     * atualização.
+     * Tests the HashMap's behavior when using put() with an already
+     * existing key: the old value is replaced by the new one. Here we ensure that
+     * registering "Casa" twice with different translations ("House" then
+     * "Home") makes the dictionary "forget" the old translation and keep only the
+     * most recent one — correct behavior for a registration that allows
+     * updating.
      */
     @Test
     void deveSobrescreverTraducaoQuandoAMesmaPalavraForAdicionadaNovamente() {
@@ -134,11 +134,11 @@ class DicionarioTest {
     }
 
     /**
-     * Garante que os dois mapas internos (Inglês e Português) são
-     * realmente independentes: uma palavra cadastrada no dicionário INGLES
-     * não pode "vazar" e ser encontrada quando a busca é feita no
-     * dicionário PORTUGUES. Isso evita, por exemplo, que um bug futuro una
-     * os dois mapas em um só sem querer.
+     * Ensures that the two internal maps (English and Portuguese) are
+     * really independent: a word registered in the INGLES dictionary
+     * cannot "leak" and be found when the search is done in the
+     * PORTUGUES dictionary. This prevents, for example, a future bug from
+     * unintentionally merging the two maps into one.
      */
     @Test
     void naoDeveEncontrarPalavraCadastradaEmOutroDicionario() {
@@ -150,11 +150,11 @@ class DicionarioTest {
     }
 
     /**
-     * Caso extra que reforça o teste anterior de outro ângulo: cadastramos
-     * a MESMA grafia ("banco") nos dois dicionários, cada um com uma
-     * tradução diferente ("bank" no INGLES e "bench" no PORTUGUES), e
-     * confirmamos que cada busca retorna a tradução certa, sem misturar os
-     * dois mapas.
+     * Extra case that reinforces the previous test from another angle: we register
+     * the SAME spelling ("banco") in both dictionaries, each with a
+     * different translation ("bank" in INGLES and "bench" in PORTUGUES), and
+     * confirm that each search returns the correct translation, without mixing the
+     * two maps.
      */
     @Test
     void deveManterDicionariosIndependentesParaInglesEPortugues() {
@@ -167,10 +167,10 @@ class DicionarioTest {
     }
 
     /**
-     * Verifica que palavras com acentuação (característica comum do
-     * português) funcionam normalmente, inclusive com a normalização de
-     * maiúsculas/minúsculas (toLowerCase() do Java já trata corretamente
-     * caracteres acentuados como "É" -> "é").
+     * Checks that words with accents (a common feature of
+     * Portuguese) work normally, including with case
+     * normalization (Java's toLowerCase() already handles accented
+     * characters correctly, such as "É" -> "é").
      */
     @Test
     void devePermitirPalavrasComAcentuacao() {
@@ -182,11 +182,11 @@ class DicionarioTest {
     }
 
     /**
-     * Cadastra várias palavras em sequência e confirma que TODAS continuam
-     * acessíveis depois. Esse teste cobre cenários onde o HashMap poderia,
-     * em tese, sofrer colisões de hash ou redimensionamento interno (rehash)
-     * ao crescer — garantindo que nenhuma entrada é perdida ou corrompida
-     * conforme o mapa aumenta de tamanho.
+     * Registers several words in sequence and confirms that ALL remain
+     * accessible afterward. This test covers scenarios where the HashMap could,
+     * in theory, suffer hash collisions or internal resizing (rehash)
+     * as it grows — ensuring that no entry is lost or corrupted
+     * as the map increases in size.
      */
     @Test
     void deveContinuarEncontrandoPalavrasAntigasAposVariasInsercoes() {

@@ -3,13 +3,13 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Representa a nave espacial responsável por explorar os planetas.
+ * Represents the spaceship responsible for exploring the planets.
  *
- * A nave inicia sempre na posição 0 e gasta 3L de combustível para cada
- * posição percorrida. Ao final de uma exploração ela sempre tenta retornar
- * à posição em que estava antes de iniciar a viagem; se faltar combustível
- * em qualquer trecho (ida ou volta), ela vai até onde o combustível
- * disponível permitir e fica à deriva ali.
+ * The ship always starts at position 0 and spends 3L of fuel for each
+ * position traveled. At the end of an exploration it always tries to return
+ * to the position it was in before starting the trip; if fuel runs out
+ * on any leg (outbound or return), it goes as far as the available
+ * fuel allows and is left adrift there.
  */
 public class Nave {
 
@@ -38,8 +38,8 @@ public class Nave {
     }
 
     /**
-     * Explora um único planeta. Retorna a lista de recursos coletados
-     * (vazia caso a nave não tenha conseguido chegar até ele).
+     * Explores a single planet. Returns the list of collected resources
+     * (empty if the ship could not reach it).
      */
     public List<Recurso> explorar(Planeta planeta) {
         List<Planeta> planetas = new ArrayList<>();
@@ -48,9 +48,9 @@ public class Nave {
     }
 
     /**
-     * Explora uma lista de planetas, respeitando a prioridade configurada
-     * na nave, e retorna todos os recursos coletados. Ao final, a nave
-     * tenta retornar à posição em que estava antes de começar a exploração.
+     * Explores a list of planets, respecting the priority configured
+     * on the ship, and returns all collected resources. At the end, the ship
+     * tries to return to the position it was in before starting the exploration.
      */
     public List<Recurso> explorar(List<Planeta> planetas) {
         List<Recurso> recursosColetados = new ArrayList<>();
@@ -62,25 +62,25 @@ public class Nave {
         for (Planeta planeta : planetasOrdenados) {
             boolean chegouAoDestino = viajarAte(planeta.getPosicao());
             if (!chegouAoDestino) {
-                // Ficou sem combustível no meio do caminho: fica à deriva.
+                // Ran out of fuel in the middle of the way: left adrift.
                 return recursosColetados;
             }
             recursosColetados.addAll(planeta.getRecursos());
         }
 
-        // Todos os planetas foram explorados: tenta voltar para a posição inicial.
+        // All planets were explored: tries to go back to the starting position.
         viajarAte(posicaoInicial);
 
         return recursosColetados;
     }
 
     /**
-     * Move a nave em direção a uma posição de destino, gastando combustível
-     * proporcionalmente à distância percorrida. Caso não haja combustível
-     * suficiente para completar o trajeto, a nave anda o quanto conseguir.
+     * Moves the ship toward a destination position, spending fuel
+     * in proportion to the distance traveled. If there is not enough fuel
+     * to complete the route, the ship moves as far as it can.
      *
-     * @return true se a nave conseguiu chegar até o destino, false caso
-     *         tenha ficado à deriva no meio do caminho.
+     * @return true if the ship managed to reach the destination, false if
+     *         it was left adrift in the middle of the way.
      */
     private boolean viajarAte(int destino) {
         int distancia = Math.abs(destino - this.posicao);

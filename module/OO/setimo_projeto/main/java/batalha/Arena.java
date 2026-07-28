@@ -9,42 +9,42 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-// A Arena é o "juiz" da batalha: ela mantém o mapa de 10 posições, sabe
-// a ordem dos turnos e decide o fluxo de cada rodada. Mas ela NUNCA
-// decide o valor do dano, a efetividade de tipos ou qual movimento
-// escolher com base no nome de um Pokémon — essas regras já vêm
-// prontas de Pokemon, MatrizEfetividade e Personalidade. A Arena só as
-// ORQUESTRA, na ordem certa.
+// The Arena is the battle's "referee": it maintains the 10-position map, knows
+// the turn order, and decides the flow of each round. But it NEVER
+// decides the damage value, the type effectiveness, or which move
+// to choose based on a Pokémon's name — those rules already come
+// ready from Pokemon, MatrizEfetividade, and Personalidade. The Arena only
+// ORCHESTRATES them, in the right order.
 public class Arena {
 
     public static final int TAMANHO_MAPA = 10;
 
-    // Representa o "chão" da arena: cada posição do array ou está vazia
-    // (null) ou tem um Pokémon nela.
+    // Represents the arena's "floor": each position of the array is either empty
+    // (null) or has a Pokémon on it.
     private final Pokemon[] mapa = new Pokemon[TAMANHO_MAPA];
     private final Treinador treinador1;
     private final Treinador treinador2;
     private final Sorteador sorteador;
     private int turnoAtual = 0;
 
-    // Pokémon que acabaram de entrar no mapa por causa de uma derrota, e
-    // por isso NÃO PODEM agir na rodada em que entraram (regra do
-    // enunciado). Um Pokémon fica neste conjunto só até a próxima vez
-    // que a rodada for registrada — depois disso, ele volta a agir normalmente.
+    // Pokémon that just entered the map because of a defeat, and
+    // therefore CANNOT act in the round they entered (statement
+    // rule). A Pokémon stays in this set only until the next time
+    // the round is recorded — after that, it acts normally again.
     private final Set<Pokemon> recemInseridos = new HashSet<>();
 
-    // Guarda em qual turno cada treinador fez sua última troca
-    // voluntária, para o CAUTELOSO respeitar o limite de "uma troca a
-    // cada cinco turnos".
+    // Stores in which turn each trainer made their last voluntary
+    // switch, so the CAUTELOSO one respects the limit of "one switch
+    // every five turns".
     private final Map<Treinador, Integer> ultimaTrocaVoluntaria = new HashMap<>();
 
-    // Construtor "de produção": usa aleatoriedade de verdade.
+    // "Production" constructor: uses real randomness.
     public Arena(Treinador treinador1, Treinador treinador2) {
         this(treinador1, treinador2, new SorteadorAleatorio());
     }
 
-    // Construtor "testável": permite injetar um Sorteador controlado,
-    // essencial para escrever cenários de teste determinísticos.
+    // "Testable" constructor: allows injecting a controlled Sorteador,
+    // essential for writing deterministic test scenarios.
     public Arena(Treinador treinador1, Treinador treinador2, Sorteador sorteador) {
         this.treinador1 = treinador1;
         this.treinador2 = treinador2;
@@ -52,17 +52,17 @@ public class Arena {
         posicionarInicial();
     }
 
-    // Regra do enunciado: o Pokémon do primeiro treinador entra na
-    // posição 0 (e avança para a direita); o do segundo entra na
-    // posição 9 (e avança para a esquerda).
+    // Statement rule: the first trainer's Pokémon enters at
+    // position 0 (and advances to the right); the second's enters at
+    // position 9 (and advances to the left).
     private void posicionarInicial() {
-        // Propaga o Sorteador da Arena para TODOS os Pokémon dos dois
-        // times (inclusive os que ainda estão no banco). Isso garante
-        // que, se alguém construir a Arena com um Sorteador controlado
-        // (para testes determinísticos), esse controle realmente valha
-        // para o cálculo de dano de qualquer Pokémon que entrar em
-        // campo — mesmo Pokémon concretos como Charmander, que por
-        // padrão vêm com seu próprio SorteadorAleatorio.
+        // Propagates the Arena's Sorteador to ALL Pokémon of both
+        // teams (including the ones still on the bench). This ensures
+        // that, if someone builds the Arena with a controlled Sorteador
+        // (for deterministic tests), that control really applies
+        // to the damage calculation of any Pokémon that enters
+        // the field — even concrete Pokémon like Charmander, which by
+        // default come with their own SorteadorAleatorio.
         aplicarSorteadorATodoOTime(treinador1);
         aplicarSorteadorATodoOTime(treinador2);
         Pokemon pokemon1 = treinador1.getPokemonAtual();
@@ -81,14 +81,14 @@ public class Arena {
         }
     }
 
-    // Devolve qual Pokémon está numa posição (ou null se estiver vazia).
+    // Returns which Pokémon is at a position (or null if it is empty).
     public Pokemon buscarPosicao(int posicao) {
         validarPosicao(posicao);
         return mapa[posicao];
     }
 
-    // Sobrecarga: dado um Pokémon, devolve em qual posição ele está, ou
-    // -1 se ele não estiver no mapa (por exemplo, já foi derrotado e removido).
+    // Overload: given a Pokémon, returns which position it is at, or
+    // -1 if it is not on the map (for example, already defeated and removed).
     public int buscarPosicao(Pokemon pokemon) {
         for (int i = 0; i < TAMANHO_MAPA; i++) {
             if (mapa[i] == pokemon) {
@@ -98,9 +98,9 @@ public class Arena {
         return -1;
     }
 
-    // Monta a representação textual do mapa pedida no enunciado, do
-    // tipo "|C| | | | | | | | |S|", usando a primeira letra do nome de
-    // cada Pokémon presente (ou espaço em branco para posições vazias).
+    // Builds the textual representation of the map required by the statement, like
+    // "|C| | | | | | | | |S|", using the first letter of each
+    // present Pokémon's name (or a blank space for empty positions).
     public String exibirMapa() {
         StringBuilder sb = new StringBuilder();
         for (Pokemon pokemon : mapa) {
@@ -110,10 +110,10 @@ public class Arena {
         return sb.toString();
     }
 
-    // Coloca um Pokémon numa posição livre, removendo-o de onde ele
-    // estava antes (se estava em algum lugar). Se a posição já estiver
-    // ocupada por OUTRO Pokémon, não faz nada e devolve false — isso é o
-    // que impede dois Pokémon de ocuparem a mesma posição.
+    // Places a Pokémon at a free position, removing it from where it
+    // was before (if it was somewhere). If the position is already
+    // occupied by ANOTHER Pokémon, it does nothing and returns false — this is
+    // what prevents two Pokémon from occupying the same position.
     public boolean colocarNaPosicao(Pokemon pokemon, int posicao) {
         validarPosicao(posicao);
         if (mapa[posicao] != null && mapa[posicao] != pokemon) {
@@ -127,9 +127,9 @@ public class Arena {
         return true;
     }
 
-    // Move um Pokémon já presente no mapa diretamente para uma posição
-    // de destino (usado internamente e também pelos testes, para montar
-    // cenários específicos).
+    // Moves a Pokémon already present on the map directly to a destination
+    // position (used internally and also by the tests, to set up
+    // specific scenarios).
     public boolean moverPokemon(Pokemon pokemon, int destino) {
         validarPosicao(destino);
         int origem = buscarPosicao(pokemon);
@@ -144,36 +144,36 @@ public class Arena {
         return true;
     }
 
-    // Implementa a regra de deslocamento do enunciado: o Pokémon anda em
-    // direção ao adversário, 1 posição se sua velocidade for menor que
-    // 80, ou até 2 posições se for maior ou igual a 80 — mas nunca pode
-    // ultrapassar o adversário nem entrar numa posição já ocupada.
+    // Implements the statement's movement rule: the Pokémon moves
+    // toward the opponent, 1 position if its speed is less than
+    // 80, or up to 2 positions if it is greater than or equal to 80 — but it can never
+    // pass the opponent nor enter an already-occupied position.
     public void moverEmDirecaoAoAdversario(Pokemon pokemon, Pokemon adversario) {
         int posicaoAtual = buscarPosicao(pokemon);
         int posicaoAdversario = buscarPosicao(adversario);
         if (posicaoAtual == -1 || posicaoAdversario == -1) {
             return;
         }
-        // Integer.compare devolve -1, 0 ou 1: é o "sentido" do movimento
-        // (para a direita ou para a esquerda).
+        // Integer.compare returns -1, 0, or 1: it is the "direction" of the movement
+        // (to the right or to the left).
         int direcao = Integer.compare(posicaoAdversario, posicaoAtual);
         if (direcao == 0) {
-            return; // já está na mesma posição do adversário (não deveria acontecer)
+            return; // already at the same position as the opponent (should not happen)
         }
         int passosMaximos = pokemon.getVelocidade() >= 80 ? 2 : 1;
         int posicaoFinal = posicaoAtual;
-        // Anda passo a passo, parando assim que encontrar um obstáculo:
-        // fim do mapa, o próprio adversário, ou outro Pokémon no caminho.
+        // Moves step by step, stopping as soon as it finds an obstacle:
+        // end of the map, the opponent itself, or another Pokémon in the way.
         for (int passo = 0; passo < passosMaximos; passo++) {
             int proximaPosicao = posicaoFinal + direcao;
             if (proximaPosicao < 0 || proximaPosicao >= TAMANHO_MAPA) {
-                break; // não pode sair dos limites da arena
+                break; // cannot leave the arena's bounds
             }
             if (proximaPosicao == posicaoAdversario) {
-                break; // não pode ultrapassar (nem ocupar a posição d)o adversário
+                break; // cannot pass (nor occupy the opponent's position)
             }
             if (mapa[proximaPosicao] != null) {
-                break; // posição já ocupada por outro Pokémon
+                break; // position already occupied by another Pokémon
             }
             posicaoFinal = proximaPosicao;
         }
@@ -187,9 +187,9 @@ public class Arena {
         return turnoAtual;
     }
 
-    // Executa a batalha inteira, rodada a rodada, até que um dos dois
-    // treinadores tenha todos os Pokémon derrotados. É o método que o
-    // enunciado pede como ponto de entrada da batalha.
+    // Runs the entire battle, round by round, until one of the two
+    // trainers has all their Pokémon defeated. It is the method the
+    // statement asks for as the battle's entry point.
     public Treinador batalhar() {
         while (!treinador1.perdeu() && !treinador2.perdeu()) {
             executarRodada();
@@ -197,14 +197,14 @@ public class Arena {
         return treinador1.perdeu() ? treinador2 : treinador1;
     }
 
-    // Executa UMA rodada completa, seguindo exatamente o fluxo do enunciado:
-    //   1) registrar os Pokémon ativos e aptos a agir;
-    //   2) usar os itens cujo turno de acionamento chegou;
-    //   3) decidir eventuais trocas voluntárias;
-    //   4) definir a ordem de ação pela velocidade;
-    //   5) executar uma ação de cada Pokémon registrado, se ainda estiver vivo;
-    //   6) remover derrotados e inserir os substitutos;
-    //   7) a verificação de vitória acontece em batalhar(), no laço externo.
+    // Runs ONE complete round, following exactly the statement's flow:
+    //   1) record the active Pokémon that are able to act;
+    //   2) use the items whose activation turn has arrived;
+    //   3) decide any voluntary switches;
+    //   4) define the action order by speed;
+    //   5) execute one action for each recorded Pokémon, if still alive;
+    //   6) remove the defeated ones and insert the substitutes;
+    //   7) the victory check happens in batalhar(), in the outer loop.
     public void executarRodada() {
         turnoAtual++;
 
@@ -212,27 +212,27 @@ public class Arena {
         usarItens();
         decidirTrocasVoluntarias(ativos);
 
-        // Ordena do mais rápido para o mais lento. Como a lista "ativos"
-        // foi montada colocando o Pokémon do treinador1 antes do
-        // treinador2 (veja registrarAtivosAptos), e List.sort é estável,
-        // em caso de empate de velocidade quem foi informado primeiro no
-        // construtor da Arena age primeiro — exatamente como pede o enunciado.
+        // Sorts from fastest to slowest. Since the "ativos" list
+        // was built putting treinador1's Pokémon before
+        // treinador2's (see registrarAtivosAptos), and List.sort is stable,
+        // in case of a speed tie the one provided first in the
+        // Arena constructor acts first — exactly as the statement requires.
         ativos.sort(Comparator.comparingInt(Pokemon::getVelocidade).reversed());
 
         Set<Pokemon> jaAgiram = new HashSet<>();
         for (Pokemon pokemon : ativos) {
-            // Um Pokémon pode ter sido derrotado ANTES de sua vez chegar
-            // (por outro Pokémon que agiu antes dele na mesma rodada) —
-            // nesse caso, ele simplesmente perde a ação.
+            // A Pokémon may have been defeated BEFORE its turn arrived
+            // (by another Pokémon that acted before it in the same round) —
+            // in that case, it simply loses its action.
             if (pokemon.isDerrotado() || jaAgiram.contains(pokemon)) {
                 continue;
             }
             Treinador dono = obterTreinador(pokemon);
             Treinador treinadorAdversario = (dono == treinador1) ? treinador2 : treinador1;
             Pokemon adversario = treinadorAdversario.getPokemonAtual();
-            // Marca como "já agiu" ANTES de executar a ação, garantindo
-            // que ele nunca aja duas vezes na mesma rodada mesmo que
-            // algo dispare este laço novamente para ele.
+            // Marks it as "already acted" BEFORE executing the action, ensuring
+            // that it never acts twice in the same round even if
+            // something triggers this loop again for it.
             jaAgiram.add(pokemon);
             if (adversario == null || adversario.isDerrotado()) {
                 continue;
@@ -243,12 +243,12 @@ public class Arena {
         removerDerrotadosEInserirSubstitutos();
     }
 
-    // Passo 1 do fluxo: monta a lista de Pokémon que podem agir nesta
-    // rodada. Um Pokémon fica de fora se: não existe, já foi derrotado,
-    // ou acabou de entrar no mapa por substituição (recemInseridos).
-    // Note que, ao encontrar um recém-inserido, nós o REMOVEMOS do
-    // conjunto aqui — assim ele só fica de fora desta rodada, podendo
-    // agir normalmente a partir da próxima.
+    // Step 1 of the flow: builds the list of Pokémon that can act this
+    // round. A Pokémon is left out if: it does not exist, has already been defeated,
+    // or just entered the map through substitution (recemInseridos).
+    // Note that, when finding a recently-inserted one, we REMOVE it from the
+    // set here — this way it is only left out of this round, being able to
+    // act normally from the next one on.
     private List<Pokemon> registrarAtivosAptos() {
         List<Pokemon> ativos = new ArrayList<>();
         for (Treinador treinador : List.of(treinador1, treinador2)) {
@@ -264,10 +264,10 @@ public class Arena {
         return ativos;
     }
 
-    // Passo 2 do fluxo: para cada treinador, se ele tiver um item ainda
-    // não usado e o turno de acionamento dele for exatamente o turno
-    // atual, o item é aplicado no Pokémon ativo AGORA — antes de
-    // qualquer troca, movimento ou ataque desta rodada.
+    // Step 2 of the flow: for each trainer, if they have an item not yet
+    // used and its activation turn is exactly the current turn,
+    // the item is applied to the active Pokémon NOW — before
+    // any switch, movement, or attack this round.
     private void usarItens() {
         for (Treinador treinador : List.of(treinador1, treinador2)) {
             Item item = treinador.getItem();
@@ -279,11 +279,11 @@ public class Arena {
         }
     }
 
-    // Passo 3 do fluxo: para cada treinador cujo Pokémon ativo ainda
-    // está apto a agir nesta rodada, pergunta à sua Personalidade se ele
-    // PODE trocar voluntariamente agora e, se sim, procura (via
-    // Treinador.buscarPokemonComVantagem) um substituto com vantagem de
-    // tipo contra o adversário atual.
+    // Step 3 of the flow: for each trainer whose active Pokémon is still
+    // able to act this round, asks its Personalidade whether it
+    // CAN switch voluntarily now and, if so, looks (via
+    // Treinador.buscarPokemonComVantagem) for a substitute with a type
+    // advantage against the current opponent.
     private void decidirTrocasVoluntarias(List<Pokemon> ativos) {
         for (Treinador treinador : List.of(treinador1, treinador2)) {
             Pokemon atual = treinador.getPokemonAtual();
@@ -303,26 +303,26 @@ public class Arena {
             if (substituto.isEmpty()) {
                 continue;
             }
-            // Efetiva a troca: o substituto assume a MESMA posição do
-            // Pokémon anterior (regra do enunciado).
+            // Completes the switch: the substitute takes the SAME position as the
+            // previous Pokémon (statement rule).
             int posicaoAtual = buscarPosicao(atual);
             treinador.trocarPokemonAtivo(substituto.get());
             if (posicaoAtual != -1) {
                 mapa[posicaoAtual] = null;
                 colocarNaPosicao(treinador.getPokemonAtual(), posicaoAtual);
             }
-            // A troca CONSOME a ação da rodada: removemos o Pokémon
-            // antigo da lista de "ativos" (então ele não vai atacar), e
-            // o substituto nunca esteve nessa lista (foi montada antes
-            // da troca), então ele também não age nesta mesma rodada —
-            // exatamente como pede o enunciado.
+            // The switch CONSUMES the round's action: we remove the old
+            // Pokémon from the "ativos" list (so it will not attack), and
+            // the substitute was never in that list (it was built before
+            // the switch), so it does not act in this same round either —
+            // exactly as the statement requires.
             ativos.remove(atual);
             ultimaTrocaVoluntaria.put(treinador, turnoAtual);
         }
     }
 
-    // Executa a ação de UM Pokémon: primeiro tenta atacar; se nenhum
-    // movimento alcançar o adversário, ele se desloca em direção a ele.
+    // Executes ONE Pokémon's action: first it tries to attack; if no
+    // move reaches the opponent, it moves toward it.
     private void executarAcao(Pokemon pokemon, Pokemon adversario, Treinador dono) {
         int posicaoPokemon = buscarPosicao(pokemon);
         int posicaoAdversario = buscarPosicao(adversario);
@@ -331,33 +331,33 @@ public class Arena {
         }
         int distancia = Math.abs(posicaoPokemon - posicaoAdversario);
 
-        // Filtra os movimentos que: ainda estão disponíveis (para
-        // status de uso único) E têm alcance suficiente para esta
-        // distância (movimentos com alvo próprio sempre "alcançam",
-        // já que o alvo é o próprio usuário).
+        // Filters the moves that: are still available (for
+        // single-use status) AND have enough range for this
+        // distance (moves with a self target always "reach",
+        // since the target is the user itself).
         List<Movimento> alcancaveis = pokemon.getMovimentos().stream()
                 .filter(Movimento::isDisponivel)
                 .filter(m -> m.isAlvoProprio() || m.getAlcance() >= distancia)
                 .toList();
 
         if (!alcancaveis.isEmpty()) {
-            // Se houver mais de um movimento alcançável, quem decide
-            // qual usar é a Personalidade do treinador — a Arena não
-            // sabe (nem precisa saber) qual é a "melhor" escolha.
+            // If there is more than one reachable move, the one who decides
+            // which to use is the trainer's Personalidade — the Arena does not
+            // know (nor needs to know) which is the "best" choice.
             Movimento escolhido = dono.getPersonalidade().escolherMovimento(alcancaveis, pokemon, adversario);
             Pokemon alvo = escolhido.isAlvoProprio() ? pokemon : adversario;
             escolhido.aplicarEfeito(pokemon, alvo);
         } else {
-            // Nenhum movimento alcança: em vez de atacar, o Pokémon se desloca.
+            // No move reaches: instead of attacking, the Pokémon moves.
             moverEmDirecaoAoAdversario(pokemon, adversario);
         }
     }
 
-    // Passo 6 do fluxo: para cada treinador cujo Pokémon ativo foi
-    // derrotado durante esta rodada, remove-o do mapa e chama o próximo
-    // Pokémon vivo do time, colocando-o na posição inicial do seu lado
-    // (0 para o treinador1, 9 para o treinador2) ou, se ela já estiver
-    // ocupada, na primeira posição livre em direção ao centro.
+    // Step 6 of the flow: for each trainer whose active Pokémon was
+    // defeated during this round, removes it from the map and calls the next
+    // living Pokémon of the team, placing it at the starting position of its side
+    // (0 for treinador1, 9 for treinador2) or, if it is already
+    // occupied, at the first free position toward the center.
     private void removerDerrotadosEInserirSubstitutos() {
         for (Treinador treinador : List.of(treinador1, treinador2)) {
             Pokemon atual = treinador.getPokemonAtual();
@@ -366,28 +366,28 @@ public class Arena {
             }
             int posicao = buscarPosicao(atual);
             if (posicao != -1) {
-                mapa[posicao] = null; // remove o derrotado do mapa imediatamente
+                mapa[posicao] = null; // removes the defeated one from the map immediately
             }
             Pokemon proximo = treinador.avancarParaProximoPokemon();
             if (proximo == null) {
-                continue; // treinador não tem mais Pokémon vivos (perdeu a batalha)
+                continue; // trainer has no more living Pokémon (lost the battle)
             }
             int posicaoInicial = (treinador == treinador1) ? 0 : 9;
             int direcao = (treinador == treinador1) ? 1 : -1;
             int posicaoLivre = encontrarPrimeiraLivre(posicaoInicial, direcao);
             if (posicaoLivre != -1) {
                 mapa[posicaoLivre] = proximo;
-                // Marca o substituto para que ele NÃO possa agir na
-                // próxima vez que a rodada for registrada (a rodada em
-                // que ele acabou de entrar).
+                // Marks the substitute so that it CANNOT act on the
+                // next time the round is recorded (the round in
+                // which it just entered).
                 recemInseridos.add(proximo);
             }
         }
     }
 
-    // Caminha a partir de "inicio" na direção informada até achar uma
-    // posição vazia no mapa (usado para inserir um Pokémon substituto
-    // quando a posição inicial do time já está ocupada).
+    // Walks from "inicio" in the given direction until finding an
+    // empty position on the map (used to insert a substitute Pokémon
+    // when the team's starting position is already occupied).
     private int encontrarPrimeiraLivre(int inicio, int direcao) {
         int posicao = inicio;
         while (posicao >= 0 && posicao < TAMANHO_MAPA) {
@@ -399,15 +399,15 @@ public class Arena {
         return -1;
     }
 
-    // Descobre a qual treinador um determinado Pokémon pertence,
-    // comparando com quem está ativo no momento em cada um.
+    // Finds out which trainer a given Pokémon belongs to,
+    // comparing with who is active at the moment in each one.
     private Treinador obterTreinador(Pokemon pokemon) {
         return treinador1.getPokemonAtual() == pokemon ? treinador1 : treinador2;
     }
 
     private void validarPosicao(int posicao) {
         if (posicao < 0 || posicao >= TAMANHO_MAPA) {
-            throw new IllegalArgumentException("Posição inválida: " + posicao);
+            throw new IllegalArgumentException("Invalid position: " + posicao);
         }
     }
 }

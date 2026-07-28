@@ -1,19 +1,19 @@
 package batalha;
 
-// Movimento FISICO ou ESPECIAL que causa dano direto ao adversário.
-// Toda a matemática do dano (efetividade, arredondamento, crítico) fica
-// dentro de Pokemon.calcularDano — esta classe só "aciona" o cálculo e
-// aplica o resultado.
+// A FISICO or ESPECIAL move that deals direct damage to the opponent.
+// All the damage math (effectiveness, rounding, critical) lives
+// inside Pokemon.calcularDano — this class only "triggers" the calculation and
+// applies the result.
 public class MovimentoDano extends Movimento {
 
     public MovimentoDano(String nome, int poder, Tipo tipo, Categoria categoria) {
         super(nome, poder, tipo, categoria);
-        // Um movimento de dano nunca pode ser STATUS — isso seria uma
-        // contradição (status não causa dano). Se alguém tentar criar um
-        // MovimentoDano assim, é um erro de programação e preferimos
-        // falhar cedo, com uma mensagem clara.
+        // A damage move can never be STATUS — that would be a
+        // contradiction (status causes no damage). If someone tries to create a
+        // MovimentoDano like that, it is a programming error and we prefer to
+        // fail early, with a clear message.
         if (categoria == Categoria.STATUS) {
-            throw new IllegalArgumentException("MovimentoDano não pode ter categoria STATUS");
+            throw new IllegalArgumentException("MovimentoDano cannot have category STATUS");
         }
     }
 

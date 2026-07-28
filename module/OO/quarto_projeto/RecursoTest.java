@@ -42,6 +42,6 @@ class RecursoTest {
         String textoResultante = recurso.toString();
 
         // Assert
-        assertEquals("Teste (valor: 10, peso: 5)", textoResultante);
+        assertEquals("Teste (value: 10, weight: 5)", textoResultante);
     }
 }

@@ -4,58 +4,58 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-// Classe base para todo Pokémon (Charmander, Squirtle, Bulbasaur,
-// Pikachu, ou qualquer outro criado nos testes). Concentra:
-//   - os atributos (vida, ataque, defesa, ataque especial, defesa
-//     especial, velocidade);
-//   - a lógica de cálculo de dano (efetividade + arredondamento +
-//     acerto crítico);
-//   - as regras de vida (nunca abaixo de 0, nunca acima do máximo).
+// Base class for every Pokémon (Charmander, Squirtle, Bulbasaur,
+// Pikachu, or any other created in the tests). It concentrates:
+//   - the attributes (health, attack, defense, special attack, special
+//     defense, speed);
+//   - the damage calculation logic (effectiveness + rounding +
+//     critical hit);
+//   - the health rules (never below 0, never above the maximum).
 //
-// A coordenação da batalha (posições, turnos, trocas) fica de fora
-// desta classe, na Arena — assim o cálculo de dano pode ser testado
-// isoladamente, sem precisar montar uma batalha inteira.
+// The battle coordination (positions, turns, switches) stays outside
+// this class, in the Arena — this way the damage calculation can be tested
+// in isolation, without needing to set up a whole battle.
 public abstract class Pokemon {
 
     private final String nome;
     private final Tipo tipo;
-    private final int pontosDeSaudeIniciais; // vida máxima, nunca muda
-    private int pontosDeSaudeAtuais;         // vida atual, varia durante a batalha
+    private final int pontosDeSaudeIniciais; // maximum health, never changes
+    private int pontosDeSaudeAtuais;         // current health, varies during the battle
     private int ataque;
     private int defesa;
     private int ataqueEspecial;
     private int defesaEspecial;
     private final int velocidade;
     private final List<Movimento> movimentos;
-    private Sorteador sorteador; // fonte de aleatoriedade para o acerto crítico
+    private Sorteador sorteador; // source of randomness for the critical hit
 
-    // Construtor "de produção": usado pelos Pokémon concretos (Charmander,
-    // Squirtle, etc.) quando ninguém precisa controlar a aleatoriedade —
-    // nesse caso, cria um sorteador aleatório de verdade por baixo dos panos.
+    // "Production" constructor: used by the concrete Pokémon (Charmander,
+    // Squirtle, etc.) when no one needs to control the randomness —
+    // in that case, it creates a real random sorteador under the hood.
     //
-    // Repare que os 6 atributos numéricos (vida, ataque, defesa, ataque
-    // especial, defesa especial, velocidade) vêm agrupados em um único
-    // objeto Atributos, em vez de 6 parâmetros soltos — isso é o que
-    // mantém este construtor com poucos parâmetros (regra de qualidade
-    // de código: construtores/métodos não devem ter parâmetros demais).
+    // Note that the 6 numeric attributes (health, attack, defense, special
+    // attack, special defense, speed) come grouped into a single
+    // Atributos object, instead of 6 loose parameters — this is what
+    // keeps this constructor with few parameters (code-quality
+    // rule: constructors/methods should not have too many parameters).
     protected Pokemon(String nome, Tipo tipo, Atributos atributos, List<Movimento> movimentos) {
         this(nome, tipo, atributos, movimentos, new SorteadorAleatorio());
     }
 
-    // Construtor "testável": permite injetar um Sorteador controlado
-    // (por exemplo, um que sempre retorna true ou sempre false), para que
-    // os testes não dependam de sorte.
+    // "Testable" constructor: allows injecting a controlled Sorteador
+    // (for example, one that always returns true or always false), so that
+    // the tests do not depend on luck.
     protected Pokemon(String nome, Tipo tipo, Atributos atributos, List<Movimento> movimentos,
                        Sorteador sorteador) {
-        // Regra do enunciado: todo Pokémon precisa ter pelo menos 2 movimentos.
+        // Statement rule: every Pokémon must have at least 2 moves.
         if (movimentos == null || movimentos.size() < 2) {
-            throw new IllegalArgumentException("Um Pokémon deve possuir ao menos dois movimentos");
+            throw new IllegalArgumentException("A Pokémon must have at least two moves");
         }
         this.nome = nome;
         this.tipo = tipo;
-        // "Descompactamos" o objeto Atributos aqui dentro, copiando cada
-        // valor para o campo correspondente — o resto da classe Pokemon
-        // continua trabalhando com campos individuais normalmente.
+        // We "unpack" the Atributos object in here, copying each
+        // value to the corresponding field — the rest of the Pokemon class
+        // keeps working with individual fields normally.
         this.pontosDeSaudeIniciais = atributos.pontosDeSaude();
         this.pontosDeSaudeAtuais = atributos.pontosDeSaude();
         this.ataque = atributos.ataque();
@@ -63,66 +63,66 @@ public abstract class Pokemon {
         this.ataqueEspecial = atributos.ataqueEspecial();
         this.defesaEspecial = atributos.defesaEspecial();
         this.velocidade = atributos.velocidade();
-        // Copiamos a lista para dentro de uma ArrayList própria, assim
-        // ninguém de fora consegue alterar a lista original do Pokémon
-        // sem passar pelos métodos dele.
+        // We copy the list into our own ArrayList, so that
+        // no one from the outside can change the Pokémon's original list
+        // without going through its methods.
         this.movimentos = new ArrayList<>(movimentos);
         this.sorteador = sorteador;
     }
 
-    // Método pedido no enunciado: só devolve o próprio nome.
+    // Method required by the statement: just returns its own name.
     public String falar() {
         return nome;
     }
 
-    // Calcula o dano BASE (sem acerto crítico) de um movimento contra um
-    // adversário. É público e não usa nenhuma aleatoriedade de propósito:
-    // as personalidades dos treinadores usam este método para COMPARAR
-    // movimentos ("qual causa mais dano?") sem gastar nenhum sorteio de
-    // crítico só para decidir o que vai ser usado.
+    // Calculates the BASE damage (without critical hit) of a move against an
+    // opponent. It is public and intentionally uses no randomness:
+    // the trainers' personalities use this method to COMPARE
+    // moves ("which deals the most damage?") without spending any critical-hit
+    // roll just to decide what will be used.
     public int estimarDano(Pokemon adversario, Movimento movimento) {
         return calcularDanoBase(adversario, movimento);
     }
 
-    // Calcula o dano FINAL de um movimento, incluindo o sorteio de
-    // acerto crítico. Este é o método que a Arena de fato usa quando o
-    // movimento é executado de verdade.
+    // Calculates the FINAL damage of a move, including the critical-hit
+    // roll. This is the method the Arena actually uses when the
+    // move is really executed.
     public int calcularDano(Pokemon adversario, Movimento movimento) {
-        // Movimentos de status nunca causam dano nem sorteiam crítico.
+        // Status moves never deal damage nor roll for a critical.
         if (movimento.getCategoria() == Categoria.STATUS) {
             return 0;
         }
         int danoBase = calcularDanoBase(adversario, movimento);
-        // Regra do enunciado: 10% de chance de acerto crítico, que dobra o dano.
+        // Statement rule: 10% chance of a critical hit, which doubles the damage.
         boolean critico = sorteador.sortear(0.10);
         return critico ? danoBase * 2 : danoBase;
     }
 
-    // Aqui mora a fórmula do enunciado:
-    //   FISICO:   dano = ceil(0.5 * poder * efetividade * ataque / defesa)
-    //   ESPECIAL: dano = ceil(0.5 * poder * efetividade * ataqueEspecial / defesaEspecial)
+    // Here lives the statement's formula:
+    //   FISICO:   damage = ceil(0.5 * power * effectiveness * attack / defense)
+    //   ESPECIAL: damage = ceil(0.5 * power * effectiveness * specialAttack / specialDefense)
     private int calcularDanoBase(Pokemon adversario, Movimento movimento) {
         if (movimento.getCategoria() == Categoria.STATUS) {
             return 0;
         }
-        // Escolhe qual par de atributos usar, dependendo da categoria do movimento.
+        // Chooses which pair of attributes to use, depending on the move's category.
         double ataqueUsado = movimento.getCategoria() == Categoria.FISICO ? this.ataque : this.ataqueEspecial;
         double defesaUsada = movimento.getCategoria() == Categoria.FISICO ? adversario.defesa : adversario.defesaEspecial;
-        // A efetividade compara o TIPO DO MOVIMENTO com o TIPO DO DEFENSOR
-        // (não o tipo de quem ataca!), conforme a matriz do enunciado.
+        // The effectiveness compares the MOVE'S TYPE with the DEFENDER'S TYPE
+        // (not the attacker's type!), according to the statement's matrix.
         double efetividade = MatrizEfetividade.getMultiplicador(movimento.getTipo(), adversario.tipo);
-        // Math.ceil arredonda sempre para cima, como pedido no enunciado.
+        // Math.ceil always rounds up, as required by the statement.
         return (int) Math.ceil(0.5 * movimento.getPoder() * efetividade * ataqueUsado / defesaUsada);
     }
 
-    // Aplica dano à vida atual, nunca deixando ela ficar negativa.
+    // Applies damage to the current health, never letting it go negative.
     public void receberDano(int dano) {
         int danoAplicado = Math.max(0, dano);
         this.pontosDeSaudeAtuais = Math.max(0, this.pontosDeSaudeAtuais - danoAplicado);
     }
 
-    // Cura a vida atual, nunca deixando ela ultrapassar a vida inicial
-    // (usado pela Poção, por exemplo).
+    // Heals the current health, never letting it exceed the initial health
+    // (used by the Potion, for example).
     public void curar(int quantidade) {
         if (quantidade <= 0) {
             return;
@@ -130,7 +130,7 @@ public abstract class Pokemon {
         this.pontosDeSaudeAtuais = Math.min(this.pontosDeSaudeIniciais, this.pontosDeSaudeAtuais + quantidade);
     }
 
-    // Um Pokémon é considerado derrotado quando a vida chega a zero.
+    // A Pokémon is considered defeated when its health reaches zero.
     public boolean isDerrotado() {
         return pontosDeSaudeAtuais <= 0;
     }
@@ -155,9 +155,9 @@ public abstract class Pokemon {
         return ataque;
     }
 
-    // Setters de atributos existem porque movimentos de status (Rosnar,
-    // Amnesia) e itens (X Ataque, X Ataque Especial) precisam alterá-los
-    // durante a batalha.
+    // Attribute setters exist because status moves (Rosnar,
+    // Amnesia) and items (X Attack, X Special Attack) need to change them
+    // during the battle.
     public void setAtaque(int ataque) {
         this.ataque = ataque;
     }
@@ -190,14 +190,14 @@ public abstract class Pokemon {
         return velocidade;
     }
 
-    // unmodifiableList: quem chama este método pode LER a lista de
-    // movimentos, mas não pode adicionar/remover itens dela por fora.
+    // unmodifiableList: whoever calls this method can READ the move
+    // list, but cannot add/remove items from it from the outside.
     public List<Movimento> getMovimentos() {
         return Collections.unmodifiableList(movimentos);
     }
 
-    // Permite trocar o Sorteador em tempo de execução (útil em testes que
-    // querem alternar entre "sempre crítico" e "nunca crítico" no meio do teste).
+    // Allows swapping the Sorteador at runtime (useful in tests that
+    // want to switch between "always critical" and "never critical" mid-test).
     public void setSorteador(Sorteador sorteador) {
         this.sorteador = sorteador;
     }

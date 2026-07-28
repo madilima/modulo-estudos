@@ -7,16 +7,16 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Testes extras de cobertura: exibirMapa(), busca de posição para
-// Pokémon fora do mapa, e o comportamento de cada Personalidade na
-// escolha de movimento / decisão de troca.
+// Extra coverage tests: exibirMapa(), position lookup for
+// Pokémon off the map, and the behavior of each Personalidade in the
+// move selection / switch decision.
 class ArenaMapaTest {
 
     private Pokemon criarPokemon(String nome, int velocidade, List<Movimento> movimentos, Sorteador sorteador) {
         return new PokemonDeTeste(nome, Tipo.NORMAL, new Atributos(100, 50, 50, 50, 50, velocidade), movimentos, sorteador);
     }
 
-    // Confere o formato exato do enunciado: "|C| | | | | | | | |S|".
+    // Checks the exact format from the statement: "|C| | | | | | | | |S|".
     @Test
     void exibirMapaDeveMostrarInicialDoNomeNasPosicoesOcupadas() {
         SorteadorFalso sorteador = new SorteadorFalso(false);
@@ -54,8 +54,8 @@ class ArenaMapaTest {
         assertEquals(-1, arena.buscarPosicao(fora));
     }
 
-    // ESTRATEGISTA deve preferir o movimento de status (Amnesia) sobre o
-    // de dano (Golpe), enquanto o status ainda estiver disponível.
+    // ESTRATEGISTA must prefer the status move (Amnesia) over the
+    // damage one (Golpe), while the status is still available.
     @Test
     void estrategistaDeveUsarMovimentoDeStatusAntesDeMovimentoDeDanoQuandoDisponivel() {
         SorteadorFalso sorteador = new SorteadorFalso(false);
@@ -69,7 +69,7 @@ class ArenaMapaTest {
         assertEquals(amnesia, escolhido);
     }
 
-    // IMPRUDENTE deve escolher o movimento de MAIOR dano entre os disponíveis.
+    // IMPRUDENTE must choose the HIGHEST-damage move among those available.
     @Test
     void imprudenteDeveEscolherMovimentoDeMaiorDano() {
         SorteadorFalso sorteador = new SorteadorFalso(false);
@@ -83,8 +83,8 @@ class ArenaMapaTest {
         assertEquals(forte, escolhido);
     }
 
-    // CAUTELOSO só pode trocar voluntariamente a partir do 5º turno após
-    // a última troca (aqui, a "última troca" simulada é o turno 0).
+    // CAUTELOSO can only switch voluntarily from the 5th turn after
+    // the last switch (here, the simulated "last switch" is turn 0).
     @Test
     void cautelosoNaoPodeTrocarAntesDeCincoTurnos() {
         assertTrue(!Personalidade.CAUTELOSO.podeTrocarVoluntariamente(3, 0));

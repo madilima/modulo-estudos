@@ -1,19 +1,19 @@
 package batalha;
 
-// Classe base para movimentos de status (Rosnar, Amnesia, e qualquer
-// outro que venha a ser criado). Um movimento de status:
-//   - não causa dano direto (por isso herda tipo NORMAL e poder 0
-//     automaticamente, no construtor abaixo);
-//   - só pode ser usado UMA vez por batalha (controlado pelo campo
-//     "usado" aqui embaixo);
-//   - pode ter como alvo o próprio usuário (ex: Amnesia) ou o adversário
-//     (ex: Rosnar) — quem decide isso é o parâmetro alvoProprio.
+// Base class for status moves (Rosnar, Amnesia, and any
+// other that may be created). A status move:
+//   - deals no direct damage (that's why it automatically inherits type NORMAL
+//     and power 0, in the constructor below);
+//   - can only be used ONCE per battle (controlled by the
+//     "usado" field down below);
+//   - can target the user themselves (e.g., Amnesia) or the opponent
+//     (e.g., Rosnar) — the alvoProprio parameter decides this.
 public abstract class MovimentoStatus extends Movimento {
 
-    // Guarda se este movimento específico já foi usado nesta batalha.
-    // Cada Pokémon tem sua PRÓPRIA instância de movimento (veja
-    // Charmander, por exemplo), então este controle não vaza entre
-    // Pokémon diferentes.
+    // Stores whether this specific move has already been used in this battle.
+    // Each Pokémon has its OWN move instance (see
+    // Charmander, for example), so this control does not leak between
+    // different Pokémon.
     private boolean usado = false;
     private final boolean alvoProprio;
 
@@ -24,7 +24,7 @@ public abstract class MovimentoStatus extends Movimento {
 
     @Override
     public boolean isDisponivel() {
-        // Só pode ser escolhido pela Arena se ainda não tiver sido usado.
+        // Can only be chosen by the Arena if it has not yet been used.
         return !usado;
     }
 

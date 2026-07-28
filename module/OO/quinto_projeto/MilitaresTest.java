@@ -12,7 +12,7 @@ class MilitaresTest {
     @Test
     void militarComumDeveArmazenarOSalarioCorretamente() {
         Militar militar = TestFixtures.militar(1500);
-        // BigDecimal.equals() é sensível à escala (1500 != 1500.0), por isso comparamos com compareTo.
+        // BigDecimal.equals() is sensitive to scale (1500 != 1500.0), so we compare with compareTo.
         assertEquals(0, BigDecimal.valueOf(1500).compareTo(militar.getSalario()));
     }
 
@@ -35,7 +35,7 @@ class MilitaresTest {
 
     @Test
     void eliteDeveAceitarLicencasIndependentesEntreSi() {
-        // Um piloto de Elite pode estar com uma licença em dia e outra vencida.
+        // An Elite pilot can have one license up to date and another expired.
         Elite elite = TestFixtures.eliteLicencaTanqueEmDiaCaminhaoVencida(3000);
 
         assertTrue(elite.getLicencaTanque().isAfter(LocalDate.now()));

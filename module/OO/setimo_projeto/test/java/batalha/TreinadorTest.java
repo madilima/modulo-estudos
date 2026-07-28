@@ -10,8 +10,8 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Testes da classe Treinador: os três construtores, adicionarAoTime,
-// perdeu(), e equals/hashCode/toString.
+// Tests of the Treinador class: the three constructors, adicionarAoTime,
+// perdeu(), and equals/hashCode/toString.
 class TreinadorTest {
 
     private Pokemon criarPokemon(String nome, int hp) {
@@ -71,8 +71,8 @@ class TreinadorTest {
         assertTrue(treinador.perdeu());
     }
 
-    // equals/hashCode devem considerar apenas o nome — dois Treinadores
-    // com o mesmo nome mas personalidades/itens diferentes são "iguais".
+    // equals/hashCode must consider only the name — two Treinadores
+    // with the same name but different personalities/items are "equal".
     @Test
     void equalsEHashCodeDevemConsiderarApenasONome() {
         Treinador ash1 = new Treinador("Ash");

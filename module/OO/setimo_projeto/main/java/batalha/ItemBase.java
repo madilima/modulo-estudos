@@ -1,9 +1,9 @@
 package batalha;
 
-// Implementação básica de Item que já resolve a parte "chata" e
-// repetitiva: guardar o turno de acionamento e controlar se o item já
-// foi usado. Cada item concreto (Pocao, XAtaque, XAtaqueEspecial) só
-// precisa herdar daqui e implementar o efeito em usarItem().
+// Basic Item implementation that already handles the "boring" and
+// repetitive part: storing the activation turn and controlling whether the item has
+// already been used. Each concrete item (Pocao, XAtaque, XAtaqueEspecial) only
+// needs to inherit from here and implement the effect in usarItem().
 public abstract class ItemBase implements Item {
 
     private final int turnoDeAcionamento;
@@ -23,8 +23,8 @@ public abstract class ItemBase implements Item {
         return usado;
     }
 
-    // "protected" porque só as subclasses (dentro de usarItem()) devem
-    // poder marcar o item como usado — ninguém de fora precisa disso.
+    // "protected" because only the subclasses (inside usarItem()) should
+    // be able to mark the item as used — no one from the outside needs this.
     protected void marcarUsado() {
         this.usado = true;
     }

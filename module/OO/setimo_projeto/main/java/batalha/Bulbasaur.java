@@ -2,11 +2,11 @@ package batalha;
 
 import java.util.List;
 
-// Note que a Amnesia (movimento de status) é criada AQUI, dentro do
-// construtor de cada Bulbasaur. Isso garante que o controle de "já foi
-// usado" (dentro de MovimentoStatus) seja individual para cada
-// Bulbasaur da batalha — dois Bulbasaur diferentes não compartilham o
-// mesmo estado de "Amnesia já usada".
+// Note that Amnesia (a status move) is created HERE, inside the
+// constructor of each Bulbasaur. This ensures that the "already
+// used" control (inside MovimentoStatus) is individual for each
+// Bulbasaur in the battle — two different Bulbasaur do not share the
+// same "Amnesia already used" state.
 public class Bulbasaur extends Pokemon {
 
     public Bulbasaur() {

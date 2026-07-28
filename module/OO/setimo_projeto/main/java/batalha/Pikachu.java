@@ -2,10 +2,10 @@ package batalha;
 
 import java.util.List;
 
-// Pikachu tem a maior velocidade entre os quatro iniciais (90), o que
-// significa que ele se desloca até 2 posições por turno (regra da
-// Arena: velocidade >= 80 anda 2 posições) e costuma agir primeiro
-// numa rodada, já que a ordem de ação é definida pela velocidade.
+// Pikachu has the highest speed among the four starters (90), which
+// means it moves up to 2 positions per turn (Arena rule:
+// speed >= 80 moves 2 positions) and usually acts first
+// in a round, since the action order is defined by speed.
 public class Pikachu extends Pokemon {
 
     public Pikachu() {

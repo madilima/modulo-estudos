@@ -1,37 +1,37 @@
 package dicionario;
 
 /**
- * Exceção lançada quando uma palavra pesquisada não existe no dicionário escolhido.
+ * Exception thrown when a searched word does not exist in the chosen dictionary.
  *
- * Por que estender RuntimeException (e não Exception)?
- * - RuntimeException é uma exceção "unchecked" (não verificada): o código que chama
- *   traduzir() NÃO é obrigado pelo compilador a colocar um try/catch nem a declarar
- *   "throws PalavraNaoEncontradaException" na assinatura do método.
- * - Isso foi um requisito explícito do exercício ("exceção do tipo unchecked").
- * - Se estendêssemos Exception diretamente, ela seria "checked" e o compilador
- *   forçaria todo mundo que chama traduzir() a tratar ou propagar a exceção,
- *   o que tornaria o uso da classe mais burocrático do que o desejado.
+ * Why extend RuntimeException (and not Exception)?
+ * - RuntimeException is an "unchecked" exception: the code that calls
+ *   traduzir() is NOT forced by the compiler to add a try/catch nor to declare
+ *   "throws PalavraNaoEncontradaException" in the method signature.
+ * - This was an explicit requirement of the exercise ("unchecked exception").
+ * - If we extended Exception directly, it would be "checked" and the compiler
+ *   would force everyone who calls traduzir() to handle or propagate the exception,
+ *   which would make using the class more bureaucratic than desired.
  *
- * Por que criar uma classe de exceção própria em vez de lançar, por exemplo,
- * NoSuchElementException (já pronta no Java)?
- * - Ter uma exceção com nome de domínio (PalavraNaoEncontradaException) deixa o
- *   código mais expressivo e permite que quem usa o Dicionario capture
- *   especificamente esse erro, sem confundir com outras situações genéricas
- *   de "elemento não encontrado" vindas de outras partes do sistema.
+ * Why create our own exception class instead of throwing, for example,
+ * NoSuchElementException (already available in Java)?
+ * - Having an exception with a domain name (PalavraNaoEncontradaException) makes the
+ *   code more expressive and lets whoever uses Dicionario catch
+ *   this error specifically, without confusing it with other generic
+ *   "element not found" situations coming from other parts of the system.
  */
 public class PalavraNaoEncontradaException extends RuntimeException {
 
     /**
-     * Construtor que recebe a palavra que não foi encontrada e monta uma
-     * mensagem de erro amigável, incluindo a própria palavra pesquisada.
-     * Isso ajuda na depuração: ao ver a exceção no log ou no debug, já se sabe
-     * exatamente qual palavra causou o problema, sem precisar inspecionar
-     * o restante da pilha de chamadas.
+     * Constructor that takes the word that was not found and builds a
+     * friendly error message, including the searched word itself.
+     * This helps with debugging: when seeing the exception in the log or the debugger,
+     * you already know exactly which word caused the problem, without needing to inspect
+     * the rest of the call stack.
      *
-     * super(...) chama o construtor da classe pai (RuntimeException),
-     * que é quem efetivamente guarda a mensagem retornada por getMessage().
+     * super(...) calls the parent class's constructor (RuntimeException),
+     * which is what actually stores the message returned by getMessage().
      */
     public PalavraNaoEncontradaException(String palavra) {
-        super("A palavra '" + palavra + "' não foi encontrada no dicionário.");
+        super("The word '" + palavra + "' was not found in the dictionary.");
     }
 }

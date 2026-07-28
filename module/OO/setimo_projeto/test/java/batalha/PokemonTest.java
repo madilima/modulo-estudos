@@ -9,8 +9,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Testes da classe base Pokemon: vida (limites mínimo/máximo), validação
-// de movimentos mínimos, e o fato de status nunca causar dano.
+// Tests of the base Pokemon class: health (minimum/maximum limits), validation
+// of the minimum number of moves, and the fact that status never deals damage.
 class PokemonTest {
 
     private Pokemon criarPokemon(int hp, Sorteador sorteador) {
@@ -25,11 +25,11 @@ class PokemonTest {
         assertEquals("Teste", pokemon.falar());
     }
 
-    // O construtor deve rejeitar Pokémon com menos de 2 movimentos.
-    // Os argumentos são montados FORA do lambda, de forma que ele
-    // contenha uma única chamada capaz de lançar exceção (o construtor
-    // de PokemonDeTeste) — assim, se alguma outra chamada lançasse uma
-    // exceção por acidente, o teste não "passaria" por engano.
+    // The constructor must reject a Pokémon with fewer than 2 moves.
+    // The arguments are built OUTSIDE the lambda, so that it
+    // contains a single call capable of throwing an exception (the
+    // PokemonDeTeste constructor) — this way, if some other call threw an
+    // exception by accident, the test would not "pass" by mistake.
     @Test
     void deveExigirAoMenosDoisMovimentos() {
         Atributos atributos = new Atributos(100, 50, 50, 50, 50, 50);
@@ -65,9 +65,9 @@ class PokemonTest {
         assertEquals(70, pokemon.getPontosDeSaudeAtuais());
     }
 
-    // Mesmo com um Sorteador que sempre daria crítico, um movimento de
-    // status nunca deve causar dano (a checagem de categoria vem antes
-    // de qualquer sorteio).
+    // Even with a Sorteador that would always give a critical, a status
+    // move must never deal damage (the category check comes before
+    // any roll).
     @Test
     void movimentoDeStatusNuncaCausaDanoNemSorteiaCritico() {
         Movimento status = new RosnarMovimento();
@@ -85,9 +85,9 @@ class PokemonTest {
         assertFalse(pokemon.isDerrotado());
     }
 
-    // getMovimentos() deve devolver uma lista imutável. Novamente, a
-    // lista e o novo movimento são criados fora do lambda para que ele
-    // contenha só a chamada que deve lançar a exceção (list.add(...)).
+    // getMovimentos() must return an immutable list. Again, the
+    // list and the new move are created outside the lambda so that it
+    // contains only the call that should throw the exception (list.add(...)).
     @Test
     void getMovimentosDeveSerImutavel() {
         Pokemon pokemon = criarPokemon(100, new SorteadorFalso(false));

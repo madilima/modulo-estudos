@@ -1,16 +1,16 @@
 package batalha;
 
-// Agrupa os seis atributos numéricos de um Pokémon (vida, ataque,
-// defesa, ataque especial, defesa especial e velocidade) em um único
-// objeto imutável (record).
+// Groups a Pokémon's six numeric attributes (health, attack,
+// defense, special attack, special defense, and speed) into a single
+// immutable object (record).
 //
-// Por que isso existe: o construtor de Pokemon precisava desses 6
-// valores um a um, o que deixava o construtor com 9 ou 10 parâmetros —
-// o SonarQube reclama de construtores com mais de 7 parâmetros
-// ("brain overload"), porque fica fácil o programador trocar a ordem de
-// dois números sem perceber. Agrupando os atributos aqui, o construtor
-// de Pokemon cai para 4-5 parâmetros e o "pacote de atributos" vira
-// autoexplicativo (new Atributos(hp, ataque, defesa, ...)).
+// Why this exists: the Pokemon constructor needed these 6
+// values one by one, which left the constructor with 9 or 10 parameters —
+// SonarQube complains about constructors with more than 7 parameters
+// ("brain overload"), because it becomes easy for the programmer to swap the order of
+// two numbers without noticing. By grouping the attributes here, the Pokemon
+// constructor drops to 4-5 parameters and the "attribute package" becomes
+// self-explanatory (new Atributos(hp, attack, defense, ...)).
 public record Atributos(int pontosDeSaude, int ataque, int defesa,
                          int ataqueEspecial, int defesaEspecial, int velocidade) {
 }

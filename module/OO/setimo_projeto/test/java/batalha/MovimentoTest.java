@@ -9,9 +9,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Testes da hierarquia de Movimento: alcance por categoria, validações
-// do construtor, e o comportamento específico de Rosnar e Amnesia
-// (efeito aplicado + restrição de uso único).
+// Tests of the Movimento hierarchy: range by category, constructor
+// validations, and the specific behavior of Rosnar and Amnesia
+// (effect applied + single-use restriction).
 class MovimentoTest {
 
     @Test
@@ -32,21 +32,21 @@ class MovimentoTest {
         assertEquals(3, movimento.getAlcance());
     }
 
-    // O construtor de Movimento deve rejeitar poder fora do intervalo 0–100.
+    // The Movimento constructor must reject power outside the 0–100 range.
     @Test
     void deveRejeitarPoderForaDoIntervaloValido() {
         assertThrows(IllegalArgumentException.class, () -> new MovimentoDano("Invalido", 101, Tipo.NORMAL, Categoria.FISICO));
         assertThrows(IllegalArgumentException.class, () -> new MovimentoDano("Invalido", -1, Tipo.NORMAL, Categoria.FISICO));
     }
 
-    // MovimentoDano não pode ser criado com categoria STATUS (contradição de regras).
+    // MovimentoDano cannot be created with category STATUS (a rule contradiction).
     @Test
     void deveRejeitarMovimentoDeDanoComCategoriaStatus() {
         assertThrows(IllegalArgumentException.class, () -> new MovimentoDano("Invalido", 40, Tipo.NORMAL, Categoria.STATUS));
     }
 
-    // Rosnar deve reduzir o ataque do ALVO (adversário) em 20% e, depois
-    // de usado uma vez, ficar indisponível.
+    // Rosnar must reduce the TARGET's (opponent's) attack by 20% and, after
+    // being used once, become unavailable.
     @Test
     void rosnarDeveReduzirAtaqueDoAlvoEmVinteECincoPorCentoEFicarIndisponivelAposUso() {
         SorteadorFalso sorteador = new SorteadorFalso(false);
@@ -63,8 +63,8 @@ class MovimentoTest {
         assertFalse(rosnar.isDisponivel());
     }
 
-    // Amnesia deve aumentar defesa e defesa especial do PRÓPRIO usuário
-    // em 20% e, depois de usado uma vez, ficar indisponível.
+    // Amnesia must increase the USER's own defense and special defense
+    // by 20% and, after being used once, become unavailable.
     @Test
     void amnesiaDeveAumentarDefesaEDefesaEspecialDoUsuarioEFicarIndisponivelAposUso() {
         SorteadorFalso sorteador = new SorteadorFalso(false);
@@ -82,8 +82,8 @@ class MovimentoTest {
         assertFalse(amnesia.isDisponivel());
     }
 
-    // Depois do primeiro uso, o estado "indisponível" persiste (é assim
-    // que a Arena sabe que não pode escolher este movimento de novo).
+    // After the first use, the "unavailable" state persists (this is how
+    // the Arena knows it cannot choose this move again).
     @Test
     void movimentoDeStatusSoPodeSerUsadoUmaVezPorBatalha() {
         SorteadorFalso sorteador = new SorteadorFalso(false);

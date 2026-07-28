@@ -4,25 +4,25 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
-// Funções auxiliares de escolha de movimento, reaproveitadas pelas
-// diferentes Personalidades (várias delas precisam "escolher o
-// movimento que causa mais dano").
+// Helper functions for move selection, reused by the
+// different Personalidades (several of them need to "choose the
+// move that deals the most damage").
 //
-// Importante: a comparação usa Pokemon.estimarDano() (SEM sortear
-// crítico), e não Pokemon.calcularDano(). Isso é proposital — se
-// usássemos calcularDano() aqui, cada vez que a Arena fosse decidir
-// QUAL movimento usar, ela "gastaria" um sorteio de crítico só para
-// comparar, e o crítico de verdade (na hora de aplicar o efeito) seria
-// outro sorteio diferente. Ao usar estimarDano(), a escolha do
-// movimento não consome nenhuma aleatoriedade.
+// Important: the comparison uses Pokemon.estimarDano() (WITHOUT rolling
+// for a critical), and not Pokemon.calcularDano(). This is intentional — if
+// we used calcularDano() here, every time the Arena decided
+// WHICH move to use, it would "spend" a critical-hit roll just to
+// compare, and the real critical (when applying the effect) would be
+// a different roll. By using estimarDano(), choosing the
+// move does not consume any randomness.
 final class EstrategiaMovimento {
 
     private EstrategiaMovimento() {
     }
 
-    // Dentre os movimentos disponíveis (já filtrados pela Arena quanto a
-    // alcance e disponibilidade), devolve o que causa mais dano,
-    // ignorando os de status (que não causam dano).
+    // Among the available moves (already filtered by the Arena regarding
+    // range and availability), returns the one that deals the most damage,
+    // ignoring the status ones (which cause no damage).
     static Optional<Movimento> escolherComMaiorDano(List<Movimento> disponiveis, Pokemon atual, Pokemon adversario) {
         return disponiveis.stream()
                 .filter(m -> m.getCategoria() != Categoria.STATUS)
