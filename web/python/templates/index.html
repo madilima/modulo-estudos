@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List Application</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #8b8bd8;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 14px;
+      color: #000;
+    }
+
+    /* A "janela" do aplicativo */
+    .janela {
+      width: 380px;
+      background: #f0f0f0;
+      border: 1px solid #999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+    }
+
+    .titulo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      font-size: 13px;
+    }
+
+    .titulo .botoes { margin-left: auto; color: #555; letter-spacing: 6px; }
+
+    .corpo { padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 5px 6px;
+      border: 1px solid #7a7a7a;
+      background: #fff;
+      font: inherit;
+    }
+
+    input[type="text"]:focus { outline: 1px solid #0078d7; }
+
+    /* A lista de tarefas (o "listbox" do Tkinter) */
+    select {
+      width: 100%;
+      height: 170px;
+      padding: 2px;
+      border: 1px solid #7a7a7a;
+      background: #fff;
+      font: inherit;
+    }
+
+    select option { padding: 2px 4px; }
+    select option.concluida { color: #888; text-decoration: line-through; }
+
+    button {
+      min-width: 92px;
+      padding: 4px 12px;
+      border: 1px solid #adadad;
+      border-radius: 2px;
+      background: #e1e1e1;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover { background: #e5f1fb; border-color: #0078d7; }
+
+    .acoes { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+
+    .mensagem {
+      min-height: 18px;
+      font-size: 12px;
+      color: #333;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="janela">
+    <div class="titulo">
+      <span>&#128221;</span>
+      <span>To-Do List Application</span>
+      <span class="botoes">&minus; &#9633; &times;</span>
+    </div>
+
+    <div class="corpo">
+      <!-- Campo + botão de adicionar -->
+      <form action="{{ url_for('rota_adicionar') }}" method="post" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+        <input type="text" name="descricao" placeholder="Digite uma tarefa..." autofocus>
+        <button type="submit">Add Task</button>
+      </form>
+
+      <!-- Lista + botões que agem sobre a tarefa selecionada -->
+      <form action="{{ url_for('rota_remover') }}" method="post" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+        <select name="indice" size="10" ondblclick="this.form.querySelector('[data-concluir]').click()">
+          {% for tarefa in tarefas %}
+            <option value="{{ loop.index0 }}" class="{{ 'concluida' if tarefa.concluida }}">{{ loop.index }}/ {{ tarefa.descricao }}</option>
+          {% endfor %}
+        </select>
+
+        <div class="acoes">
+          <button type="submit">Delete Task</button>
+          <button type="submit" data-concluir formaction="{{ url_for('rota_concluir') }}">Mark Done</button>
+          <button type="submit" formaction="{{ url_for('rota_salvar') }}">Save Tasks</button>
+          <button type="submit" formaction="{{ url_for('rota_carregar') }}">Load Tasks</button>
+        </div>
+      </form>
+
+      <p class="mensagem">{{ mensagem }}</p>
+    </div>
+  </div>
+</body>
+</html>
