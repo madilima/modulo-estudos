@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List Application</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #8b8bd8;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 14px;
+      color: #000;
+    }
+
+    /* A "janela" do aplicativo */
+    .janela {
+      width: 380px;
+      background: #f0f0f0;
+      border: 1px solid #999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+    }
+
+    .titulo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      font-size: 13px;
+    }
+
+    .titulo .botoes { margin-left: auto; color: #555; letter-spacing: 6px; }
+
+    .corpo {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 5px 6px;
+      border: 1px solid #7a7a7a;
+      background: #fff;
+      font: inherit;
+    }
+
+    input[type="text"]:focus { outline: 1px solid #0078d7; }
+
+    /* A lista de tarefas (o "listbox" do Tkinter) */
+    #lista {
+      width: 100%;
+      height: 170px;
+      padding: 2px;
+      border: 1px solid #7a7a7a;
+      background: #fff;
+      overflow-y: auto;
+    }
+
+    #lista div {
+      padding: 2px 4px;
+      cursor: default;
+      user-select: none;
+    }
+
+    #lista div.selecionada { background: #0078d7; color: #fff; }
+    #lista div.concluida { color: #888; text-decoration: line-through; }
+    #lista div.selecionada.concluida { color: #cfe6ff; }
+
+    button {
+      min-width: 92px;
+      padding: 4px 12px;
+      border: 1px solid #adadad;
+      border-radius: 2px;
+      background: #e1e1e1;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover { background: #e5f1fb; border-color: #0078d7; }
+
+    .acoes { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+
+    .mensagem {
+      min-height: 18px;
+      margin: 0;
+      font-size: 12px;
+      color: #333;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="janela">
+    <div class="titulo">
+      <span>&#128221;</span>
+      <span>To-Do List Application</span>
+      <span class="botoes">&minus; &#9633; &times;</span>
+    </div>
+
+    <div class="corpo">
+      <input type="text" id="entrada" placeholder="Digite uma tarefa..." autofocus>
+      <button id="btnAdicionar">Add Task</button>
+
+      <div id="lista"></div>
+
+      <div class="acoes">
+        <button id="btnExcluir">Delete Task</button>
+        <button id="btnConcluir">Mark Done</button>
+        <button id="btnSalvar">Save Tasks</button>
+        <button id="btnCarregar">Load Tasks</button>
+      </div>
+
+      <p class="mensagem" id="mensagem"></p>
+    </div>
+  </div>
+
+  <script>
+    // Mesma estrutura de dados do todo-list-python.py:
+    // uma lista de objetos { descricao, concluida }.
+    let tarefas = [];
+    let selecionada = -1;
+
+    const CHAVE = "todo-list-tarefas";
+    const lista = document.getElementById("lista");
+    const entrada = document.getElementById("entrada");
+    const mensagem = document.getElementById("mensagem");
+
+    function avisar(texto) {
+      mensagem.textContent = texto;
+    }
+
+    // Equivalente ao vizualizar_tarefas(): redesenha a lista na tela.
+    function vizualizarTarefas() {
+      lista.innerHTML = "";
+
+      tarefas.forEach(function (tarefa, i) {
+        const item = document.createElement("div");
+        item.textContent = (i + 1) + "/ " + tarefa.descricao;
+
+        if (tarefa.concluida) item.classList.add("concluida");
+        if (i === selecionada) item.classList.add("selecionada");
+
+        item.onclick = function () {
+          selecionada = i;
+          vizualizarTarefas();
+        };
+        item.ondblclick = function () {
+          marcarConcluida(i);
+        };
+
+        lista.appendChild(item);
+      });
+    }
+
+    function adicionarTarefa(descricao) {
+      descricao = descricao.trim();
+
+      if (!descricao) {
+        avisar("Digite uma descrição para a tarefa.");
+        return;
+      }
+
+      tarefas.push({ descricao: descricao, concluida: false });
+      vizualizarTarefas();
+      avisar("Tarefa '" + descricao + "' adicionada com sucesso!");
+    }
+
+    function marcarConcluida(indice) {
+      if (indice < 0 || indice >= tarefas.length) {
+        avisar("Selecione uma tarefa na lista.");
+        return;
+      }
+
+      tarefas[indice].concluida = !tarefas[indice].concluida;
+      vizualizarTarefas();
+      avisar("Tarefa marcada como " + (tarefas[indice].concluida ? "concluída." : "reaberta."));
+    }
+
+    function removerTarefa(indice) {
+      if (indice < 0 || indice >= tarefas.length) {
+        avisar("Selecione uma tarefa na lista.");
+        return;
+      }
+
+      const removida = tarefas.splice(indice, 1)[0];
+      selecionada = -1;
+      vizualizarTarefas();
+      avisar("Tarefa '" + removida.descricao + "' removida com sucesso!");
+    }
+
+    // "Save Tasks" / "Load Tasks": aqui o arquivo é o localStorage do navegador.
+    function salvarTarefas() {
+      localStorage.setItem(CHAVE, JSON.stringify(tarefas));
+      avisar(tarefas.length + " tarefa(s) salva(s) no navegador.");
+    }
+
+    function carregarTarefas(silencioso) {
+      const dados = localStorage.getItem(CHAVE);
+
+      if (!dados) {
+        if (!silencioso) avisar("Nenhuma tarefa salva encontrada.");
+        return;
+      }
+
+      tarefas = JSON.parse(dados);
+      selecionada = -1;
+      vizualizarTarefas();
+      if (!silencioso) avisar(tarefas.length + " tarefa(s) carregada(s).");
+    }
+
+    document.getElementById("btnAdicionar").onclick = function () {
+      adicionarTarefa(entrada.value);
+      entrada.value = "";
+      entrada.focus();
+    };
+
+    // Enter no campo de texto também adiciona.
+    entrada.onkeydown = function (evento) {
+      if (evento.key === "Enter") document.getElementById("btnAdicionar").click();
+    };
+
+    document.getElementById("btnExcluir").onclick = function () { removerTarefa(selecionada); };
+    document.getElementById("btnConcluir").onclick = function () { marcarConcluida(selecionada); };
+    document.getElementById("btnSalvar").onclick = salvarTarefas;
+    document.getElementById("btnCarregar").onclick = function () { carregarTarefas(false); };
+
+    carregarTarefas(true);
+    vizualizarTarefas();
+  </script>
+</body>
+</html>
