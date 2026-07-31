@@ -1,0 +1,1371 @@
+<!--
+  =============================================================================
+  <!DOCTYPE html>
+  Primeira linha obrigatória de todo arquivo HTML.
+  Não é uma tag: é um aviso para o navegador dizendo "este documento usa
+  HTML5". Sem ela, o navegador entra no chamado "modo quirks" e passa a
+  interpretar o CSS com regras antigas dos anos 90 — layouts quebram sem
+  motivo aparente. É só escrever e esquecer.
+  =============================================================================
+-->
+<!DOCTYPE html>
+
+<!--
+  <html> é a tag raiz: tudo no documento vive dentro dela.
+  lang="pt-BR" informa o idioma do conteúdo. Serve para:
+    - leitores de tela escolherem a pronúncia correta;
+    - o navegador oferecer tradução;
+    - o corretor ortográfico dos campos de formulário funcionar.
+-->
+<html lang="pt-BR">
+
+<!--
+  <head> guarda as INFORMAÇÕES SOBRE a página (configurações, título, estilos).
+  Nada aqui aparece na tela — é a "ficha técnica" do documento.
+-->
+<head>
+
+  <!--
+    charset="UTF-8" define a tabela de caracteres.
+    É o que faz "Intermédias", "ç", "ã" e emojis aparecerem certos em vez de
+    virarem "IntermÃ©dias". Deve ser a primeira coisa dentro do <head>, porque
+    o navegador precisa saber decodificar o resto do arquivo.
+  -->
+  <meta charset="UTF-8">
+
+  <!--
+    Meta viewport: instrução para celulares.
+    width=device-width  -> a página ocupa a largura real do aparelho
+    initial-scale=1.0   -> abre sem zoom aplicado
+    Sem essa linha o celular finge ter 980px de largura e "encolhe" o site
+    inteiro, deixando o texto minúsculo.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!--
+    <title> é o texto da aba do navegador, do favorito e do resultado no Google.
+    É a única tag obrigatória dentro do <head>.
+  -->
+  <title>Elden Ring — Terras Intermédias</title>
+
+  <!--
+    <style> permite escrever CSS dentro do próprio HTML.
+    Em projetos maiores o normal é separar em um arquivo .css e ligar com
+    <link rel="stylesheet" href="estilo.css">. Aqui está junto de propósito:
+    a página fica em um arquivo só, fácil de abrir com dois cliques.
+  -->
+  <style>
+
+    /* =====================================================================
+       1. VARIÁVEIS DE COR
+       ---------------------------------------------------------------------
+       :root representa o elemento <html>, ou seja, o topo do documento.
+       Tudo que for declarado aqui vale para a página inteira.
+
+       As linhas com "--" são variáveis CSS (custom properties). Em vez de
+       repetir o código #d4af37 em 30 lugares, guardamos ele em --ouro e
+       usamos var(--ouro). Para mudar o tema inteiro da página, basta trocar
+       o valor AQUI — todos os 30 lugares mudam juntos.
+       ===================================================================== */
+    :root {
+      --ouro: #d4af37;         /* dourado principal: títulos e bordas       */
+      --ouro-claro: #f5e0a3;   /* dourado claro: destaques e brilhos        */
+      --fundo: #0d0b08;        /* preto amarronzado do fundo                */
+      --fundo-claro: #16130e;  /* fundo dos cartões, um tom acima do fundo  */
+      --texto: #e8e0cf;        /* cor do texto normal (bege, não branco     */
+                               /* puro — cansa menos a vista no escuro)     */
+      --texto-suave: #a89f8c;  /* texto secundário, menos importante        */
+      --sangue: #7a1f1f;       /* vermelho usado no degradê das barras      */
+    }
+
+    /* =====================================================================
+       2. RESET BÁSICO
+       ---------------------------------------------------------------------
+       Todo navegador aplica margens e espaçamentos próprios em <h1>, <p>,
+       <ul> etc. — e cada um usa valores um pouco diferentes. Zerar tudo no
+       começo garante que a página fique igual em qualquer navegador e que
+       só o NOSSO CSS controle os espaços.
+
+       O seletor * significa "todos os elementos".
+       ===================================================================== */
+    * {
+      margin: 0;   /* zera o espaço EXTERNO padrão de todos os elementos */
+      padding: 0;  /* zera o espaço INTERNO padrão                       */
+
+      /* box-sizing: border-box muda a forma de calcular o tamanho.
+         Sem ele: um elemento com width:200px + padding:20px ocupa 240px.
+         Com ele: ocupa exatamente 200px (o padding entra "para dentro").
+         É o ajuste que mais evita dor de cabeça com layout. */
+      box-sizing: border-box;
+    }
+
+    /* Estilos gerais do <body>, herdados por toda a página */
+    body {
+      background-color: var(--fundo);
+      color: var(--texto);
+
+      /* Lista de fontes em ordem de preferência: se o computador não tiver
+         Georgia, tenta Times New Roman; se não tiver, usa qualquer fonte
+         serifada (serif). Serifada combina com a estética medieval do jogo. */
+      font-family: Georgia, "Times New Roman", serif;
+
+      /* Altura da linha = 1.7x o tamanho da fonte. Texto com linhas coladas
+         é cansativo de ler; 1.5 a 1.8 é a faixa confortável. */
+      line-height: 1.7;
+
+      /* Impede barra de rolagem HORIZONTAL. Necessária aqui porque as
+         partículas animadas se deslocam para o lado e ultrapassariam a
+         largura da tela, criando uma rolagem indesejada. */
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       3. ANIMAÇÕES (@keyframes)
+       ---------------------------------------------------------------------
+       @keyframes só DEFINE uma animação e dá um nome a ela — não aplica
+       nada sozinho. É como escrever uma receita: só acontece quando algum
+       seletor usar "animation: nome-da-receita ...".
+
+       Dentro dele descrevemos os quadros: "from/to" (início e fim) ou
+       porcentagens (0%, 50%, 100%) para animações com etapas no meio.
+       ===================================================================== */
+
+    /* Elemento entra na tela subindo e ganhando opacidade.
+       Usada no título, no subtítulo e na ilustração do topo. */
+    @keyframes surgir {
+      from { opacity: 0; transform: translateY(30px); } /* invisível, 30px abaixo */
+      to   { opacity: 1; transform: translateY(0); }    /* visível, no lugar certo */
+    }
+
+    /* Vai e volta entre transparente/opaco e pequeno/grande.
+       Como 0% e 100% são iguais, a animação "respira" sem dar solavanco
+       ao reiniciar. Usada no brilho da Árvore Áurea e na setinha. */
+    @keyframes pulsar {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50%      { opacity: 0.9;  transform: scale(1.08); }
+    }
+
+    /* Partícula sobe a tela inteira derivando um pouco para a direita.
+       -100vh = 100% da ALTURA da janela para cima.
+       A opacidade abre em 10% e fecha em 90% para a partícula surgir e
+       sumir suavemente, em vez de piscar nas bordas. */
+    @keyframes flutuar {
+      0%   { transform: translateY(0) translateX(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(-100vh) translateX(40px); opacity: 0; }
+    }
+
+    /* Aumenta e diminui o brilho ao redor das letras.
+       text-shadow: x y desfoque cor — com x e y em 0, a sombra fica
+       centralizada atrás do texto e vira um halo. */
+    @keyframes brilhar {
+      0%, 100% { text-shadow: 0 0 12px rgba(212,175,55,.35); }
+      50%      { text-shadow: 0 0 32px rgba(212,175,55,.85); }
+    }
+
+    /* Volta completa de 360°, usada no anel em torno da árvore. */
+    @keyframes girar {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* =====================================================================
+       4. HERO — a primeira tela, antes de qualquer rolagem
+       ===================================================================== */
+
+    /* "header.hero" seleciona só o <header> que tem class="hero".
+       Assim o estilo não vaza para outros <header> da página. */
+    header.hero {
+      /* position: relative não move nada, mas transforma o header em
+         REFERÊNCIA de posicionamento: os filhos com position:absolute
+         (as partículas) vão se posicionar em relação a ele, e não à
+         página inteira. */
+      position: relative;
+
+      /* 100vh = 100% da altura da janela. O topo ocupa a tela toda.
+         min-height (em vez de height) permite crescer se o conteúdo
+         precisar de mais espaço — em celular, por exemplo. */
+      min-height: 100vh;
+
+      /* Flexbox: a forma moderna de alinhar elementos.
+         column          -> empilha os filhos de cima para baixo
+         align-items     -> centraliza no eixo horizontal
+         justify-content -> centraliza no eixo vertical
+         Três linhas resolvem a centralização que antigamente exigia gambiarra. */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      text-align: center;
+      padding: 40px 20px; /* 40px em cima/embaixo, 20px nas laterais */
+
+      /* Dois fundos empilhados (o primeiro fica por cima):
+         1) radial-gradient: um clarão dourado saindo do centro-baixo,
+            simulando a luz da Árvore Áurea;
+         2) linear-gradient: escuro no topo, quente no meio, escuro embaixo. */
+      background:
+        radial-gradient(ellipse at 50% 65%, rgba(212,175,55,.22), transparent 60%),
+        linear-gradient(180deg, #0d0b08 0%, #1a1508 55%, #0d0b08 100%);
+
+      /* Corta o que passar das bordas: as partículas somem ao sair do topo
+         em vez de invadirem a seção seguinte. */
+      overflow: hidden;
+    }
+
+    /* Caixa transparente que cobre o hero inteiro e guarda as partículas.
+       Existe só para agrupá-las; o JS lá embaixo insere as bolinhas aqui. */
+    .particulas {
+      position: absolute;
+
+      /* inset: 0 é atalho para top:0; right:0; bottom:0; left:0 —
+         ou seja, "gruda nos quatro cantos do pai". */
+      inset: 0;
+
+      /* Deixa os cliques ATRAVESSAREM esta camada. Sem isso, a camada
+         invisível ficaria por cima e bloquearia cliques em links. */
+      pointer-events: none;
+    }
+
+    /* Cada bolinha dourada individual */
+    .particula {
+      position: absolute;
+      bottom: -10px;         /* começa logo abaixo da tela, escondida */
+      width: 4px;
+      height: 4px;
+      background: var(--ouro-claro);
+      border-radius: 50%;    /* 50% em um quadrado = círculo perfeito */
+      box-shadow: 0 0 8px var(--ouro); /* halo, dá a sensação de brilho */
+
+      /* Aplica a receita "flutuar" em repetição infinita.
+         A DURAÇÃO e o ATRASO de cada partícula são definidos pelo JS,
+         com valores aleatórios — é isso que evita que as 30 bolinhas
+         subam em bloco, como um exército. */
+      animation: flutuar linear infinite;
+    }
+
+    .hero h1 {
+      /* clamp(mínimo, ideal, máximo) — tipografia responsiva sem media query.
+         9vw = 9% da largura da tela: o título acompanha o tamanho do
+         aparelho, mas nunca fica menor que 2.5rem nem maior que 6rem. */
+      font-size: clamp(2.5rem, 9vw, 6rem);
+
+      letter-spacing: 0.25em; /* letras espaçadas: dá ar de logotipo/épico */
+      color: var(--ouro-claro);
+
+      /* Duas animações na mesma linha, separadas por vírgula:
+         1) surgir: entra uma vez, em 1.2s;
+         2) brilhar: começa DEPOIS (delay de 1.2s, quando a entrada acabou)
+            e repete para sempre. */
+      animation: surgir 1.2s ease-out, brilhar 4s ease-in-out infinite 1.2s;
+      margin-top: 20px;
+    }
+
+    .hero p.subtitulo {
+      color: var(--texto-suave);
+      font-style: italic;
+      font-size: 1.1rem;
+
+      /* Limita a largura da linha. Textos muito largos são difíceis de ler
+         porque o olho se perde ao voltar para a linha seguinte. */
+      max-width: 600px;
+      margin-top: 16px;
+
+      /* O atraso de 0.4s cria um efeito "em cascata": o título aparece,
+         depois o subtítulo. "backwards" é essencial — ele manda o elemento
+         já começar invisível durante o atraso; sem isso, o subtítulo
+         apareceria por 0.4s e só então sumiria para animar. */
+      animation: surgir 1.2s ease-out 0.4s backwards;
+    }
+
+    /* Setinha "role para baixo": entra por último e depois fica pulsando,
+       convidando o visitante a rolar a página. */
+    .hero .seta {
+      margin-top: 40px;
+      font-size: 2rem;
+      color: var(--ouro);
+      animation: surgir 1s ease-out 1s backwards, pulsar 2s ease-in-out infinite 2s;
+    }
+
+    /* A ilustração SVG da Árvore Áurea.
+       min(340px, 70vw) = usa 340px, MAS se 70% da tela for menor que isso
+       (celular), usa 70% — a imagem nunca estoura a largura. */
+    .arvore {
+      width: min(340px, 70vw);
+      animation: surgir 1.5s ease-out;
+    }
+
+    /* Os dois círculos de luz atrás da árvore.
+       transform-origin: center faz o scale() crescer a partir do centro,
+       e não do canto superior esquerdo (que é o padrão em SVG). */
+    .arvore .halo {
+      transform-origin: center;
+      animation: pulsar 5s ease-in-out infinite;
+    }
+
+    /* O anel que orbita a árvore.
+       Aqui a origem é dada em coordenadas do SVG (200 120 = centro do
+       desenho), senão o anel giraria em torno de um ponto errado.
+       60s por volta: lento o bastante para parecer solene, não uma hélice. */
+    .anel-girando {
+      transform-origin: 200px 120px;
+      animation: girar 60s linear infinite;
+    }
+
+    /* =====================================================================
+       5. MENU DE NAVEGAÇÃO
+       ===================================================================== */
+    nav {
+      /* position: sticky = o menu rola junto com a página até encostar no
+         topo (top: 0) e a partir dali FICA FIXO. É o melhor dos dois mundos:
+         não ocupa espaço no começo e fica sempre acessível depois. */
+      position: sticky;
+      top: 0;
+
+      /* z-index controla quem fica na frente na "profundidade" da tela.
+         Um valor alto garante que o menu passe POR CIMA do conteúdo ao
+         rolar, em vez de ser encoberto por ele. */
+      z-index: 10;
+
+      display: flex;
+      flex-wrap: wrap;          /* em telas estreitas, quebra em várias linhas */
+      justify-content: center;
+      gap: 6px;                 /* espaço entre os links, sem precisar de margin */
+      padding: 14px;
+
+      /* Fundo quase opaco (0.92) para o texto passando por baixo não
+         atrapalhar a leitura dos links. */
+      background: rgba(13, 11, 8, 0.92);
+      border-bottom: 1px solid rgba(212,175,55,.3);
+
+      /* Desfoca o que está atrás da barra — reforça a separação visual. */
+      backdrop-filter: blur(6px);
+    }
+
+    nav a {
+      color: var(--texto-suave);
+      text-decoration: none;    /* remove o sublinhado padrão dos links */
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase; /* deixa MAIÚSCULO sem alterar o HTML */
+      padding: 6px 14px;
+
+      /* Borda transparente reservando o espaço desde já. Se ela só
+         aparecesse no :hover, os links "pulariam" 1px ao passar o mouse. */
+      border: 1px solid transparent;
+
+      /* transition é o que torna a mudança do :hover SUAVE.
+         Sem ela, a cor trocaria de forma instantânea e seca.
+         Listamos só as propriedades que mudam (melhor que "all"). */
+      transition: color .3s, border-color .3s, letter-spacing .3s;
+    }
+
+    /* :hover é uma pseudo-classe: "quando o mouse estiver em cima".
+       Aqui o link ganha cor, moldura e as letras se afastam um pouco. */
+    nav a:hover {
+      color: var(--ouro-claro);
+      border-color: var(--ouro);
+      letter-spacing: 0.18em;
+    }
+
+    /* =====================================================================
+       6. SEÇÕES DE CONTEÚDO
+       ===================================================================== */
+    section {
+      /* max-width + margin auto = a receita clássica de centralizar conteúdo.
+         O texto para de crescer aos 900px e as sobras viram margens iguais
+         dos dois lados. */
+      max-width: 900px;
+      margin: 0 auto;
+
+      /* Bastante respiro vertical (80px) separando um assunto do outro. */
+      padding: 80px 24px;
+      border-bottom: 1px solid rgba(212,175,55,.12);
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: var(--ouro);
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    /* ::after é um pseudo-elemento: cria um elemento "fantasma" DEPOIS do
+       conteúdo, direto no CSS, sem sujar o HTML. Usamos para desenhar o
+       risquinho decorativo abaixo de cada título.
+       O content:"" é obrigatório — sem ele o pseudo-elemento não existe. */
+    h2::after {
+      content: "";
+      display: block;    /* vira um bloco para poder ter largura e altura */
+      width: 70px;
+      height: 2px;
+      margin-top: 10px;
+      /* Degradê que some para a direita, dando um acabamento mais leve
+         do que uma linha reta cortada. */
+      background: linear-gradient(90deg, var(--ouro), transparent);
+    }
+
+    h3 {
+      color: var(--ouro-claro);
+      margin-bottom: 6px;
+      font-size: 1.15rem;
+    }
+
+    /* Espaço em cima e embaixo de cada parágrafo (o reset zerou tudo). */
+    p { margin: 16px 0; }
+
+    /* --- Efeito "aparecer ao rolar" ------------------------------------
+       Estado INICIAL: invisível e deslocado para baixo.
+       A classe .visivel é adicionada pelo JavaScript no momento em que a
+       seção entra na tela; a transition faz a passagem entre os dois
+       estados acontecer suavemente, em 0.9s.
+
+       Por que não usar @keyframes aqui? Porque a animação não deve rodar
+       ao carregar a página, e sim quando o visitante chegar naquele ponto —
+       e isso exige um gatilho vindo do JavaScript. */
+    .revelar {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .9s ease, transform .9s ease;
+    }
+
+    .revelar.visivel {  /* elemento que tem AS DUAS classes ao mesmo tempo */
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       7. CITAÇÃO DESTACADA
+       ===================================================================== */
+    blockquote {
+      /* Barra dourada só na esquerda: marca visual de citação. */
+      border-left: 3px solid var(--ouro);
+      padding: 12px 22px;
+      margin: 30px 0;
+      font-style: italic;
+      color: var(--ouro-claro);
+      /* Fundo levemente dourado (5% de opacidade) para destacar o bloco
+         sem brigar com o texto ao redor. */
+      background: rgba(212,175,55,.05);
+    }
+
+    blockquote footer {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;   /* desfaz o itálico herdado do blockquote */
+      font-size: .85rem;
+      color: var(--texto-suave);
+    }
+
+    /* =====================================================================
+       8. TABELA (ficha técnica)
+       ===================================================================== */
+    table {
+      width: 100%;
+      /* Por padrão cada célula tem sua própria borda, criando um efeito de
+         "linha dupla" com espaço no meio. collapse funde as bordas vizinhas
+         em uma linha só, bem mais limpo. */
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    /* <caption> é a legenda da tabela. O navegador centraliza por padrão;
+       alinhamos à esquerda para acompanhar o resto do texto. */
+    caption {
+      text-align: left;
+      color: var(--texto-suave);
+      font-size: .9rem;
+      padding-bottom: 10px;
+    }
+
+    /* Regra aplicada aos DOIS tipos de célula de uma vez */
+    th, td {
+      text-align: left;  /* o <th> vem centralizado de fábrica */
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(212,175,55,.15);
+    }
+
+    th {
+      color: var(--ouro);
+      width: 40%;            /* coluna dos rótulos com largura fixa */
+      font-weight: normal;   /* o <th> vem em negrito de fábrica; a cor
+                                dourada já basta para diferenciar */
+      letter-spacing: .06em;
+    }
+
+    /* A transição precisa ficar na linha NORMAL, não no :hover — assim o
+       efeito é suave tanto ao entrar quanto ao sair com o mouse. */
+    tbody tr { transition: background .3s; }
+
+    /* Realce da linha sob o cursor: ajuda a não se perder ao ler a tabela. */
+    tbody tr:hover { background: rgba(212,175,55,.07); }
+
+    /* =====================================================================
+       9. CARTÕES (regiões)
+       ===================================================================== */
+    .grade {
+      display: grid;
+
+      /* A linha mais importante do layout responsivo desta página:
+         repeat(auto-fit, minmax(240px, 1fr))
+           minmax(240px, 1fr) -> cada coluna tem no mínimo 240px e divide
+                                 igualmente o espaço que sobrar;
+           auto-fit           -> o navegador CALCULA SOZINHO quantas colunas
+                                 cabem na largura disponível.
+         Resultado: 3 colunas no computador, 2 no tablet, 1 no celular —
+         sem escrever uma única media query. */
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+      gap: 20px;        /* espaço entre os cartões, na horizontal e vertical */
+      margin-top: 30px;
+    }
+
+    .card {
+      background: var(--fundo-claro);  /* um tom acima do fundo: "descola" */
+      border: 1px solid rgba(212,175,55,.2);
+      border-radius: 4px;
+
+      /* Faz o desenho SVG respeitar os cantos arredondados do cartão em
+         vez de vazar pelas quinas. */
+      overflow: hidden;
+
+      /* Prepara a suavidade do efeito de hover abaixo. */
+      transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);  /* o cartão "levanta" 8px */
+      border-color: var(--ouro);
+
+      /* Duas sombras: a primeira, escura e deslocada para baixo, cria a
+         profundidade; a segunda, dourada e sem deslocamento, faz o brilho. */
+      box-shadow: 0 14px 30px rgba(0,0,0,.6), 0 0 22px rgba(212,175,55,.18);
+    }
+
+    /* O <figure> tem margem própria do navegador — zeramos para o desenho
+       encostar nas bordas do cartão. */
+    .card figure { margin: 0; }
+
+    .card svg {
+      /* display: block remove o espacinho fantasma que aparece embaixo de
+         elementos "inline" (o SVG é inline por padrão). */
+      display: block;
+      width: 100%;      /* acompanha a largura do cartão */
+      height: 130px;    /* altura fixa: todos os cartões ficam alinhados */
+    }
+
+    .card figcaption { padding: 16px 18px 20px; }
+
+    .card figcaption p {
+      margin: 6px 0 0;
+      font-size: .92rem;
+      color: var(--texto-suave);
+    }
+
+    /* =====================================================================
+       10. LISTAS
+       ===================================================================== */
+    /* O reset zerou o recuo das listas, e sem ele os marcadores (• e 1.)
+       ficam fora da área visível. Devolvemos o recuo pela margem esquerda. */
+    ul, ol { margin: 16px 0 0 22px; }
+
+    li { margin-bottom: 10px; }
+
+    /* <strong> dentro de item de lista vira o "rótulo" dourado do item —
+       o olho encontra o assunto antes de ler a explicação. */
+    li strong { color: var(--ouro-claro); }
+
+    /* =====================================================================
+       11. BARRAS DE ATRIBUTO
+       ===================================================================== */
+    .atributo { margin-bottom: 18px; }
+
+    /* flex + space-between: joga o primeiro filho para a esquerda e o
+       último para a direita, com o vazio no meio. É como o nome do atributo
+       e o número ficam nas pontas opostas da linha. */
+    .atributo span {
+      display: flex;
+      justify-content: space-between;
+      font-size: .9rem;
+      color: var(--texto-suave);
+      margin-bottom: 6px;
+    }
+
+    /* A "canaleta" cinza: o trilho vazio onde a barra vai crescer. */
+    .barra {
+      height: 8px;
+      background: rgba(255,255,255,.07);
+      border-radius: 4px;
+      overflow: hidden;  /* segura o preenchimento dentro dos cantos redondos */
+    }
+
+    /* O preenchimento colorido de dentro da barra.
+       Começa com width: 0 (vazio). O JavaScript troca essa largura quando
+       a seção aparece na tela, e a transition anima o crescimento.
+
+       cubic-bezier(.2,.8,.2,1) é uma curva de aceleração personalizada:
+       a barra dispara rápido e freia no fim, parecendo mais natural do que
+       uma velocidade constante. */
+    .barra i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--sangue), var(--ouro));
+      border-radius: 4px;
+      transition: width 1.6s cubic-bezier(.2,.8,.2,1);
+    }
+
+    /* =====================================================================
+       12. RODAPÉ
+       ===================================================================== */
+    footer.fim {
+      text-align: center;
+      padding: 60px 24px 80px;
+      color: var(--texto-suave);
+      font-size: .9rem;
+    }
+
+    footer.fim strong {
+      /* <strong> é inline; display:block faz ele ocupar a linha inteira e
+         aceitar margens, virando um "título" de despedida. */
+      display: block;
+      font-size: 1.6rem;
+      color: var(--ouro-claro);
+      letter-spacing: .3em;
+      margin-bottom: 14px;
+      animation: brilhar 3s ease-in-out infinite;
+    }
+
+    a.link { color: var(--ouro); }
+
+    /* =====================================================================
+       13. ACESSIBILIDADE — respeitar quem prefere menos movimento
+       ---------------------------------------------------------------------
+       prefers-reduced-motion é uma configuração do sistema operacional.
+       Quem tem enxaqueca, epilepsia fotossensível ou sensibilidade
+       vestibular pode ativá-la, e telas cheias de movimento chegam a
+       causar mal-estar físico.
+
+       Quando ela está ligada, desligamos TODAS as animações e transições
+       e deixamos os elementos já no estado final visível — a página
+       continua completa, só que parada. É uma cortesia barata de escrever
+       e que muda a experiência de muita gente.
+       ===================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      /* !important aqui é justificado: precisa vencer todas as regras
+         acima, sem exceção. */
+      * { animation: none !important; transition: none !important; }
+      .revelar { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<!--
+  <body> guarda tudo que APARECE na tela.
+  Regra prática: <head> = configuração, <body> = conteúdo.
+-->
+<body>
+
+  <!--
+    ===========================================================================
+    TOPO (HERO)
+    ---------------------------------------------------------------------------
+    <header> é uma tag SEMÂNTICA: poderia ser uma <div> comum, mas o nome
+    comunica "esta é a abertura do conteúdo". Tags semânticas ajudam leitores
+    de tela a navegar e buscadores a entender a estrutura da página.
+    ===========================================================================
+  -->
+  <header class="hero">
+
+    <!-- Caixa vazia de propósito: o JavaScript no fim do arquivo cria as 30
+         partículas e insere aqui dentro. O id é o "endereço" que o JS usa
+         para encontrar este elemento. -->
+    <div class="particulas" id="particulas"></div>
+
+    <!--
+      SVG = Scalable Vector Graphics. Em vez de uma foto (pixels), é um
+      desenho descrito por coordenadas e formas, escrito direto no HTML.
+
+      Por que SVG aqui em vez de <img src="foto.jpg">:
+        - não depende de arquivo externo nem de internet: a página abre
+          sozinha, em qualquer lugar;
+        - é vetor, então não perde nitidez em nenhum tamanho de tela;
+        - cada parte do desenho pode ser animada pelo CSS (é o que fazemos
+          com o halo e o anel);
+        - evita usar imagens do jogo, que têm direitos autorais.
+
+      viewBox="0 0 400 300" cria um sistema de coordenadas interno de
+      400x300 unidades. Todas as posições abaixo usam essa régua, e o
+      desenho se ajusta a qualquer tamanho final sem distorcer.
+
+      role="img" + aria-label descrevem a imagem para leitores de tela —
+      é o equivalente ao atributo alt de uma <img>.
+    -->
+    <svg class="arvore" viewBox="0 0 400 300" role="img" aria-label="Ilustração da Árvore Áurea brilhando ao longe">
+
+      <!-- Halo de luz: dois círculos translúcidos, um dentro do outro.
+           cx/cy = centro, r = raio. Sobrepostos, criam a impressão de
+           uma luz que fica mais intensa perto do meio. -->
+      <circle class="halo" cx="200" cy="120" r="95" fill="rgba(212,175,55,.25)"/>
+      <circle class="halo" cx="200" cy="120" r="60" fill="rgba(245,224,163,.3)"/>
+
+      <!-- <g> agrupa formas para que se movam JUNTAS. Como a animação de
+           rotação é aplicada ao grupo, as duas elipses giram como uma peça
+           só, formando o anel que orbita a árvore. -->
+      <g class="anel-girando">
+        <!-- Elipse achatada (rx grande, ry pequeno) = um círculo visto de
+             lado, em perspectiva. fill="none" deixa só o contorno. -->
+        <ellipse cx="200" cy="120" rx="120" ry="34"
+                 fill="none" stroke="rgba(212,175,55,.45)" stroke-width="1.5"/>
+        <!-- A segunda elipse é igual, só que inclinada 35° — as duas
+             cruzadas dão a impressão de órbitas em ângulos diferentes. -->
+        <ellipse cx="200" cy="120" rx="120" ry="34"
+                 fill="none" stroke="rgba(245,224,163,.25)" stroke-width="1.5"
+                 transform="rotate(35 200 120)"/>
+      </g>
+
+      <!-- <path> é a forma mais poderosa do SVG: desenha qualquer contorno.
+           O atributo d ("data") é uma sequência de comandos:
+             M = "mover a caneta até" (sem desenhar)
+             C = curva Bézier (usada para o formato arredondado da copa)
+             L = linha reta
+             Z = fecha o contorno
+           Aqui, a copa da Árvore Áurea. -->
+      <path d="M200 40 C150 60 130 100 140 140 C155 175 245 175 260 140 C270 100 250 60 200 40 Z"
+            fill="rgba(245,224,163,.85)"/>
+
+      <!-- Tronco: quatro linhas retas formando um trapézio (mais largo
+           embaixo que em cima). -->
+      <path d="M192 150 L188 250 L212 250 L208 150 Z" fill="#8a6d2a"/>
+
+      <!-- Raízes: três traços soltos. Sem fill e com stroke grosso, o path
+           vira "risco" em vez de área preenchida.
+           stroke-linecap="round" arredonda as pontas. -->
+      <path d="M188 250 L150 268 M212 250 L250 268 M200 250 L200 275"
+            stroke="#8a6d2a" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+      <!-- Retângulo da cor do fundo cobrindo a base: esconde as pontas das
+           raízes e cria a linha do chão. -->
+      <rect x="0" y="272" width="400" height="28" fill="#0d0b08"/>
+    </svg>
+
+    <!-- <h1> é o título principal. Deve haver apenas UM por página: é ele
+         que diz ao buscador e ao leitor de tela do que a página trata. -->
+    <h1>ELDEN RING</h1>
+
+    <!-- &ldquo; e &rdquo; são "entidades HTML": códigos para caracteres
+         especiais — aqui, aspas curvas de abertura e fechamento.
+         Servem para símbolos que o teclado não tem à mão. -->
+    <p class="subtitulo">
+      &ldquo;Ergue-te, Maculado, e que a graça te guie novamente.&rdquo;
+      Uma jornada pelas Terras Intermédias em busca do Anel Prístino.
+    </p>
+
+    <!-- &#8595; é o código numérico da seta para baixo (↓). -->
+    <p class="seta">&#8595;</p>
+  </header>
+
+  <!--
+    ===========================================================================
+    MENU
+    ---------------------------------------------------------------------------
+    <nav> marca o bloco de navegação principal. Leitores de tela oferecem
+    "pular para a navegação" com base nessa tag.
+
+    href="#sobre" é um LINK ÂNCORA: em vez de abrir outra página, o navegador
+    rola até o elemento cujo id é "sobre", nesta mesma página. É o que faz o
+    menu funcionar em um site de página única.
+    ===========================================================================
+  -->
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#ficha">Ficha técnica</a>
+    <a href="#historia">História</a>
+    <a href="#regioes">Regiões</a>
+    <a href="#chefes">Chefes</a>
+    <a href="#classes">Classes</a>
+    <a href="#atributos">Atributos</a>
+    <a href="#dicas">Dicas</a>
+  </nav>
+
+  <!--
+    ===========================================================================
+    SEÇÃO: O QUE É
+    ---------------------------------------------------------------------------
+    <section> agrupa um bloco de conteúdo com assunto próprio — sempre
+    acompanhado de um título. Prefira <section> a <div> quando o bloco tiver
+    um tema definido; <div> é a caixa genérica, para quando não há significado.
+
+    id="sobre"    -> alvo do link do menu
+    class="revelar" -> marca para o JavaScript animar a entrada
+    ===========================================================================
+  -->
+  <section id="sobre" class="revelar">
+    <h2>O que é Elden Ring?</h2>
+
+    <!-- <strong> = importância (o negrito é consequência, não o objetivo).
+         <em>     = ênfase (aparece em itálico).
+         Existem <b> e <i>, que só mudam a aparência; as versões semânticas
+         são preferidas porque leitores de tela mudam a entonação nelas. -->
+    <p>
+      <strong>Elden Ring</strong> é um jogo de RPG de ação em mundo aberto lançado em 2022 pela
+      <em>FromSoftware</em>, o mesmo estúdio de Dark Souls e Bloodborne. A grande novidade em
+      relação aos jogos anteriores da produtora é o mundo aberto: em vez de corredores
+      interligados, você recebe um cavalo espectral chamado <strong>Torrent</strong> e a
+      liberdade de ir para onde quiser desde as primeiras horas.
+    </p>
+    <p>
+      O roteiro nasceu de uma parceria entre <strong>Hidetaka Miyazaki</strong>, diretor da
+      FromSoftware, e <strong>George R. R. Martin</strong>, autor de <em>As Crônicas de Gelo e
+      Fogo</em>. Martin escreveu a mitologia antiga — os deuses, as guerras, as famílias
+      semidivinas — e a FromSoftware construiu o jogo sobre as ruínas dessa história.
+    </p>
+
+    <!-- <blockquote> marca uma citação em bloco. O <footer> interno é o
+         lugar semanticamente correto para creditar a fonte da citação. -->
+    <blockquote>
+      O jogo quase nunca explica nada diretamente. A história é contada por descrições de itens,
+      cenários e diálogos curtos — cabe a você juntar as peças.
+      <footer>— A famosa &ldquo;narrativa ambiental&rdquo; da FromSoftware</footer>
+    </blockquote>
+  </section>
+
+  <!--
+    ===========================================================================
+    SEÇÃO: FICHA TÉCNICA
+    ---------------------------------------------------------------------------
+    Tabela é a escolha certa AQUI porque os dados são pares
+    "rótulo → valor" (dados tabulares de verdade).
+
+    Atenção: tabela NÃO serve para montar layout de página — esse era o
+    costume nos anos 90 e hoje é considerado erro, porque atrapalha leitores
+    de tela e quebra no celular. Para layout, use flexbox ou grid.
+    ===========================================================================
+  -->
+  <section id="ficha" class="revelar">
+    <h2>Ficha técnica</h2>
+
+    <table>
+      <!-- <caption> é o título da tabela; deve vir logo após <table>. -->
+      <caption>Dados gerais do jogo (passe o mouse sobre as linhas)</caption>
+
+      <!-- <tbody> = corpo da tabela (existem também <thead> e <tfoot>).
+           <tr> = table row, uma linha
+           <th> = table header, a célula de cabeçalho (aqui, o rótulo)
+           <td> = table data, a célula de dado comum -->
+      <tbody>
+        <tr><th>Nome</th><td>Elden Ring</td></tr>
+        <tr><th>Desenvolvedora</th><td>FromSoftware</td></tr>
+        <tr><th>Distribuidora</th><td>Bandai Namco / FromSoftware</td></tr>
+        <tr><th>Diretor</th><td>Hidetaka Miyazaki</td></tr>
+        <tr><th>Colaboração no universo</th><td>George R. R. Martin</td></tr>
+        <tr><th>Lançamento</th><td>25 de fevereiro de 2022</td></tr>
+        <tr><th>Gênero</th><td>RPG de ação em mundo aberto</td></tr>
+        <tr><th>Modos</th><td>Um jogador, multijogador cooperativo e PvP</td></tr>
+        <tr><th>Expansão</th><td>Shadow of the Erdtree (2024)</td></tr>
+        <tr><th>Prêmio principal</th><td>Jogo do Ano — The Game Awards 2022</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!--
+    ===========================================================================
+    SEÇÃO: HISTÓRIA — texto corrido, só parágrafos e destaques
+    ===========================================================================
+  -->
+  <section id="historia" class="revelar">
+    <h2>A história, em poucas linhas</h2>
+    <p>
+      Nas Terras Intermédias existia uma ordem divina sustentada por um artefato chamado
+      <strong>Anel Prístino</strong> (o <em>Elden Ring</em>), ligado à <strong>Árvore
+      Áurea</strong> que domina o horizonte. A rainha Marika, a Eterna, quebrou esse anel — e
+      seus fragmentos, as <strong>Grandes Runas</strong>, foram tomados por seus filhos
+      semideuses.
+    </p>
+    <p>
+      Cada um deles enlouqueceu à sua maneira e o mundo entrou em guerra: é a
+      <strong>Fratura</strong>. Você acorda como um <strong>Maculado</strong>, alguém que perdeu a
+      graça da Árvore e foi exilado, mas que agora é chamado de volta. Sua missão: derrotar os
+      semideuses, recolher as Grandes Runas, restaurar o Anel Prístino e se tornar
+      <strong>Lorde Prístino</strong>.
+    </p>
+    <p>
+      O detalhe é que o jogo tem <strong>vários finais</strong>. Restaurar a ordem antiga é só uma
+      das opções — você também pode entregá-la a outras forças, ou destruí-la de vez.
+    </p>
+  </section>
+
+  <!--
+    ===========================================================================
+    SEÇÃO: REGIÕES — a galeria de cartões
+    ---------------------------------------------------------------------------
+    Estrutura de cada cartão e o motivo de cada tag:
+
+      <article>   conteúdo que faz sentido sozinho, fora do contexto da
+                  página (um card, um post, uma notícia). É o caso aqui:
+                  cada região é uma unidade independente.
+      <figure>    uma ilustração com sua legenda, tratadas como um par.
+      <svg>       o desenho.
+      <figcaption> a legenda daquela figura — precisa estar dentro do
+                  <figure> para o navegador entender a associação.
+
+    A div .grade é o container do CSS Grid que distribui os cartões.
+    ===========================================================================
+  -->
+  <section id="regioes" class="revelar">
+    <h2>Regiões marcantes</h2>
+    <p>
+      Cada área tem paleta, trilha e inimigos próprios. Abaixo, uma ilustração de cada uma
+      (desenhadas em SVG). <em>Passe o mouse sobre os cartões.</em>
+    </p>
+
+    <div class="grade">
+
+      <!-- CARTÃO 1 — Necrolimbo.
+           Técnica usada em todos os desenhos: as formas são empilhadas na
+           ordem em que aparecem no código, como camadas de tinta. Quem vem
+           depois cobre quem veio antes. Por isso a ordem é sempre:
+           céu/fundo → elementos distantes → elementos próximos. -->
+      <article class="card">
+        <figure>
+          <svg viewBox="0 0 300 130" role="img" aria-label="Campos verdes com a Árvore Áurea ao fundo">
+            <!-- 1. o retângulo do fundo (céu) -->
+            <rect width="300" height="130" fill="#1e2a16"/>
+            <!-- 2. o brilho e a árvore, ao longe -->
+            <circle cx="150" cy="55" r="42" fill="rgba(212,175,55,.28)"/>
+            <path d="M150 20 C132 30 126 48 132 66 C142 84 158 84 168 66 C174 48 168 30 150 20Z" fill="#d9c46a"/>
+            <rect x="147" y="66" width="6" height="30" fill="#7a5f20"/>
+            <!-- 3. as colinas em primeiro plano.
+                 O comando Q desenha uma curva suave (curva quadrática) e o T
+                 continua a curva anterior espelhada — juntos criam o relevo
+                 ondulado do terreno. Duas camadas em tons diferentes de
+                 verde dão a sensação de profundidade. -->
+            <path d="M0 96 Q75 82 150 96 T300 92 V130 H0Z" fill="#3c5227"/>
+            <path d="M0 112 Q80 102 160 114 T300 108 V130 H0Z" fill="#2a3a1b"/>
+          </svg>
+          <figcaption>
+            <h3>Necrolimbo</h3>
+            <p>A região inicial: campos abertos, ruínas e a primeira visão da Árvore Áurea no horizonte.</p>
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- CARTÃO 2 — Castelo Tempestade.
+           As torres são só retângulos de alturas diferentes; os telhados,
+           triângulos feitos com três comandos L. Simples assim: quase toda
+           silhueta reconhecível sai de formas geométricas básicas. -->
+      <article class="card">
+        <figure>
+          <svg viewBox="0 0 300 130" role="img" aria-label="Castelo em uma colina sob céu dourado">
+            <rect width="300" height="130" fill="#2b1d10"/>
+            <circle cx="230" cy="35" r="26" fill="rgba(245,224,163,.35)"/>
+            <path d="M0 130 L60 60 L120 130Z" fill="#3a2a17"/>
+            <!-- O <g> agrupa as torres para todas herdarem o mesmo fill,
+                 evitando repetir o atributo em cada forma. -->
+            <g fill="#4a3720">
+              <rect x="120" y="60" width="24" height="70"/>
+              <rect x="156" y="44" width="30" height="86"/>
+              <rect x="198" y="66" width="22" height="64"/>
+              <path d="M156 44 L171 24 L186 44Z"/>
+              <path d="M120 60 L132 44 L144 60Z"/>
+            </g>
+            <rect x="0" y="122" width="300" height="8" fill="#1c1209"/>
+          </svg>
+          <figcaption>
+            <h3>Castelo Tempestade</h3>
+            <p>A primeira grande fortaleza. Serve de teste: quem passa daqui está pronto para o resto.</p>
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- CARTÃO 3 — Leyndell.
+           Retângulos dourados de alturas variadas viram uma linha do
+           horizonte urbana. O círculo translúcido atrás é a luz da Árvore
+           Áurea banhando a cidade. -->
+      <article class="card">
+        <figure>
+          <svg viewBox="0 0 300 130" role="img" aria-label="Cidade dourada com torres altas">
+            <rect width="300" height="130" fill="#3a2c0d"/>
+            <circle cx="150" cy="60" r="70" fill="rgba(212,175,55,.22)"/>
+            <g fill="#c9a63c">
+              <rect x="40" y="70" width="16" height="60"/>
+              <rect x="70" y="50" width="20" height="80"/>
+              <rect x="108" y="34" width="24" height="96"/>
+              <rect x="150" y="56" width="18" height="74"/>
+              <rect x="186" y="42" width="22" height="88"/>
+              <rect x="226" y="66" width="16" height="64"/>
+            </g>
+            <rect x="0" y="124" width="300" height="6" fill="#241c07"/>
+          </svg>
+          <figcaption>
+            <h3>Leyndell, Capital Real</h3>
+            <p>A cidade dourada construída aos pés da Árvore Áurea. O centro político do mundo.</p>
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- CARTÃO 4 — Picos dos Gigantes.
+           A montanha é um triângulo; a neve do topo é um segundo triângulo
+           menor, branco, desenhado por cima. Note que a montanha maior vem
+           DEPOIS da menor no código: por isso ela aparece na frente. -->
+      <article class="card">
+        <figure>
+          <svg viewBox="0 0 300 130" role="img" aria-label="Paisagem de neve com montanhas">
+            <rect width="300" height="130" fill="#1b2430"/>
+            <circle cx="70" cy="34" r="18" fill="rgba(220,235,255,.5)"/>
+            <path d="M0 120 L70 50 L120 120Z" fill="#3d4a5c"/>
+            <path d="M90 120 L170 40 L250 120Z" fill="#4d5c70"/>
+            <path d="M170 40 L150 66 L190 66Z" fill="#e6eef7"/>
+            <path d="M70 50 L58 68 L84 68Z" fill="#e6eef7"/>
+            <rect x="0" y="116" width="300" height="14" fill="#dfe8f2"/>
+          </svg>
+          <figcaption>
+            <h3>Picos dos Gigantes</h3>
+            <p>Montanhas geladas cheias de tempestades de neve e dos restos de uma guerra antiga.</p>
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- CARTÃO 5 — Siofra.
+           Os pontinhos roxos são círculos minúsculos (r=2 ou 3) espalhados
+           de propósito em posições irregulares: espaçamento uniforme
+           pareceria artificial, o desalinho imita estrelas de verdade. -->
+      <article class="card">
+        <figure>
+          <svg viewBox="0 0 300 130" role="img" aria-label="Caverna subterrânea com rio de luz">
+            <rect width="300" height="130" fill="#140f1e"/>
+            <path d="M0 0 H300 V40 Q220 62 150 40 T0 46Z" fill="#241a33"/>
+            <g fill="rgba(180,140,255,.55)">
+              <circle cx="60" cy="60" r="3"/><circle cx="110" cy="76" r="2"/>
+              <circle cx="190" cy="58" r="3"/><circle cx="240" cy="80" r="2"/>
+              <circle cx="150" cy="92" r="2.5"/>
+            </g>
+            <path d="M0 106 Q80 94 150 106 T300 100 V130 H0Z" fill="#2c2140"/>
+            <path d="M0 118 Q90 110 300 120 V130 H0Z" fill="#6b4fa8"/>
+          </svg>
+          <figcaption>
+            <h3>Siofra e as Terras Eternas</h3>
+            <p>Um mundo inteiro embaixo do mapa, com céu estrelado próprio. Uma das melhores surpresas do jogo.</p>
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- CARTÃO 6 — Caelid.
+           As "chamas" são linhas verticais curtas com stroke laranja e
+           pontas arredondadas. Truque de ilustração: não é preciso desenhar
+           fogo detalhado — a cor e o contexto já contam a história. -->
+      <article class="card">
+        <figure>
+          <svg viewBox="0 0 300 130" role="img" aria-label="Campo de batalha em chamas sob céu vermelho">
+            <rect width="300" height="130" fill="#2a0d0d"/>
+            <circle cx="150" cy="50" r="60" fill="rgba(200,60,40,.28)"/>
+            <path d="M0 100 Q60 86 130 100 T300 94 V130 H0Z" fill="#3d1512"/>
+            <g stroke="#e0662f" stroke-width="3" stroke-linecap="round">
+              <path d="M50 100 L50 78"/><path d="M110 104 L110 84"/>
+              <path d="M200 98 L200 76"/><path d="M256 102 L256 82"/>
+            </g>
+            <rect x="0" y="120" width="300" height="10" fill="#1a0808"/>
+          </svg>
+          <figcaption>
+            <h3>Caelid</h3>
+            <p>Terra tomada pela Podridão Escarlate. Vermelha, hostil e cheia de inimigos acima do nível.</p>
+          </figcaption>
+        </figure>
+      </article>
+
+    </div>
+  </section>
+
+  <!--
+    ===========================================================================
+    SEÇÃO: CHEFES
+    ---------------------------------------------------------------------------
+    <ul> = unordered list, lista NÃO ordenada.
+    Usada quando a ordem dos itens não importa — trocar dois chefes de lugar
+    não muda o sentido. O navegador mostra com marcadores (•).
+    Cada item vai dentro de um <li> (list item).
+    ===========================================================================
+  -->
+  <section id="chefes" class="revelar">
+    <h2>Chefes inesquecíveis</h2>
+    <p>Os combates contra chefes são o coração do jogo. Alguns dos mais famosos:</p>
+    <ul>
+      <li>
+        <strong>Margit, a Queda Nefasta</strong> — o porteiro. É ele quem ensina que atacar sem
+        parar não funciona e que você precisa aprender os tempos do inimigo.
+      </li>
+      <li>
+        <strong>Godrick, o Enxertado</strong> — o primeiro semideus. Costura membros de inimigos
+        derrotados no próprio corpo, incluindo a cabeça de um dragão.
+      </li>
+      <li>
+        <strong>Rennala, Rainha da Lua Cheia</strong> — luta em duas fases dentro de uma academia
+        de magia; a segunda parte é uma das mais bonitas do jogo.
+      </li>
+      <li>
+        <strong>Starscourge Radahn</strong> — um general gigante que luta a cavalo em um deserto,
+        e que você enfrenta ao lado de vários NPCs invocados.
+      </li>
+      <li>
+        <strong>Malenia, Lâmina de Miquella</strong> — considerada a chefe opcional mais difícil.
+        Ela se cura a cada golpe que acerta em você.
+      </li>
+      <li>
+        <strong>Radagon e a Besta Prístina</strong> — o confronto final, com duas fases seguidas
+        e sem descanso entre elas.
+      </li>
+    </ul>
+  </section>
+
+  <!--
+    ===========================================================================
+    SEÇÃO: CLASSES
+    ---------------------------------------------------------------------------
+    <ol> = ordered list, lista ORDENADA (numerada automaticamente pelo
+    navegador). Escolhida aqui porque a numeração ajuda a contar as dez
+    opções. Vantagem sobre digitar "1.", "2." à mão: ao inserir ou remover
+    um item, os números se reorganizam sozinhos.
+    ===========================================================================
+  -->
+  <section id="classes" class="revelar">
+    <h2>Classes iniciais</h2>
+    <p>
+      A classe define apenas seu ponto de partida — depois você pode desenvolver o personagem
+      como quiser. As dez opções são:
+    </p>
+    <ol>
+      <li><strong>Vagabundo</strong> — resistente, com escudo e espada. A escolha mais segura para começar.</li>
+      <li><strong>Herói</strong> — muita força e um machado pesado.</li>
+      <li><strong>Bandido</strong> — ágil, com arco e ataques pelas costas.</li>
+      <li><strong>Astrólogo</strong> — magias à distância; a versão &ldquo;fácil&rdquo; para quem prefere não chegar perto.</li>
+      <li><strong>Guerreiro</strong> — duas armas ao mesmo tempo, focado em velocidade.</li>
+      <li><strong>Prisioneiro</strong> — mistura espada e magia.</li>
+      <li><strong>Confessor</strong> — encantamentos sagrados com boa defesa.</li>
+      <li><strong>Miserável</strong> — nível 1, um porrete e nada mais. Para quem quer sofrer.</li>
+      <li><strong>Profeta</strong> — encantamentos de fé e cura.</li>
+      <li><strong>Samurai</strong> — katana, arco longo e o golpe de sangramento.</li>
+    </ol>
+  </section>
+
+  <!--
+    ===========================================================================
+    SEÇÃO: ATRIBUTOS — as barras animadas
+    ---------------------------------------------------------------------------
+    Como cada barra é construída:
+
+      <div class="atributo">   agrupa um atributo inteiro
+        <span>...</span>       a linha de texto (nome à esquerda, número à
+                               direita, separados pelo flex do CSS)
+        <div class="barra">    o trilho cinza vazio
+          <i data-largura=""/> o preenchimento colorido
+
+    O <i> aqui é apenas um elemento inline neutro servindo de "barrinha".
+
+    data-largura="90%" é um ATRIBUTO DATA: qualquer atributo começando com
+    "data-" é um campo livre para guardarmos informação no HTML. O navegador
+    ignora, mas o JavaScript lê com elemento.dataset.largura.
+
+    Por que guardar a largura aqui e não no JavaScript? Para separar dado de
+    lógica: mudar um valor não exige mexer no código, e o número fica ao lado
+    do conteúdo a que pertence.
+    ===========================================================================
+  -->
+  <section id="atributos" class="revelar">
+    <h2>Atributos do personagem</h2>
+    <p>
+      Ao subir de nível você distribui pontos entre estes atributos. As barras abaixo animam
+      quando esta seção aparece na tela:
+    </p>
+
+    <div class="atributo">
+      <span><b>Vigor</b> — tamanho da barra de vida <b>90</b></span>
+      <div class="barra"><i data-largura="90%"></i></div>
+    </div>
+    <div class="atributo">
+      <span><b>Determinação</b> — estamina e peso que você carrega <b>65</b></span>
+      <div class="barra"><i data-largura="65%"></i></div>
+    </div>
+    <div class="atributo">
+      <span><b>Força</b> — armas pesadas <b>75</b></span>
+      <div class="barra"><i data-largura="75%"></i></div>
+    </div>
+    <div class="atributo">
+      <span><b>Destreza</b> — armas rápidas e precisão <b>60</b></span>
+      <div class="barra"><i data-largura="60%"></i></div>
+    </div>
+    <div class="atributo">
+      <span><b>Inteligência</b> — feitiços <b>40</b></span>
+      <div class="barra"><i data-largura="40%"></i></div>
+    </div>
+    <div class="atributo">
+      <span><b>Fé</b> — encantamentos sagrados <b>35</b></span>
+      <div class="barra"><i data-largura="35%"></i></div>
+    </div>
+    <div class="atributo">
+      <span><b>Arcano</b> — sorte, descobertas e sangramento <b>25</b></span>
+      <div class="barra"><i data-largura="25%"></i></div>
+    </div>
+  </section>
+
+  <!--
+    ===========================================================================
+    SEÇÃO: DICAS — lista ordenada, aqui a ordem indica PRIORIDADE
+    ===========================================================================
+  -->
+  <section id="dicas" class="revelar">
+    <h2>Dicas para quem vai começar</h2>
+    <ol>
+      <li><strong>Explorar não é perder tempo.</strong> Se um chefe está difícil, saia e volte mais forte.</li>
+      <li><strong>Suba o Vigor cedo.</strong> Morrer em dois golpes torna o jogo muito mais frustrante do que precisa.</li>
+      <li><strong>Use Torrent.</strong> O cavalo salva a vida em áreas abertas e em várias lutas.</li>
+      <li><strong>Leia as descrições dos itens.</strong> É ali que boa parte da história está escondida.</li>
+      <li><strong>Invoque ajuda.</strong> Cinzas espirituais e outros jogadores existem para serem usados — não é trapaça.</li>
+      <li><strong>Morrer faz parte.</strong> Você perde as runas acumuladas, mas pode buscá-las de volta no lugar onde caiu.</li>
+    </ol>
+  </section>
+
+  <!--
+    ===========================================================================
+    RODAPÉ
+    ---------------------------------------------------------------------------
+    <footer> fecha a página: créditos, autoria, informações finais.
+    href="#" (só o jogo da velha, sem nome de id) é um atalho que leva o
+    navegador de volta ao topo do documento.
+    ===========================================================================
+  -->
+  <footer class="fim">
+    <strong>MACULADO CAÍDO</strong>
+    <p>
+      Página feita como primeiro exercício de HTML — estrutura, CSS e animações escritos à mão.
+      <!-- <br> quebra a linha. É uma tag "vazia": não tem fechamento, porque
+           não envolve conteúdo nenhum. Use com moderação — para separar
+           blocos de texto, o certo é usar parágrafos. -->
+      <br>
+      Todas as imagens são ilustrações em SVG desenhadas no próprio código.
+    </p>
+    <p><a class="link" href="#">Voltar ao topo &#8593;</a></p>
+  </footer>
+
+  <!--
+    ===========================================================================
+    JAVASCRIPT
+    ---------------------------------------------------------------------------
+    Divisão de papéis nesta página:
+      HTML       -> a ESTRUTURA (o que existe)
+      CSS        -> a APARÊNCIA e as animações (como se parece e se move)
+      JavaScript -> o COMPORTAMENTO (o que reage e quando acontece)
+
+    O <script> fica no FIM do <body> de propósito: o navegador lê o arquivo
+    de cima para baixo, então neste ponto todo o HTML já existe e o script
+    consegue encontrar os elementos. Se estivesse no <head>, rodaria antes
+    da página existir e daria erro ao procurar por elementos ainda não
+    criados.
+    ===========================================================================
+  -->
+  <script>
+
+    /* -----------------------------------------------------------------------
+       1. CRIAR AS PARTÍCULAS DOURADAS
+       -----------------------------------------------------------------------
+       Por que gerar pelo JavaScript em vez de escrever no HTML?
+       Porque seriam 30 divs praticamente iguais, e cada uma precisa de
+       posição, duração e atraso ALEATÓRIOS. Escrever à mão seria repetitivo
+       e o movimento ficaria previsível — as bolinhas subiriam em fileira.
+       ----------------------------------------------------------------------- */
+
+    /* getElementById localiza no HTML o elemento com id="particulas".
+       É a ponte entre o JavaScript e a página. */
+    const caixa = document.getElementById('particulas');
+
+    /* Laço de repetição: executa o bloco 30 vezes (i vai de 0 a 29). */
+    for (let i = 0; i < 30; i++) {
+
+      /* createElement cria uma <div> na memória — ela ainda não está na
+         página, é como preparar a peça antes de encaixar. */
+      const p = document.createElement('div');
+
+      /* Aplica a classe CSS: é assim que a div herda tamanho, cor, formato
+         redondo e a animação "flutuar" definidos lá em cima. */
+      p.className = 'particula';
+
+      /* Math.random() devolve um número entre 0 e 1.
+         Multiplicando por 100 e usando como '%', a bolinha nasce em uma
+         posição horizontal qualquer da tela. */
+      p.style.left = Math.random() * 100 + '%';
+
+      /* Duração entre 6s e 16s: partículas mais lentas parecem estar mais
+         longe — cria a sensação de profundidade. */
+      p.style.animationDuration = (6 + Math.random() * 10) + 's';
+
+      /* O atraso é o detalhe MAIS importante: sem ele, as 30 bolinhas
+         começariam a subir no mesmo instante, formando uma "onda" óbvia.
+         Espalhando o início ao longo de 10s, o fluxo fica contínuo. */
+      p.style.animationDelay = (Math.random() * 10) + 's';
+
+      /* Brilhos diferentes reforçam a impressão de distâncias diferentes. */
+      p.style.opacity = 0.3 + Math.random() * 0.7;
+
+      /* appendChild finalmente insere a div pronta dentro do container —
+         é neste momento que ela aparece na tela. */
+      caixa.appendChild(p);
+    }
+
+    /* -----------------------------------------------------------------------
+       2. REVELAR AS SEÇÕES CONFORME A PÁGINA ROLA
+       -----------------------------------------------------------------------
+       IntersectionObserver é uma ferramenta do navegador que AVISA quando um
+       elemento entra na área visível da tela.
+
+       A alternativa antiga era escutar o evento de rolagem e calcular
+       posições a cada pixel — o que dispara centenas de vezes por segundo e
+       trava a página. O observer é otimizado pelo próprio navegador e roda
+       só quando algo realmente entra ou sai da tela.
+       ----------------------------------------------------------------------- */
+
+    const observador = new IntersectionObserver((entradas) => {
+
+      /* A função recebe a lista dos elementos cuja visibilidade mudou.
+         forEach percorre um por um. */
+      entradas.forEach((entrada) => {
+
+        /* isIntersecting é true quando o elemento está aparecendo.
+           O observer também avisa quando ele SAI da tela; como não queremos
+           reagir a isso, saímos da função nesse caso. */
+        if (!entrada.isIntersecting) return;
+
+        /* Adiciona a classe .visivel. O CSS cuida do resto: a transition
+           definida em .revelar anima a passagem de invisível para visível.
+           Repare na divisão: o JS decide QUANDO, o CSS define COMO. */
+        entrada.target.classList.add('visivel');
+
+        /* Se a seção que apareceu contiver barras de atributo, preenche
+           cada uma com o valor guardado no atributo data-largura.
+           (Em seções sem barras, querySelectorAll devolve lista vazia e o
+           forEach simplesmente não executa nada.) */
+        entrada.target.querySelectorAll('.barra i').forEach((barra) => {
+          barra.style.width = barra.dataset.largura;
+        });
+
+        /* unobserve para de vigiar este elemento.
+           Sem isso, a animação se repetiria toda vez que a seção voltasse à
+           tela — cansativo para quem rola a página para cima e para baixo.
+           Também economiza processamento. */
+        observador.unobserve(entrada.target);
+      });
+
+    }, {
+      /* threshold: 0.15 = só considera "visível" quando 15% do elemento já
+         apareceu. Com 0, a animação começaria com o primeiro pixel ainda no
+         canto da tela e o visitante perderia o efeito. */
+      threshold: 0.15
+    });
+
+    /* querySelectorAll busca TODOS os elementos com a classe .revelar e
+       registra cada um no observador. É a linha que liga o mecanismo às
+       seções da página. */
+    document.querySelectorAll('.revelar').forEach((el) => observador.observe(el));
+  </script>
+
+</body>
+</html>

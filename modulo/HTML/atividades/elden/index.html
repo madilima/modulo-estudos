@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elden Ring — Terras Intermédias</title>
+
+  <style>
+    :root {
+      --ouro: #d4af37;
+      --ouro-claro: #f5e0a3;
+      --fundo: #0d0b08;
+      --fundo-claro: #16130e;
+      --texto: #e8e0cf;
+      --texto-suave: #a89f8c;
+      --sangue: #7a1f1f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--fundo);
+      color: var(--texto);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    @keyframes surgir {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulsar {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50%      { opacity: 0.9;  transform: scale(1.08); }
+    }
+
+    @keyframes flutuar {
+      0%   { transform: translateY(0) translateX(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(-100vh) translateX(40px); opacity: 0; }
+    }
+
+    @keyframes brilhar {
+      0%, 100% { text-shadow: 0 0 12px rgba(212,175,55,.35); }
+      50%      { text-shadow: 0 0 32px rgba(212,175,55,.85); }
+    }
+
+    @keyframes girar {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    header.hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      background:
+        radial-gradient(ellipse at 50% 65%, rgba(212,175,55,.22), transparent 60%),
+        linear-gradient(180deg, #0d0b08 0%, #1a1508 55%, #0d0b08 100%);
+      overflow: hidden;
+    }
+
+    .particulas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .particula {
+      position: absolute;
+      bottom: -10px;
+      width: 4px;
+      height: 4px;
+      background: var(--ouro-claro);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--ouro);
+      animation: flutuar linear infinite;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 9vw, 6rem);
+      letter-spacing: 0.25em;
+      color: var(--ouro-claro);
+      animation: surgir 1.2s ease-out, brilhar 4s ease-in-out infinite 1.2s;
+      margin-top: 20px;
+    }
+
+    .hero p.subtitulo {
+      color: var(--texto-suave);
+      font-style: italic;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin-top: 16px;
+      animation: surgir 1.2s ease-out 0.4s backwards;
+    }
+
+    .hero .seta {
+      margin-top: 40px;
+      font-size: 2rem;
+      color: var(--ouro);
+      animation: surgir 1s ease-out 1s backwards, pulsar 2s ease-in-out infinite 2s;
+    }
+
+    .arvore {
+      width: min(340px, 70vw);
+      animation: surgir 1.5s ease-out;
+    }
+
+    .arvore .halo {
+      transform-origin: center;
+      animation: pulsar 5s ease-in-out infinite;
+    }
+
+    .anel-girando {
+      transform-origin: 200px 120px;
+      animation: girar 60s linear infinite;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px;
+      background: rgba(13, 11, 8, 0.92);
+      border-bottom: 1px solid rgba(212,175,55,.3);
+      backdrop-filter: blur(6px);
+    }
+
+    nav a {
+      color: var(--texto-suave);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border: 1px solid transparent;
+      transition: color .3s, border-color .3s, letter-spacing .3s;
+    }
+
+    nav a:hover {
+      color: var(--ouro-claro);
+      border-color: var(--ouro);
+      letter-spacing: 0.18em;
+    }
+
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      border-bottom: 1px solid rgba(212,175,55,.12);
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: var(--ouro);
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 70px;
+      height: 2px;
+      margin-top: 10px;
+      background: linear-gradient(90deg, var(--ouro), transparent);
+    }
+
+    h3 {
+      color: var(--ouro-claro);
+      margin-bottom: 6px;
+      font-size: 1.15rem;
+    }
+
+    p { margin: 16px 0; }
+
+    .revelar {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .9s ease, transform .9s ease;
+    }
+
+    .revelar.visivel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    blockquote {
+      border-left: 3px solid var(--ouro);
+      padding: 12px 22px;
+      margin: 30px 0;
+      font-style: italic;
+      color: var(--ouro-claro);
+      background: rgba(212,175,55,.05);
+    }
+
+    blockquote footer {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-size: .85rem;
+      color: var(--texto-suave);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    caption {
+      text-align: left;
+      color: var(--texto-suave);
+      font-size: .9rem;
+      padding-bottom: 10px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(212,175,55,.15);
+    }
+
+    th {
+      color: var(--ouro);
+      width: 40%;
+      font-weight: normal;
+      letter-spacing: .06em;
+    }
+
+    tbody tr { transition: background .3s; }
+
+    tbody tr:hover { background: rgba(212,175,55,.07); }
+
+    .grade {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: var(--fundo-claro);
+      border: 1px solid rgba(212,175,55,.2);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--ouro);
+      box-shadow: 0 14px 30px rgba(0,0,0,.6), 0 0 22px rgba(212,175,55,.18);
+    }
+
+    .card figure { margin: 0; }
+
+    .card svg {
+      display: block;
+      width: 100%;
+      height: 130px;
+    }
+
+    .card figcaption { padding: 16px 18px 20px; }
+
+    .card figcaption p {
+      margin: 6px 0 0;
+      font-size: .92rem;
+      color: var(--texto-suave);
+    }
+
+    ul, ol { margin: 16px 0 0 22px; }
+
+    li { margin-bottom: 10px; }
+
+    li strong { color: var(--ouro-claro); }
+
+    .atributo { margin-bottom: 18px; }
+
+    .atributo span {
+      display: flex;
+      justify-content: space-between;
+      font-size: .9rem;
+      color: var(--texto-suave);
+      margin-bottom: 6px;
+    }
+
+    .barra {
+      height: 8px;
+      background: rgba(255,255,255,.07);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .barra i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--sangue), var(--ouro));
+      border-radius: 4px;
+      transition: width 1.6s cubic-bezier(.2,.8,.2,1);
+    }
+
+    footer.fim {
+      text-align: center;
+      padding: 60px 24px 80px;
+      color: var(--texto-suave);
+      font-size: .9rem;
+    }
+
+    footer.fim strong {
+      display: block;
+      font-size: 1.6rem;
+      color: var(--ouro-claro);
+      letter-spacing: .3em;
+      margin-bottom: 14px;
+      animation: brilhar 3s ease-in-out infinite;
+    }
+
+    a.link { color: var(--ouro); }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      .revelar { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+
+    <div class="particulas" id="particulas"></div>
+
+    <svg class="arvore" viewBox="0 0 400 300" role="img" aria-label="Ilustração da Árvore Áurea brilhando ao longe">
+      <circle class="halo" cx="200" cy="120" r="95" fill="rgba(212,175,55,.25)"/>
+      <circle class="halo" cx="200" cy="120" r="60" fill="rgba(245,224,163,.3)"/>
+
+      <g class="anel-girando">
+        <ellipse cx="200" cy="120" rx="120" ry="34"
+                 fill="none" stroke="rgba(212,175,55,.45)" stroke-width="1.5"/>
+        <ellipse cx="200" cy="120" rx="120" ry="34"
+                 fill="none" stroke="rgba(245,224,163,.25)" stroke-width="1.5"
+                 transform="rotate(35 200 120)"/>
+      </g>
+
+      <path d="M200 40 C150 60 130 100 140 140 C155 175 245 175 260 140 C270 100 250 60 200 40 Z"
+            fill="rgba(245,224,163,.85)"/>
+      <path d="M192 150 L188 250 L212 250 L208 150 Z" fill="#8a6d2a"/>
+      <path d="M188 250 L150 268 M212 250 L250 268 M200 250 L200 275"
+            stroke="#8a6d2a" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <rect x="0" y="272" width="400" height="28" fill="#0d0b08"/>
+    </svg>
+
+    <h1>ELDEN RING</h1>
+
+    <p class="subtitulo">
+      &ldquo;Ergue-te, Maculado, e que a graça te guie novamente.&rdquo;
+      Uma jornada pelas Terras Intermédias em busca do Anel Prístino.
+    </p>
+
+    <p class="seta">&#8595;</p>
+  </header>
+
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#ficha">Ficha técnica</a>
+    <a href="#historia">História</a>
+    <a href="#regioes">Regiões</a>
+    <a href="#chefes">Chefes</a>
+    <a href="#classes">Classes</a>
+    <a href="#atributos">Atributos</a>
+    <a href="#dicas">Dicas</a>
+  </nav>
+
+  <section id="sobre" class="revelar">
+    <h2>O que é Elden Ring?</h2>
+
+    <p>
+      <strong>Elden Ring</strong> é um jogo de RPG de ação em mundo aberto lançado em 2022 pela
+      <em>FromSoftware</em>, o mesmo estúdio de Dark Souls e Bloodborne. A grande novidade em
+      relação aos jogos anteriores da produtora é o mundo aberto: em vez de corredores
+      interligados, você recebe um cavalo espectral chamado <strong>Torrent</strong> e a
+      liberdade de ir para onde quiser desde as primeiras horas.
+    </p>
+    <p>
+      O roteiro nasceu de uma parceria entre <strong>Hidetaka Miyazaki</strong>, diretor da
+      FromSoftware, e <strong>George R. R. Martin</strong>, autor de <em>As Crônicas de Gelo e
+      Fogo</em>. Martin escreveu a mitologia antiga — os deuses, as guerras, as famílias
+      semidivinas — e a FromSoftware construiu o jogo sobre as ruínas dessa história.
+    </p>
+
+    <blockquote>
+      O jogo quase nunca explica nada diretamente. A história é contada por descrições de itens,
+      cenários e diálogos curtos — cabe a você juntar as peças.
+      <footer>— A famosa &ldquo;narrativa ambiental&rdquo; da FromSoftware</footer>
+    </blockquote>
+  </section>
+
+  <section id="ficha" class="revelar">
+    <h2>Ficha técnica</h2>
+
+    <table>
+      <caption>Dados gerais do jogo (passe o mouse sobre as linhas)</caption>
+
+      <tbody>
+        <tr><th>Nome</th><td>Elden Ring</td></tr>
+        <tr><th>Desenvolvedora</th><td>FromSoftware</td></tr>
+        <tr><th>Distribuidora</th><td>Bandai Namco / FromSoftware</td></tr>
+        <tr><th>Diretor</th><td>Hidetaka Miyazaki</td></tr>
+        <tr><th>Colaboração no universo</th><td>George R. R. Martin</td></tr>
+        <tr><th>Lançamento</th><td>25 de fevereiro de 2022</td></tr>
+        <tr><th>Gênero</th><td>RPG de ação em mundo aberto</td></tr>
+        <tr><th>Modos</th><td>Um jogador, multijogador cooperativo e PvP</td></tr>
+        <tr><th>Expansão</th><td>Shadow of the Erdtree (2024)</td></tr>
+        <tr><th>Prêmio principal</th><td>Jogo do Ano — The Game Awards 2022</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="historia" class="revelar">
+    <h2>A história, em poucas linhas</h2>
+    <p>
+      Nas Terras Intermédias existia uma ordem divina sustentada por um artefato chamado
+      <strong>Anel Prístino</strong> (o <em>Elden Ring</em>), ligado à <strong>Árvore
+      Áurea</strong> que domina o horizonte. A rainha Marika, a Eterna, quebrou esse anel — e
+      seus fragmentos, as <strong>Grandes Runas</strong>, foram tomados por seus filhos
+      semideuses.
+    </p>
+    <p>
+      Cada um deles enlouqueceu à sua maneira e o mundo entrou em guerra: é a
+      <strong>Fratura</strong>. Você acorda como um <strong>Maculado</strong>, alguém que perdeu a
+      graça da Árvore e foi exilado, mas que agora é chamado de volta. Sua missão: derrotar os
+      semideuses, recolher as Grandes Runas, restaurar o Anel Prístino e se tornar
+      <strong>Lorde Prístino</strong>.
+    </p>
+    <p>
+      O detalhe é que o jogo tem <strong>vários finais</strong>. Restaurar a ordem antiga é só uma
+      das opções — você também pode entregá-la a outras forças, ou destruí-la de vez.
+    </p>
+  </section>
+
+  <section id="regioes" class="revelar">
+    <h2>Regiões marcantes</h2>
+    <p>
+      Cada área tem paleta, trilha e inimigos próprios. Abaixo, uma ilustração de cada uma
+      (desenhadas em SVG). <em>Passe o mouse sobre os cartões.</em>
+    </p>
+
+    <div class="grade">
+
+      <article class="card">
+        <figure>
+          <svg viewBox="0 0 300 130" role="img" aria-label="Campos verdes com a Árvore Áurea ao fundo">
+            <rect width="300" height="130" fill="#1e2a16"/>
+            <circle cx="150" cy="55" r="42" fill="rgba(212,175,55,.28)"/>
+            <path d="M150 20 C132 30 126 48 132 66 C142 84 158 84 168 66 C174 48 168 30 150 20Z" fill="#d9c46a"/>
+            <rect x="147" y="66" width="6" height="30" fill="#7a5f20"/>
+            <path d="M0 96 Q75 82 150 96 T300 92 V130 H0Z" fill="#3c5227"/>
+            <path d="M0 112 Q80 102 160 114 T300 108 V130 H0Z" fill="#2a3a1b"/>
+          </svg>
+          <figcaption>
+            <h3>Necrolimbo</h3>
+            <p>A região inicial: campos abertos, ruínas e a primeira visão da Árvore Áurea no horizonte.</p>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article class="card">
+        <figure>
+          <svg viewBox="0 0 300 130" role="img" aria-label="Castelo em uma colina sob céu dourado">
+            <rect width="300" height="130" fill="#2b1d10"/>
+            <circle cx="230" cy="35" r="26" fill="rgba(245,224,163,.35)"/>
+            <path d="M0 130 L60 60 L120 130Z" fill="#3a2a17"/>
+            <g fill="#4a3720">
+              <rect x="120" y="60" width="24" height="70"/>
+              <rect x="156" y="44" width="30" height="86"/>
+              <rect x="198" y="66" width="22" height="64"/>
+              <path d="M156 44 L171 24 L186 44Z"/>
+              <path d="M120 60 L132 44 L144 60Z"/>
+            </g>
+            <rect x="0" y="122" width="300" height="8" fill="#1c1209"/>
+          </svg>
+          <figcaption>
+            <h3>Castelo Tempestade</h3>
+            <p>A primeira grande fortaleza. Serve de teste: quem passa daqui está pronto para o resto.</p>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article class="card">
+        <figure>
+          <svg viewBox="0 0 300 130" role="img" aria-label="Cidade dourada com torres altas">
+            <rect width="300" height="130" fill="#3a2c0d"/>
+            <circle cx="150" cy="60" r="70" fill="rgba(212,175,55,.22)"/>
+            <g fill="#c9a63c">
+              <rect x="40" y="70" width="16" height="60"/>
+              <rect x="70" y="50" width="20" height="80"/>
+              <rect x="108" y="34" width="24" height="96"/>
+              <rect x="150" y="56" width="18" height="74"/>
+              <rect x="186" y="42" width="22" height="88"/>
+              <rect x="226" y="66" width="16" height="64"/>
+            </g>
+            <rect x="0" y="124" width="300" height="6" fill="#241c07"/>
+          </svg>
+          <figcaption>
+            <h3>Leyndell, Capital Real</h3>
+            <p>A cidade dourada construída aos pés da Árvore Áurea. O centro político do mundo.</p>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article class="card">
+        <figure>
+          <svg viewBox="0 0 300 130" role="img" aria-label="Paisagem de neve com montanhas">
+            <rect width="300" height="130" fill="#1b2430"/>
+            <circle cx="70" cy="34" r="18" fill="rgba(220,235,255,.5)"/>
+            <path d="M0 120 L70 50 L120 120Z" fill="#3d4a5c"/>
+            <path d="M90 120 L170 40 L250 120Z" fill="#4d5c70"/>
+            <path d="M170 40 L150 66 L190 66Z" fill="#e6eef7"/>
+            <path d="M70 50 L58 68 L84 68Z" fill="#e6eef7"/>
+            <rect x="0" y="116" width="300" height="14" fill="#dfe8f2"/>
+          </svg>
+          <figcaption>
+            <h3>Picos dos Gigantes</h3>
+            <p>Montanhas geladas cheias de tempestades de neve e dos restos de uma guerra antiga.</p>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article class="card">
+        <figure>
+          <svg viewBox="0 0 300 130" role="img" aria-label="Caverna subterrânea com rio de luz">
+            <rect width="300" height="130" fill="#140f1e"/>
+            <path d="M0 0 H300 V40 Q220 62 150 40 T0 46Z" fill="#241a33"/>
+            <g fill="rgba(180,140,255,.55)">
+              <circle cx="60" cy="60" r="3"/><circle cx="110" cy="76" r="2"/>
+              <circle cx="190" cy="58" r="3"/><circle cx="240" cy="80" r="2"/>
+              <circle cx="150" cy="92" r="2.5"/>
+            </g>
+            <path d="M0 106 Q80 94 150 106 T300 100 V130 H0Z" fill="#2c2140"/>
+            <path d="M0 118 Q90 110 300 120 V130 H0Z" fill="#6b4fa8"/>
+          </svg>
+          <figcaption>
+            <h3>Siofra e as Terras Eternas</h3>
+            <p>Um mundo inteiro embaixo do mapa, com céu estrelado próprio. Uma das melhores surpresas do jogo.</p>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article class="card">
+        <figure>
+          <svg viewBox="0 0 300 130" role="img" aria-label="Campo de batalha em chamas sob céu vermelho">
+            <rect width="300" height="130" fill="#2a0d0d"/>
+            <circle cx="150" cy="50" r="60" fill="rgba(200,60,40,.28)"/>
+            <path d="M0 100 Q60 86 130 100 T300 94 V130 H0Z" fill="#3d1512"/>
+            <g stroke="#e0662f" stroke-width="3" stroke-linecap="round">
+              <path d="M50 100 L50 78"/><path d="M110 104 L110 84"/>
+              <path d="M200 98 L200 76"/><path d="M256 102 L256 82"/>
+            </g>
+            <rect x="0" y="120" width="300" height="10" fill="#1a0808"/>
+          </svg>
+          <figcaption>
+            <h3>Caelid</h3>
+            <p>Terra tomada pela Podridão Escarlate. Vermelha, hostil e cheia de inimigos acima do nível.</p>
+          </figcaption>
+        </figure>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="chefes" class="revelar">
+    <h2>Chefes inesquecíveis</h2>
+    <p>Os combates contra chefes são o coração do jogo. Alguns dos mais famosos:</p>
+    <ul>
+      <li>
+        <strong>Margit, a Queda Nefasta</strong> — o porteiro. É ele quem ensina que atacar sem
+        parar não funciona e que você precisa aprender os tempos do inimigo.
+      </li>
+      <li>
+        <strong>Godrick, o Enxertado</strong> — o primeiro semideus. Costura membros de inimigos
+        derrotados no próprio corpo, incluindo a cabeça de um dragão.
+      </li>
+      <li>
+        <strong>Rennala, Rainha da Lua Cheia</strong> — luta em duas fases dentro de uma academia
+        de magia; a segunda parte é uma das mais bonitas do jogo.
+      </li>
+      <li>
+        <strong>Starscourge Radahn</strong> — um general gigante que luta a cavalo em um deserto,
+        e que você enfrenta ao lado de vários NPCs invocados.
+      </li>
+      <li>
+        <strong>Malenia, Lâmina de Miquella</strong> — considerada a chefe opcional mais difícil.
+        Ela se cura a cada golpe que acerta em você.
+      </li>
+      <li>
+        <strong>Radagon e a Besta Prístina</strong> — o confronto final, com duas fases seguidas
+        e sem descanso entre elas.
+      </li>
+    </ul>
+  </section>
+
+  <section id="classes" class="revelar">
+    <h2>Classes iniciais</h2>
+    <p>
+      A classe define apenas seu ponto de partida — depois você pode desenvolver o personagem
+      como quiser. As dez opções são:
+    </p>
+    <ol>
+      <li><strong>Vagabundo</strong> — resistente, com escudo e espada. A escolha mais segura para começar.</li>
+      <li><strong>Herói</strong> — muita força e um machado pesado.</li>
+      <li><strong>Bandido</strong> — ágil, com arco e ataques pelas costas.</li>
+      <li><strong>Astrólogo</strong> — magias à distância; a versão &ldquo;fácil&rdquo; para quem prefere não chegar perto.</li>
+      <li><strong>Guerreiro</strong> — duas armas ao mesmo tempo, focado em velocidade.</li>
+      <li><strong>Prisioneiro</strong> — mistura espada e magia.</li>
+      <li><strong>Confessor</strong> — encantamentos sagrados com boa defesa.</li>
+      <li><strong>Miserável</strong> — nível 1, um porrete e nada mais. Para quem quer sofrer.</li>
+      <li><strong>Profeta</strong> — encantamentos de fé e cura.</li>
+      <li><strong>Samurai</strong> — katana, arco longo e o golpe de sangramento.</li>
+    </ol>
+  </section>
+
+  <section id="atributos" class="revelar">
+    <h2>Atributos do personagem</h2>
+    <p>
+      Ao subir de nível você distribui pontos entre estes atributos. As barras abaixo animam
+      quando esta seção aparece na tela:
+    </p>
+
+    <div class="atributo">
+      <span><b>Vigor</b> — tamanho da barra de vida <b>90</b></span>
+      <div class="barra"><i data-largura="90%"></i></div>
+    </div>
+    <div class="atributo">
+      <span><b>Determinação</b> — estamina e peso que você carrega <b>65</b></span>
+      <div class="barra"><i data-largura="65%"></i></div>
+    </div>
+    <div class="atributo">
+      <span><b>Força</b> — armas pesadas <b>75</b></span>
+      <div class="barra"><i data-largura="75%"></i></div>
+    </div>
+    <div class="atributo">
+      <span><b>Destreza</b> — armas rápidas e precisão <b>60</b></span>
+      <div class="barra"><i data-largura="60%"></i></div>
+    </div>
+    <div class="atributo">
+      <span><b>Inteligência</b> — feitiços <b>40</b></span>
+      <div class="barra"><i data-largura="40%"></i></div>
+    </div>
+    <div class="atributo">
+      <span><b>Fé</b> — encantamentos sagrados <b>35</b></span>
+      <div class="barra"><i data-largura="35%"></i></div>
+    </div>
+    <div class="atributo">
+      <span><b>Arcano</b> — sorte, descobertas e sangramento <b>25</b></span>
+      <div class="barra"><i data-largura="25%"></i></div>
+    </div>
+  </section>
+
+  <section id="dicas" class="revelar">
+    <h2>Dicas para quem vai começar</h2>
+    <ol>
+      <li><strong>Explorar não é perder tempo.</strong> Se um chefe está difícil, saia e volte mais forte.</li>
+      <li><strong>Suba o Vigor cedo.</strong> Morrer em dois golpes torna o jogo muito mais frustrante do que precisa.</li>
+      <li><strong>Use Torrent.</strong> O cavalo salva a vida em áreas abertas e em várias lutas.</li>
+      <li><strong>Leia as descrições dos itens.</strong> É ali que boa parte da história está escondida.</li>
+      <li><strong>Invoque ajuda.</strong> Cinzas espirituais e outros jogadores existem para serem usados — não é trapaça.</li>
+      <li><strong>Morrer faz parte.</strong> Você perde as runas acumuladas, mas pode buscá-las de volta no lugar onde caiu.</li>
+    </ol>
+  </section>
+
+  <footer class="fim">
+    <strong>MACULADO CAÍDO</strong>
+    <p>
+      Página feita como primeiro exercício de HTML — estrutura, CSS e animações escritos à mão.
+      <br>
+      Todas as imagens são ilustrações em SVG desenhadas no próprio código.
+    </p>
+    <p><a class="link" href="#">Voltar ao topo &#8593;</a></p>
+  </footer>
+
+  <script>
+
+    const caixa = document.getElementById('particulas');
+
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'particula';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (6 + Math.random() * 10) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      p.style.opacity = 0.3 + Math.random() * 0.7;
+      caixa.appendChild(p);
+    }
+
+    const observador = new IntersectionObserver((entradas) => {
+
+      entradas.forEach((entrada) => {
+
+        if (!entrada.isIntersecting) return;
+
+        entrada.target.classList.add('visivel');
+
+        entrada.target.querySelectorAll('.barra i').forEach((barra) => {
+          barra.style.width = barra.dataset.largura;
+        });
+
+        observador.unobserve(entrada.target);
+      });
+
+    }, {
+      threshold: 0.15
+    });
+
+    document.querySelectorAll('.revelar').forEach((el) => observador.observe(el));
+  </script>
+
+</body>
+</html>
