@@ -1,0 +1,1234 @@
+/* ==========================================================
+   A NOIVA CADÁVER (2005) — FOLHA DE ESTILO
+   ==========================================================
+
+   Se o HTML é o esqueleto da página, o CSS é a pele: cor,
+   tamanho, posição, espaçamento e movimento.
+
+   COMO O CSS ENCONTRA AS COISAS NO HTML (os "seletores"):
+
+     body        → toda tag <body>          (seletor de tag)
+     .botao      → tudo com class="botao"   (seletor de classe)
+     .ator h2    → todo <h2> DENTRO de .ator
+     .botao:hover→ .botao quando o mouse está em cima
+     .lua::before→ um pedaço extra inventado dentro de .lua
+
+   A ordem importa: se duas regras brigam pela mesma coisa,
+   ganha a mais específica; empatou, ganha a que vem por último.
+
+   ROTEIRO DESTE ARQUIVO:
+     1. Variáveis de cor e fonte
+     2. Ajustes gerais (body, links)
+     3. Céu de fundo (lua e estrelas)
+     4. Cabeçalho, ficha técnica e botões
+     5. Cena do cemitério e os votos
+     6. Estrutura das seções
+     7. Sinopse e pôster
+     8. Trailer
+     9. Elenco
+    10. Scraps, o cão esqueleto
+    11. Curiosidades e rodapé
+    12. Responsivo (celular) e acessibilidade
+   ========================================================== */
+
+/* ==========================================================
+   1. VARIÁVEIS
+   ==========================================================
+   :root é o topo do documento. Variáveis declaradas aqui
+   valem para a página inteira.
+
+   Toda variável começa com dois traços (--nome) e é usada
+   escrevendo var(--nome).
+
+   Por que usar? Se um dia eu quiser trocar o azul das
+   borboletas, mudo UMA linha aqui em vez de caçar #7fd8ff
+   em quarenta lugares diferentes.
+   ========================================================== */
+
+:root {
+  /* Paleta: noite vitoriana + azul das borboletas da Emily */
+  --noite: #05040f;        /* preto arroxeado do fundo    */
+  --noite-2: #0d0b1e;      /* um tom acima                */
+  --roxo: #1a1636;         /* roxo do céu                 */
+  --roxo-claro: #2a2350;   /* roxo dos cartões            */
+  --osso: #ece8d6;         /* branco-osso do texto        */
+  --osso-suave: #b9b4a2;   /* osso apagado, texto menor   */
+  --azul: #7fd8ff;         /* azul das borboletas         */
+  --verde: #8be0c8;        /* verde-veneno das etiquetas  */
+
+  /* rgba() é uma cor com transparência: os três primeiros
+     números são vermelho, verde e azul (0 a 255); o quarto
+     é a opacidade (0 = invisível, 1 = sólido). */
+  --borda: rgba(127, 216, 255, 0.18);
+
+  /* Listas de fontes: o navegador tenta a primeira; se não
+     tiver instalada, cai para a próxima. A última é sempre
+     genérica (serif / sans-serif), que existe em tudo. */
+  --serif: "Georgia", "Times New Roman", serif;
+  --sans: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+
+/* ==========================================================
+   2. AJUSTES GERAIS
+   ========================================================== */
+
+/* O "*" atinge TODAS as tags da página.
+
+   box-sizing: border-box faz a largura declarada já incluir
+   o padding e a borda. Sem isso, uma caixa de 200px com 20px
+   de padding ocuparia 240px na tela e tudo desalinha.
+   É o primeiro ajuste que quase todo site faz. */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* Faz os links internos (#sinopse) deslizarem suavemente
+     até a seção em vez de pular de uma vez */
+  scroll-behavior: smooth;
+}
+
+body {
+  /* O navegador põe uma margem por padrão no body; zerar
+     deixa o fundo encostar nas bordas da janela */
+  margin: 0;
+
+  background: var(--noite);
+  color: var(--osso);          /* cor do texto, herdada por tudo */
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.7;            /* altura da linha: 1.7x o tamanho
+                                  da letra. Dá "respiro" e facilita
+                                  a leitura de parágrafos longos */
+
+  /* Impede barra de rolagem horizontal: as borboletas voam
+     para fora da tela e criariam uma sem isto */
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--azul);
+}
+
+/* ==========================================================
+   3. CÉU DE FUNDO
+   ========================================================== */
+
+.ceu {
+  /* position: fixed prega o elemento na JANELA, não na
+     página: ele não rola junto com o conteúdo. */
+  position: fixed;
+
+  /* inset: 0 é atalho para top/right/bottom/left = 0,
+     ou seja: "cole nas quatro bordas da tela" */
+  inset: 0;
+
+  /* z-index é a ordem de empilhamento: quem tem número maior
+     fica na frente. -1 joga o céu para trás de todo o resto. */
+  z-index: -1;
+
+  /* Três camadas de fundo separadas por vírgula. A PRIMEIRA
+     da lista fica por cima das outras.
+
+     radial-gradient = degradê circular (um brilho)
+       (900px 500px at 50% -10%) = tamanho da mancha e onde
+       fica o centro dela; -10% coloca acima da tela.
+
+     linear-gradient(180deg, ...) = degradê reto de cima para
+     baixo (180 graus), roxo virando preto. */
+  background:
+    radial-gradient(900px 500px at 50% -10%, #241f47 0%, transparent 70%),
+    radial-gradient(700px 400px at 80% 20%, #17143a 0%, transparent 65%),
+    linear-gradient(180deg, var(--roxo) 0%, var(--noite-2) 45%, var(--noite) 100%);
+}
+
+.lua {
+  /* position: absolute posiciona em relação ao ancestral
+     posicionado mais próximo — aqui, .ceu (que é fixed). */
+  position: absolute;
+
+  /* vh e vw são medidas de TELA:
+       4vh  = 4% da altura da janela
+       12vw = 12% da largura da janela
+     Assim a lua se reposiciona sozinha em telas diferentes. */
+  top: 4vh;
+  right: 12vw;
+
+  width: 190px;
+  height: 190px;
+
+  /* Metade da largura em arredondamento = círculo perfeito */
+  border-radius: 50%;
+
+  /* Degradê com o brilho fora do centro (38% 34%), fingindo
+     que a luz vem do canto superior esquerdo */
+  background: radial-gradient(circle at 38% 34%, #fffdf0 0%, #efeacd 58%, #cfc9ab 100%);
+
+  /* box-shadow com desfoque grande e sem deslocamento vira
+     um HALO em vez de sombra. A ordem dos valores é:
+     deslocamento-x, deslocamento-y, desfoque, espalhamento, cor. */
+  box-shadow:
+    0 0 60px 20px rgba(244, 241, 220, 0.22),
+    0 0 160px 60px rgba(127, 216, 255, 0.12);
+
+  /* animation: nome duração aceleração repetições
+     "infinite" = nunca para. A receita "brilhar" está lá embaixo. */
+  animation: brilhar 7s ease-in-out infinite;
+}
+
+/* ::before e ::after inventam um elemento a mais dentro da
+   tag, sem precisar escrever nada no HTML. São perfeitos para
+   detalhes decorativos — aqui, as duas crateras da lua.
+
+   ATENÇÃO: eles só aparecem se você declarar content.
+   Mesmo vazio (content: "") é obrigatório. */
+.lua::before,
+.lua::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(140, 133, 110, 0.28);
+}
+
+.lua::before {
+  width: 34px;
+  height: 34px;
+  top: 34%;
+  left: 24%;
+}
+
+.lua::after {
+  width: 20px;
+  height: 20px;
+  top: 62%;
+  left: 58%;
+}
+
+.estrela {
+  position: absolute;
+
+  /* Aqui entram as variáveis que cada <span> trouxe do HTML
+     no atributo style="--x: 8%; --y: 12%; --d: 0s".
+     Uma regra só serve as seis estrelas, cada uma com sua
+     posição e seu atraso. */
+  left: var(--x);
+  top: var(--y);
+
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--osso);
+
+  animation: piscar 4s ease-in-out infinite;
+
+  /* O atraso dessincroniza as estrelas: sem ele, todas
+     piscariam ao mesmo tempo e pareceria um pisca-pisca */
+  animation-delay: var(--d);
+}
+
+/* ----------------------------------------------------------
+   @keyframes = a "receita" de uma animação.
+
+   Você descreve como o elemento está em certos momentos
+   (0% = início, 100% = fim) e o navegador inventa sozinho
+   todos os quadros intermediários.
+   ---------------------------------------------------------- */
+
+/* Lua: fica um pouco mais forte no meio do ciclo.
+   0% e 100% iguais = a animação volta ao ponto de partida
+   e o loop fica contínuo, sem "solavanco". */
+@keyframes brilhar {
+  0%,
+  100% {
+    filter: brightness(1);      /* brilho normal */
+  }
+  50% {
+    filter: brightness(1.12);   /* 12% mais claro */
+  }
+}
+
+/* Estrelas: variam a opacidade entre quase apagada e cheia */
+@keyframes piscar {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================
+   4. CABEÇALHO
+   ========================================================== */
+
+.topo {
+  max-width: 900px;
+
+  /* margin: 0 auto é o truque clássico de CENTRALIZAR uma
+     caixa: 0 em cima/embaixo, "auto" nas laterais faz o
+     navegador dividir o espaço que sobra igualmente. */
+  margin: 0 auto;
+
+  /* Três valores = topo | laterais | base */
+  padding: 14vh 24px 40px;
+
+  text-align: center;
+}
+
+.sobretitulo {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+
+  /* Espaço EXTRA entre as letras. Em textos curtos e
+     maiúsculos dá um ar elegante e "de cartaz". */
+  letter-spacing: 0.32em;
+
+  /* Deixa maiúsculo só na exibição — no HTML continua
+     escrito normalmente, então o leitor de tela não soletra */
+  text-transform: uppercase;
+
+  font-size: 0.78rem;
+  color: var(--osso-suave);
+}
+
+.titulo {
+  margin: 12px 0 6px;
+  font-family: var(--serif);
+
+  /* <h1> vem em negrito por padrão; aqui queremos a serifa
+     fina e elegante, então desligamos */
+  font-weight: normal;
+
+  /* Abaixo de 1 as duas linhas do título quase se encostam */
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+
+  /* Duas sombras: um halo azul difuso e uma sombra escura
+     embaixo, que descola o texto do fundo */
+  text-shadow:
+    0 0 26px rgba(127, 216, 255, 0.35),
+    0 6px 30px rgba(0, 0, 0, 0.8);
+}
+
+/* <span> normalmente fica na mesma linha do texto ("inline").
+   display: block obriga cada um a ocupar sua própria linha. */
+.titulo__linha1,
+.titulo__linha2 {
+  display: block;
+}
+
+/* clamp(mínimo, ideal, máximo) é tipografia responsiva num
+   valor só. Aqui: nunca menor que 2.6rem, nunca maior que
+   5.4rem, e no meio termo vale 9% da largura da tela.
+
+   Resultado: o título encolhe sozinho no celular e cresce no
+   monitor grande, sem precisar de @media query. */
+.titulo__linha1 {
+  font-size: clamp(2.6rem, 9vw, 5.4rem);
+}
+
+.titulo__linha2 {
+  font-size: clamp(3.4rem, 13vw, 7.6rem);
+  font-style: italic;
+  color: #fff;
+}
+
+.titulo-original {
+  margin: 0 0 34px;
+  color: var(--osso-suave);
+  letter-spacing: 0.16em;
+  font-size: 0.95rem;
+}
+
+/* ---------- Ficha técnica (categoria, ano, direção...) ---------- */
+
+.ficha {
+  /* CSS GRID: transforma os filhos em uma grade de colunas */
+  display: grid;
+
+  /* Esta linha é a mágica responsiva:
+       repeat(auto-fit, ...) = "crie quantas colunas couberem"
+       minmax(170px, 1fr)    = cada uma tem no mínimo 170px e
+                               no máximo uma fatia igual do espaço
+
+     No monitor dá 4 colunas, no tablet 2, no celular 1 —
+     e não escrevi @media nenhuma para isso. */
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+
+  /* Truque das linhas divisórias: 1px de espaço entre os itens
+     + fundo claro no container + fundo escuro nos itens.
+     O que "vaza" pelas frestas vira a linha divisória. */
+  gap: 1px;
+  padding: 1px;
+  background: var(--borda);
+
+  margin: 0 auto 36px;
+  max-width: 820px;
+  border-radius: 10px;
+
+  /* Sem isto os cantos dos itens escapariam do arredondado */
+  overflow: hidden;
+}
+
+.ficha__item {
+  background: rgba(13, 11, 30, 0.82);
+  padding: 16px 14px;
+}
+
+/* Os rótulos (<dt>): pequenos, espaçados, azuis */
+.ficha dt {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--azul);
+}
+
+/* Os valores (<dd>): o navegador coloca uma margem esquerda
+   grande por padrão, então zeramos e damos só um respiro */
+.ficha dd {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+/* ---------- Botões ---------- */
+
+.botoes {
+  /* FLEXBOX: enfileira os filhos.
+     Grid é para grades bidimensionais; flex é para uma fila. */
+  display: flex;
+
+  /* Deixa quebrar linha se não couber (importante no celular) */
+  flex-wrap: wrap;
+
+  gap: 14px;                 /* espaço entre os botões */
+  justify-content: center;   /* centraliza a fila */
+  margin: 0;
+}
+
+.botao {
+  /* <a> é inline: ignora padding vertical e width.
+     inline-block faz ele aceitar dimensões continuando na
+     mesma linha do irmão. */
+  display: inline-block;
+
+  padding: 13px 30px;
+
+  /* Um raio absurdo em uma caixa baixa vira cápsula perfeita */
+  border-radius: 999px;
+
+  border: 1px solid var(--azul);
+  background: var(--azul);
+  color: #061019;            /* texto escuro sobre fundo claro */
+  font-weight: bold;
+  letter-spacing: 0.06em;
+
+  /* Tira o sublinhado que todo link tem por padrão */
+  text-decoration: none;
+
+  /* transition = suaviza mudanças de propriedade.
+     Sem ela, o :hover abaixo aconteceria num piscar.
+     Formato: propriedade duração aceleração. */
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+/* :hover = "quando o mouse estiver por cima".
+   translateY(-3px) empurra 3px para CIMA (eixo Y cresce para
+   baixo no CSS), como se o botão levantasse do papel. */
+.botao:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(127, 216, 255, 0.32);
+}
+
+/* Variação "fantasma": herda tudo de .botao (as duas classes
+   estão na mesma tag no HTML) e só troca as cores */
+.botao--fantasma {
+  background: transparent;
+  color: var(--azul);
+}
+
+.botao--fantasma:hover {
+  background: rgba(127, 216, 255, 0.12);
+}
+
+/* ==========================================================
+   5. CENA DO CEMITÉRIO E OS VOTOS
+   ========================================================== */
+
+.cena {
+  margin: 20px 0 0;
+  padding: 0;
+}
+
+/* Uma imagem/SVG é inline por padrão, e o navegador deixa um
+   vãozinho embaixo (espaço reservado para as letras que
+   "descem", como o rabinho do p). display: block resolve.
+
+   width 100% + height auto = ocupa a largura toda mantendo a
+   proporção original. */
+.cena svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Os votos de casamento ---------- */
+
+.votos {
+  max-width: 620px;
+
+  /* A margem NEGATIVA no topo puxa o quadro para cima, fazendo
+     ele encostar na ilustração do cemitério */
+  margin: -18px auto 0;
+
+  padding: 30px 28px 26px;
+  text-align: center;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(26, 22, 54, 0.7), rgba(7, 6, 15, 0.85));
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+
+.votos__titulo {
+  margin: 0 0 18px;
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--azul);
+}
+
+.votos__texto {
+  /* <blockquote> vem com margem e recuo próprios; zeramos
+     porque o quadro .votos já cuida do espaçamento */
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1rem, 2.4vw, 1.22rem);
+  line-height: 1.55;
+  color: #fff;
+}
+
+.votos__texto p {
+  margin: 0 0 10px;
+}
+
+/* As aspas tipográficas são DESENHADAS pelo CSS, não escritas
+   no HTML. Vantagem: quem copiar o texto copia só o voto,
+   sem as aspas grudadas.
+
+   :first-child = "só se for o primeiro filho"
+   :last-child  = "só se for o último filho"
+   Assim as aspas abrem no primeiro verso e fecham no último. */
+.votos__texto p:first-child::before {
+  content: "\201C";  /* aspa dupla de abertura */
+}
+
+.votos__texto p:last-child {
+  margin-bottom: 0;
+}
+
+.votos__texto p:last-child::after {
+  content: "\201D";  /* aspa dupla de fechamento */
+}
+
+.votos__creditos {
+  margin: 20px 0 0;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  color: var(--osso-suave);
+}
+
+/* "blockquote cite" = todo <cite> que estiver DENTRO de um
+   <blockquote>. O espaço entre os dois significa "dentro de". */
+blockquote cite {
+  display: block;         /* joga o nome para a linha de baixo */
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-style: normal;     /* <cite> vem itálico por padrão */
+  letter-spacing: 0.1em;
+  color: var(--osso-suave);
+}
+
+/* ---------- Borboletas voando ---------- */
+
+/* Todas as quatro compartilham a mesma trajetória... */
+.borboleta {
+  animation: voar 14s linear infinite;
+}
+
+/* ...mas cada uma com velocidade e atraso próprios, então
+   nunca se encontram, apesar de estarem no mesmo ponto no HTML.
+
+   O atraso NEGATIVO é um truque: a animação já começa
+   adiantada, então ao carregar a página as borboletas já
+   estão espalhadas, em vez de saírem todas juntas do canto. */
+.b1 {
+  animation-duration: 16s;
+  animation-delay: -2s;
+}
+.b2 {
+  animation-duration: 12s;
+  animation-delay: -7s;
+  opacity: 0.75;    /* as mais transparentes parecem distantes */
+}
+.b3 {
+  animation-duration: 19s;
+  animation-delay: -11s;
+  opacity: 0.6;
+}
+.b4 {
+  animation-duration: 15s;
+  animation-delay: -4s;
+  opacity: 0.85;
+}
+
+/* A trajetória: cinco pontos formando um voo em zigue-zague
+   da esquerda para a direita, subindo aos poucos.
+
+   translate(x, y) move; scale() aumenta ou diminui — variar a
+   escala faz parecer que a borboleta se aproxima e se afasta.
+
+   Os números são coordenadas do viewBox do SVG (0 a 900),
+   não pixels de tela. */
+@keyframes voar {
+  0% {
+    transform: translate(80px, 240px) scale(0.8);
+  }
+  25% {
+    transform: translate(300px, 150px) scale(1.05);
+  }
+  50% {
+    transform: translate(520px, 205px) scale(0.9);
+  }
+  75% {
+    transform: translate(740px, 110px) scale(1.1);
+  }
+  100% {
+    transform: translate(920px, 60px) scale(0.7);
+  }
+}
+
+/* ==========================================================
+   6. ESTRUTURA DAS SEÇÕES
+   ========================================================== */
+
+main {
+  /* Limitar a largura não é enfeite: linhas muito longas
+     cansam a vista, porque o olho se perde ao voltar para o
+     começo da linha seguinte. */
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+}
+
+.secao {
+  margin: 64px 0;
+}
+
+.secao h2 {
+  font-family: var(--serif);
+  font-weight: normal;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 0 0 6px;
+  letter-spacing: 0.04em;
+}
+
+/* O filete embaixo de cada título é um ::after: uma caixinha
+   sem texto, com 84px de largura e 2px de altura, pintada com
+   um degradê que some para a direita. */
+.secao h2::after {
+  content: "";
+  display: block;
+  width: 84px;
+  height: 2px;
+  margin-top: 12px;
+  background: linear-gradient(90deg, var(--azul), transparent);
+}
+
+.secao__intro {
+  margin: 14px 0 24px;
+  color: var(--osso-suave);
+}
+
+/* ==========================================================
+   7. SINOPSE E PÔSTER
+   ========================================================== */
+
+.sinopse {
+  display: grid;
+
+  /* Duas colunas: a primeira fixa em 220px (o pôster), a
+     segunda com 1fr = "todo o resto do espaço" (o texto).
+     fr = fração; é uma unidade que só existe no Grid. */
+  grid-template-columns: 220px 1fr;
+
+  gap: 34px;
+
+  /* Sem isto, a coluna curta esticaria até a altura da longa.
+     "start" alinha as duas pelo topo. */
+  align-items: start;
+
+  margin-top: 26px;
+}
+
+.poster {
+  /* <figure> vem com margem lateral generosa por padrão */
+  margin: 0;
+}
+
+.poster img {
+  display: block;
+  width: 100%;      /* preenche a coluna de 220px */
+  height: auto;     /* altura acompanha, sem distorcer */
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
+  transition: transform 0.35s ease;
+}
+
+/* Repare no seletor: ".poster:hover img" significa "a imagem
+   QUANDO o mouse estiver sobre a figure inteira" — inclusive
+   sobre a legenda. É mais generoso que exigir o mouse
+   exatamente em cima da imagem.
+
+   Dois transforms na mesma linha se acumulam: gira 1.5° para
+   a esquerda E cresce 2%. */
+.poster:hover img {
+  transform: rotate(-1.5deg) scale(1.02);
+}
+
+.poster figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--osso-suave);
+}
+
+.sinopse__texto p {
+  margin-top: 0;
+}
+
+/* CAPITULAR: aquela letra grande que abre o parágrafo,
+   como em livro antigo.
+
+   ::first-letter pega só a primeira letra do parágrafo.
+   O ">" quer dizer filho DIRETO, e :first-child garante que
+   só o primeiro parágrafo ganhe o efeito.
+
+   float: left faz o texto escorrer em volta dela. */
+.sinopse__texto > p:first-child::first-letter {
+  float: left;
+  font-family: var(--serif);
+  font-size: 3.6rem;
+  line-height: 0.82;
+  padding: 6px 12px 0 0;
+  color: var(--azul);
+}
+
+/* Citações soltas: barra azul à esquerda, no lugar das aspas */
+blockquote {
+  margin: 26px 0;
+  padding: 6px 0 6px 22px;
+  border-left: 2px solid var(--azul);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: #fff;
+}
+
+/* ---------- Etiquetas (stop-motion, musical...) ---------- */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  /* Tira as bolinhas e o recuo que toda <ul> traz de fábrica */
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+.tags li {
+  padding: 6px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;     /* cápsula, igual aos botões */
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--verde);
+  background: rgba(139, 224, 200, 0.06);
+}
+
+/* ==========================================================
+   8. TRAILER
+   ==========================================================
+   O problema clássico: o <iframe> do YouTube tem tamanho fixo
+   e não sabe se adaptar. A solução é a caixa de fora mandar
+   na proporção, e o iframe se esticar para preencher.
+   ========================================================== */
+
+.video {
+  /* position: relative não move nada; só serve de "âncora"
+     para o filho com position: absolute lá embaixo */
+  position: relative;
+
+  /* Diz: seja o que for a largura, a altura é 9/16 dela.
+     A moldura vira 16:9 sozinha em qualquer tela. */
+  aspect-ratio: 16 / 9;
+
+  border-radius: 12px;
+  overflow: hidden;     /* recorta os cantos do vídeo */
+  border: 1px solid var(--borda);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  background: #000;     /* fundo preto enquanto o vídeo carrega */
+}
+
+.video iframe {
+  /* absolute + inset: 0 = "cole nos quatro cantos do pai",
+     que é a moldura .video de proporção fixa */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;            /* iframes vêm com borda por padrão */
+}
+
+/* ==========================================================
+   9. ELENCO
+   ========================================================== */
+
+.elenco {
+  display: grid;
+
+  /* auto-fill de novo: quantos cartões couberem por linha,
+     com no mínimo 210px cada. No celular vira uma coluna. */
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ator {
+  padding: 20px 18px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+
+  /* 160deg = degradê na diagonal, como uma luz de canto */
+  background: linear-gradient(160deg, rgba(42, 35, 80, 0.55), rgba(13, 11, 30, 0.75));
+
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+/* No hover o cartão sobe, a borda acende e a sombra cresce —
+   os três juntos criam a sensação de que ele levantou */
+.ator:hover {
+  transform: translateY(-5px);
+  border-color: var(--azul);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+.ator__inicial {
+  /* display: grid + place-items: center é a forma mais curta
+     de centralizar algo nos dois eixos ao mesmo tempo */
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+  border-radius: 50%;       /* círculo */
+  background: rgba(127, 216, 255, 0.14);
+  border: 1px solid var(--borda);
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  color: var(--azul);
+}
+
+/* <strong> é inline; block obriga o nome a ocupar a linha toda
+   e empurra o personagem para baixo dele */
+.ator strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  font-weight: normal;      /* <strong> vem negrito de fábrica */
+  color: #fff;
+}
+
+.ator__papel {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.86rem;
+  color: var(--osso-suave);
+}
+
+/* ==========================================================
+   10. SCRAPS, O CÃO ESQUELETO
+   ==========================================================
+   A ideia: o SVG é um boneco articulado. Cada parte do corpo
+   é um grupo <g> no HTML, e aqui cada grupo recebe:
+
+     1. um EIXO (transform-origin) = onde a parte dobra
+     2. uma ANIMAÇÃO própria
+
+   O eixo é a parte crucial. Sem definir, tudo gira pelo meio
+   do desenho e o rabo sai voando longe do corpo. Definindo o
+   eixo na base do rabo, ele abana como rabo de verdade.
+   ========================================================== */
+
+.scraps-cena {
+  margin: 26px 0 0;
+}
+
+/* O "palco" onde ele fica. É esta div que detecta o :hover —
+   por isso as regras lá embaixo começam com ela. */
+.scraps-cena__palco {
+  position: relative;      /* âncora para a linha do chão */
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  background:
+    radial-gradient(420px 180px at 74% 16%, rgba(244, 241, 220, 0.16), transparent 70%),
+    linear-gradient(180deg, #171335 0%, #0c0a1d 70%, #07060f 100%);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6);
+}
+
+/* A linha do chão sob as patas: um risco de 1px que nasce e
+   morre em transparente, então parece sumir na escuridão */
+.scraps-cena__palco::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 14%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(127, 216, 255, 0.28),
+    transparent
+  );
+}
+
+.scraps {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  margin: 0 auto;
+  padding: 18px 0 8px;
+
+  /* fill e stroke são propriedades de SVG que o CSS entende:
+       fill   = preenchimento das formas
+       stroke = contorno / traço
+
+     fill: none aqui evita que os traços do esqueleto sejam
+     preenchidos por dentro (viraria um borrão). */
+  fill: none;
+
+  /* Pontas e cantos arredondados nos traços: ossos não têm
+     quina viva, e isso sozinho melhora muito o desenho */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  /* drop-shadow acompanha o CONTORNO do desenho, ao contrário
+     de box-shadow, que só sabe fazer retângulo. Dá o brilho
+     azulado em volta do esqueleto. */
+  filter: drop-shadow(0 0 14px rgba(127, 216, 255, 0.18));
+}
+
+/* IMPORTANTE: em SVG, transform-origin conta a partir de um
+   canto que não é o que a gente espera. transform-box:
+   view-box manda o navegador usar as coordenadas do viewBox
+   (aquele "0 0 340 200" do HTML).
+
+   Traduzindo: com esta linha, escrever "84px 118px" abaixo
+   significa exatamente o ponto 84,118 do desenho. */
+.scraps__corpo,
+.scraps .rabo,
+.scraps .cabeca,
+.scraps .osso {
+  transform-box: view-box;
+}
+
+/* CORPO INTEIRO: respira devagar, parado no lugar */
+.scraps__corpo {
+  transform-origin: 150px 140px;   /* eixo perto das patas */
+  animation: respirar 3.4s ease-in-out infinite;
+}
+
+/* As patas são traços finos; o resto do esqueleto usa traços
+   mais grossos, definidos direto no HTML */
+.scraps .pata path {
+  stroke-width: 4.6;
+  fill: none;
+}
+
+/* RABO: o eixo (84, 118) é a bacia — exatamente onde o rabo
+   nasce. Por isso ele abana pela base, e não pelo meio. */
+.rabo {
+  transform-origin: 84px 118px;
+  animation: abanar 0.42s ease-in-out infinite;
+}
+
+/* CABEÇA: o eixo (200, 80) é o alto do pescoço */
+.cabeca {
+  transform-origin: 200px 80px;
+  animation: cabecear 4.2s ease-in-out infinite;
+}
+
+/* O brilho azul dentro da órbita, na cor das borboletas */
+.olho__brilho {
+  animation: olhinho 2.4s ease-in-out infinite;
+}
+
+/* O ossinho flutua sozinho, fora do grupo do corpo */
+.osso {
+  transform-origin: 314px 127px;
+  animation: ossinho 1.6s ease-in-out infinite;
+}
+
+/* ----------------------------------------------------------
+   INTERAÇÃO: passar o mouse no palco e ele te nota.
+
+   O seletor ".scraps-cena__palco:hover .rabo" quer dizer:
+   "o .rabo, quando o mouse estiver sobre o palco".
+
+   Ou seja: o mouse entra em UM elemento e a mudança acontece
+   em OUTRO, lá dentro. É assim que se fazem interações em CSS
+   puro, sem uma linha de JavaScript.
+   ---------------------------------------------------------- */
+
+/* Só troco a DURAÇÃO: a animação continua a mesma, mas de
+   0.42s para 0.16s — ou seja, o rabo dispara */
+.scraps-cena__palco:hover .rabo {
+  animation-duration: 0.16s;
+}
+
+/* Aqui troco a animação inteira. "forwards" faz a cabeça
+   PARAR inclinada no fim, em vez de voltar ao normal. */
+.scraps-cena__palco:hover .cabeca {
+  animation: inclinar 0.5s ease-out forwards;
+}
+
+/* Respiração e olhos aceleram: ele ficou alerta */
+.scraps-cena__palco:hover .scraps__corpo {
+  animation-duration: 1.4s;
+}
+
+.scraps-cena__palco:hover .olho__brilho {
+  animation-duration: 0.9s;
+}
+
+.scraps-cena figcaption {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--osso-suave);
+}
+
+/* ---------- As receitas de animação do Scraps ---------- */
+
+/* Respiração: sobe 1.5px e estica 1.2% de altura. Valores
+   minúsculos de propósito — animação de respiro tem que ser
+   quase imperceptível, senão vira soluço. */
+@keyframes respirar {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-1.5px) scaleY(1.012);
+  }
+}
+
+/* Rabo: vai de -15° a +17° e volta, rápido */
+@keyframes abanar {
+  0%,
+  100% {
+    transform: rotate(-15deg);
+  }
+  50% {
+    transform: rotate(17deg);
+  }
+}
+
+/* Cabeça em repouso: um balanço de 5° em 4 segundos */
+@keyframes cabecear {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+/* A inclinada de cabeça de quando o cachorro te escuta.
+   Só tem "to": o navegador entende que o "from" é o estado
+   atual do elemento. */
+@keyframes inclinar {
+  to {
+    transform: rotate(-16deg);
+  }
+}
+
+/* Olho pulsando */
+@keyframes olhinho {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Osso flutuando: sobe e gira ao mesmo tempo */
+@keyframes ossinho {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(8deg);
+  }
+}
+
+/* ==========================================================
+   11. CURIOSIDADES E RODAPÉ
+   ========================================================== */
+
+.curiosidades {
+  margin: 24px 0 0;
+  padding: 0 0 0 4px;
+
+  /* Escondo a numeração automática da <ol> porque vou
+     desenhar a minha, estilizada */
+  list-style: none;
+
+  /* Cria um contador chamado "item", começando em zero */
+  counter-reset: item;
+}
+
+.curiosidades li {
+  position: relative;      /* âncora para o número */
+
+  /* A cada <li>, soma 1 no contador */
+  counter-increment: item;
+
+  /* Abre 56px de espaço à esquerda para o número caber */
+  padding: 0 0 0 56px;
+  margin-bottom: 22px;
+}
+
+.curiosidades li::before {
+  /* counter(item, decimal-leading-zero) imprime o valor atual
+     com zero à esquerda: 01, 02, 03...
+
+     Os números NÃO existem no HTML — são gerados aqui. Se eu
+     apagar um item da lista, os outros se renumeram sozinhos. */
+  content: counter(item, decimal-leading-zero);
+
+  position: absolute;
+  left: 0;
+  top: -2px;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--azul);
+  opacity: 0.65;
+}
+
+.rodape {
+  border-top: 1px solid var(--borda);
+  padding: 34px 24px 46px;
+  text-align: center;
+  color: var(--osso-suave);
+  font-size: 0.88rem;
+}
+
+.rodape p {
+  margin: 4px 0;
+}
+
+.rodape__credito {
+  opacity: 0.6;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================
+   12. RESPONSIVO E ACESSIBILIDADE
+   ==========================================================
+   @media aplica um bloco de regras só quando uma condição é
+   verdadeira. É o que permite um layout para monitor e outro
+   para celular no mesmo arquivo.
+   ========================================================== */
+
+/* "Se a janela tiver 720px de largura ou MENOS" — ou seja,
+   celulares e tablets em pé.
+
+   As regras aqui vêm no FIM do arquivo de propósito: como
+   empate de especificidade é resolvido por quem vem por
+   último, estas sobrescrevem as de cima. */
+@media (max-width: 720px) {
+  .topo {
+    padding-top: 9vh;      /* menos espaço no topo */
+  }
+
+  .lua {
+    width: 120px;          /* lua menor, para não dominar */
+    height: 120px;
+    right: 8vw;
+  }
+
+  .sinopse {
+    /* De duas colunas para UMA: o pôster passa a ficar em
+       cima e o texto embaixo, empilhados */
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .poster {
+    max-width: 220px;      /* não deixa o pôster gigante */
+  }
+
+  .sinopse__texto {
+    text-align: left;      /* texto corrido lê melhor à esquerda */
+  }
+}
+
+/* ACESSIBILIDADE: alguns sistemas têm a opção "reduzir
+   movimento" ligada — pessoas com enxaqueca, vertigem ou
+   sensibilidade vestibular podem passar mal com animação.
+
+   Este bloco detecta essa preferência e desliga TODO o
+   movimento da página: borboletas, Scraps, lua, hovers.
+
+   O conteúdo continua inteiro; só o movimento some.
+   !important é justificável aqui: é uma decisão de saúde do
+   usuário, e precisa vencer qualquer regra anterior. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;   /* rolagem sem deslizar */
+  }
+}

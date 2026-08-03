@@ -1,0 +1,824 @@
+<!--
+  =============================================================
+  EXERCÍCIO FILME — A Noiva Cadáver (Corpse Bride, 2005)
+  =============================================================
+
+  Como este arquivo funciona:
+
+  O HTML é só a ESTRUTURA e o CONTEÚDO da página (o "esqueleto" —
+  bem apropriado para este filme). Ele não decide cor, tamanho nem
+  posição de nada: isso tudo mora no style.css.
+
+  A ligação entre os dois é feita pelos ATRIBUTOS class="...".
+  Quando você escreve class="botao" numa tag aqui, o CSS consegue
+  achar essa tag escrevendo .botao { ... } lá.
+
+  Regra prática: se é informação, vem para cá. Se é aparência,
+  vai para o style.css.
+  =============================================================
+-->
+
+<!-- Diz ao navegador que este é um documento HTML5 moderno -->
+<!doctype html>
+
+<!-- lang="pt-BR" avisa que o texto está em português do Brasil.
+     Leitores de tela usam isso para escolher a pronúncia certa. -->
+<html lang="pt-BR">
+  <!--
+    O <head> guarda informações SOBRE a página.
+    Nada aqui dentro aparece na tela.
+  -->
+  <head>
+    <!-- Tabela de caracteres UTF-8: é o que faz acentos e ç
+         aparecerem certo em vez de virar "CadÃ¡ver" -->
+    <meta charset="utf-8" />
+
+    <!-- Faz a página se adaptar à largura do celular.
+         Sem esta linha, o celular finge ter tela de computador
+         e mostra tudo minúsculo. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Texto que aparece na aba do navegador e no Google -->
+    <title>A Noiva Cadáver (2005) — Tim Burton</title>
+
+    <!-- Resumo da página. O Google mostra isso embaixo do link
+         nos resultados de busca. -->
+    <meta
+      name="description"
+      content="Página sobre o filme A Noiva Cadáver (Corpse Bride, 2005), de Tim Burton e Mike Johnson."
+    />
+
+    <!-- Aqui é onde o CSS entra na página.
+         href="style.css" = o arquivo está na mesma pasta que este HTML. -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <!-- O <body> é tudo que o visitante realmente vê -->
+  <body>
+    <!--
+      ===== CÉU DE FUNDO =====
+
+      Esta div não tem texto nenhum: ela existe só para o CSS pintar
+      o céu, a lua e as estrelas atrás de todo o resto.
+
+      aria-hidden="true" manda o leitor de tela IGNORAR este bloco.
+      Faz sentido: é pura decoração, e ficar anunciando "div vazia"
+      seis vezes seguidas só atrapalharia quem usa leitor de tela.
+    -->
+    <div class="ceu" aria-hidden="true">
+      <!-- A lua é uma div vazia; o CSS a transforma num círculo brilhante -->
+      <div class="lua"></div>
+
+      <!--
+        Cada <span> vira uma estrela piscando.
+
+        O style="..." aqui está criando VARIÁVEIS CSS na marra:
+          --x e --y = posição da estrela na tela
+          --d       = atraso da animação
+
+        Por que fazer assim? Porque o CSS tem uma regra só
+        (.estrela { ... }) e cada estrela chega com seus próprios
+        números. Sem isso, seriam 6 regras quase idênticas no CSS.
+      -->
+      <span class="estrela" style="--x: 8%; --y: 12%; --d: 0s"></span>
+      <span class="estrela" style="--x: 22%; --y: 30%; --d: 1.1s"></span>
+      <span class="estrela" style="--x: 37%; --y: 8%; --d: 2.3s"></span>
+      <span class="estrela" style="--x: 61%; --y: 22%; --d: 0.6s"></span>
+      <span class="estrela" style="--x: 78%; --y: 14%; --d: 1.7s"></span>
+      <span class="estrela" style="--x: 91%; --y: 34%; --d: 2.9s"></span>
+    </div>
+
+    <!--
+      ===== CABEÇALHO =====
+
+      <header> é uma tag SEMÂNTICA: ela não muda nada visualmente,
+      mas explica ao navegador e ao Google que este bloco é a
+      "abertura" da página. Poderia ser uma <div>, mas <header>
+      conta o que o bloco significa.
+    -->
+    <header class="topo">
+      <!-- Linha pequena acima do título -->
+      <p class="sobretitulo">Tim Burton apresenta</p>
+
+      <!--
+        <h1> é o título mais importante da página — deve existir
+        UM só, e ele diz do que a página trata.
+
+        Os <span> dentro dele quebram o título em duas linhas para
+        o CSS poder dar tamanhos diferentes a cada uma ("Cadáver"
+        sai bem maior que "A Noiva"). Para o leitor de tela continua
+        sendo uma frase só: "A Noiva Cadáver".
+      -->
+      <h1 class="titulo">
+        <span class="titulo__linha1">A Noiva</span>
+        <span class="titulo__linha2">Cadáver</span>
+      </h1>
+
+      <!-- <i> deixa em itálico. &middot; é o código do ponto central "·" -->
+      <p class="titulo-original"><i>Corpse Bride</i> &middot; 2005</p>
+
+      <!--
+        ===== FICHA TÉCNICA =====
+        REQUISITOS DO EXERCÍCIO: categoria e ano de lançamento.
+
+        <dl> = "description list", lista de definições.
+        Serve exatamente para pares rótulo → valor:
+          <dt> = o rótulo   (define term)
+          <dd> = o valor    (define description)
+
+        Cada par vive dentro de uma <div> para o CSS Grid poder
+        tratar "rótulo + valor" como um cartãozinho único.
+      -->
+      <dl class="ficha">
+        <div class="ficha__item">
+          <dt>Categoria</dt>
+          <dd>Animação em stop-motion, Fantasia sombria, Musical</dd>
+        </div>
+        <div class="ficha__item">
+          <dt>Ano de lançamento</dt>
+          <dd>2005</dd>
+        </div>
+        <div class="ficha__item">
+          <dt>Direção</dt>
+          <dd>Tim Burton e Mike Johnson</dd>
+        </div>
+        <div class="ficha__item">
+          <dt>Duração</dt>
+          <dd>77 minutos</dd>
+        </div>
+      </dl>
+
+      <!-- ===== BOTÕES ===== -->
+      <p class="botoes">
+        <!--
+          REQUISITO DO EXERCÍCIO: link para o trailer.
+
+          <a href="..."> cria um link. Os atributos extras:
+            target="_blank" → abre numa aba nova, sem perder a página
+            rel="noopener"  → segurança: impede que o site aberto
+                              consiga mexer na nossa aba
+        -->
+        <a
+          class="botao"
+          href="https://www.youtube.com/watch?v=RHb1H0IBAMI"
+          target="_blank"
+          rel="noopener"
+        >
+          ▶ Assistir ao trailer
+        </a>
+
+        <!--
+          href="#sinopse" é um link INTERNO: o "#" faz a página
+          rolar até a tag que tem id="sinopse" (lá embaixo).
+
+          Repare em class="botao botao--fantasma": duas classes na
+          mesma tag. A primeira dá o formato de botão, a segunda só
+          troca as cores. É o padrão BEM — "botao" é o bloco,
+          "botao--fantasma" é uma variação dele.
+        -->
+        <a class="botao botao--fantasma" href="#sinopse">Ler a sinopse</a>
+      </p>
+    </header>
+
+    <!--
+      ===== ILUSTRAÇÃO DO CEMITÉRIO (desenho em SVG) =====
+
+      <figure> agrupa uma imagem com sua legenda (<figcaption>).
+
+      SVG é um desenho feito com CÓDIGO em vez de pixels. Vantagens:
+        - nunca fica borrado, em nenhum tamanho de tela
+        - é texto puro, então o CSS pode colorir e ANIMAR cada pedaço
+        - não precisa baixar arquivo nenhum
+
+      viewBox="0 0 900 320" cria uma "folha de desenho" invisível de
+      900 por 320 unidades. Todas as coordenadas abaixo se referem a
+      essa folha, não a pixels da tela — por isso o desenho estica e
+      encolhe sozinho.
+    -->
+    <figure class="cena">
+      <!-- role="img" + aria-labelledby dizem ao leitor de tela:
+           "isto é uma imagem, e a descrição dela está na tag
+            que tem id='tituloCena'" -->
+      <svg viewBox="0 0 900 320" role="img" aria-labelledby="tituloCena">
+        <title id="tituloCena">
+          Ilustração de um cemitério à noite, com árvores retorcidas, lápides,
+          uma igreja ao fundo e borboletas azuis
+        </title>
+
+        <!-- <defs> guarda "receitas" que não aparecem sozinhas.
+             Elas só são usadas quando alguém as chama pelo id. -->
+        <defs>
+          <!-- Degradê da névoa: transparente em cima, esverdeado embaixo -->
+          <linearGradient id="neblina" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6ee7d7" stop-opacity="0" />
+            <stop offset="100%" stop-color="#6ee7d7" stop-opacity=".22" />
+          </linearGradient>
+        </defs>
+
+        <!--
+          <path d="..."> é o desenho livre do SVG. As letras do "d"
+          são comandos de caneta:
+            M = mover a caneta até um ponto (sem desenhar)
+            L = traçar uma linha reta até um ponto
+            Q e C = traçar uma curva
+            Z = fechar a forma, ligando no ponto inicial
+
+          Aqui são duas colinas sobrepostas formando o chão.
+        -->
+        <path d="M0 250 Q 220 226 450 248 T 900 240 L900 320 L0 320 Z" fill="#0b0a16" />
+        <path d="M0 268 Q 300 250 600 268 T 900 262 L900 320 L0 320 Z" fill="#07060f" />
+
+        <!--
+          <g> = grupo. Junta várias formas para pintar todas de uma
+          vez: o fill="#141227" aqui vale para tudo que está dentro.
+        -->
+        <g fill="#141227">
+          <rect x="392" y="176" width="88" height="76" />
+          <!-- polygon = forma de lados retos; aqui, o telhado -->
+          <polygon points="436,132 402,178 470,178" />
+          <rect x="430" y="96" width="12" height="42" />
+          <rect x="424" y="106" width="24" height="8" />
+          <rect x="428" y="206" width="16" height="46" fill="#241f45" />
+        </g>
+
+        <!-- Lápides. transform="rotate(ângulo x y)" inclina a forma
+             em volta de um ponto, para nenhuma ficar reta demais. -->
+        <g fill="#1b1833">
+          <path d="M120 252v-40a18 18 0 0 1 36 0v40z" />
+          <rect x="196" y="222" width="26" height="30" transform="rotate(-6 209 237)" />
+          <path d="M640 252v-34a16 16 0 0 1 32 0v34z" />
+          <rect x="712" y="226" width="22" height="26" transform="rotate(5 723 239)" />
+          <rect x="300" y="232" width="18" height="20" transform="rotate(-9 309 242)" />
+        </g>
+
+        <!-- Cruzes. Aqui usamos stroke (contorno) em vez de fill
+             (preenchimento): são só riscos grossos e arredondados. -->
+        <g stroke="#241f45" stroke-width="7" stroke-linecap="round">
+          <path d="M540 252v-46M524 222h32" />
+          <path d="M812 252v-36M800 228h24" />
+        </g>
+
+        <!-- Árvores: curvas "C" sem preenchimento, com o tronco mais
+             grosso e os galhos cada vez mais finos -->
+        <g stroke="#14122a" fill="none" stroke-linecap="round">
+          <path d="M60 254 C 66 200 44 176 58 132" stroke-width="12" />
+          <path d="M58 168 C 30 152 22 130 30 108" stroke-width="6" />
+          <path d="M58 150 C 84 132 96 112 92 88" stroke-width="6" />
+          <path d="M30 112 C 18 104 12 92 16 80" stroke-width="4" />
+          <path d="M92 96 C 104 84 106 72 100 62" stroke-width="4" />
+
+          <path d="M856 256 C 848 206 872 182 858 138" stroke-width="12" />
+          <path d="M858 172 C 886 156 894 134 886 112" stroke-width="6" />
+          <path d="M858 154 C 832 136 820 116 824 92" stroke-width="6" />
+          <path d="M886 116 C 898 108 902 96 898 84" stroke-width="4" />
+        </g>
+
+        <!-- A névoa: um retângulo pintado com aquele degradê definido
+             lá em cima. url(#neblina) é a forma de chamá-lo. -->
+        <rect x="0" y="196" width="900" height="124" fill="url(#neblina)" />
+
+        <!--
+          As borboletas azuis (a Emily se desfaz nelas no fim do filme).
+
+          As quatro são o MESMO desenho, na mesma posição (0,0).
+          Quem espalha e faz voar é a animação no CSS: cada classe
+          (b1, b2, b3, b4) recebe uma velocidade e um atraso
+          diferente, então elas nunca se sobrepõem.
+        -->
+        <g class="cena__borboletas" fill="#7fd8ff">
+          <path
+            class="borboleta b1"
+            d="M0 0c-5-8-14-9-16-3s5 10 16 5c11 5 18 1 16-5s-11-5-16 3z"
+          />
+          <path
+            class="borboleta b2"
+            d="M0 0c-5-8-14-9-16-3s5 10 16 5c11 5 18 1 16-5s-11-5-16 3z"
+          />
+          <path
+            class="borboleta b3"
+            d="M0 0c-5-8-14-9-16-3s5 10 16 5c11 5 18 1 16-5s-11-5-16 3z"
+          />
+          <path
+            class="borboleta b4"
+            d="M0 0c-5-8-14-9-16-3s5 10 16 5c11 5 18 1 16-5s-11-5-16 3z"
+          />
+        </g>
+      </svg>
+
+      <!--
+        ===== OS VOTOS DE CASAMENTO =====
+
+        <figcaption> é a legenda da <figure> acima.
+
+        <blockquote> marca uma CITAÇÃO longa — texto que não é nosso,
+        e sim de outra pessoa (aqui, a fala do Victor no filme).
+        Usar a tag certa importa: o navegador e o Google entendem
+        que é citação, não texto original da página.
+      -->
+      <figcaption class="votos">
+        <p class="votos__titulo">O voto de casamento</p>
+
+        <blockquote class="votos__texto">
+          <!-- Cada verso é um <p> para o CSS poder espaçar as linhas -->
+          <p>Com esta mão, eu erguerei suas tristezas.</p>
+          <p>Sua taça nunca estará vazia, pois eu serei seu vinho.</p>
+          <p>Com esta vela, eu iluminarei seu caminho na escuridão.</p>
+          <p>Com este anel, eu peço que seja minha.</p>
+        </blockquote>
+
+        <p class="votos__creditos">
+          Votos ditos por Victor em <i>A Noiva Cadáver</i> (2005)
+        </p>
+      </figcaption>
+    </figure>
+
+    <!--
+      <main> é o conteúdo principal da página — aquilo que é único
+      desta página, sem contar cabeçalho e rodapé. Só pode haver um.
+    -->
+    <main>
+      <!--
+        ===== SINOPSE =====
+
+        <section> = uma seção temática da página, sempre com um
+        título dentro (o <h2>).
+
+        id="sinopse" é o "endereço" desta seção: é o que faz o
+        link href="#sinopse" lá de cima funcionar.
+      -->
+      <section id="sinopse" class="secao secao--sinopse">
+        <!-- <h2> é subtítulo. A ordem h1 → h2 → h3 forma um índice
+             da página; nunca pule níveis só para mudar o tamanho
+             (tamanho é trabalho do CSS). -->
+        <h2>Sinopse</h2>
+
+        <!-- Esta div existe só para o CSS Grid colocar pôster e
+             texto lado a lado -->
+        <div class="sinopse">
+          <!-- ===== PÔSTER ===== -->
+          <figure class="poster">
+            <!--
+              <img> insere uma imagem de arquivo. Os atributos:
+
+              src   = caminho do arquivo. Sem barra nem http, então
+                      é um caminho RELATIVO: "procure bridecorpse.jpg
+                      na mesma pasta deste HTML".
+
+              alt   = descrição em texto. Aparece se a imagem não
+                      carregar e é o que o leitor de tela lê em voz
+                      alta. Toda <img> de conteúdo precisa de um.
+
+              width e height = tamanho REAL do arquivo. Não é para
+                      redimensionar (quem faz isso é o CSS): serve
+                      para o navegador reservar o espaço antes da
+                      imagem chegar, e a página não "pular".
+
+              loading="lazy" = só baixa a imagem quando o visitante
+                      chegar perto dela rolando. Deixa a página
+                      abrir mais rápido.
+            -->
+            <img
+              src="bridecorpse.jpg"
+              alt="Pôster de A Noiva Cadáver: Victor e Emily de mãos dadas sob a lua cheia,
+                   com o cachorro Scraps entre os dois"
+              width="335"
+              height="597"
+              loading="lazy"
+            />
+            <figcaption>Pôster do filme</figcaption>
+          </figure>
+
+          <div class="sinopse__texto">
+            <!--
+              REQUISITO DO EXERCÍCIO: parágrafo com a sinopse.
+
+              <strong> destaca algo IMPORTANTE (e sai em negrito).
+              É diferente de <b>, que só engorda a letra sem dar
+              significado nenhum. Prefira sempre <strong>.
+            -->
+            <p>
+              Na Inglaterra vitoriana, o tímido <strong>Victor Van Dort</strong> está
+              prestes a se casar com <strong>Victoria Everglot</strong> em um arranjo
+              combinado entre as famílias: uma quer dinheiro, a outra quer status.
+              Aterrorizado por não conseguir decorar os votos, Victor foge para a floresta
+              para ensaiar sozinho e, ao encaixar a aliança no que parecia ser um galho
+              retorcido, descobre tarde demais que era o dedo de <strong>Emily</strong> —
+              uma noiva assassinada na noite do próprio casamento. O voto vale: ela
+              desperta, o reivindica como marido e o arrasta para a Terra dos Mortos, um
+              submundo barulhento, colorido e muito mais vivo do que o mundo cinzento dos
+              vivos. Dividido entre a noiva que o ama de verdade e a noiva que deixou para
+              trás, Victor precisa decidir a quem pertence — enquanto uma antiga
+              conspiração sobre o assassinato de Emily começa a vir à tona.
+            </p>
+
+            <!-- <cite> marca de QUEM é a citação -->
+            <blockquote>
+              "Passei tanto tempo na escuridão que quase esqueci como o luar é bonito."
+              <cite>— Emily</cite>
+            </blockquote>
+
+            <!--
+              <ul> = lista não ordenada (a ordem não importa).
+              <li> = cada item da lista ("list item").
+              O CSS transforma esses itens em etiquetas arredondadas.
+            -->
+            <ul class="tags">
+              <li>Stop-motion</li>
+              <li>Romance sombrio</li>
+              <li>Musical</li>
+              <li>Trilha de Danny Elfman</li>
+              <li>Indicado ao Oscar</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TRAILER ===== -->
+      <section id="trailer" class="secao secao--trailer">
+        <h2>Trailer</h2>
+
+        <p class="secao__intro">
+          Trailer oficial de 2005 — ou abra direto no
+          <a href="https://www.youtube.com/watch?v=RHb1H0IBAMI" target="_blank" rel="noopener">
+            YouTube
+          </a>.
+        </p>
+
+        <!-- Esta div é o "porta-retrato" do vídeo: o CSS a usa para
+             manter a proporção 16:9 em qualquer tela -->
+        <div class="video">
+          <!--
+            <iframe> encaixa uma página INTEIRA de outro site dentro
+            da nossa — aqui, o player do YouTube.
+
+            src usa o endereço /embed/CODIGO. O CODIGO é aquele
+            pedaço que aparece depois de "watch?v=" no link normal.
+            Colar o link normal aqui NÃO funciona.
+
+            Usei o domínio youtube-nocookie.com: é o mesmo player,
+            mas em modo de privacidade reforçada, que não fica
+            rastreando quem assiste.
+
+            title       = descrição para leitores de tela
+            allow       = permissões que o vídeo pode usar
+            allowfullscreen = libera o botão de tela cheia
+          -->
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/RHb1H0IBAMI"
+            title="A Noiva Cadáver (2005) — Trailer oficial"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
+
+      <!--
+        ===== ELENCO =====
+        REQUISITO DO EXERCÍCIO: lista de atores principais.
+      -->
+      <section id="elenco" class="secao secao--elenco">
+        <h2>Atores principais</h2>
+        <p class="secao__intro">Vozes originais e seus personagens.</p>
+
+        <!--
+          É uma <ul> de verdade, mesmo parecendo cartões na tela:
+          continua sendo uma lista de nomes, e o leitor de tela vai
+          anunciar "lista com 8 itens". O CSS é que tira as
+          bolinhas e desenha os cartões.
+        -->
+        <ul class="elenco">
+          <!--
+            Dentro de cada item:
+              <span class="ator__inicial"> = as iniciais no círculo.
+                aria-hidden="true" porque "JD" é só enfeite — o nome
+                completo já vem logo abaixo, e o leitor de tela
+                soletrando "jota dê" seria só ruído.
+              <strong> = o nome do ator (a informação principal)
+              <span class="ator__papel"> = o personagem
+          -->
+          <li class="ator">
+            <span class="ator__inicial" aria-hidden="true">JD</span>
+            <strong>Johnny Depp</strong>
+            <span class="ator__papel">Victor Van Dort</span>
+          </li>
+          <li class="ator">
+            <span class="ator__inicial" aria-hidden="true">HB</span>
+            <strong>Helena Bonham Carter</strong>
+            <span class="ator__papel">Emily, a noiva cadáver</span>
+          </li>
+          <li class="ator">
+            <span class="ator__inicial" aria-hidden="true">EW</span>
+            <strong>Emily Watson</strong>
+            <span class="ator__papel">Victoria Everglot</span>
+          </li>
+          <li class="ator">
+            <span class="ator__inicial" aria-hidden="true">TU</span>
+            <strong>Tracey Ullman</strong>
+            <span class="ator__papel">Nell Van Dort / Hildegarde</span>
+          </li>
+          <li class="ator">
+            <span class="ator__inicial" aria-hidden="true">AF</span>
+            <strong>Albert Finney</strong>
+            <span class="ator__papel">Finis Everglot</span>
+          </li>
+          <li class="ator">
+            <span class="ator__inicial" aria-hidden="true">RG</span>
+            <strong>Richard E. Grant</strong>
+            <span class="ator__papel">Lorde Barkis Bittern</span>
+          </li>
+          <li class="ator">
+            <span class="ator__inicial" aria-hidden="true">CL</span>
+            <strong>Christopher Lee</strong>
+            <span class="ator__papel">Pastor Galswells</span>
+          </li>
+          <li class="ator">
+            <span class="ator__inicial" aria-hidden="true">MG</span>
+            <strong>Michael Gough</strong>
+            <span class="ator__papel">Ancião Gutknecht</span>
+          </li>
+        </ul>
+      </section>
+
+      <!--
+        ===== SCRAPS, O CÃO ESQUELETO =====
+
+        O desenho abaixo é todo SVG, e a animação toda CSS —
+        nenhum JavaScript, nenhum GIF.
+
+        A ideia é a mesma de um boneco articulado: cada parte do
+        corpo é um <g> (grupo) com seu próprio nome de classe.
+        No CSS, cada grupo ganha um EIXO DE ROTAÇÃO (o ponto onde
+        ele "dobra") e sua própria animação. Assim o rabo abana
+        pela base, e a cabeça inclina pelo pescoço.
+
+        Por isso as classes aqui são partes do corpo: rabo, cabeca,
+        pescoco, tronco, pata.
+      -->
+      <section id="scraps" class="secao secao--scraps">
+        <h2>Scraps, o cão fiel</h2>
+
+        <!-- <em> = ênfase (sai em itálico) -->
+        <p class="secao__intro">
+          O cachorro de infância de Victor, que continua abanando o rabo mesmo depois de
+          virar só ossos — e ainda usa a coleira vermelha.
+          <em>Passe o mouse sobre a cena para ele te notar.</em>
+        </p>
+
+        <figure class="scraps-cena">
+          <!-- O "palco": a div que o CSS pinta de noite enluarada.
+               É nela que o :hover é detectado — passar o mouse aqui
+               muda a animação do cachorro inteiro. -->
+          <div class="scraps-cena__palco">
+            <svg
+              class="scraps"
+              viewBox="0 0 340 200"
+              role="img"
+              aria-labelledby="tituloScraps"
+            >
+              <title id="tituloScraps">
+                Animação de Scraps, o cachorro esqueleto do filme, visto de perfil e em pé:
+                crânio comprido com focinho cheio de dentes pontudos, coleira vermelha,
+                costelas à mostra, quatro patinhas finas e um rabo comprido de vértebras
+                abanando
+              </title>
+
+              <!-- A sombra fica FORA do grupo do corpo de propósito:
+                   assim ela não sobe e desce junto com a respiração. -->
+              <ellipse class="sombra" cx="132" cy="184" rx="86" ry="7" fill="#040310" opacity=".6" />
+
+              <!-- Grupo do corpo inteiro: é ele que "respira" no CSS -->
+              <g class="scraps__corpo">
+                <!--
+                  Patas do lado de lá do corpo. Vêm PRIMEIRO no código
+                  porque no SVG não existe z-index: quem é desenhado
+                  antes fica atrás. E são mais escuras (#9d9782) para
+                  parecerem distantes.
+                -->
+                <g class="pata" stroke="#9d9782">
+                  <path d="M95 126 L86 150 L96 166 L85 179" />
+                  <path d="M165 118 L159 146 L168 166 L158 179" />
+                </g>
+                <g fill="#9d9782">
+                  <ellipse cx="85" cy="180" rx="5" ry="2.4" />
+                  <ellipse cx="158" cy="180" rx="5" ry="2.4" />
+                </g>
+
+                <!-- RABO: uma curva fina + bolinhas em cima dela
+                     fingindo as vértebras. Anima girando na base. -->
+                <g class="rabo">
+                  <path
+                    d="M84 118 C62 106 44 80 38 46"
+                    stroke="#ece8d6"
+                    stroke-width="3.4"
+                    fill="none"
+                  />
+                  <!-- As vértebras vão diminuindo (r=3.2 até r=2.5)
+                       para o rabo afinar na ponta -->
+                  <g fill="#ece8d6">
+                    <circle cx="80" cy="115" r="3.2" />
+                    <circle cx="72" cy="110" r="3.1" />
+                    <circle cx="64" cy="103" r="3" />
+                    <circle cx="56" cy="94" r="2.9" />
+                    <circle cx="49" cy="83" r="2.8" />
+                    <circle cx="44" cy="71" r="2.7" />
+                    <circle cx="40" cy="59" r="2.6" />
+                    <circle cx="38" cy="48" r="2.5" />
+                    <circle cx="37" cy="40" r="3.6" />
+                  </g>
+                  <!-- Espinhos. O "l" minúsculo em "l 4 -4" é linha
+                       RELATIVA: anda 4 para a direita e 4 para cima
+                       a partir de onde a caneta parou. -->
+                  <g stroke="#ece8d6" stroke-width="1.7">
+                    <path d="M73 108 l4 -4 M57 92 l4 -4 M45 69 l4 -3 M39 57 l4 -3" />
+                  </g>
+                </g>
+
+                <!-- TRONCO: bacia, coluna e costelas -->
+                <g class="tronco">
+                  <!-- Bacia -->
+                  <path
+                    d="M86 118 C77 124 77 136 86 141"
+                    stroke="#ece8d6"
+                    stroke-width="6"
+                    fill="none"
+                  />
+                  <!-- Coluna: o traço mais grosso, a "viga" do corpo -->
+                  <path
+                    d="M86 118 C116 106 148 106 176 114"
+                    stroke="#ece8d6"
+                    stroke-width="6"
+                    fill="none"
+                  />
+                  <!-- Costelas: quatro curvas iguais deslocadas 12
+                       unidades para a direita, uma após a outra -->
+                  <g stroke="#ece8d6" stroke-width="3.4" fill="none" opacity=".95">
+                    <path d="M122 110 C113 128 115 144 126 150" />
+                    <path d="M134 108 C125 126 127 142 138 148" />
+                    <path d="M146 107 C137 125 139 141 150 147" />
+                    <path d="M158 108 C149 126 151 140 161 146" />
+                  </g>
+                  <!-- Esterno: fecha as costelas por baixo -->
+                  <path
+                    d="M126 150 C140 155 154 153 161 146"
+                    stroke="#ece8d6"
+                    stroke-width="2.6"
+                    fill="none"
+                    opacity=".8"
+                  />
+                </g>
+
+                <!-- Patas da frente: desenhadas DEPOIS do tronco,
+                     então ficam por cima. Cor clara = estão perto. -->
+                <g class="pata" stroke="#ece8d6">
+                  <path d="M88 126 L79 150 L89 166 L78 179" />
+                  <path d="M172 118 L167 146 L176 166 L166 179" />
+                </g>
+                <g fill="#ece8d6">
+                  <ellipse cx="78" cy="180" rx="5.2" ry="2.6" />
+                  <ellipse cx="166" cy="180" rx="5.2" ry="2.6" />
+                </g>
+
+                <!-- PESCOÇO E COLEIRA -->
+                <g class="pescoco">
+                  <!-- Quatro vértebras subindo em diagonal -->
+                  <g fill="#ece8d6">
+                    <circle cx="179" cy="110" r="4.6" />
+                    <circle cx="185" cy="102" r="4.4" />
+                    <circle cx="191" cy="94" r="4.2" />
+                    <circle cx="197" cy="86" r="4" />
+                  </g>
+                  <!--
+                    A coleira é um retângulo reto, girado 38° em volta
+                    do ponto (188, 98) para acompanhar a diagonal do
+                    pescoço. rotate(ângulo x y) = "gire tantos graus
+                    em volta deste ponto".
+
+                    São dois retângulos: o vermelho escuro por baixo e
+                    uma faixa mais clara e transparente por cima,
+                    fingindo o brilho do couro.
+                  -->
+                  <g transform="rotate(38 188 98)">
+                    <rect x="174" y="92" width="28" height="12" rx="2" fill="#c9252d" />
+                    <rect x="174" y="92" width="28" height="4" rx="2" fill="#e04a4f" opacity=".7" />
+                  </g>
+                </g>
+
+                <!-- CABEÇA: crânio de perfil, focinho comprido.
+                     Gira no pescoço quando você passa o mouse. -->
+                <g class="cabeca">
+                  <!-- O vão escuro da boca vem primeiro, para os
+                       dentes brancos aparecerem em cima dele -->
+                  <path d="M248 84 L289 90 L288 101 L248 97 Z" fill="#120f24" />
+
+                  <!-- Mandíbula (queixo de baixo) -->
+                  <path
+                    d="M208 88 C214 96 232 98 250 97 L288 100 C294 101 294 107 287 107
+                       L246 105 C224 104 210 98 208 88 Z"
+                    fill="#ded9c4"
+                  />
+                  <!-- Crânio e focinho numa forma só: a curva "C"
+                       faz a cúpula da cabeça e o "L" estica o
+                       focinho para a direita -->
+                  <path
+                    d="M198 70 C192 46 210 30 230 31 C250 32 261 46 260 62 L290 80
+                       C296 84 295 91 288 90 L250 84 L208 82 C201 81 198 76 198 70 Z"
+                    fill="#ece8d6"
+                  />
+                  <!-- Dentes: um ziguezague de linhas retas.
+                       Os de cima apontam para baixo... -->
+                  <path
+                    d="M250 84 L254 93 L258 85 L262 94 L266 86 L270 95 L274 87
+                       L278 95 L282 88 L286 96 L289 90 Z"
+                    fill="#f6f3e4"
+                  />
+                  <!-- ...e os de baixo apontam para cima, se
+                       encaixando entre os de cima -->
+                  <path
+                    d="M250 97 L254 89 L258 98 L262 90 L266 98 L270 91 L274 99
+                       L278 92 L282 99 L286 93 L288 100 Z"
+                    fill="#f6f3e4"
+                  />
+                  <!-- Órbita: elipse quase preta, inclinada 12° -->
+                  <ellipse
+                    cx="231"
+                    cy="53"
+                    rx="11"
+                    ry="12.5"
+                    fill="#07060f"
+                    transform="rotate(-12 231 53)"
+                  />
+                  <!-- O brilho azul dentro da órbita, na mesma cor
+                       das borboletas da Emily. O CSS faz pulsar. -->
+                  <circle class="olho__brilho" cx="233" cy="49" r="3.4" fill="#7fd8ff" />
+                  <!-- Narina -->
+                  <circle cx="283" cy="82" r="2" fill="#141024" />
+                  <!-- Sutura do crânio (a "costura" dos ossos) -->
+                  <path
+                    d="M226 32 C232 42 231 50 228 56"
+                    stroke="#cfc9ab"
+                    stroke-width="1.6"
+                    fill="none"
+                    opacity=".75"
+                  />
+                </g>
+              </g>
+
+              <!-- O ossinho fica fora do grupo do corpo: ele flutua
+                   com a própria animação, independente do cachorro -->
+              <g class="osso" fill="#ece8d6">
+                <!-- rx="2.5" arredonda os cantos do retângulo -->
+                <rect x="304" y="124" width="20" height="5" rx="2.5" />
+                <circle cx="304" cy="123" r="3.6" />
+                <circle cx="304" cy="130" r="3.6" />
+                <circle cx="324" cy="123" r="3.6" />
+                <circle cx="324" cy="130" r="3.6" />
+              </g>
+            </svg>
+          </div>
+          <!-- <figcaption>
+            Scraps, feito à mão em SVG — respiração, rabo e cabecinha animados só com CSS.
+          </figcaption> -->
+        </figure>
+      </section>
+
+      <!-- ===== CURIOSIDADES ===== -->
+      <section id="curiosidades" class="secao secao--curiosidades">
+        <h2>Curiosidades</h2>
+
+        <!-- <ol> = lista ORDENADA (numerada). Usei em vez de <ul>
+             porque os itens aparecem numerados 01, 02, 03...
+             Curiosidade: os números não estão escritos em lugar
+             nenhum — quem os cria é o CSS, com um contador. -->
+        <ol class="curiosidades">
+          <li>
+            Foi o primeiro longa em stop-motion a ser filmado inteiramente com
+            <strong>câmeras fotográficas digitais</strong>, e não com película.
+          </li>
+          <li>
+            Os bonecos tinham engrenagens dentro da cabeça: girando pequenas chaves, os
+            animadores mudavam a expressão do rosto quadro a quadro.
+          </li>
+          <li>
+            O mundo dos vivos é cinzento e sem cor; a Terra dos Mortos é quente e vibrante
+            — uma inversão proposital de Tim Burton.
+          </li>
+          <li>
+            <!-- &amp; é o código do "&". Escrever & sozinho pode
+                 confundir o navegador, que usa esse símbolo para
+                 começar códigos como &middot; e &amp; -->
+            Concorreu ao Oscar de Melhor Animação em 2006, perdendo para
+            <i>Wallace &amp; Gromit: A Batalha dos Vegetais</i>.
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <!-- <footer> = rodapé: créditos, autoria, avisos legais -->
+    <footer class="rodape">
+      <p class="rodape__credito">
+        <i>Corpse Bride</i> (2005) — Warner Bros. Pictures / Tim Burton &amp; Mike Johnson.
+      </p>
+    </footer>
+  </body>
+</html>
