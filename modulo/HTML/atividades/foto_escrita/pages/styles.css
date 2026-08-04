@@ -1,0 +1,55 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Centraliza o card horizontalmente na página */
+.conteudo {
+  display: flex;
+  justify-content: center;
+}
+
+/*
+  O card é a referência de posicionamento: como ele tem position: relative,
+  qualquer filho com position: absolute vai se posicionar em relação a ele,
+  e não em relação à página inteira.
+*/
+.card {
+  position: relative;
+  width: 634px;
+  height: 768px;
+  overflow: hidden;
+}
+
+.card__imagem {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+  A legenda sai do fluxo normal e "flutua" sobre a imagem, grudada
+  na base do card (bottom: 0) e ocupando toda a largura dele
+  (left: 0 + right: 0), portanto sempre dentro dos limites da imagem.
+*/
+.card__legenda {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 35px 20px 21px;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.card__texto {
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 18px;
+}

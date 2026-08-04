@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Sobre nós
+   ========================================================================== */
+
+.banner--sobre {
+  min-height: min(453px, 42vh);
+  background-image: url("../../img/hero-sobre.jpg");
+}
+
+/* --------------------------------------------------------------------------
+   Nosso time
+   -------------------------------------------------------------------------- */
+
+.time {
+  min-height: min(505px, 47vh);
+  padding: 50px 0 60px;
+}
+
+.time__titulo {
+  margin-bottom: 6px;
+  font-size: 48px;
+}
+
+.time__grade {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 44px;
+  margin-top: 46px;
+}
+
+.time__pessoa {
+  width: 100%;
+  filter: grayscale(100%);
+  transition: transform var(--transicao), filter var(--transicao),
+    box-shadow var(--transicao);
+}
+
+.time__pessoa:hover {
+  filter: grayscale(0);
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(72, 78, 105, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   Missão, visão e valores
+   -------------------------------------------------------------------------- */
+
+.valores {
+  min-height: min(386px, 36vh);
+  padding: 114px 0 122px;
+}
+
+.valores__grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.valores__titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+  font-size: 46px;
+}
+
+.valores__texto {
+  line-height: 22px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsivo
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .banner--sobre {
+    min-height: min(360px, 45vh);
+  }
+
+  .time__titulo {
+    font-size: 38px;
+  }
+
+  .time__grade {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  .valores {
+    padding: 70px 0;
+  }
+
+  .valores__grade {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .valores__titulo {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .banner--sobre {
+    min-height: 0;
+    padding: 60px 0;
+  }
+
+  .time {
+    padding: 60px 0;
+  }
+
+  .time__grade {
+    grid-template-columns: 1fr;
+  }
+
+  .time__titulo {
+    font-size: 30px;
+  }
+
+  .valores__titulo {
+    font-size: 30px;
+  }
+}

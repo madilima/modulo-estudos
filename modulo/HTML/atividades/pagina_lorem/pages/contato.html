@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contato | Lorem Ipsum</title>
+    <link rel="icon" href="../img/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/contato.css" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <div class="container cabecalho__container">
+        <a class="logo" href="index.html">
+          <img src="../img/logo.svg" alt="" width="34" height="34" />
+          <span class="logo__nome">Lorem<br />Ipsum</span>
+        </a>
+
+        <nav>
+          <ul class="menu">
+            <li><a class="menu__link" href="index.html">Home</a></li>
+            <li><a class="menu__link" href="sobre.html">Sobre nós</a></li>
+            <li><a class="menu__link" href="sobre.html">Serviços</a></li>
+            <li><a class="menu__link menu__link--ativo" href="contato.html">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="banner banner--contato secao--foto">
+        <div class="container">
+          <h1 class="banner__titulo">Contato</h1>
+          <p class="banner__texto">
+            Olá, somos a Lorem Ipsum.<br />
+            Nosso trabalho é desenvolver textos de marcação.
+          </p>
+        </div>
+      </section>
+
+      <section class="atendimento">
+        <div class="container atendimento__grade">
+          <form class="formulario" action="#" method="post">
+            <div class="formulario__cabecalho">
+              <h2 class="formulario__titulo">Envie-nos uma mensagem</h2>
+              <img src="../img/icones/envelope.svg" alt="" width="40" height="18" />
+            </div>
+
+            <div class="formulario__grade">
+              <div class="campo">
+                <label class="campo__rotulo" for="nome">Nome</label>
+                <input
+                  class="campo__entrada"
+                  type="text"
+                  id="nome"
+                  name="nome"
+                  placeholder="Ex.: José Maria da Silva"
+                />
+              </div>
+
+              <div class="campo">
+                <label class="campo__rotulo" for="email">E-mail</label>
+                <input
+                  class="campo__entrada"
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Ex.: seuemail@email.com"
+                />
+              </div>
+
+              <div class="campo">
+                <label class="campo__rotulo" for="ramo">Ramo em que atua</label>
+                <select class="campo__entrada" id="ramo" name="ramo">
+                  <option value="">Selecione...</option>
+                  <option value="tecnologia">Tecnologia</option>
+                  <option value="educacao">Educação</option>
+                  <option value="saude">Saúde</option>
+                  <option value="varejo">Varejo</option>
+                </select>
+              </div>
+
+              <div class="campo">
+                <span class="campo__rotulo">Assunto</span>
+                <div class="campo__opcoes">
+                  <label class="opcao">
+                    <input type="radio" name="assunto" value="investimento" />
+                    Investimento
+                  </label>
+                  <label class="opcao">
+                    <input type="radio" name="assunto" value="contratacao" checked />
+                    Contratação
+                  </label>
+                </div>
+              </div>
+
+              <div class="campo campo--largo">
+                <label class="campo__rotulo" for="mensagem">Mensagem</label>
+                <textarea
+                  class="campo__entrada"
+                  id="mensagem"
+                  name="mensagem"
+                  placeholder="Digite sua mensagem aqui"
+                ></textarea>
+              </div>
+
+              <div class="formulario__rodape">
+                <label class="termo">
+                  <input type="checkbox" name="privacidade" />
+                  <span>
+                    Li e concordo com a
+                    <a class="termo__link" href="#">política de privacidade</a>
+                  </span>
+                </label>
+
+                <button class="botao botao--escuro botao--pequeno" type="submit">
+                  Enviar
+                  <img src="../img/icones/seta-direita.svg" alt="" width="8" height="14" />
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <aside class="informacoes">
+            <h2 class="informacoes__titulo">Informações de contato</h2>
+
+            <p class="informacoes__item">
+              <img
+                class="informacoes__icone"
+                src="../img/icones/pin.svg"
+                alt="Endereço"
+                width="22"
+                height="32"
+              />
+              Av. Theodomiro Porto da Fonseca, 3101 - Cristo Rei, São Leopoldo - RS,
+              93022-715
+            </p>
+
+            <p class="informacoes__item">
+              <img
+                class="informacoes__icone"
+                src="../img/icones/telefone.svg"
+                alt="Telefone"
+                width="26"
+                height="28"
+              />
+              (51) 3081-3600
+            </p>
+
+            <p class="informacoes__item">
+              <img
+                class="informacoes__icone"
+                src="../img/icones/email.svg"
+                alt="E-mail"
+                width="30"
+                height="18"
+              />
+              contato@loremipsungram.com
+            </p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container">
+        <div class="rodape__topo">
+          <a class="logo" href="index.html">
+            <img src="../img/logo.svg" alt="" width="34" height="34" />
+            <span class="logo__nome">Lorem<br />Ipsum</span>
+          </a>
+
+          <img
+            src="../img/logo-cwi-crescer.png"
+            alt="CWI Crescer"
+            width="86"
+            height="21"
+          />
+        </div>
+
+        <div class="rodape__base">
+          <nav>
+            <ul class="menu menu--rodape">
+              <li><a class="menu__link" href="index.html">Home</a></li>
+              <li><a class="menu__link" href="sobre.html">Sobre nós</a></li>
+              <li><a class="menu__link" href="sobre.html">Serviços</a></li>
+              <li><a class="menu__link" href="contato.html">Contato</a></li>
+            </ul>
+          </nav>
+
+          <p class="rodape__direitos">
+            Copyright ©. Todos os direitos reservados à Lorem Ipsum.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

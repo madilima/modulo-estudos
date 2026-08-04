@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Contato
+   ========================================================================== */
+
+.banner--contato {
+  min-height: min(453px, 42vh);
+  background-image: url("../../img/hero-contato.jpg");
+}
+
+/* --------------------------------------------------------------------------
+   Bloco formulário + informações
+   -------------------------------------------------------------------------- */
+
+.atendimento {
+  min-height: min(544px, 51vh);
+}
+
+.atendimento__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 440px;
+  gap: 38px;
+  min-height: min(544px, 51vh);
+}
+
+/* --------------------------------------------------------------------------
+   Formulário
+   -------------------------------------------------------------------------- */
+
+.formulario {
+  padding: 38px 0 76px;
+}
+
+.formulario__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.formulario__titulo {
+  font-size: 22px;
+  color: var(--cor-destaque);
+}
+
+.formulario__grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 23px;
+}
+
+.campo {
+  margin-bottom: 19px;
+}
+
+.campo--largo {
+  grid-column: 1 / -1;
+}
+
+.campo__rotulo {
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--fonte-titulo);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 22px;
+  color: var(--cor-texto);
+}
+
+.campo__entrada {
+  width: 100%;
+  height: 35px;
+  padding: 0 0 10px;
+  font-family: var(--fonte-texto);
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--cor-titulo);
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--cor-linha);
+  border-radius: 0;
+}
+
+.campo__entrada::placeholder {
+  color: var(--cor-texto-claro);
+}
+
+.campo__entrada:focus {
+  outline: none;
+  border-bottom-color: var(--cor-destaque);
+}
+
+textarea.campo__entrada {
+  height: auto;
+  min-height: 65px;
+  resize: vertical;
+}
+
+.campo__opcoes {
+  display: flex;
+  align-items: flex-end;
+  gap: 30px;
+  height: 35px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--cor-linha);
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--fonte-titulo);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--cor-texto);
+}
+
+.formulario__rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  grid-column: 1 / -1;
+  margin-top: 2px;
+}
+
+.termo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.termo__link {
+  text-decoration: underline;
+}
+
+.termo__link:hover {
+  color: var(--cor-destaque);
+}
+
+.botao--pequeno {
+  height: 48px;
+}
+
+/* --------------------------------------------------------------------------
+   Painel de informações
+   -------------------------------------------------------------------------- */
+
+.informacoes {
+  padding: 74px 38px;
+  background-image: var(--gradiente);
+  color: var(--cor-branco);
+}
+
+.informacoes__titulo {
+  margin-bottom: 120px;
+  font-size: 20px;
+  color: var(--cor-branco);
+}
+
+.informacoes__item {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  line-height: 22px;
+}
+
+.informacoes__item + .informacoes__item {
+  margin-top: 66px;
+}
+
+.informacoes__icone {
+  flex: none;
+}
+
+/* --------------------------------------------------------------------------
+   Responsivo
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .banner--contato {
+    min-height: min(360px, 45vh);
+  }
+
+  .atendimento,
+  .atendimento__grade {
+    min-height: 0;
+  }
+
+  .atendimento__grade {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .formulario {
+    padding: 60px 0;
+  }
+
+  .informacoes {
+    padding: 60px 38px;
+  }
+
+  .informacoes__titulo {
+    margin-bottom: 50px;
+  }
+
+  .informacoes__item + .informacoes__item {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .banner--contato {
+    min-height: 0;
+    padding: 60px 0;
+  }
+
+  .formulario__grade {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario__rodape {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}

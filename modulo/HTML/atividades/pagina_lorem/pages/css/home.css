@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Home
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Banner principal
+   -------------------------------------------------------------------------- */
+
+.destaque {
+  min-height: min(628px, 59vh);
+  background-image: url("../../img/hero-home.jpg");
+}
+
+.destaque__titulo {
+  margin-bottom: 18px;
+  font-size: 48px;
+  color: var(--cor-branco);
+}
+
+.destaque__texto {
+  margin-bottom: 24px;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   Seções em duas colunas (Sobre a empresa e Fale conosco)
+   -------------------------------------------------------------------------- */
+
+.duas-colunas {
+  display: flex;
+  align-items: center;
+  min-height: min(688px, 64vh);
+}
+
+.duas-colunas__grade {
+  display: grid;
+  /* minmax(0, 1fr) deixa as colunas encolherem abaixo da largura da imagem */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.duas-colunas__imagem {
+  width: 100%;
+}
+
+.fale-conosco .bloco {
+  padding-left: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   Serviços
+   -------------------------------------------------------------------------- */
+
+.servicos {
+  display: flex;
+  align-items: center;
+  min-height: min(628px, 59vh);
+  background-image: url("../../img/servicos.jpg");
+}
+
+/* --------------------------------------------------------------------------
+   Depoimentos
+   -------------------------------------------------------------------------- */
+
+.depoimentos {
+  min-height: min(524px, 49vh);
+  padding: 93px 0 90px;
+}
+
+.depoimentos__grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 42px;
+}
+
+.depoimento {
+  min-height: 206px;
+  padding: 22px;
+  background-color: var(--cor-branco);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.06);
+}
+
+.depoimento__pessoa {
+  display: flex;
+  align-items: flex-start;
+  gap: 21px;
+  margin-bottom: 14px;
+}
+
+.depoimento__identificacao {
+  padding-top: 9px;
+}
+
+.depoimento__foto {
+  flex: none;
+  width: 60px;
+  height: 60px;
+}
+
+.depoimento__nome {
+  margin-bottom: 4px;
+  font-size: 18px;
+  color: var(--cor-marca);
+}
+
+.depoimento__data {
+  color: var(--cor-destaque);
+  line-height: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Funcionalidades
+   -------------------------------------------------------------------------- */
+
+.funcionalidades {
+  min-height: min(700px, 65vh);
+  padding-top: 48px;
+  background-image: var(--gradiente);
+}
+
+.funcionalidades__titulo {
+  font-size: 48px;
+  text-align: center;
+  color: var(--cor-destaque);
+}
+
+.funcionalidades__grade {
+  display: grid;
+  grid-template-columns: 1fr 309px 1fr;
+  align-items: start;
+  margin-top: 75px;
+}
+
+.funcionalidades__coluna {
+  margin-top: 45px;
+}
+
+.funcionalidades__coluna--esquerda {
+  justify-items: end;
+}
+
+.funcionalidades__coluna--direita {
+  padding-left: 36px;
+}
+
+.funcionalidade {
+  display: flex;
+  gap: 16px;
+  max-width: 354px;
+}
+
+.funcionalidade + .funcionalidade {
+  margin-top: 35px;
+}
+
+.funcionalidade__icone {
+  flex: none;
+}
+
+.funcionalidade__titulo {
+  margin-bottom: 30px;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--cor-branco);
+}
+
+.funcionalidade__texto {
+  line-height: 24px;
+  color: var(--cor-branco);
+}
+
+.funcionalidades__celular {
+  width: 309px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsivo
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .destaque,
+  .servicos,
+  .duas-colunas {
+    min-height: min(480px, 55vh);
+  }
+
+  .destaque__titulo {
+    font-size: 38px;
+  }
+
+  .duas-colunas__grade {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .fale-conosco .bloco {
+    padding-left: 0;
+  }
+
+  .fale-conosco .duas-colunas__grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .depoimentos__grade {
+    grid-template-columns: 1fr;
+  }
+
+  .funcionalidades {
+    min-height: 0;
+    padding-bottom: 60px;
+  }
+
+  .funcionalidades__grade {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 40px;
+  }
+
+  .funcionalidades__coluna,
+  .funcionalidades__coluna--direita {
+    margin-top: 0;
+    padding-left: 0;
+  }
+
+  .funcionalidades__coluna--esquerda {
+    justify-items: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .destaque,
+  .servicos,
+  .duas-colunas {
+    min-height: 0;
+    padding: 60px 0;
+  }
+
+  .destaque__titulo {
+    font-size: 30px;
+  }
+
+  .destaque__texto {
+    font-size: 16px;
+  }
+
+  .depoimentos {
+    padding: 60px 0;
+  }
+
+  .funcionalidades__titulo {
+    font-size: 30px;
+  }
+}
