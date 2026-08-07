@@ -38,6 +38,12 @@ function main() {
     const cincoMenosDoisMenosUm = calcular("subtracao", [5, 2, 1]);
     console.log(cincoMenosDoisMenosUm); // 2
 
+    const doisVezesCinco = calcular("multiplicacao", [2, 5]);
+    console.log(doisVezesCinco);
+    
+    const dezDivididoPorDois = calcular("divisao", [10, 2]);
+    console.log(dezDivididoPorDois);
+
     const operacaoInvalida = calcular("ma oe", [1, 2, 3]);
     console.log(operacaoInvalida); // "OPERACAO_INVALIDA"
 }
