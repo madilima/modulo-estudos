@@ -1,6 +1,6 @@
 # JavaScript - Aula 02 - Módulos, Callbacks e NPM
 
-> Como dividir o código em módulos: `package.json`, exports e imports (nomeados, padrão e renomeados), funções de callback e o gerenciador de pacotes NPM.
+> Como dividir o código em módulos: `package.json`, exports e imports (nomeados, padrão e renomeados), funções de callback, o gerenciador de pacotes NPM, configuração com Babel, testes com Jest e o exercício do SuperArray.
 
 ---
 
@@ -419,159 +419,204 @@ console.log(`Resultado da soma: ${resultado}`);
 npm install axios express
 ```
 
+---
+
 ## Aula 2.6 - Babel + Config do Projeto
-Introdução ao Babel
-O Babel é um compilador de JavaScript que permite utilizar funcionalidades novas da linguagem, transpiling o código para uma versão mais antiga que é suportada em diversas plataformas. Isso garante que o código funcione de maneira uniforme em diferentes ambientes.
 
-Estrutura do Projeto
-Nesta aula, vamos explorar a configuração do nosso projeto utilizando Babel. Aqui estão os principais arquivos e configurações que você deve conhecer:
+### Introdução ao Babel
 
-package.json
-O arquivo package.json contém duas novas seções importantes:
+O **Babel** é um compilador de JavaScript que permite utilizar funcionalidades novas da linguagem, transpilando o código para uma versão mais antiga, suportada em diversas plataformas. Isso garante que o código funcione de maneira uniforme em diferentes ambientes.
 
-scripts: onde você pode definir comandos que podem ser executados com npm run.
-devDependencies: dependências que são necessárias apenas durante o desenvolvimento, não sendo incluídas na versão de produção do aplicativo.
-Exemplo de devDependencies
-json
+### Estrutura do projeto
 
+Nesta aula, vamos explorar a configuração do projeto utilizando o Babel. Estes são os principais arquivos e configurações que você deve conhecer.
+
+#### `package.json`
+
+O arquivo `package.json` ganha duas novas seções importantes:
+
+- **`scripts`:** onde você define comandos que podem ser executados com `npm run`.
+- **`devDependencies`:** dependências necessárias apenas durante o desenvolvimento, não incluídas na versão de produção do aplicativo.
+
+**Exemplo de `devDependencies`:**
+
+```json
 "devDependencies": {
   "@babel/core": "^7.0.0",
   "@babel/cli": "^7.0.0",
   "@babel/preset-env": "^7.0.0",
   "@babel/node": "^7.0.0"
 }
-babel.rc
-O arquivo de configuração do Babel, chamado .babelrc, contém as presets que o Babel deve usar para transpilar o código. Um exemplo de configuração básica é:
+```
 
-json
+#### `.babelrc`
 
+O arquivo de configuração do Babel, chamado `.babelrc`, contém os *presets* que o Babel deve usar para transpilar o código. Um exemplo de configuração básica:
+
+```json
 {
   "presets": ["@babel/preset-env"]
 }
-Scripts no package.json
-Os scripts no package.json permitem automatizar processos. Por exemplo, você pode criar um script para rodar o projeto:
+```
 
-json
+#### Scripts no `package.json`
 
+Os scripts no `package.json` permitem automatizar processos. Por exemplo, você pode criar um script para rodar o projeto:
+
+```json
 "scripts": {
   "start": "babel-node index.js"
 }
+```
+
 Para executar o script, utilize o comando:
 
-bash
-
+```bash
 npm run start
-Executando o Projeto
+```
+
+### Executando o projeto
+
 Após configurar o Babel e instalar as dependências, você pode rodar seu projeto com:
 
-bash
-
+```bash
 npm run start
-Isso executará o arquivo index.js utilizando o Babel.
+```
 
-Importando e Exportando Módulos
-Com Babel, você pode importar e exportar módulos sem precisar se preocupar com a extensão do arquivo ou com mensagens de módulo experimental. Por exemplo:
+Isso executará o arquivo `index.js` utilizando o Babel.
 
-javascript
+### Importando e exportando módulos
 
+Com o Babel, você pode importar e exportar módulos sem precisar se preocupar com a extensão do arquivo ou com a mensagem de módulo experimental. Por exemplo:
+
+```javascript
 // index.js
-import { olaComBabel } from './ola.js';
+import { olaComBabel } from './ola';
+
 console.log(olaComBabel());
-Try it out
-Exemplo de Código
-Experimente em Java
+```
 
-Run
-class Main {
-    public static void main(String[] args) {
-        System.out.println("Rodando com Babel");
-    }
+### Try it out
+
+**Exemplo 1 — Módulo importado com Babel:**
+
+```javascript
+// ola.js
+export function olaComBabel() {
+    return 'Rodando com Babel';
 }
-class Main {
-    public static void main(String[] args) {
-        System.out.println("Rodando com Babel");
-    }
-}
-Exemplo de Script
-bash
+```
 
-# Crie um arquivo de teste e execute o script para removê-lo
-rm teste.js
-Exemplo de Configuração do Babel
-json
+```javascript
+// index.js
+import { olaComBabel } from './ola';
 
+console.log(olaComBabel()); // Saída: Rodando com Babel
+```
+
+**Exemplo 2 — Configuração do Babel (`.babelrc`):**
+
+```json
 {
   "presets": ["@babel/preset-env"]
 }
+```
+
+**Exemplo 3 — Instalando as dependências e executando:**
+
+```bash
+npm install --save-dev @babel/core @babel/cli @babel/preset-env @babel/node
+```
+
+```bash
+npm run start
+```
+
+---
 
 ## Aula 2.7 - Testes com Jest
 
-Introdução aos Testes em JavaScript
-O JavaScript, apesar de ser uma linguagem de script, permite a realização de testes, e é importante cultivar essa prática no front-end. Para isso, utilizaremos o Jest, um framework de testes para JavaScript.
+### Introdução aos testes em JavaScript
 
-Instalando o Jest
+O JavaScript, apesar de ser uma linguagem de script, permite a realização de testes, e é importante cultivar essa prática também no front-end. Para isso, utilizaremos o **Jest**, um framework de testes para JavaScript.
+
+### Instalando o Jest
+
 Para instalar o Jest, utilizaremos o NPM. Execute o seguinte comando no terminal:
 
-bash
-
+```bash
 npm install --save-dev jest
-Isso irá adicionar o Jest como uma dependência de desenvolvimento no seu projeto.
+```
 
-Configurando o Script de Teste
-Após a instalação, precisamos criar um script no arquivo package.json para executar os testes. Adicione o seguinte código na seção de scripts:
+Isso adicionará o Jest como uma dependência de desenvolvimento no seu projeto.
 
-json
+### Configurando o script de teste
 
+Após a instalação, precisamos criar um script no arquivo `package.json` para executar os testes. Adicione o seguinte código na seção `scripts`:
+
+```json
 "scripts": {
   "test": "jest"
 }
-Agora, você pode rodar os testes com o comando:
+```
 
-bash
+Agora você pode rodar os testes com o comando:
 
+```bash
 npm run test
-Estrutura de Arquivos de Teste
-O Jest procura arquivos de teste em uma pasta específica. Crie uma pasta chamada __tests__ no diretório raiz do seu projeto. Dentro dela, crie um arquivo de teste com o sufixo .test.js, como por exemplo helloWorld.test.js.
+```
 
-Criando um Teste
-Para criar um teste, utilize a função it do Jest. Veja um exemplo:
+### Estrutura de arquivos de teste
 
-javascript
+O Jest procura arquivos de teste em uma pasta específica. Crie uma pasta chamada `__tests__` no diretório raiz do seu projeto. Dentro dela, crie um arquivo de teste com o sufixo `.test.js`, como por exemplo `helloWorld.test.js`.
 
-it('should add two numbers', () =&gt; {
+### Criando um teste
+
+Para criar um teste, utilize a função `it` do Jest:
+
+```javascript
+it('should add two numbers', () => {
   const expectedValue = 7;
   const calculatedValue = 7;
   expect(calculatedValue).toBe(expectedValue);
 });
+```
+
 Neste exemplo, estamos testando se o valor calculado é igual ao valor esperado.
 
-Comparando Objetos
-Ao comparar objetos, utilize toEqual em vez de toBe, pois toBe compara referências, enquanto toEqual compara os valores dos objetos:
+### Comparando objetos
 
-javascript
+Ao comparar objetos, utilize `toEqual` em vez de `toBe`: `toBe` compara referências, enquanto `toEqual` compara os valores dos objetos.
 
-it('should compare two objects', () =&gt; {
+```javascript
+it('should compare two objects', () => {
   const obj1 = { name: 'Will' };
   const obj2 = { name: 'Will' };
   expect(obj1).toEqual(obj2);
 });
-Agrupando Testes com Describe
-Para organizar os testes, você pode usar describe para agrupar testes relacionados:
+```
 
-javascript
+### Agrupando testes com `describe`
 
-describe('Calculator', () =&gt; {
-  it('should add two numbers', () =&gt; {
+Para organizar os testes, use `describe` para agrupar testes relacionados:
+
+```javascript
+describe('Calculator', () => {
+  it('should add two numbers', () => {
     // teste de soma
   });
-  it('should subtract two numbers', () =&gt; {
+
+  it('should subtract two numbers', () => {
     // teste de subtração
   });
 });
-Try it out
-Exemplo de Teste com Jest
-javascript
+```
 
+### Try it out
+
+**Exemplo 1 — Código a ser testado:**
+
+```javascript
 // calculadora.js
 function calculadora(x, y, operacao) {
   switch (operacao) {
@@ -584,47 +629,66 @@ function calculadora(x, y, operacao) {
 }
 
 module.exports = calculadora;
-javascript
+```
 
+**Exemplo 2 — Arquivo de teste:**
+
+```javascript
 // calculadora.test.js
 const calculadora = require('./calculadora');
 
-describe('Calculadora', () =&gt; {
-  it('deve somar 2 e 5 e retornar 7', () =&gt; {
+describe('Calculadora', () => {
+  it('deve somar 2 e 5 e retornar 7', () => {
     expect(calculadora(2, 5, 'somar')).toBe(7);
   });
-  it('deve subtrair 10 e 2 e retornar 8', () =&gt; {
+
+  it('deve subtrair 10 e 2 e retornar 8', () => {
     expect(calculadora(10, 2, 'subtrair')).toBe(8);
   });
 });
+```
 
-## Aula 2.8 - Explicação Exercício
+**Exemplo 3 — Rodando os testes:**
 
-Objetivos do Exercício
-Reimplementar métodos do array do JavaScript, como push, map, filter, entre outros.
-Não utilizar métodos nativos do array, apenas loops e estruturas que você já aprendeu.
-Reutilizar métodos que você desenvolver ao longo do exercício.
-Estrutura do Projeto
-Clone o repositório: Siga o mesmo procedimento que você já conhece para clonar o projeto.
-Instale as dependências: Execute o comando abaixo para instalar as dependências necessárias:
-bash
+```bash
+npm run test
+```
 
+---
+
+## Aula 2.8 - Explicação do Exercício
+
+### Objetivos do exercício
+
+- Reimplementar métodos do array do JavaScript, como `push`, `map`, `filter`, entre outros.
+- Não utilizar métodos nativos do array, apenas loops e estruturas já aprendidas.
+- Reutilizar os métodos que você desenvolver ao longo do exercício.
+
+### Estrutura do projeto
+
+1. **Clone o repositório:** siga o mesmo procedimento que você já conhece para clonar o projeto.
+2. **Instale as dependências:** execute o comando abaixo para instalar as dependências necessárias:
+
+```bash
 npm install
-Estrutura de arquivos: Dentro da pasta src, você encontrará o arquivo superarray.js, onde você irá implementar suas funções.
-Implementação dos Métodos
+```
+
+3. **Estrutura de arquivos:** dentro da pasta `src` você encontrará o arquivo `superarray.js`, onde irá implementar suas funções.
+
+### Implementação dos métodos
+
 Você deverá implementar os seguintes métodos:
 
-push
-pop
-map
-filter
-reduce
-find
-Exemplo de Implementação do Método push
-Aqui está um exemplo de como você pode estruturar o método push:
+- `push`
+- `pop`
+- `map`
+- `filter`
+- `reduce`
+- `find`
 
-javascript
+**Exemplo de estrutura do método `push`:**
 
+```javascript
 class SuperArray {
     constructor(itens = []) {
         this.itens = itens;
@@ -634,28 +698,34 @@ class SuperArray {
         // lógica para adicionar elemento
     }
 }
-Testes
-Os testes devem ser desenvolvidos na pasta de testes, utilizando o Jest.
-Você pode usar um JSON de instrutores como base para os testes, que já está importado.
-Dica para Testes
-Utilize a função beforeEach do Jest para instanciar o superarray antes de cada teste:
+```
 
-javascript
+### Testes
 
-beforeEach(() =&gt; {
+- Os testes devem ser desenvolvidos na pasta de testes, utilizando o Jest.
+- Você pode usar o JSON de instrutores como base para os testes, que já está importado.
+
+**Dica:** utilize a função `beforeEach` do Jest para instanciar o `SuperArray` antes de cada teste:
+
+```javascript
+beforeEach(() => {
     instrutores = new SuperArray(arrayDeInstrutores);
 });
-Desenvolvimento Orientado a Testes (TDD)
-Uma abordagem recomendada é o TDD (Test Driven Development), onde você:
+```
 
-Escreve o teste primeiro.
-Implementa a funcionalidade.
-Roda os testes para garantir que tudo funcione conforme esperado.
-Try it out
-Exemplo de Código em JavaScript
-Experimente em JavaScript
+### Desenvolvimento Orientado a Testes (TDD)
 
-Run
+Uma abordagem recomendada é o **TDD** (Test Driven Development), no qual você:
+
+1. Escreve o teste primeiro.
+2. Implementa a funcionalidade.
+3. Roda os testes para garantir que tudo funcione conforme esperado.
+
+### Try it out
+
+**Exemplo 1 — Implementando o `push`:**
+
+```javascript
 class SuperArray {
     constructor(itens = []) {
         this.itens = itens;
@@ -669,33 +739,23 @@ class SuperArray {
 const meuArray = new SuperArray();
 meuArray.push(10);
 console.log(meuArray.itens); // [10]
-class SuperArray {
-    constructor(itens = []) {
-        this.itens = itens;
-    }
+```
 
-    push(elemento) {
-        this.itens[this.itens.length] = elemento;
-    }
-}
+**Exemplo 2 — Testando o `push` com Jest:**
 
-const meuArray = new SuperArray();
-meuArray.push(10);
-console.log(meuArray.itens); // [10]
-Exemplo de Teste com Jest
-javascript
-
+```javascript
 const SuperArray = require('./superarray');
 
-describe('SuperArray', () =&gt; {
+describe('SuperArray', () => {
     let instrutores;
 
-    beforeEach(() =&gt; {
+    beforeEach(() => {
         instrutores = new SuperArray([{ nome: 'Instrutor 1' }, { nome: 'Instrutor 2' }]);
     });
 
-    test('deve adicionar um instrutor', () =&gt; {
+    test('deve adicionar um instrutor', () => {
         instrutores.push({ nome: 'Instrutor 3' });
         expect(instrutores.itens.length).toBe(3);
     });
 });
+```
