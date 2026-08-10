@@ -1198,3 +1198,91 @@ Testando com o exemplo:
 
 Saída: `200` / `201` / `404` / `200` / `RESUMO ok=3 not_found=1`
 
+---
+
+## Exercício - Filtrar e Ordenar Filmes
+
+### Objetivo
+
+Preparação para o projeto **Films Array**: filtrar, ordenar e listar títulos.
+
+### Entrada
+
+- Rating mínimo `M` (número)
+- Inteiro `N`
+- `N` linhas no formato `titulo|ano|rating`
+
+### Regras
+
+- Mantenha só os filmes com `rating >= M`
+- Ordene por **rating decrescente**; em caso de empate, **título A–Z** (`localeCompare`)
+- Imprima um título por linha
+- Se a lista filtrada ficar vazia, imprima `NENHUM`
+
+### Exemplo
+
+**Entrada:**
+
+```text
+8
+4
+Matrix|1999|9
+Duna|2021|8
+Interestelar|2014|9
+Avatar|2009|7
+```
+
+**Saída:**
+
+```text
+Interestelar
+Matrix
+Duna
+```
+
+Avatar sai porque `7 < 8`; Interestelar vem antes de Matrix no empate em `9`.
+
+### Solução
+
+```javascript
+const minimo = Number(readLine());
+const n = Number(readLine());
+const filmes = [];
+for (let i = 0; i < n; i++) {
+  const [titulo, anoRaw, ratingRaw] = readLine().split('|');
+  filmes.push({
+    titulo,
+    ano: Number(anoRaw),
+    rating: Number(ratingRaw),
+  });
+}
+
+const filtrados = filmes
+  .filter(f => f.rating >= minimo)
+  .sort((a, b) => {
+    if (b.rating !== a.rating) return b.rating - a.rating;
+    return a.titulo.localeCompare(b.titulo);
+  });
+
+if (filtrados.length === 0) {
+  console.log('NENHUM');
+} else {
+  filtrados.forEach(f => console.log(f.titulo));
+}
+```
+
+### Explicação
+
+- `filter(f => f.rating >= minimo)` — mantém apenas os filmes que atendem ao rating mínimo.
+- `sort(...)` — compara primeiro por **rating decrescente** (`b.rating - a.rating`); se os ratings forem iguais, usa `localeCompare` para ordenar os títulos alfabeticamente (A–Z).
+- Se o array resultante estiver vazio, imprime `NENHUM`; caso contrário, imprime um título por linha com `forEach`.
+
+Testando com o exemplo — a primeira linha é o rating mínimo (`M = 8`) e a segunda é a quantidade de filmes (`N = 4`):
+
+```text
+Interestelar
+Matrix
+Duna
+```
+
+Avatar (`7`) é excluído por ser menor que `8`, e entre Matrix e Interestelar (ambos com rating `9`), Interestelar vem primeiro por ordem alfabética.
