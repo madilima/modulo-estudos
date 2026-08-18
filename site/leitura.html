@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leitura · Maria Pereira</title>
+    <meta name="description" content="Texto de estudo completo, com explicações e código." />
+    <link rel="stylesheet" href="assets/css/estilo.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#9670;</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="topo">
+      <div class="topo__interno">
+        <a href="index.html" class="marca" data-marca></a>
+        <nav class="menu" data-menu aria-label="Navegação principal"></nav>
+        <button class="botao-menu" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="menu-movel" data-menu aria-label="Navegação"></nav>
+    </header>
+
+    <main>
+      <div class="envolucro">
+        <div class="leitura" data-leitura>
+          <p class="aviso" style="margin-top: 9rem">Carregando o texto…</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="envolucro">
+      <div class="rodape" data-rodape></div>
+    </footer>
+
+    <script src="assets/js/dados.js"></script>
+    <script src="assets/js/realce.js"></script>
+    <script src="assets/js/markdown.js"></script>
+    <script src="assets/js/comum.js"></script>
+    <script src="assets/js/leitura.js"></script>
+  </body>
+</html>
