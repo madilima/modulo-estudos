@@ -260,6 +260,23 @@ movimentos = new ArrayList<>(); // ❌ erro — a variável não pode apontar pa
 
 ### `==` vs `.equals()` — o erro clássico
 
+O método substring(0, 2) retorna os caracteres do índice inicial (inclusive) até o índice final (exclusivo).
+
+Para a string "Java":
+
+índice:  0   1   2   3
+letra:   J   a   v   a
+
+substring(0, 2) pega os caracteres do índice 0 até o 2, sem incluir o 2, ou seja:
+
+índice 0 → J
+índice 1 → a
+índice 2 → não entra (é o limite, exclusivo)
+
+Resultado: "Ja".
+
+Se você quisesse "Jav", teria que usar substring(0, 3).
+
 ```java
 String a = new String("Java");
 String b = new String("Java");
