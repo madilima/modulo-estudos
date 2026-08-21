@@ -104,3 +104,26 @@ Fundamentos matemáticos por trás de análise de dados e machine learning.
 - **Matrizes** → tabelas de números organizadas em linhas e colunas; a forma natural de representar um conjunto de dados.
 - **Operações matriciais** → soma, multiplicação e transposição de matrizes, usadas para transformar e combinar dados em larga escala.
 - **Tensores** → generalização de vetores e matrizes para mais dimensões; estrutura central em bibliotecas de machine learning e deep learning.
+
+---
+
+## Resumos por assunto
+
+Os módulos acima têm resumos detalhados em arquivos próprios:
+
+**Negócio e indicadores**
+- [metas-indicadores.md](metas-indicadores.md) — transformando metas vagas em indicadores mensuráveis
+- [kpis-areas-negocio.md](kpis-areas-negocio.md) — catálogo de KPIs com fórmula, aplicação e exemplo
+
+**Estatística e inferência**
+- [estatistica-para-analise.md](estatistica-para-analise.md) — por que precisamos de estatística
+- [distribuicoes-estatisticas.md](distribuicoes-estatisticas.md) — Normal, Exponencial, Poisson, Binomial, Uniforme e Gama
+- [hipoteses-formular-testar.md](hipoteses-formular-testar.md) — H0, H1 e tipos de teste
+- [valor-p.md](valor-p.md) — significância, erro tipo I e tipo II
+- [causalidade-vieses.md](causalidade-vieses.md) — correlação x causalidade e vieses de análise
+
+**Machine learning**
+- [modelos-machine-learning.md](modelos-machine-learning.md) — tipos de tarefa e escolha de modelo
+- [engenharia-variaveis-features.md](engenharia-variaveis-features.md) — criação e seleção de features
+- [explainable-ai.md](explainable-ai.md) — SHAP, LIME e explicabilidade
+- [caso-churn-saas.md](caso-churn-saas.md) — caso prático ponta a ponta

@@ -1,6 +1,6 @@
 /* Arquivo gerado por gerar-dados.js - nao edite a mao. */
 window.DADOS = {
-  "geradoEm": "2026-08-18",
+  "geradoEm": "2026-08-20",
   "perfil": {
     "nome": "Maria Pereira",
     "nomeCompleto": "Maria Eduarda Lima Pereira",
@@ -165,6 +165,26 @@ window.DADOS = {
           "secoes": 10
         },
         {
+          "apelido": "analytics-caso-churn-saas",
+          "caminho": "analytics/caso-churn-saas.md",
+          "formato": "markdown",
+          "titulo": "Caso Prático — Prevendo o Churn de um SaaS",
+          "resumo": "Você é analista de dados em uma empresa SaaS que oferece planos mensais de assinatura. A diretoria está preocupada com o aumento da taxa de cancelamento (churn) e quer prever qu…",
+          "palavras": 901,
+          "minutos": 5,
+          "secoes": 7
+        },
+        {
+          "apelido": "analytics-causalidade-vieses",
+          "caminho": "analytics/causalidade-vieses.md",
+          "formato": "markdown",
+          "titulo": "Causalidade e Vieses — Cuidado com Conclusões Precipitadas",
+          "resumo": "Esta é a parte em que se aprende que ver duas coisas acontecendo juntas não significa que uma causou a outra.",
+          "palavras": 879,
+          "minutos": 4,
+          "secoes": 6
+        },
+        {
           "apelido": "analytics-cloud-armazenamento",
           "caminho": "analytics/cloud-armazenamento.md",
           "formato": "markdown",
@@ -180,9 +200,39 @@ window.DADOS = {
           "formato": "markdown",
           "titulo": "Resumo — Formação Analista de Dados (Data Analytics)",
           "resumo": "Módulo introdutório com os fundamentos essenciais da área.",
-          "palavras": 996,
-          "minutos": 5,
-          "secoes": 2
+          "palavras": 1118,
+          "minutos": 6,
+          "secoes": 3
+        },
+        {
+          "apelido": "analytics-distribuicoes-estatisticas",
+          "caminho": "analytics/distribuicoes-estatisticas.md",
+          "formato": "markdown",
+          "titulo": "Distribuições Estatísticas na Prática",
+          "resumo": "Distribuições são o jeito da estatística mostrar como os dados se comportam.",
+          "palavras": 1884,
+          "minutos": 9,
+          "secoes": 10
+        },
+        {
+          "apelido": "analytics-engenharia-variaveis-features",
+          "caminho": "analytics/engenharia-variaveis-features.md",
+          "formato": "markdown",
+          "titulo": "Engenharia de Variáveis — Escolhendo Features",
+          "resumo": "1. Transformações básicas → transformações diretas em colunas existentes.",
+          "palavras": 1483,
+          "minutos": 7,
+          "secoes": 6
+        },
+        {
+          "apelido": "analytics-estatistica-para-analise",
+          "caminho": "analytics/estatistica-para-analise.md",
+          "formato": "markdown",
+          "titulo": "Por que Precisamos de Estatística",
+          "resumo": "Estatística é o conjunto de métodos usados para:",
+          "palavras": 636,
+          "minutos": 3,
+          "secoes": 6
         },
         {
           "apelido": "analytics-estrutura-dados",
@@ -203,6 +253,16 @@ window.DADOS = {
           "palavras": 2687,
           "minutos": 13,
           "secoes": 11
+        },
+        {
+          "apelido": "analytics-explainable-ai",
+          "caminho": "analytics/explainable-ai.md",
+          "formato": "markdown",
+          "titulo": "Explainable AI — Tornando Modelos Complexos Compreensíveis",
+          "resumo": "- Em modelos de árvore (Random Forest, XGBoost): mede a redução de impureza.",
+          "palavras": 1373,
+          "minutos": 7,
+          "secoes": 8
         },
         {
           "apelido": "analytics-formatos-arquivos-dados",
@@ -235,6 +295,26 @@ window.DADOS = {
           "secoes": 20
         },
         {
+          "apelido": "analytics-hipoteses-formular-testar",
+          "caminho": "analytics/hipoteses-formular-testar.md",
+          "formato": "markdown",
+          "titulo": "Hipóteses — Como Formular e Testar",
+          "resumo": "Toda tomada de decisão baseada em dados começa com uma pergunta. E essa pergunta, para virar análise, precisa virar hipótese.",
+          "palavras": 1187,
+          "minutos": 6,
+          "secoes": 11
+        },
+        {
+          "apelido": "analytics-kpis-areas-negocio",
+          "caminho": "analytics/kpis-areas-negocio.md",
+          "formato": "markdown",
+          "titulo": "KPIs para Áreas de Negócio",
+          "resumo": "Exemplo:",
+          "palavras": 1472,
+          "minutos": 7,
+          "secoes": 7
+        },
+        {
           "apelido": "analytics-lendo-dados-google-drive",
           "caminho": "analytics/lendo-dados-google-drive.md",
           "formato": "markdown",
@@ -265,6 +345,26 @@ window.DADOS = {
           "secoes": 6
         },
         {
+          "apelido": "analytics-metas-indicadores",
+          "caminho": "analytics/metas-indicadores.md",
+          "formato": "markdown",
+          "titulo": "Transformando Metas em Indicadores",
+          "resumo": "Uma meta que não vira número não passa de intenção. Ela não diz quanto é \"bom\", não avisa quando o objetivo foi atingido e não permite comparar dois períodos.",
+          "palavras": 610,
+          "minutos": 3,
+          "secoes": 5
+        },
+        {
+          "apelido": "analytics-modelos-machine-learning",
+          "caminho": "analytics/modelos-machine-learning.md",
+          "formato": "markdown",
+          "titulo": "Modelos de Machine Learning — Tipos, Escolhas e Estratégias",
+          "resumo": "Um modelo de Machine Learning aprende padrões a partir de dados para fazer previsões ou descobrir relações.",
+          "palavras": 1521,
+          "minutos": 8,
+          "secoes": 6
+        },
+        {
           "apelido": "analytics-notebooks",
           "caminho": "analytics/notebooks.md",
           "formato": "markdown",
@@ -283,6 +383,16 @@ window.DADOS = {
           "palavras": 652,
           "minutos": 3,
           "secoes": 7
+        },
+        {
+          "apelido": "analytics-quiz-eda-sql",
+          "caminho": "analytics/quiz_eda_sql.md",
+          "formato": "markdown",
+          "titulo": "Quiz: EDA, Tratamento de Dados e SQL",
+          "resumo": "",
+          "palavras": 1553,
+          "minutos": 8,
+          "secoes": 15
         },
         {
           "apelido": "analytics-sql-queries",
@@ -313,6 +423,16 @@ window.DADOS = {
           "palavras": 821,
           "minutos": 4,
           "secoes": 10
+        },
+        {
+          "apelido": "analytics-valor-p",
+          "caminho": "analytics/valor-p.md",
+          "formato": "markdown",
+          "titulo": "Explicando o Valor-p",
+          "resumo": "É uma medida de surpresa: quanto menor o valor-p, mais estranho seria ver aquele dado se H₀ fosse verdadeira.",
+          "palavras": 1438,
+          "minutos": 7,
+          "secoes": 9
         }
       ]
     },
