@@ -37,7 +37,7 @@ site/
 ├── assets/
 │   ├── css/estilo.css    folha de estilo única
 │   ├── prints/           imagens dos projetos publicados (veja o LEIA-ME de lá)
-│   ├── conteudo/         GERADO — um .js por texto de estudo (221) + os gráficos dos notebooks
+│   ├── conteudo/         GERADO — um .js por texto de estudo (233) + os gráficos dos notebooks
 │   └── js/
 │       ├── dados.js      GERADO — índice do site (tópicos, trechos, projetos, fichas)
 │       ├── realce.js     destacador de sintaxe caseiro (js, java, cpp, python, sql, html)
