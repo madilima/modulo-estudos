@@ -1,0 +1,9 @@
+node_modules
+dist
+
+# Gerados por `npm run dados` a partir dos arquivos do repositório.
+# Um comando reconstrói tudo — não faz sentido versionar 15 MB de JSON.
+src/dados/indice.json
+public/textos/
+public/topicos/
+public/conteudo/
