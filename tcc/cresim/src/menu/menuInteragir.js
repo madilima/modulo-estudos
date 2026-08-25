@@ -1,87 +1,80 @@
-/**
- * REQUISITO 05 - MENU INTERAGIR (opção 3 do menu do Cresim)
- *
- * Três perguntas em sequência:
- *   1. com quem interagir -> só outros Cresims vivos
- *   2. qual categoria     -> apenas as liberadas pelo nível do relacionamento
- *   3. qual interação     -> escolhida pelo id vindo da API
- *
- * A regra de negócio (custos, pontos, bidirecionalidade) está toda em
- * cresim/relacionamentos.js. Aqui só montamos as listas e exibimos.
- */
 import { perguntar } from './perguntar.js';
 import { cresims } from '../stores/cresims.js';
 import { estaVivo } from '../cresim/estado.js';
 import { executarAcao } from '../gameplay/executarAcao.js';
 import { interagir, INTERACOES, calcularNivelRelacionamento, obterCategoriasDisponiveis, pontosParaProximoNivel } from '../cresim/relacionamentos.js';
 
+// Interação: escolhe o outro Cresim, a categoria liberada e a interação.
 async function menuInteragir(cresim){
 
-    // Tira da lista ele mesmo (ninguém interage consigo) e os mortos.
+    // Só dá para interagir com outros Cresims que ainda estão vivos.
     const OUTROS = cresims.filter((outro) => outro !== cresim && estaVivo(outro));
 
     if (OUTROS.length === 0){
-        console.log('\nNão existe outro Cresim vivo para interagir.');
+        console.log('\n🚫 Não existe outro Cresim vivo para interagir.');
         return;
     }
 
-    console.log('\nCom quem deseja interagir?');
+    console.log('\n🗣️  Com quem deseja interagir?');
 
     for (let i = 0; i < OUTROS.length; i++){
-        console.log(`${i + 1} - ${OUTROS[i].nome}`);
+        console.log(`┠ [${i + 1}] 👤 ${OUTROS[i].nome}`);
     }
 
-    const ESCOLHA = await perguntar('Escolha um Cresim:', cresim);
+    const ESCOLHA = await perguntar('➢  Escolha um Cresim:', cresim);
     const OUTRO = OUTROS[Number(ESCOLHA) - 1];
 
     if (!OUTRO){
-        console.log('\nCresim inválido.');
+        console.log('\n🚫 Cresim inválido.');
         return;
     }
 
-    // --- Situação atual do relacionamento ---
+    // O nível do relacionamento define quais categorias aparecem.
     const PONTOS = cresim.relacionamentos[OUTRO.nome] || 0;
     const CATEGORIAS = obterCategoriasDisponiveis(PONTOS);
 
-    console.log(`\nRelacionamento com ${OUTRO.nome}: ${PONTOS} pontos (${calcularNivelRelacionamento(PONTOS)})`);
+    console.log(`\n🫂  Relacionamento com ${OUTRO.nome}: ${PONTOS} pontos (${calcularNivelRelacionamento(PONTOS)})`);
 
+    // Mostra quanto falta para subir de nível (null = já está no máximo).
     const PROXIMO = pontosParaProximoNivel(PONTOS);
 
-    // null = já está em AMOR, o nível máximo.
     if (PROXIMO === null){
-        console.log('Esse já é o nível máximo de relacionamento.');
+        console.log('🔒  Esse já é o nível máximo de relacionamento.');
     } else {
-        console.log(`Faltam ${PROXIMO.faltam} ponto(s) para ${PROXIMO.proximo}.`);
+        console.log(`⚠️  Faltam ${PROXIMO.faltam} ponto(s) para ${PROXIMO.proximo}.`);
     }
 
-    // Só aparecem as categorias que o nível atual desbloqueou.
-    console.log('\nCategorias liberadas:');
+    console.log('\n🔓 Categorias liberadas:');
 
     for (let i = 0; i < CATEGORIAS.length; i++){
-        console.log(`${i + 1} - ${CATEGORIAS[i]}`);
+        console.log(`[${i + 1}] ${CATEGORIAS[i]}`);
     }
 
-    const ESCOLHA_CATEGORIA = await perguntar('Escolha uma categoria:', cresim);
+    const ESCOLHA_CATEGORIA = await perguntar('➢ Escolha uma categoria:', cresim);
     const CATEGORIA = CATEGORIAS[Number(ESCOLHA_CATEGORIA) - 1];
 
     if (!CATEGORIA){
-        console.log('\nCategoria inválida.');
+        console.log('\n🚫 Categoria inválida.');
         return;
     }
 
-    console.log(`\n--- ${CATEGORIA} ---`);
+    console.log(`
+╔═══════════════════╗
+     ${CATEGORIA} 
+╚═══════════════════╝
+`);
 
-    // Aqui usamos o `id` da própria API (e não a posição na lista), porque é
-    // por id que `interagir` busca a interação escolhida.
+    // Aqui a escolha é pelo id da interação, não pela posição na lista.
     for (const interacao of INTERACOES[CATEGORIA]){
-        console.log(`${interacao.id} - ${interacao.interacao} (${interacao.pontos} pontos, ${interacao.energia} de energia)`);
+        console.log(`[${interacao.id}] ${interacao.interacao} (${interacao.pontos} pontos, ${interacao.energia} de energia)`);
     }
 
-    const ID = await perguntar('Escolha uma interação:', cresim);
+    const ID = await perguntar('➢  Escolha uma interação:', cresim);
 
+    // A interação gasta energia e tempo dos dois Cresims.
     await executarAcao(cresim, () => {
         const RESULTADO = interagir(cresim, OUTRO, CATEGORIA, Number(ID));
-        console.log(`\n${cresim.nome} usou "${RESULTADO.interacao}" com ${OUTRO.nome}.`);
+        console.log(`\n🫂  ${cresim.nome} usou "${RESULTADO.interacao}" com ${OUTRO.nome}.`);
         console.log(`Relacionamento: ${RESULTADO.pontos} pontos (${RESULTADO.nivel})`);
     });
 }

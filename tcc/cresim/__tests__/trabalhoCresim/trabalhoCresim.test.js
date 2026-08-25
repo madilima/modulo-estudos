@@ -6,6 +6,9 @@ import criarCresim from '../../src/cresim/criacao.js';
 import { trabalhar, encontrarEmpregoPorCategoria, descobrirSalarioPorHabilidade, calcularTempoDeTrabalho,
     calcularSalarioTrabalho } from '../../src/gameplay/trabalho.js';
 
+// As funções de cálculo são testadas com os empregos fixos do arquivo ao lado.
+// Já os testes de trabalhar() usam a lista de empregos que vem da API.
+
 // Funcão encontrarEmpregoPorCategoria
 
 test('encontrarEmpregoPorCategoria deve encontrar um emprego pela categoria', () => {
@@ -47,6 +50,7 @@ test('calcularTempoDeTrabalho deve retornar 20000ms para Cresim com energia sufi
 });
 
 
+// 10 de energia - 2 de reserva = 8 pontos x 2000ms cada.
 test('calcularTempoDeTrabalho deve parar quando o Cresim chegar a 2 pontos de energia', () => {
     const tempo = calcularTempoDeTrabalho(10);
 
@@ -60,6 +64,8 @@ test('calcularTempoDeTrabalho deve impedir o trabalho com 4 ou menos de energia'
 
 // Funcão calcularSalarioTrabalho:
 
+// Cada ponto de energia vale 16 (160 / 10). De 10 até 5 são horas normais (5 x 16 = 80)
+// e de 5 até 2 são horas cansadas, com 90% do valor (3 x 16 x 0,9 = 43,2).
 test('calcularSalarioTrabalho deve aplicar desconto de 10% ao trabalhar com 10 de energia', () => {
     const salario = calcularSalarioTrabalho(10, 160);
 
@@ -81,6 +87,7 @@ test('calcularSalarioTrabalho deve pagar o salário completo para jornada sem ca
 });
 
 
+// Começando já em 5 (o limite do cansaço), a jornada inteira sai com desconto.
 test('calcularSalarioTrabalho deve aplicar desconto em toda a jornada quando começar com 5 de energia', () => {
     const salario = calcularSalarioTrabalho(5, 160);
 
@@ -126,6 +133,7 @@ test('Deve receber o salario do dia ao trabalhar uma jornda padrão', async () =
 });
 
 
+// Pontos em MUSICA não contam para um emprego de GASTRONOMIA: o nível fica JUNIOR.
 test('trabalhar deve recalcular o tempo quando o Cresim não possui energia para uma jornada completa', async () => {
     const cresim = criarCresim('Anton Ego', 'GASTRONOMIA');
 
@@ -167,6 +175,7 @@ test('Deve receber o salario equivalente quando começar a trabalhar com os pont
 
     const resultado = await trabalhar(cresim, 'GASTRONOMIA');
 
+    // Terminou com 3 de higiene (abaixo de 4), então o salário levou os 10% de desconto.
     assert.equal(cresim.pontosDeHigiene, 3);
     assert.equal(resultado.salario, 252);
 });
@@ -181,8 +190,8 @@ test('Deve validar para que o Cresim não consiga começar a trabalhar com os po
 
     try {
         await trabalhar(cresim, 'GASTRONOMIA');
-    } catch (erro) {
-         mensagemErro = erro.message;
+    } catch (error_) {
+         mensagemErro = error_.message;
     }
 
     assert.equal(mensagemErro, 'Energia insuficiente para trabalhar');
@@ -198,8 +207,8 @@ test('deve impedir o Cresim de trabalhar se não estiver vivo', async () => {
 
     try {
         await trabalhar(cresim, 'GASTRONOMIA');
-    } catch (erro) {
-         mensagemErro = erro.message;
+    } catch (error_) {
+         mensagemErro = error_.message;
     }
 
     assert.equal(mensagemErro, 'O Cresim não tem mais tempo de vida');
@@ -213,8 +222,8 @@ test('deve retornar erro se emprego não for encontrado', async () => {
 
     try {
         await trabalhar(cresim, 'inspetor gastronomico');
-    } catch (erro) {
-         mensagemErro = erro.message;
+    } catch (error_) {
+         mensagemErro = error_.message;
     }
 
     assert.equal(mensagemErro, 'Emprego não encontrado para essa categoria');
@@ -230,8 +239,8 @@ test('deve retornar erro se tempo de vida for menor que tempo de trabalho', asyn
 
     try {
         await trabalhar(cresim, 'GASTRONOMIA');
-    } catch (erro) {
-         mensagemErro = erro.message;
+    } catch (error_) {
+         mensagemErro = error_.message;
     }
 
     assert.equal(mensagemErro, 'Tempo de vida insuficiente para uma jornada de trabalho');
@@ -255,7 +264,7 @@ test('deve zerar a higiene quando o Cresim começar a trabalhar com menos de 4 p
     cresim.pontosDeHigiene = 3;
     cresim.pontuacoesAspiracoes = { GASTRONOMIA: 30 };
 
-    const resultado = await trabalhar(cresim, 'GASTRONOMIA');
+    await trabalhar(cresim, 'GASTRONOMIA');
 
     assert.equal(cresim.pontosDeHigiene, 0);
 });

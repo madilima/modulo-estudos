@@ -13,6 +13,9 @@ function capturarSaida(){
     console.log = (...partes) => {
         LINHAS.push(partes.join(' '));
     };
+    console.error = (...partes) => {
+        LINHAS.push(partes.join(' '));
+    }
 
     return {
         texto: () => LINHAS.join('\n'),
@@ -20,6 +23,7 @@ function capturarSaida(){
     };
 }
 
+// Fila de respostas do jogador; o perguntar() falso devolve uma por chamada.
 const RESPOSTAS = [];
 
 mock.module('../../src/menu/perguntar.js', {
@@ -40,6 +44,7 @@ mock.module('../../src/stores/cresims.js', {
 const { menuApagarJogoSalvo } = await import('../../src/menu/menuApagarJogoSalvo.js');
 
 
+// Abre o menu já com a resposta na fila (sem resposta = nem chega a perguntar).
 async function responderComSaida(resposta){
 
     if (resposta !== undefined){
@@ -97,8 +102,9 @@ test('não deve apagar quando o jogador responder n', async () => {
 
 
 test('deve avisar quantos Cresims serão apagados', async () => {
-    cresims.push(criarCresim('Elvis Presley', 'MUSICA'));
-    cresims.push(criarCresim('Van Gogh', 'PINTURA'));
+    cresims.push(
+        criarCresim('Elvis Presley', 'MUSICA'),
+        criarCresim('Van Gogh', 'PINTURA'));
 
     const texto = await responderComSaida('n');
 

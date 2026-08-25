@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import criarCresim from '../../src/cresim/criacao.js';
 import { adicionarCresim, listarCresims, selecionarCresim, quantidadeDeCresims } from '../../src/gerenciadores/gerenciadorCresims.js';
 
+// A lista de Cresims é global, então cada teste começa com ela vazia.
 beforeEach(() => {
     listarCresims().length = 0;
 });
@@ -73,6 +74,7 @@ test('deve selecionar um Cresim pelo índice', () => {
 });
 
 
+// Índice null força a busca a cair no caminho por nome.
 test('deve selecionar um Cresim pelo nome', () => {
     const primeiroCresim = criarCresim('Gnomeu', 'JARDINAGEM');
     const segundoCresim = criarCresim('Julieta', 'JARDINAGEM');
@@ -112,6 +114,7 @@ test('deve rejeitar índice decimal', () => {
 });
 
 
+// Com 1 Cresim na lista, o índice 1 já está fora do intervalo válido.
 test('deve rejeitar índice inexistente', () => {
     adicionarCresim(criarCresim('Gnomeu', 'JARDINAGEM'));
 

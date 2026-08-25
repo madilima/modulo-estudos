@@ -1,15 +1,3 @@
-/**
- * CAMADA: MENU DO CRESIM (as ações do personagem)
- *
- * Segundo loop do jogo: aqui o jogador comanda um Cresim específico.
- * Cada opção abre um submenu que, no fim, chama `executarAcao`.
- *
- * DUAS TRAVAS IMPORTANTES ACONTECEM AQUI:
- *   - MORTE: a cada volta do loop conferimos se ele ainda está vivo. Se
- *     morreu durante a última ação, o menu se fecha sozinho.
- *   - SEM ENERGIA: com energia 0 o Cresim só pode ver informações e dormir.
- *     As opções 3 a 7 ficam bloqueadas até ele descansar.
- */
 import { perguntar } from './perguntar.js';
 import { estaVivo, precisaDormir, podeRealizarAcao } from '../cresim/estado.js';
 import { mostrarInformacoes } from './mostrarInformacoes.js';
@@ -20,60 +8,77 @@ import { menuComprarItem } from './menuComprarItem.js';
 import { menuTreinar } from './menuTreinar.js';
 import { menuBanho } from './menuBanho.js';
 
+
+// Opções que dependem de energia/disponibilidade e passam pelas checagens abaixo.
+const acoesCresim = {
+    '3': (cresim) => menuInteragir(cresim),
+    '4': (cresim) => menuTrabalhar(cresim),
+    '5': (cresim) => menuComprarItem(cresim),
+    '6': (cresim) => menuTreinar(cresim),
+    '7': (cresim) => menuBanho(cresim)
+}
+// Desenha o menu de ações do Cresim selecionado.
+function exibirMenu(nome){
+    console.log(`
+╔═══════════════════════════════════╗
+          👤 ${nome}          
+╚═══════════════════════════════════╝
+
+   [1] 🔍 Ver informações                
+   [2] 😴 Dormir          
+   [3] 🤝 Interagir com outro Cresim              
+   [4] 💻 Trabalhar           
+   [5] 🛒 Comprar item de habilidade 
+   [6] 💪 Treinar habilidade
+   [7] 🚿 Tomar banho       
+   [0] 🔙 Voltar ao menu principal
+              `);
+}
+
+// Loop de ações de um Cresim: fica aberto até o jogador voltar ou o Cresim morrer.
 async function menuCresim(cresim){
 
     let jogando = true;
 
     while (jogando){
 
-        // Checado a cada volta: a ação anterior pode ter zerado a vida dele.
+        // Morreu no meio do jogo: volta para a seleção.
         if (!estaVivo(cresim)){
-            console.log(`\n${cresim.nome} não tem mais tempo de vida. Escolha outro Cresim.`);
+            console.log(`\n⌛ ${cresim.nome} não tem mais tempo de vida. Escolha outro Cresim.`);
             return;
         }
+        exibirMenu(cresim.nome)
 
-        console.log(`\n===== ${cresim.nome} =====`);
-        console.log('1 - Ver informações');
-        console.log('2 - Dormir');
-        console.log('3 - Interagir com outro Cresim');
-        console.log('4 - Trabalhar');
-        console.log('5 - Comprar item de habilidade');
-        console.log('6 - Treinar habilidade');
-        console.log('7 - Tomar banho');
-        console.log('0 - Voltar ao menu principal');
+        const OPCAO = await perguntar('➢  Escolha uma opção:', cresim);
 
-        // Passamos o `cresim` para os cheats terem em quem ser aplicados.
-        const OPCAO = await perguntar('Escolha uma opção:', cresim);
+        if(OPCAO === '0') return
 
-        if (OPCAO === '1'){
-            mostrarInformacoes(cresim);
-        } else if (OPCAO === '2'){
-            // Dormir fica fora do bloqueio: é justamente a saída de quem zerou a energia.
-            await menuDormir(cresim);
-        } else if (OPCAO === '0'){
-            jogando = false;
-        } else if (OPCAO === '3' || OPCAO === '4' || OPCAO === '5' || OPCAO === '6' || OPCAO === '7'){
-
-            // Sem energia o Cresim só consegue dormir.
-            if (!podeRealizarAcao(cresim)){
-                console.log(`\n${cresim.nome} não pode realizar ações agora.`);
-            } else if (precisaDormir(cresim)){
-                console.log(`\n${cresim.nome} está sem energia e só pode dormir.`);
-            } else if (OPCAO === '3'){
-                await menuInteragir(cresim);
-            } else if (OPCAO === '4'){
-                await menuTrabalhar(cresim);
-            } else if (OPCAO === '5'){
-                await menuComprarItem(cresim);
-            } else if (OPCAO === '6'){
-                await menuTreinar(cresim);
-            } else if (OPCAO === '7'){
-                await menuBanho(cresim);
-            }
-
-        } else {
-            console.log('\nOpção inválida.');
+        // Ver informações e dormir sempre são permitidos, mesmo sem energia.
+        if(OPCAO === '1'){
+            mostrarInformacoes(cresim)
+            continue
         }
+        if(OPCAO === '2'){
+            await menuDormir(cresim)
+            continue
+        }
+
+        // Demais opções vêm do mapa e passam por três checagens antes de rodar.
+        const acaoCresim = acoesCresim[OPCAO]
+
+        if(!acaoCresim){
+            console.log(`\n🚫 Opção inválida.`)
+            continue
+        }
+        if(!podeRealizarAcao(cresim)){
+            console.log(`\n❌ ${cresim.nome} não pode realizar ações agora`)
+            continue
+        }
+        if(precisaDormir(cresim)){
+            console.log(`\n🪫 ${cresim.nome} está sem energia e só pode dormir.`)
+            continue
+        }
+        await acaoCresim(cresim)
     }
 }
 

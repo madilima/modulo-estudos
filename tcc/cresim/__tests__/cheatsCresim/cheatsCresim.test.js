@@ -5,6 +5,9 @@ import criarCresim from '../../src/cresim/criacao.js';
 import { executarCheat, interpretarComando } from '../../src/gameplay/cheats.js';
 import { interagir, carregarInteracoes } from '../../src/cresim/relacionamentos.js';
 
+// Testes dos cheats: cada um confere o efeito aplicado e o teto do atributo.
+
+// TERAPIA depende de relacionamentos, então as interações precisam vir da API antes.
 await carregarInteracoes();
 
 test('CHEAT não deve fazer nada quando não houver Cresim selecionado', () => {
@@ -92,6 +95,7 @@ test('Deve conseguir aplicar o cheat SINUSITE e ter a vida zerada', () => {
 });
 
 
+// Interage antes para ter uma pontuação inicial (4) e provar que o cheat soma +5 em cima dela.
 test('Deve conseguir aplicar o cheat TERAPIA e receber as recompensas', () => {
     const JB = criarCresim('JB', 'MUSICA');
     const KG = criarCresim('KG', 'MUSICA');
@@ -133,6 +137,7 @@ test('TERAPIA deve adicionar 5 pontos de relacionamento com todos os outros Cres
 });
 
 
+// A partir daqui os testes são do interpretarComando (normaliza o texto e chama o cheat).
 test('PARSER deve identificar e executar um cheat válido', () => {
     const JB = criarCresim('JB', 'MUSICA');
 
@@ -152,3 +157,13 @@ test('deve ignorar um comando de cheat inválido', () => {
     assert.equal(JB.pontosDeHigiene, 28);
     assert.equal(JB.vida, 3600000);
 });
+test('metodo interpretarComando deve retornar undefined caso receba um valor inválido no parametro comando',()=>{
+
+    const MJ = criarCresim('MJ', 'MUSICA')
+
+    assert.equal(interpretarComando(null ,MJ,[MJ]), undefined)
+    assert.equal(interpretarComando(undefined,MJ,[MJ]), undefined)
+    assert.equal(interpretarComando('',MJ,[MJ]), undefined)
+    assert.equal(interpretarComando(123,MJ,[MJ]), undefined)
+
+})

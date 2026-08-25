@@ -14,6 +14,7 @@ test('deve consumir tempo da vida do Cresim', () => {
     assert.equal(cresim.vida, 3590000); 
 });
 
+// A hora inteira de vida equivale a 60 dias de jogo (60.000ms cada).
 test('deve permitir consumir exatamente toda a vida restante', () => {
     const cresim  = criarCresim('Alfredo Linguini', 'GASTRONOMIA'); 
     
@@ -53,6 +54,7 @@ test('deve manter tempo restante apos completar um dia', () => {
 });
 
 
+// 125000ms = 2 dias completos + 5000ms de sobra no dia atual.
 test('deve avançarmais de um dia quando o tempo armazenado ultrapassar múltiplos dias', () => {
     const cresim = criarCresim('Alfredo Linguini', 'GASTRONOMIA')
 

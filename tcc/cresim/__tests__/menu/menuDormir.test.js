@@ -24,7 +24,7 @@ function executarAcaoSemEsperar(cresim, acao){
 
     return Promise.resolve()
         .then(() => acao())
-        .catch((erro) => { console.log(`\n${erro.message}`); });
+        .catch((error_) => { console.log(`\n${error_.message}`); });
 }
 
 
@@ -45,6 +45,7 @@ mock.module('../../src/gameplay/executarAcao.js', {
 const { menuDormir } = await import('../../src/menu/menuDormir.js');
 
 
+// As respostas são a opção do menu e, na opção 3, o tempo em ms.
 async function dormirComSaida(cresim, ...respostas){
 
     RESPOSTAS.push(...respostas);
@@ -62,14 +63,15 @@ beforeEach(() => {
 });
 
 
+// Com 22 de energia faltam 10 pontos, que dois blocos (10.000ms) já cobrem.
 test('deve mostrar a energia atual e quanto tempo falta para encher', async () => {
     const cresim = criarCresim('Elvis Presley', 'MUSICA');
     cresim.energia = 22;
 
     const texto = await dormirComSaida(cresim, '0');
 
-    assert.match(texto, /Energia atual: 22\/32/);
-    assert.match(texto, /Dormir até recuperar toda a energia \(10000ms\)/);
+    assert.match(texto, /EnergiaAtual.*22\/32/);
+    assert.match(texto, /\[2\].*Dormir até recuperar toda a energia \(10000ms\)/);
 });
 
 
@@ -121,6 +123,7 @@ test('não deve dormir um tempo que não é múltiplo de 5000ms', async () => {
 });
 
 
+// Cresim recém-criado já vem com energia cheia, então a soneca é recusada.
 test('não deve dormir quando a energia já está cheia', async () => {
     const cresim = criarCresim('Elvis Presley', 'MUSICA');
     const vidaInicial = cresim.vida;

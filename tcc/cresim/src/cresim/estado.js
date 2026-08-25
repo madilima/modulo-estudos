@@ -1,36 +1,24 @@
-/**
- * REQUISITO 01 - ESTADO DO CRESIM (pode jogar ou não?)
- *
- * Funções curtinhas de consulta e de marcação. Elas existem para o resto do
- * jogo não precisar checar `cresim.vida > 0` espalhado em todo lugar — a regra
- * fica escrita em um único ponto e com um nome que se lê como frase.
- *
- * Duas coisas impedem o jogador de agir:
- *   1. o Cresim morreu (vida chegou a 0);
- *   2. o Cresim está OCUPADO executando uma ação (ver gameplay/executarAcao.js).
- */
-
-/** Ainda tem tempo de vida? Quando vira false, o Cresim está morto de vez. */
+// Cresim está vivo enquanto sobrar tempo de vida.
 export function estaVivo(cresim){
     return cresim.vida > 0;
 }
 
-/** Sem energia o Cresim só consegue dormir — o menu usa isso para bloquear o resto. */
+// Precisa dormir quando a energia zera.
 export function precisaDormir(cresim){
     return cresim.energia <= 0;
 }
 
-/** Regra combinada: vivo E livre. É a checagem feita antes de qualquer ação. */
+// Só pode agir se estiver vivo e não estiver no meio de outra ação.
 export function podeRealizarAcao(cresim){
     return estaVivo(cresim) && !cresim.ocupado;
 }
 
-/** Trava o Cresim no começo de uma ação. */
+// Marca o Cresim como ocupado (trava novas ações).
 export function definirCresimComoOcupado(cresim){
     cresim.ocupado = true;
 }
 
-/** Destrava o Cresim quando a ação termina. */
+// Libera o Cresim ao fim da ação.
 export function liberarCresim(cresim){
     cresim.ocupado = false;
 }

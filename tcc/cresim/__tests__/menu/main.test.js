@@ -1,6 +1,7 @@
 import { test, beforeEach, mock } from 'node:test';
 import assert from 'node:assert/strict';
 
+// Coleta o que o menu imprime (log e error) para poder afirmar o texto na tela.
 function capturarSaida(){
 
     const LINHAS = [];
@@ -9,6 +10,8 @@ function capturarSaida(){
     console.log = (...partes) => {
         LINHAS.push(partes.join(' '));
     };
+    console.error = (...partes) => {
+        LINHAS.push(partes.join(' ')); }
 
     return {
         texto: () => LINHAS.join('\n'),
@@ -16,6 +19,7 @@ function capturarSaida(){
     };
 }
 
+// Fila de respostas que o perguntar() falso vai devolver, uma por vez.
 const RESPOSTAS = [];
 
 // Cada submenu vira uma anotação, para o teste saber qual foi aberto.
@@ -52,15 +56,18 @@ mock.module('../../src/cresim/relacionamentos.js', {
     }
 });
 
+// Cada submenu é substituído por uma anotação: o teste só verifica qual foi chamado.
 mock.module('../../src/menu/menuCriarCresim.js', { namedExports: { menuCriarCresim: anotar('criar') } });
 mock.module('../../src/menu/menuSelecionarCresim.js', { namedExports: { menuSelecionarCresim: anotar('selecionar') } });
 mock.module('../../src/menu/listarCresims.js', { namedExports: { listarCresims: anotar('listar') } });
 mock.module('../../src/menu/menuApagarJogoSalvo.js', { namedExports: { menuApagarJogoSalvo: anotar('apagar') } });
 mock.module('../../src/menu/menuVelocidade.js', { namedExports: { menuVelocidade: anotar('velocidade') } });
 
+// Import dinâmico: o main só é carregado depois de todos os mocks estarem no lugar.
 const { main } = await import('../../src/menu/main.js');
 
 
+// Roda o main com as respostas informadas e sempre um '0' no fim, para o loop terminar.
 async function escolher(...respostas){
 
     RESPOSTAS.push(...respostas, '0');
@@ -73,6 +80,7 @@ async function escolher(...respostas){
 }
 
 
+// Zera fila de respostas, anotações e o cenário de erro entre um teste e outro.
 beforeEach(() => {
     RESPOSTAS.length = 0;
     ABERTOS.length = 0;
@@ -83,13 +91,15 @@ beforeEach(() => {
 test('deve mostrar as opções do menu principal', async () => {
     const texto = await escolher();
 
-    assert.match(texto, /===== THE CRESIMS =====/);
-    assert.match(texto, /1 - Criar Cresim/);
-    assert.match(texto, /2 - Selecionar Cresim/);
-    assert.match(texto, /3 - Listar Cresims/);
-    assert.match(texto, /4 - Apagar jogo salvo/);
-    assert.match(texto, /5 - Velocidade do jogo \(1x\)/);
-    assert.match(texto, /0 - Sair/);
+    // /\[1\]/ = [1] - Regex
+    // .* = permite existir qualquer coisa ali 
+    assert.match(texto, /THE CRESIMS/);
+    assert.match(texto, /\[1\].*Criar Cresim/);
+    assert.match(texto, /\[2\].*Selecionar Cresim/);
+    assert.match(texto, /\[3\].*Listar Cresims/);
+    assert.match(texto, /\[4\].*Apagar jogo salvo/);
+    assert.match(texto, /\[5\].*Velocidade jogo \(1x\)/);
+    assert.match(texto, /\[0\].*Sair/);
 });
 
 

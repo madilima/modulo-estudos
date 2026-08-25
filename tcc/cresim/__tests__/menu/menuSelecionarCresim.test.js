@@ -41,6 +41,7 @@ mock.module('../../src/menu/menuCresim.js', {
 const { menuSelecionarCresim } = await import('../../src/menu/menuSelecionarCresim.js');
 
 
+// A resposta é o número do Cresim na lista; sem resposta o menu sai antes de perguntar.
 async function escolher(resposta){
 
     if (resposta !== undefined){
@@ -71,8 +72,9 @@ test('deve avisar quando não existe nenhum Cresim', async () => {
 
 
 test('deve abrir o menu do Cresim escolhido', async () => {
-    cresims.push(criarCresim('Elvis Presley', 'MUSICA'));
-    cresims.push(criarCresim('Van Gogh', 'PINTURA'));
+    cresims.push(
+        criarCresim('Elvis Presley', 'MUSICA'),
+        criarCresim('Van Gogh', 'PINTURA'));
 
     await escolher('2');
 
@@ -102,11 +104,14 @@ test('não deve deixar jogar com um Cresim sem tempo de vida', async () => {
 });
 
 
+// A numeração segue a lista inteira: o morto continua ocupando a posição 1.
 test('deve continuar deixando jogar com os outros Cresims vivos', async () => {
     const morto = criarCresim('Elvis Presley', 'MUSICA');
     morto.vida = 0;
-    cresims.push(morto);
-    cresims.push(criarCresim('Van Gogh', 'PINTURA'));
+    cresims.push(
+        morto,
+        criarCresim('Van Gogh', 'PINTURA'));
+
 
     await escolher('2');
 

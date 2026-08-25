@@ -1,23 +1,12 @@
-/**
- * REQUISITO - HIGIENE E BANHO
- *
- * A higiene cai quando o Cresim treina e trabalha. Se ficar baixa demais
- * (abaixo de 4), ele leva 10% de desconto no salário — ver `gameplay/trabalho.js`.
- *
- * O banho é a única forma de recuperar: enche a higiene de uma vez, mas custa
- * 10 Cresceleons e 3.000ms de vida.
- */
 import {validaCresim} from "../services/validation/validaCresim.js";
 import { consumirTempo } from './tempo.js';
 
+// Teto da barra de higiene e custo/duração do banho.
 const MAXIMO_HIGIENE = 28
 const PRECO_BANHO = 10
 const TEMPO_BANHO = 3000
 
-/**
- * Tira pontos de higiene (usado por treino e trabalho).
- * Nunca deixa negativar: o piso é 0.
- */
+// Tira pontos de higiene, sem deixar o valor ficar negativo.
 export function descontarPontosDeHigiene(cresim, pontosADescontar){
     validaCresim(cresim)
     validarPontos(pontosADescontar)
@@ -27,10 +16,7 @@ export function descontarPontosDeHigiene(cresim, pontosADescontar){
     }
     cresim.pontosDeHigiene -= pontosADescontar
 }
-
-/**
- * Devolve pontos de higiene, com teto em 28.
- */
+// Soma pontos de higiene, limitando ao máximo permitido.
 export function adicionarPontosDeHigiene(cresim, pontosAAdicionar){
     validaCresim(cresim)
     validarPontos(pontosAAdicionar)
@@ -40,11 +26,7 @@ export function adicionarPontosDeHigiene(cresim, pontosAAdicionar){
     }
     cresim.pontosDeHigiene += pontosAAdicionar
 }
-
-/**
- * Ação de banho: valida se dá para pagar (moeda e vida), enche a higiene,
- * cobra os Cresceleons e desconta o tempo.
- */
+// Banho: enche a higiene, cobra cresceleons e gasta tempo do dia.
 export async function tomarBanho(cresim){
     validaCresim(cresim)
     if(cresim.cresceleons < PRECO_BANHO){
@@ -53,14 +35,12 @@ export async function tomarBanho(cresim){
     if(cresim.vida < TEMPO_BANHO){
         throw new Error('Tempo de vida insuficiente para um banho')
     }
-    // Soma o máximo: `adicionarPontosDeHigiene` corta no teto, então isso
-    // sempre resulta em higiene cheia, independente de quanto ele tinha.
     adicionarPontosDeHigiene(cresim, MAXIMO_HIGIENE)
     cresim.cresceleons -= PRECO_BANHO
     consumirTempo(cresim, TEMPO_BANHO)
 }
 
-/** Impede passar string, NaN ou número negativo para as funções acima. */
+// Garante que a quantidade de pontos informada é um número positivo.
 function validarPontos(pontos){
     if(typeof pontos !== 'number' || Number.isNaN(pontos)|| pontos < 0){
         throw new Error("Os pontos devem ser um número positivo")

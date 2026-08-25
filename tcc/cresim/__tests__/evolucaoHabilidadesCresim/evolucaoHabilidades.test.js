@@ -8,12 +8,15 @@ import {
     treinarHabilidade
 } from "../../src/cresim/evolucaoDeHabilidades.js";
 
+// Compra de itens: os itens vêm da API real, por isso os nomes usados nos testes são fixos.
 describe("Testes em compra de itens", async () => {
     let cresimDeTeste
+    // Cresim novo a cada teste, para um não interferir no outro.
     beforeEach(()=>{
         cresimDeTeste = criarCresim('Genivaldo', 'GASTRONOMIA')
     })
     test("Deve conseguir comprar um item de habilidade", async () => {
+        // Saldo exato do item, para provar que a compra passa no limite.
         cresimDeTeste.cresceleons = 1800
         await comprarItemDeHabilidade(cresimDeTeste, 'GASTRONOMIA', 0)
         const itemComprado = cresimDeTeste.inventario[0]
@@ -51,6 +54,8 @@ describe("Testes em compra de itens", async () => {
     })
 
 })
+// Treino: os itens são colocados direto no inventário para não depender da compra.
+// O nome do item é o que liga ele à categoria/aspiração no catálogo da API.
 describe("Testes em treinamento", () => {
     let cresimDeTeste
     beforeEach(()=>{
@@ -107,6 +112,7 @@ describe("Testes em treinamento", () => {
 
 
     });
+    // Treina três vezes com um item de 8 pontos para cruzar a faixa JUNIOR -> PLENO.
     test("Deve avançar o nivel de habilidade quando completar os pontos necessarios", async() => {
         cresimDeTeste.inventario = [{
             "id": 3,
@@ -206,6 +212,7 @@ describe("Testes em treinamento", () => {
                 message: /Tempo de vida insuficiente/
             })
     })
+    // Item inventado, que não existe em nenhuma categoria da API.
     test("Deve retornar erro caso a categoria do item comprado não seja encontrada", async () => {
         cresimDeTeste.inventario = [{
             "id": 3,
@@ -222,6 +229,7 @@ describe("Testes em treinamento", () => {
             })
     })
 })
+// Senioridade: pontuações escritas na mão para cair em cada faixa (JUNIOR/PLENO/SENIOR).
 describe("Testes definição de Senioridade", async () => {
     let cresimDeTeste
     beforeEach(() => {

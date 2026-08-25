@@ -17,10 +17,12 @@ function novaPasta(){
     return pasta;
 }
 
+// A lista é global: começa vazia em todo teste.
 beforeEach(() => {
     cresims.length = 0;
 });
 
+// Limpa as pastas temporárias no fim da suíte.
 after(() => {
     for (const pasta of PASTAS_CRIADAS){
         fs.rmSync(pasta, { recursive: true, force: true });
@@ -45,9 +47,10 @@ test('deve salvar e carregar os Cresims entre uma sessão e outra', () => {
 
 test('deve manter vários Cresims salvos ao mesmo tempo', () => {
     const PASTA = novaPasta();
-    cresims.push(criarCresim('Elvis Presley', 'MUSICA'));
-    cresims.push(criarCresim('Vincent van Gogh', 'PINTURA'));
-    cresims.push(criarCresim('Genivaldo', 'GASTRONOMIA'));
+    cresims.push(
+        criarCresim('Elvis Presley', 'MUSICA'),
+        criarCresim('Vincent van Gogh', 'PINTURA'),
+        criarCresim('Genivaldo', 'GASTRONOMIA'));
     salvarCresims(PASTA);
 
     cresims.length = 0;
@@ -101,6 +104,7 @@ test('deve guardar o relacionamento dos dois Cresims envolvidos', () => {
 });
 
 
+// Regra do completarCresim: ninguém continua ocupado depois de fechar o jogo.
 test('deve carregar o Cresim livre mesmo se ele foi salvo ocupado', () => {
     const PASTA = novaPasta();
     const cresim = criarCresim('Elvis Presley', 'MUSICA');
@@ -124,6 +128,8 @@ test('deve completar os campos que faltam em um save antigo', () => {
 
     carregarCresims(PASTA);
 
+    // Energia 0 e vida 100000 vieram do save e são preservados;
+    // o resto é preenchido com os valores padrão.
     assert.equal(cresims[0].energia, 0);
     assert.equal(cresims[0].vida, 100000);
     assert.equal(cresims[0].pontosDeHigiene, 28);

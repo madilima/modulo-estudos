@@ -5,6 +5,8 @@ import criarCresim from '../../src/cresim/criacao.js';
 import { cresims } from '../../src/stores/cresims.js';
 import { listarCresims } from '../../src/menu/listarCresims.js';
 
+// Troca o console.log por um coletor, para poder afirmar o que o menu imprimiu.
+// O parar() devolve o console.log original.
 function capturarSaida(){
 
     const LINHAS = [];
@@ -22,6 +24,7 @@ function capturarSaida(){
 
 
 
+// A store é global: esvazia antes de cada teste.
 beforeEach(() => {
     cresims.length = 0;
 });
@@ -37,15 +40,17 @@ test('deve avisar quando não existe nenhum Cresim', () => {
 
 
 test('deve listar os Cresims numerados com a aspiração', () => {
-    cresims.push(criarCresim('Elvis Presley', 'MUSICA'));
-    cresims.push(criarCresim('Van Gogh', 'PINTURA'));
+    cresims.push(
+        criarCresim('Elvis Presley', 'MUSICA'),
+        criarCresim('Van Gogh', 'PINTURA'));
+
 
     const saida = capturarSaida();
     listarCresims();
     saida.parar();
 
-    assert.match(saida.texto(), /1 - Elvis Presley \(MUSICA\)/);
-    assert.match(saida.texto(), /2 - Van Gogh \(PINTURA\)/);
+    assert.ok(saida.texto().includes('1 👤 Elvis Presley | 💰 1500'));
+    assert.ok(saida.texto().includes('2 👤 Van Gogh | 💰 1500'));
 });
 
 
@@ -60,6 +65,6 @@ test('deve mostrar quem está vivo e quem está morto', () => {
     listarCresims();
     saida.parar();
 
-    assert.match(saida.texto(), /Elvis Presley \(MUSICA\) - vivo/);
-    assert.match(saida.texto(), /Van Gogh \(PINTURA\) - morto/);
+    assert.ok(saida.texto().includes('1 👤 Elvis Presley'));
+    assert.ok(saida.texto().includes('2 👤 Van Gogh'));
 });

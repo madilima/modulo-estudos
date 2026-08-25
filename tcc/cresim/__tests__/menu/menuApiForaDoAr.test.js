@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 
 import criarCresim from '../../src/cresim/criacao.js';
 
+// Verifica se os menus que dependem da API avisam o jogador em vez de quebrar.
+
 function capturarSaida(){
 
     const LINHAS = [];
@@ -11,6 +13,8 @@ function capturarSaida(){
     console.log = (...partes) => {
         LINHAS.push(partes.join(' '));
     };
+    console.error = (...partes) => {
+        LINHAS.push(partes.join(' ')); }
 
     return {
         texto: () => LINHAS.join('\n'),
@@ -42,6 +46,7 @@ test('o menu de trabalho deve avisar quando não consegue carregar os empregos',
     saida.parar();
 
     assert.match(saida.texto(), /Não foi possível carregar os empregos/);
+    // O saldo intacto prova que o menu saiu antes de qualquer ação.
     assert.equal(cresim.cresceleons, 1500);
 });
 

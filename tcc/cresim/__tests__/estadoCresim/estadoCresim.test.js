@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 import criarCresim from '../../src/cresim/criacao.js'; 
 import { podeRealizarAcao, definirCresimComoOcupado, liberarCresim, precisaDormir } from '../../src/cresim/estado.js';
 
-// Função podeRealizarAcao: 
+// Testes do estado do Cresim: trava/libera ações e sinaliza necessidade de dormir.
+
+// Função podeRealizarAcao:
 
 test('deve permitir ação quando o Cresim não está ocupado', () => {
     const cresim = criarCresim('Ron Weasley', 'JOGOS');

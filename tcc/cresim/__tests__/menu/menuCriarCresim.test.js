@@ -37,6 +37,7 @@ mock.module('../../src/stores/cresims.js', {
 const { menuCriarCresim } = await import('../../src/menu/menuCriarCresim.js');
 
 
+// As respostas são, na ordem: nome digitado e depois a aspiração (número ou texto).
 async function criarComSaida(...respostas){
 
     RESPOSTAS.push(...respostas);
@@ -58,12 +59,12 @@ beforeEach(() => {
 test('deve listar as aspirações disponíveis', async () => {
     const texto = await criarComSaida('Elvis Presley', '5');
 
-    assert.match(texto, /Aspirações disponíveis:/);
-    assert.match(texto, /1 - GASTRONOMIA/);
-    assert.match(texto, /2 - PINTURA/);
-    assert.match(texto, /3 - JOGOS/);
-    assert.match(texto, /4 - JARDINAGEM/);
-    assert.match(texto, /5 - MUSICA/);
+    assert.match(texto, /Escolha uma das Aspirações disponíveis para o seu Cresim:/);
+    assert.match(texto, /\[1\] GASTRONOMIA/);
+    assert.match(texto, /\[2\] PINTURA/);
+    assert.match(texto, /\[3\] JOGOS/);
+    assert.match(texto, /\[4\] JARDINAGEM/);
+    assert.match(texto, /\[5\] MUSICA/);
 });
 
 
@@ -92,6 +93,7 @@ test('não deve criar o Cresim com aspiração inválida', async () => {
 });
 
 
+// Número fora da lista cai no fallback e é tratado como nome de aspiração inválido.
 test('não deve criar o Cresim com número fora da lista', async () => {
     await criarComSaida('Elvis Presley', '9');
 

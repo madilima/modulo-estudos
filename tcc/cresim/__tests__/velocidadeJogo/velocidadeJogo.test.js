@@ -5,8 +5,10 @@ import criarCresim from '../../src/cresim/criacao.js';
 import { executarAcao } from '../../src/gameplay/executarAcao.js';
 import { obterVelocidade, definirVelocidade, VELOCIDADES } from '../../src/gameplay/velocidade.js';
 
-const MAIS_RAPIDA = VELOCIDADES[VELOCIDADES.length - 1];
+// Última da lista (4x), para o teste não quebrar se novas velocidades forem adicionadas.
+const MAIS_RAPIDA = VELOCIDADES.at(-1);
 
+// A velocidade é global: volta para 1x antes de cada teste.
 beforeEach(() => {
     definirVelocidade(1);
 });
@@ -30,6 +32,7 @@ test('não deve aceitar uma velocidade fora da lista', () => {
 });
 
 
+// A velocidade encurta só a espera na tela; o custo em vida continua o mesmo.
 test('deve descontar o tempo cheio da vida do Cresim mesmo acelerado', async () => {
     const cresim = criarCresim('Elvis Presley', 'MUSICA');
     const vidaInicial = cresim.vida;
@@ -55,6 +58,7 @@ test('deve fazer o jogador esperar menos quando acelerado', async () => {
         cresim.vida -= 4000;
     });
 
+    // Mede o tempo de relógio: em 4x, 4000ms de ação devem esperar perto de 1000ms.
     const esperaReal = Date.now() - inicio;
     const esperaPrevista = 4000 / MAIS_RAPIDA;
 

@@ -1,37 +1,39 @@
-/**
- * CAMADA: MENU - TREINAR (opção 6 do menu do Cresim)
- *
- * Segunda metade do ciclo de evolução: usa um item já comprado para ganhar
- * pontos de habilidade. Sem item no inventário, nem chega a abrir a tela.
- *
- * Custo fixo do treino (definido em `cresim/evolucaoDeHabilidades.js`):
- * 8.000ms de vida, 4 de energia e 2 de higiene.
- */
 import { perguntar } from './perguntar.js';
 import { executarAcao } from '../gameplay/executarAcao.js';
 import { treinarHabilidade } from '../cresim/evolucaoDeHabilidades.js';
 
+// Treino: escolhe um item do inventário e ganha pontos na habilidade dele.
 async function menuTreinar(cresim){
 
-    // Atalho: manda o jogador para a loja antes de tentar treinar.
+    // Sem item comprado não há treino possível.
     if (cresim.inventario.length === 0){
-        console.log('\nO Cresim não tem nenhum item para treinar. Compre um item primeiro.');
+        console.log('\n🔙 O Cresim não tem nenhum item para treinar. Compre um item primeiro.');
         return;
     }
 
-    console.log('\n--- Treinar ---');
-    // Energia e higiene aparecem porque são os dois recursos que o treino cobra.
-    console.log(`Energia: ${cresim.energia} | Higiene: ${cresim.pontosDeHigiene}`);
-    console.log('\nItens do inventário:');
+    const barraEnergia = "█".repeat(Math.floor(cresim.energia / 32 * 15)) + "░".repeat(15 - Math.floor(cresim.energia / 32 * 15));
+    const barraHigiene = "█".repeat(Math.floor(cresim.pontosDeHigiene / 28 * 15)) + "░".repeat(15 - Math.floor(cresim.pontosDeHigiene / 28 * 15));
 
+    console.log(`
+╔═══════════════╗
+║  🎧 Treinar   ║ 
+╚═══════════════╝ 
+
+ ⚡ Energia: ${barraEnergia}  ${cresim.energia} 
+ 🚿 Higiene: ${barraHigiene}  ${cresim.pontosDeHigiene}
+
+   Itens do inventário:
+    `);
+
+    // Lista o inventário numerado a partir de 1.
     for (let i = 0; i < cresim.inventario.length; i++){
         const ITEM = cresim.inventario[i];
-        console.log(`${i + 1} - ${ITEM.nome} (${ITEM.pontos} pontos)`);
+        console.log(`[${i + 1}] ${ITEM.nome} (${ITEM.pontos} pontos)`);
     }
 
-    console.log('0 - Voltar');
+    console.log('[0] Voltar');
 
-    const ESCOLHA = await perguntar('Escolha um item para treinar:', cresim);
+    const ESCOLHA = await perguntar('➢  Escolha um item para treinar:', cresim);
 
     if (ESCOLHA === '0'){
         return;
@@ -40,16 +42,20 @@ async function menuTreinar(cresim){
     const INDICE = Number(ESCOLHA) - 1;
 
     if (!cresim.inventario[INDICE]){
-        console.log('\nItem inválido.');
+        console.log('\n🚫 Item inválido.');
         return;
     }
 
+    // treinarHabilidade cobra energia, higiene e tempo, e sobe a pontuação.
     await executarAcao(cresim, async () => {
         await treinarHabilidade(cresim, INDICE);
-        console.log(`\n${cresim.nome} treinou com ${cresim.inventario[INDICE].nome}.`);
+        console.log(`\n👤 ${cresim.nome} treinou com ${cresim.inventario[INDICE].nome}.`);
     });
 
-    console.log(`\nEnergia: ${cresim.energia} | Higiene: ${cresim.pontosDeHigiene}`);
+    const barraEnergiaAtualizada = "█".repeat(Math.floor(cresim.energia / 32 * 15)) + "░".repeat(15 - Math.floor(cresim.energia / 32 * 15));
+    const barraHigieneAtualizada = "█".repeat(Math.floor(cresim.pontosDeHigiene / 28 * 15)) + "░".repeat(15 - Math.floor(cresim.pontosDeHigiene / 28 * 15));
+
+    console.log(`\n⚡ Energia: ${barraEnergiaAtualizada}  ${cresim.energia} | 🚿 Higiene: ${barraHigieneAtualizada} ${cresim.pontosDeHigiene}`);
 }
 
 export { menuTreinar };

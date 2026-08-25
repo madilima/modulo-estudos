@@ -5,6 +5,9 @@ import criarCresim from '../../src/cresim/criacao.js';
 import { executarAcao } from '../../src/gameplay/executarAcao.js';
 
 
+// Testes do executarAcao: trava o Cresim, roda a ação, espera o tempo gasto e libera.
+// As ações são funções simples aqui — o que importa é o ciclo em volta delas.
+
 test('deve executar a ação quando o Cresim estiver disponível', async () => {
     const cresim = criarCresim('Vincent van Gogh', 'PINTURA');
 
@@ -21,6 +24,7 @@ test('deve executar a ação quando o Cresim estiver disponível', async () => {
 test('deve deixar o Cresim ocupado durante a ação', async () => {
     const cresim = criarCresim('Vincent van Gogh', 'PINTURA');
 
+    // Captura o valor de dentro da ação, já que depois o Cresim é liberado.
     let estavaOcupado = false;
 
     await executarAcao(cresim, () => {
@@ -83,6 +87,7 @@ test('não deve esperar quando a ação não consumir vida', async () => {
 });
 
 
+// O erro é capturado dentro do executarAcao, então o teste não usa assert.throws.
 test('deve liberar o Cresim quando a ação gerar erro', async () => {
     const cresim = criarCresim('Vincent van Gogh', 'PINTURA');
 

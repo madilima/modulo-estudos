@@ -49,7 +49,7 @@ function executarAcaoSemEsperar(cresim, acao){
 
     return Promise.resolve()
         .then(() => acao())
-        .catch((erro) => { console.log(`\n${erro.message}`); });
+        .catch((error_) => { console.log(`\n${error_.message}`); });
 }
 
 
@@ -99,16 +99,18 @@ async function trabalharComSaida(...respostas){
 test('deve listar os empregos com cargo e categoria', async () => {
     const texto = await trabalharComSaida('0');
 
-    assert.match(texto, /1 - Assistente do Jacquin \(GASTRONOMIA\)/);
-    assert.match(texto, /2 - Jogador de Dota \(JOGOS\)/);
+    assert.match(texto, /┠ \[1\] Assistente do Jacquin \(GASTRONOMIA\)/);
+    assert.match(texto, /┠ \[2\] Jogador de Dota \(JOGOS\)/);
 });
 
 
+// Energia cheia (32) garante a jornada inteira: 20000ms, 10 de energia e o salário integral.
 test('deve trabalhar a jornada completa e receber o salário', async () => {
     const vidaInicial = cresim.vida;
 
     const texto = await trabalharComSaida('1');
 
+    // 1500 iniciais + 130 do salário JUNIOR.
     assert.equal(cresim.cresceleons, 1630);
     assert.equal(cresim.energia, 22);
     assert.equal(cresim.pontosDeHigiene, 24);
@@ -127,6 +129,7 @@ test('deve pagar pelo nível do Cresim na categoria do emprego', async () => {
 });
 
 
+// Mesma pontuação do teste anterior, mas agora no emprego de JOGOS: 1500 + 340.
 test('deve pagar salário de SENIOR no emprego da mesma categoria', async () => {
     cresim.pontuacoesAspiracoes = { JOGOS: 30 };
 
