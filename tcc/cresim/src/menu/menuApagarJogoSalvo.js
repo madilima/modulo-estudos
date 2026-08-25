@@ -1,34 +1,28 @@
-/**
- * CAMADA: MENU - APAGAR JOGO SALVO (opção 4 do menu principal)
- *
- * Ação destrutiva e irreversível, por isso tem confirmação: mostramos quantos
- * Cresims serão perdidos e só apagamos se o jogador responder "s".
- * Qualquer outra resposta cancela.
- */
 import { perguntar } from './perguntar.js';
 import { cresims, apagarCresims } from '../stores/cresims.js';
 
+// Apaga o save, pedindo confirmação antes.
 async function menuApagarJogoSalvo(){
 
     if (cresims.length === 0){
-        console.log('\nNão existe jogo salvo para apagar.');
+        console.log('\n🚫 Não existe jogo salvo para apagar.');
         return;
     }
 
-    console.log(`\nIsso vai apagar ${cresims.length} Cresim(s) para sempre.`);
+    console.log(`\n⚠️  Isso vai apagar ${cresims.length} Cresim(s) para sempre.`);
 
-    const RESPOSTA = await perguntar('Tem certeza? (s/n)');
+    const RESPOSTA = await perguntar('❓ Tem certeza? (s/n)');
 
-    // trim + toLowerCase para aceitar "S", "s" ou " s ".
+    // Qualquer resposta diferente de "s" cancela a operação.
     if (RESPOSTA.trim().toLowerCase() !== 's'){
-        console.log('\nNada foi apagado.');
+        console.log('\n❌ Nada foi apagado.');
         return;
     }
 
-    // Limpa a lista em memória E grava a lista vazia por cima do arquivo.
     apagarCresims();
 
-    console.log('\nJogo salvo apagado.');
+    console.log('\n✔️  Jogo salvo apagado.');
 }
 
 export { menuApagarJogoSalvo };
+

@@ -1,95 +1,43 @@
-/**
- * REQUISITO - CHEATS
- *
- * Códigos secretos que o jogador digita em QUALQUER pergunta do jogo (quem
- * detecta é o `menu/perguntar.js`, antes de tratar a resposta normal).
- *
- * Tabela de cheats:
- *   SORTENAVIDA    +1000 Cresceleons
- *   DEITADONAREDE  +10 de energia   (teto 32)
- *   DESODORANTE    +15 de higiene   (teto 28)
- *   WHEYPROTEIN    +100.000ms de vida (teto 3.600.000)
- *   SINUSITE       zera a vida — mata o Cresim na hora
- *   TERAPIA        +5 de relacionamento com todos os outros Cresims
- *
- * Os cheats são a única parte do jogo que altera atributos SEM gastar tempo
- * de vida — por isso não passam pelo `executarAcao`.
- */
+import {adicionarPontosDeHigiene} from "../cresim/higiene.js";
 
-/**
- * Aplica o efeito de um cheat já validado.
- *
- * @param {object} cresim - o Cresim selecionado no momento.
- * @param {string} comando - já em MAIÚSCULO.
- * @param {Array} cresims - lista completa; usada só pelo TERAPIA.
- */
-export function executarCheat(cresim, comando, cresims){
+// Mapa de código de cheat -> efeito aplicado no Cresim.
+const cheats =  {
+    SORTENAVIDA:(cresim) => cresim.cresceleons += 1000,                              // +1000 de dinheiro
+    DEITADONAREDE: (cresim) => cresim.energia = Math.min(cresim.energia + 10, 32),   // +10 de energia (até o máximo)
+    DESODORANTE: (cresim) => adicionarPontosDeHigiene(cresim,15),                    // +15 de higiene
+    WHEYPROTEIN: (cresim) => cresim.vida = Math.min(cresim.vida + 100000, 3600000),  // +100s de vida (até o máximo)
+    SINUSITE: (cresim) => cresim.vida = 0,                                           // mata o Cresim na hora
+    // Dá +5 de relacionamento entre o Cresim e todos os outros do jogo.
+    TERAPIA: (cresim, cresims) => {
+        cresims.forEach((outroCresim)=>{
+            if(cresim === outroCresim) return
 
-    // Sem Cresim selecionado não há em quem aplicar o efeito.
-    if (!cresim){
-        return;
+            cresim.relacionamentos[outroCresim.nome] = (cresim.relacionamentos[outroCresim.nome] || 0) + 5
+            outroCresim.relacionamentos[cresim.nome] = (outroCresim.relacionamentos[cresim.nome] || 0) + 5
+        })
     }
-
-    if (comando === 'SORTENAVIDA'){
-        cresim.cresceleons += 1000;
-        return
-    }
-
-    // O ternário aqui funciona como um "não passar do teto":
-    // se estourar o máximo, crava no máximo; senão, soma normal.
-    if (comando === 'DEITADONAREDE'){
-        cresim.energia + 10 > 32 ? cresim.energia = 32 : cresim.energia += 10;
-        return
-    }
-
-    if (comando === 'DESODORANTE'){
-        cresim.pontosDeHigiene + 15 > 28 ? cresim.pontosDeHigiene = 28 : cresim.pontosDeHigiene += 15;
-        return
-    }
-
-    if (comando === 'WHEYPROTEIN'){
-        cresim.vida + 100000 > 3600000 ? cresim.vida = 3600000 : cresim.vida += 100000;
-        return
-    }
-
-    // Cheat "negativo": mata o Cresim instantaneamente.
-    if (comando === 'SINUSITE'){
-        cresim.vida = 0;
-        return
-    }
-
-    if (comando === 'TERAPIA'){
-
-        cresims.forEach((outroCresim) => {
-
-            // Ninguém tem relacionamento consigo mesmo.
-            if (outroCresim === cresim) {
-                return
-            }
-
-            const pontosAtuais = cresim.relacionamentos[outroCresim.nome] || 0;
-
-            // Grava dos dois lados para manter o relacionamento recíproco,
-            // igual faz a interação normal em cresim/relacionamentos.js.
-            cresim.relacionamentos[outroCresim.nome] = pontosAtuais + 5;
-            outroCresim.relacionamentos[cresim.nome] = pontosAtuais + 5;
-        });
-    }
-
 }
 
-/**
- * Porta de entrada dos cheats: normaliza o texto digitado e só executa se for
- * um comando conhecido. Texto qualquer é ignorado em silêncio.
- */
-export function interpretarComando(comando, cresim, cresims){
-    const comandosValidos = [ 'SORTENAVIDA', 'DEITADONAREDE', 'TERAPIA', 'DESODORANTE', 'WHEYPROTEIN', 'SINUSITE' ];
-
-    const comandoFormatado = comando.toUpperCase();
-
-    if (!comandosValidos.includes(comandoFormatado)){
-        return;
+// Aplica o cheat se o código existir. Retorna false quando o comando não é um cheat.
+export function executarCheat(cresim, comando, cresims){
+    if(!cresim){
+        return
     }
+    const acao = cheats[comando]
+    if(!acao){
+        return false
+    }
+    acao(cresim, cresims)
+    return true
+}
+
+
+// Normaliza o texto digitado (sem espaços, em maiúsculas) e tenta executá-lo como cheat.
+export function interpretarComando(comando, cresim, cresims){
+    if(!comando || typeof comando !== 'string') return
+
+    const comandoFormatado = comando.trim().toUpperCase();
 
     executarCheat(cresim, comandoFormatado, cresims);
 }
+

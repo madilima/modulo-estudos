@@ -1,33 +1,3 @@
-/**
- * REQUISITO 05 - RELACIONAMENTOS
- *
- * Dois Cresims constroem um relacionamento medido em PONTOS. Os pontos sobem
- * ou descem conforme as interações escolhidas, e definem o NÍVEL:
- *
- *   pontos < 0    -> INIMIZADE
- *   0 a 10        -> NEUTRO      (nível inicial de todo mundo)
- *   11 a 25       -> AMIZADE
- *   26 ou mais    -> AMOR
- *
- * O nível desbloqueia categorias de interação, e elas acumulam:
- *   NEUTRO    -> [NEUTRO]
- *   AMIZADE   -> [NEUTRO, AMIZADE]
- *   AMOR      -> [NEUTRO, AMIZADE, AMOR]
- *   INIMIZADE -> [NEUTRO, INIMIZADE]
- *
- * Como se cai em INIMIZADE partindo do NEUTRO: a categoria NEUTRO do catálogo
- * já traz interações negativas — "Criticar" (-3), "Falar sobre politica" (-2),
- * "Reclamar" (-2), "Ignorar" (-1). Uma crítica no primeiro contato leva o
- * relacionamento a -3, e as interações hostis passam a ficar disponíveis.
- *
- * Custos de uma interação, a partir do campo `energia` que vem da API:
- *   quem inicia (A) ... paga a energia cheia
- *   quem recebe (B) ... paga metade, arredondada para cima (Math.ceil)
- *   os dois ........... gastam energia * 2000ms de tempo de vida
- *
- * O relacionamento é bidirecional: os dois Cresims guardam o mesmo número de
- * pontos um do outro, então trocar de personagem mostra o mesmo valor.
- */
 import { consumirTempo } from './tempo.js';
 import requestAPIData from '../services/request/request-method.js';
 
@@ -35,8 +5,6 @@ import requestAPIData from '../services/request/request-method.js';
 const INTERACOES = {};
 
 // Busca as interações na API
-// Chamado uma vez no início do jogo (main.js). Preenchemos o objeto existente
-// em vez de reatribuir, porque os menus importam esta mesma referência.
 async function carregarInteracoes() {
   const DADOS = await requestAPIData('/interacoes.json');
 
@@ -47,7 +15,7 @@ async function carregarInteracoes() {
   return INTERACOES;
 }
 
-/** Traduz a pontuação para o nome do nível. */
+// Traduz os pontos acumulados em um nível de relacionamento.
 function calcularNivelRelacionamento(pontos) {
   if (pontos < 0) return 'INIMIZADE';
   if (pontos <= 10) return 'NEUTRO';
@@ -55,10 +23,7 @@ function calcularNivelRelacionamento(pontos) {
   return 'AMOR';
 }
 
-/**
- * Diz quais categorias de interação estão liberadas para o nível atual.
- * NEUTRO está sempre disponível; os níveis mais altos acumulam os anteriores.
- */
+// Diz quais categorias de interação estão liberadas no nível atual.
 function obterCategoriasDisponiveis(pontos) {
   const nivel = calcularNivelRelacionamento(pontos);
 
@@ -70,7 +35,6 @@ function obterCategoriasDisponiveis(pontos) {
 
 // Quantos pontos faltam para chegar no proximo nivel de relacionamento.
 // Devolve null quando o Cresim ja esta no nivel mais alto (AMOR).
-// Serve só para o menu mostrar "faltam X pontos para AMIZADE".
 function pontosParaProximoNivel(pontos) {
   const nivel = calcularNivelRelacionamento(pontos);
 
@@ -81,18 +45,19 @@ function pontosParaProximoNivel(pontos) {
   return null;
 }
 
-/** Lê os pontos que A tem com B. Se nunca interagiram, começa em 0 (NEUTRO). */
+// Lê os pontos que um Cresim tem com outro (0 se ainda não se conhecem).
 function obterPontos(cresim, nomeOutroCresim) {
   cresim.relacionamentos = cresim.relacionamentos || {};
   return cresim.relacionamentos[nomeOutroCresim] || 0;
 }
 
+// Grava os pontos de um Cresim em relação a outro.
 function definirPontos(cresim, nomeOutroCresim, pontos) {
   cresim.relacionamentos = cresim.relacionamentos || {};
   cresim.relacionamentos[nomeOutroCresim] = pontos;
 }
 
-/** Procura uma interação pelo id dentro de uma categoria do catálogo da API. */
+// Procura uma interação pelo id dentro da categoria carregada da API.
 function buscarInteracao(categoria, idInteracao) {
   const lista = INTERACOES[categoria];
 
@@ -109,6 +74,7 @@ function buscarInteracao(categoria, idInteracao) {
   return interacao;
 }
 
+// Valida os dois Cresims e os parâmetros da interação.
 function validarAtributos(cresimA, cresimB, categoria, idInteracao) {
   if (typeof cresimA !== 'object' || cresimA === null) {
     throw new Error('Cresim inválido, adicione um Cresim válido');
@@ -123,28 +89,19 @@ function validarAtributos(cresimA, cresimB, categoria, idInteracao) {
   }
 
   if (typeof categoria !== 'string') {
-    throw new Error('Categoria de interação inválida');
+    throw new TypeError('Categoria de interação inválida');
   }
 
   if (typeof idInteracao !== 'number') {
-    throw new Error('Id da interação inválido');
+    throw new TypeError('Id da interação inválido');
   }
 }
 
-/**
- * Executa uma interação entre dois Cresims.
- *
- * Custos (derivados do campo `energia` da interação vinda da API):
- *   - quem inicia (A) paga a energia cheia;
- *   - quem recebe (B) paga metade, arredondada para cima;
- *   - os dois gastam o mesmo tempo de vida: energia * 2000ms.
- *
- * @returns {{interacao: string, pontos: number, nivel: string}} resultado para o menu exibir.
- */
+// Executa uma interação entre dois Cresims: cobra energia/tempo dos dois e atualiza os pontos.
 export function interagir(cresimA, cresimB, categoria, idInteracao) {
   validarAtributos(cresimA, cresimB, categoria, idInteracao);
 
-  // O nível ATUAL define o que pode ser feito agora.
+  // A categoria precisa estar liberada para o nível de relacionamento atual.
   const pontosAtuais = obterPontos(cresimA, cresimB.nome);
   const categoriasDisponiveis = obterCategoriasDisponiveis(pontosAtuais);
 
@@ -154,12 +111,11 @@ export function interagir(cresimA, cresimB, categoria, idInteracao) {
 
   const interacao = buscarInteracao(categoria, idInteracao);
 
+  // Quem inicia gasta a energia cheia; o outro gasta metade. O tempo é o mesmo para ambos.
   const energiaCresimA = interacao.energia;
   const energiaCresimB = Math.ceil(interacao.energia / 2);
   const tempo = interacao.energia * 2000;
 
-  // Todas as checagens acontecem ANTES de qualquer desconto: assim, se um dos
-  // dois não puder participar, nada é alterado (a interação é "tudo ou nada").
   if (cresimA.energia < energiaCresimA) {
     throw new Error(`${cresimA.nome} não tem energia suficiente para essa interação`);
   }
@@ -178,10 +134,7 @@ export function interagir(cresimA, cresimB, categoria, idInteracao) {
     throw new Error(`${cresimB.nome} não tem tempo de vida suficiente para essa interação`);
   }
 
-  // --- A partir daqui é só aplicar os efeitos ---
-  // O `if (tempo > 0)` NÃO é decorativo: existem interações de energia 0 no
-  // catálogo ("Cumprimentar" e "Ignorar"). Como `consumirTempo` recusa tempo
-  // menor ou igual a 0, sem essa guarda essas duas interações quebrariam.
+  // Passadas todas as checagens, cobra tempo e energia dos dois.
   if (tempo > 0) {
     consumirTempo(cresimA, tempo);
     consumirTempo(cresimB, tempo);
@@ -190,11 +143,9 @@ export function interagir(cresimA, cresimB, categoria, idInteracao) {
   cresimA.energia -= energiaCresimA;
   cresimB.energia -= energiaCresimB;
 
-  // `interacao.pontos` pode ser negativo (interações de INIMIZADE), então a
-  // mesma linha serve tanto para melhorar quanto para piorar a relação.
+  // O relacionamento é recíproco: os dois lados ficam com a mesma pontuação.
   const novosPontos = pontosAtuais + interacao.pontos;
 
-  // Grava dos dois lados para o relacionamento continuar recíproco.
   definirPontos(cresimA, cresimB.nome, novosPontos);
   definirPontos(cresimB, cresimA.nome, novosPontos);
 

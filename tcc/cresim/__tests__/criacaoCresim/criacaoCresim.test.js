@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 
 import criarCresim, { ASPIRACOES_VALIDAS } from '../../src/cresim/criacao.js';
 
+// Testes da criação de Cresim: atributos iniciais e validação de nome/aspiração.
+
 // Função criarCresim:
 
 test('Deve conseguir atribuir uma aspiração ao Cresim', () => {

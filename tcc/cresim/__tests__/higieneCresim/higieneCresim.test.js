@@ -3,8 +3,10 @@ import assert from "node:assert/strict";
 import criarCresim from "../../src/cresim/criacao.js";
 import {descontarPontosDeHigiene, adicionarPontosDeHigiene, tomarBanho} from '../../src/cresim/higiene.js';
 
+// Higiene: limites da barra (0 a 28), validação dos pontos e custos do banho.
 describe("Suite de Testes Logica de higiene cresim", async () => {
     let cresimDeTeste
+    // Cresim novo a cada teste, sempre com higiene cheia (28).
     beforeEach(()=>{
         cresimDeTeste = criarCresim('Genivaldo', 'GASTRONOMIA')
     })
@@ -53,6 +55,7 @@ describe("Suite de Testes Logica de higiene cresim", async () => {
 
         assert.equal(dinheiroAtualCresim - 10, dinheiroAposOBanho)
     })
+    // Desconto maior que o saldo deve parar em 0, e não virar negativo.
     test("Deve zerar os pontos de higiene caso desconte mais pontos do que o personagem possui", () => {
         cresimDeTeste.pontosDeHigiene = 5
 

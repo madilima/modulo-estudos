@@ -26,7 +26,7 @@ function executarAcaoSemEsperar(cresim, acao){
 
     return Promise.resolve()
         .then(() => acao())
-        .catch((erro) => { console.log(`\n${erro.message}`); });
+        .catch((error_) => { console.log(`\n${error_.message}`); });
 }
 
 
@@ -54,6 +54,7 @@ const { menuInteragir } = await import('../../src/menu/menuInteragir.js');
 let ana;
 let bia;
 
+// Dois Cresims novos e sem relacionamento a cada teste; a Ana é sempre quem inicia.
 beforeEach(() => {
     RESPOSTAS.length = 0;
     cresims.length = 0;
@@ -65,6 +66,8 @@ beforeEach(() => {
 });
 
 
+// Respostas na ordem: com quem interagir, categoria e id da interação.
+// Um '9' na categoria encerra o menu logo depois das listas serem impressas.
 async function interagirComSaida(...respostas){
 
     RESPOSTAS.push(...respostas);
@@ -97,9 +100,9 @@ test('deve mostrar os pontos, o nível e quanto falta para o próximo', async ()
 test('deve liberar só a categoria NEUTRO no começo', async () => {
     const texto = await interagirComSaida('1', '9');
 
-    assert.match(texto, /1 - NEUTRO/);
-    assert.doesNotMatch(texto, /- AMIZADE/);
-    assert.doesNotMatch(texto, /- AMOR/);
+    assert.match(texto, /\[1\] NEUTRO/);
+    assert.doesNotMatch(texto, / - AMIZADE/);
+    assert.doesNotMatch(texto, / - AMOR/);
 });
 
 
@@ -109,9 +112,9 @@ test('deve liberar AMIZADE depois de 11 pontos', async () => {
 
     const texto = await interagirComSaida('1', '9');
 
-    assert.match(texto, /1 - NEUTRO/);
-    assert.match(texto, /2 - AMIZADE/);
-    assert.match(texto, /Faltam 14 ponto\(s\) para AMOR/);
+    assert.match(texto, /\[1\] NEUTRO/);
+    assert.match(texto, /\[2\] AMIZADE/);
+    assert.match(texto, /Faltam 14 ponto\(s\) para AMOR/);;
 });
 
 
@@ -122,7 +125,7 @@ test('deve avisar quando o relacionamento já está no nível máximo', async ()
     const texto = await interagirComSaida('1', '9');
 
     assert.match(texto, /Esse já é o nível máximo de relacionamento/);
-    assert.match(texto, /3 - AMOR/);
+    assert.match(texto, /\[3\] AMOR/);
 });
 
 
@@ -132,10 +135,11 @@ test('deve liberar INIMIZADE quando o relacionamento fica negativo', async () =>
 
     const texto = await interagirComSaida('1', '9');
 
-    assert.match(texto, /2 - INIMIZADE/);
+    assert.match(texto, /\[2\] INIMIZADE/);
 });
 
 
+// Elogiar (id 3): quem inicia gasta 1 de energia e o outro metade, arredondada para cima.
 test('deve aplicar a interação nos dois Cresims', async () => {
     const texto = await interagirComSaida('1', '1', '3');
 
@@ -178,6 +182,7 @@ test('não deve interagir sem energia suficiente', async () => {
 
     const texto = await interagirComSaida('1', '1', '4');
 
+    // Relacionamento continua sem existir: a interação foi barrada antes de pontuar.
     assert.equal(ana.relacionamentos['Bia'], undefined);
     assert.match(texto, /não tem energia suficiente/);
 });

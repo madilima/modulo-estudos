@@ -5,6 +5,8 @@ import criarCresim from '../../src/cresim/criacao.js';
 import { dormir, tirarSoneca, dormirCompletamente, calcularGanhoDeEnergia, energiaMaxima,
   calcularTempoParaDormirCompleto } from '../../src/cresim/energia.js';
 
+// Testes do sono: ganho por bloco de 5.000ms, teto de 32 e validações de tempo.
+
 // Função calcularGanhoDeEnergia:
 
 test('deve conceder 10 pontos de energia para 10.000ms dormidos (8 base + 2 bônus)', () => {
@@ -94,6 +96,7 @@ test('tirarSoneca deve dormir 5.000ms e conceder 4 pontos de energia', () => {
   tirarSoneca(cresim);
 
   assert.equal(cresim.energia, 14);
+  // Confere também que a soneca descontou os 5.000ms da vida.
   assert.equal(cresim.vida, 3595000);
 });
 

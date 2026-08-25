@@ -25,7 +25,7 @@ function capturarSaida(){
 // por uma lista de respostas prontas.
 const RESPOSTAS = [];
 
-mock.module('../../src/services/use-question.js', {
+mock.module('../../src/menu/use-question.js', {
     namedExports: {
         useQuestion: async () => RESPOSTAS.shift()
     }
@@ -57,6 +57,7 @@ test('deve devolver a resposta digitada', async () => {
 });
 
 
+// Duas respostas na fila: o cheat é consumido e a pergunta se repete até vir o '1'.
 test('deve aplicar o cheat e perguntar de novo', async () => {
     const cresim = criarCresim('Elvis Presley', 'MUSICA');
     cresims.push(cresim);
@@ -110,11 +111,12 @@ test('não deve fazer nada quando não há Cresim selecionado', async () => {
     const resposta = await perguntar('Escolha uma opção:');
     saida.parar();
 
-    assert.match(saida.texto(), /Nenhum Cresim selecionado/);
+    assert.match(saida.texto(), /Não foi encontrado nenhum Cresim selecionado, o cheat não fez nada\./);
     assert.equal(resposta, '3');
 });
 
 
+// 'SORTE' não está na lista de cheats, então é devolvido como resposta comum.
 test('não deve tratar um texto qualquer como cheat', async () => {
     const cresim = criarCresim('Elvis Presley', 'MUSICA');
     cresims.push(cresim);

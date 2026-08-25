@@ -71,13 +71,13 @@ async function escolher(...respostas){
 test('deve mostrar todas as opções do Cresim', async () => {
     const texto = await escolher();
 
-    assert.match(texto, /1 - Ver informações/);
-    assert.match(texto, /2 - Dormir/);
-    assert.match(texto, /3 - Interagir com outro Cresim/);
-    assert.match(texto, /4 - Trabalhar/);
-    assert.match(texto, /5 - Comprar item de habilidade/);
-    assert.match(texto, /6 - Treinar habilidade/);
-    assert.match(texto, /7 - Tomar banho/);
+    assert.match(texto, /\[1\] .*Ver informações/);
+    assert.match(texto, /\[2\] .*Dormir/);
+    assert.match(texto, /\[3\] .*Interagir com outro Cresim/);
+    assert.match(texto, /\[4\] .*Trabalhar/);
+    assert.match(texto, /\[5\] .*Comprar item de habilidade/);
+    assert.match(texto, /\[6\] .*Treinar habilidade/);
+    assert.match(texto, /\[7\] .*Tomar banho/);
 });
 
 
@@ -96,6 +96,7 @@ test('deve avisar quando a opção não existe', async () => {
 });
 
 
+// Sem passar pelo escolher(): o menu sai sozinho, antes de perguntar qualquer coisa.
 test('não deve deixar jogar com um Cresim sem tempo de vida', async () => {
     cresim.vida = 0;
 
@@ -108,6 +109,7 @@ test('não deve deixar jogar com um Cresim sem tempo de vida', async () => {
 });
 
 
+// Tenta trabalhar e treinar (bloqueados) e só depois dormir, que é o permitido.
 test('sem energia o Cresim só deve conseguir dormir', async () => {
     cresim.energia = 0;
 

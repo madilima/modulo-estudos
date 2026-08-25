@@ -41,6 +41,7 @@ async function escolher(resposta){
 }
 
 
+// A velocidade é um estado global do módulo: volta para 1x antes de cada teste.
 beforeEach(() => {
     RESPOSTAS.length = 0;
     definirVelocidade(1);
@@ -50,11 +51,11 @@ beforeEach(() => {
 test('deve listar as velocidades disponíveis e a atual', async () => {
     const texto = await escolher('0');
 
-    assert.match(texto, /Velocidade atual: 1x/);
-
-    for (let i = 0; i < VELOCIDADES.length; i++){
-        assert.match(texto, new RegExp(`${i + 1} - ${VELOCIDADES[i]}x`));
-    }
+    assert.match(texto, /velocidade atual: 1x/);
+    assert.match(texto, /\[1\] .*1x/);
+    assert.match(texto, /\[2\] .*2x/);
+    assert.match(texto, /\[3\] .*4x/);
+    
 });
 
 

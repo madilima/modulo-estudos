@@ -41,7 +41,7 @@ function executarAcaoSemEsperar(cresim, acao){
 
     return Promise.resolve()
         .then(() => acao())
-        .catch((erro) => { console.log(`\n${erro.message}`); });
+        .catch((error_) => { console.log(`\n${error_.message}`); });
 }
 
 
@@ -100,10 +100,12 @@ test('deve listar os itens do inventário', async () => {
 
     const texto = await treinarComSaida('0');
 
-    assert.match(texto, /1 - Lápis mordido \(3 pontos\)/);
+    assert.match(texto, /\[1\] Lápis mordido \(3 pontos\)/);
 });
 
 
+// Item de PINTURA num Cresim de GASTRONOMIA: sem bônus, pontua só os 3 do item.
+// Confere também os custos fixos do treino: -4 energia, -2 higiene, -8000ms.
 test('deve treinar e somar os pontos da habilidade do item', async () => {
     cresim.inventario.push(ITENS.PINTURA[0]);
     const vidaInicial = cresim.vida;

@@ -1,3 +1,5 @@
+// Empregos inventados para os testes, no mesmo formato que a API devolve.
+// Lista com dois cargos, usada onde o teste precisa procurar por categoria.
 export const empregosTeste = [
     {
         "id": 1,
@@ -21,6 +23,7 @@ export const empregosTeste = [
     },
 ]
 
+// Um emprego só, para os testes que já recebem o emprego pronto.
 export const empregoTeste = {
         "id": 1,
         "cargo": "Restaurador de Impacto Meta-Humano",

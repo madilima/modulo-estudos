@@ -1,52 +1,24 @@
-/**
- * REQUISITO 04 - TRABALHO (como o Cresim ganha Cresceleons)
- *
- * Trabalhar é a ação mais completa do jogo: gasta energia, higiene e tempo de
- * vida, e devolve dinheiro. O valor recebido depende de TRÊS fatores:
- *
- *   1. NÍVEL DE HABILIDADE  - JUNIOR/PLENO/SENIOR na categoria do emprego,
- *                             calculado pelos pontos de treino. Define o
- *                             salário-base (vem da API, em /empregos.json).
- *   2. ENERGIA INICIAL      - define quanto tempo ele aguenta trabalhar e
- *                             quanto do salário diário ele chega a receber.
- *   3. HIGIENE              - se terminar o expediente com menos de 4 pontos,
- *                             leva 10% de desconto no total.
- *
- * NÚMEROS-CHAVE DA JORNADA:
- *   jornada completa .......... 20.000ms
- *   energia gasta na completa .. 10 pontos (1 ponto a cada 2.000ms)
- *   reserva intocável .......... 2 pontos (ele nunca zera a energia trabalhando)
- *   faixa de cansaço ........... abaixo de 5 pontos de energia -> paga 90%
- */
 import { estaVivo } from '../cresim/estado.js';
 import { consumirTempo } from '../cresim/tempo.js';
 import requestAPIData from '../services/request/request-method.js';
 
-/**
- * Ação de trabalhar: monta a jornada, cobra os custos e credita o salário.
- *
- * @param {object} cresim
- * @param {string} categoria - a área do emprego, ex.: 'GASTRONOMIA'.
- * @returns {Promise<{emprego: string, nivel: string, tempo: number, salario: number}>}
- */
+// Faz o Cresim trabalhar em uma categoria: gasta energia/higiene/tempo e paga o salário.
 export async function trabalhar(cresim, categoria){
 
     // Adicionar validacões de parametros posteriormente (Possivel mudança em análise)
 
-    // Toda a matemática usa a energia do INÍCIO do expediente, por isso ela é
-    // guardada antes de qualquer desconto.
     const energiaInicial = cresim.energia
 
     if (!estaVivo(cresim)) {
         throw new Error('O Cresim não tem mais tempo de vida');
     }
 
-    // Com 4 ou menos ele não sai da reserva: não vale a pena trabalhar.
+    // Abaixo de 4 de energia não dá para trabalhar (o mínimo reservado é 2).
     if (energiaInicial <= 4) {
         throw new Error('Energia insuficiente para trabalhar');
     }
 
-    // --- 1. Descobre o emprego e o salário-base pelo nível de habilidade ---
+    // Busca a lista de empregos na API e seleciona o da categoria pedida.
     const empregos =  await requestAPIData('/empregos.json');
     const empregoEncontrado = encontrarEmpregoPorCategoria(empregos, categoria);
 
@@ -54,25 +26,27 @@ export async function trabalhar(cresim, categoria){
         throw new Error('Emprego não encontrado para essa categoria');
     }
 
+    // O salário depende do nível de habilidade do Cresim naquela categoria.
     const nivelDeHabilidade = calcularNivelHabilidade(cresim, categoria);
     const salarioPorHabilidade = descobrirSalarioPorHabilidade(nivelDeHabilidade, empregoEncontrado);
 
-    // --- 2. Calcula a duração da jornada a partir da energia ---
+    // A jornada é proporcional à energia disponível.
     const tempoDeTrabalho =  calcularTempoDeTrabalho(energiaInicial);
 
     if (cresim.vida < tempoDeTrabalho) {
         throw new Error('Tempo de vida insuficiente para uma jornada de trabalho');
     }
 
-    // --- 3. Calcula o salário e aplica os descontos ---
     const salarioAReceber = calcularSalarioTrabalho(energiaInicial, salarioPorHabilidade.valor);
 
+    // Custos da jornada: energia proporcional ao tempo e 4 pontos de higiene.
     const energiaDisponivelParaGastar = calcularEnergiaGasta(tempoDeTrabalho);
     const higieneFinal = calcularHigieneFinal(cresim.pontosDeHigiene);
 
+    // Trabalhar sujo tira 10% do salário.
     const salarioFinal = aplicarDescontoHigiene(salarioAReceber, higieneFinal);
 
-    // --- 4. Aplica tudo no Cresim ---
+    // Aplica tudo no Cresim.
     cresim.energia -= energiaDisponivelParaGastar;
     cresim.pontosDeHigiene = higieneFinal;
     cresim.cresceleons += salarioFinal;
@@ -88,16 +62,12 @@ export async function trabalhar(cresim, categoria){
     }
 }
 
-/** Acha na lista da API o emprego daquela categoria/habilidade. */
+// Procura o emprego correspondente à categoria dentro da lista da API.
 export function encontrarEmpregoPorCategoria(empregos, categoria){
      return empregos.find((emprego) => { return emprego.categoria === categoria });
 }
 
-/**
- * Traduz os pontos de treino da categoria em nível profissional.
- * Mesmas faixas usadas em `cresim/evolucaoDeHabilidades.js`.
- * Sem nenhum treino na área, o Cresim trabalha como JUNIOR.
- */
+// Converte os pontos de treino da categoria em nível de carreira.
 function calcularNivelHabilidade(cresim, categoria) {
     const pontos = cresim.pontuacoesAspiracoes[categoria] || 0;
 
@@ -112,18 +82,12 @@ function calcularNivelHabilidade(cresim, categoria) {
     return 'SENIOR';
 }
 
-/** Dentro do emprego, pega a faixa salarial correspondente ao nível. */
+// Pega a faixa salarial do emprego correspondente ao nível.
 export function descobrirSalarioPorHabilidade(nivel, empregoEncontrando){
        return empregoEncontrando.salario.find((salario) => { return salario.nivel === nivel });
 }
 
-/**
- * Quanto tempo ele consegue trabalhar com a energia que tem.
- *
- * Ele nunca gasta os 2 últimos pontos (reserva), e cada ponto vale 2.000ms.
- *   energia >= 12 -> jornada cheia de 20.000ms (10 pontos utilizáveis)
- *   energia 5..11 -> (energia - 2) * 2.000ms, uma jornada parcial
- */
+// Calcula a duração da jornada a partir da energia disponível (teto de 20s).
 export function calcularTempoDeTrabalho(energiaAtual){
     const energiaMinima = 2;
     const jornadaTrabalhoCompleta = 20000;
@@ -133,27 +97,19 @@ export function calcularTempoDeTrabalho(energiaAtual){
         throw new Error('Energia insuficiente para trabalhar');
     }
 
+    // Com 12+ de energia dá para cumprir a jornada inteira.
     if (energiaAtual >= 12) {
         return jornadaTrabalhoCompleta;
     }
 
+    // Senão, trabalha proporcionalmente à energia acima do mínimo reservado.
     const msParaCadaPontoDeEnergia = jornadaTrabalhoCompleta / energiaConsumidaJornadaCompleta;
     const pontosEnergiaParaGastar = energiaAtual - energiaMinima;
 
     return pontosEnergiaParaGastar * msParaCadaPontoDeEnergia;
 }
 
-/**
- * Calcula o salário proporcional à energia gasta, aplicando a regra do cansaço.
- *
- * O salário é pago POR PONTO DE ENERGIA: cada ponto vale 1/10 do salário diário.
- * Pontos gastos abaixo da faixa de 5 são "trabalho cansado" e valem só 90%.
- *
- * Exemplos (salário diário = 100, então 10 por ponto):
- *   energia 32 -> 10 pontos normais                      = 100
- *   energia  8 -> 3 normais (8→5) + 3 cansados (5→2)     = 30 + 27 = 57
- *   energia  5 -> 0 normais + 3 cansados                 = 27
- */
+// Calcula o salário: parte normal + parte cansada (com desconto de 10%).
 export function calcularSalarioTrabalho(energiaInicial, salarioDiario){
     const energiaMinima = 2;
     const energiaLimiteCansaco = 5;
@@ -168,7 +124,7 @@ export function calcularSalarioTrabalho(energiaInicial, salarioDiario){
     }
     const salarioPorPontoDeEnergiaGasto = salarioDiario / energiaConsumidaJornadaCompleta;
 
-    // Por padrão (energia alta) o expediente inteiro é pago cheio.
+    // Por padrão toda a energia é paga como hora normal.
     let energiaNormal = energiaDisponivelParaGastar;
     let energiaCansada = 0;
 
@@ -180,7 +136,7 @@ export function calcularSalarioTrabalho(energiaInicial, salarioDiario){
             energiaNormal = energiaInicial- energiaLimiteCansaco; // sempre será da energiainicial até limite cansaço (5) como valores normais
             energiaCansada = energiaLimiteCansaco - energiaMinima; // e a cansada sempre será de 5 até o energiaMinima (2)
         } else {
-            // Começou já dentro da faixa de cansaço: tudo é pago com desconto.
+            // Já começou cansado: tudo entra com desconto.
             energiaNormal = 0;
             energiaCansada = energiaDisponivelParaGastar;
         }
@@ -193,12 +149,12 @@ export function calcularSalarioTrabalho(energiaInicial, salarioDiario){
 
 }
 
-/** Converte a duração da jornada de volta em pontos de energia (1 ponto = 2.000ms). */
+// Cada 2000ms de trabalho custam 1 ponto de energia.
 function calcularEnergiaGasta(tempo){
     return tempo / 2000;
 }
 
-/** Todo expediente suja 4 pontos de higiene, sem deixar negativar. */
+// Todo turno de trabalho tira 4 de higiene, sem passar de zero.
 function calcularHigieneFinal(higiene) {
     const higieneFinal = higiene - 4;
 
@@ -209,11 +165,7 @@ function calcularHigieneFinal(higiene) {
     return higieneFinal
 }
 
-/**
- * Penalidade por trabalhar sujo: terminar o dia com menos de 4 pontos de
- * higiene corta 10% do salário. É um desconto sobre o total, aplicado depois
- * da regra do cansaço (os dois podem se acumular).
- */
+// Terminar o dia com higiene baixa custa 10% do salário.
 function aplicarDescontoHigiene(salario, higieneFinal){
     if (higieneFinal < 4) {
         return salario * 0.9;

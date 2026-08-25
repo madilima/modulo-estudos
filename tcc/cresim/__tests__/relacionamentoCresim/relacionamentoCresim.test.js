@@ -2,9 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import criarCresim from '../../src/cresim/criacao.js';
-import { interagir, calcularNivelRelacionamento, carregarInteracoes, pontosParaProximoNivel, obterCategoriasDisponiveis,
-  buscarInteracao } from '../../src/cresim/relacionamentos.js';
+import {
+    interagir, calcularNivelRelacionamento, carregarInteracoes, pontosParaProximoNivel, obterCategoriasDisponiveis,
+    buscarInteracao, INTERACOES
+} from '../../src/cresim/relacionamentos.js';
 
+// As interações usadas aqui (ids 3, 4, 6) vêm da API, então precisam ser carregadas antes.
 await carregarInteracoes();
 
 // Função calcularNivelRelacionamento:
@@ -200,6 +203,7 @@ test('pontosParaProximoNivel deve devolver null quando o Cresim já está em AMO
 });
 
 
+// Simula um Cresim vindo de um save antigo, sem o campo relacionamentos.
 test('deve inicializar os relacionamentos quando eles não existirem', () => {
     const ron = criarCresim('Ron Weasley', 'JOGOS');
     const hermione = criarCresim('Hermione Granger', 'PINTURA');
@@ -212,3 +216,21 @@ test('deve inicializar os relacionamentos quando eles não existirem', () => {
     assert.equal(ron.relacionamentos['Hermione Granger'], 4);
     assert.equal(hermione.relacionamentos['Ron Weasley'], 4);
 });
+test('deve retornar erro caso o segundo cresim como parametro na função interagir não tenha energia suficiente',async ()=>{
+    // Substitui a categoria NEUTRO por uma interação controlada.
+    // Este teste roda por último de propósito, já que altera o INTERACOES global.
+    INTERACOES['NEUTRO'] = [
+        { id: 1, energia: 2, pontos: 1, interacao: 'Conversar' }
+    ]
+
+    const leon = criarCresim('Leon Kennedy','JOGOS')
+    const claire = criarCresim('Claire Redfield','JOGOS')
+    claire.energia = 100
+    leon.energia = 0;
+
+    assert.throws(()=>{
+        interagir(claire, leon, 'NEUTRO',1);
+    },{
+        message:/Leon Kennedy não tem energia suficiente para essa interação/
+    })
+})

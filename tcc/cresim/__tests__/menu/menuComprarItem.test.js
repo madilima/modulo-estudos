@@ -41,7 +41,7 @@ function executarAcaoSemEsperar(cresim, acao){
 
     return Promise.resolve()
         .then(() => acao())
-        .catch((erro) => { console.log(`\n${erro.message}`); });
+        .catch((error_) => { console.log(`\n${error_.message}`); });
 }
 
 
@@ -74,6 +74,7 @@ beforeEach(() => {
 });
 
 
+// As respostas são, na ordem: habilidade escolhida e depois item escolhido.
 async function comprarComSaida(...respostas){
 
     RESPOSTAS.push(...respostas);
@@ -86,11 +87,12 @@ async function comprarComSaida(...respostas){
 }
 
 
+// O '99' no item serve só para sair do menu depois que a lista já foi impressa.
 test('deve listar as habilidades e os itens com preço e pontos', async () => {
     const texto = await comprarComSaida('1', '99');
 
-    assert.match(texto, /1 - GASTRONOMIA/);
-    assert.match(texto, /1 - Makita cortadora de cebola \(3 pontos, 1800 Cresceleons\)/);
+    assert.match(texto, /\[1\] GASTRONOMIA/);
+    assert.match(texto, /\[1\] Makita cortadora de cebola \(3 pontos, 1800 Cresceleons\)/);
 });
 
 
@@ -138,6 +140,7 @@ test('deve avisar quando o item escolhido não existe', async () => {
 });
 
 
+// JOGOS foi deixado vazio de propósito na lista fixa lá em cima.
 test('deve avisar quando a categoria não tem nenhum item', async () => {
     const texto = await comprarComSaida('3');
 

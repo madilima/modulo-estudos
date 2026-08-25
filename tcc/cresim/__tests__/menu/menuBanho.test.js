@@ -23,7 +23,7 @@ function executarAcaoSemEsperar(cresim, acao){
 
     return Promise.resolve()
         .then(() => acao())
-        .catch((erro) => { console.log(`\n${erro.message}`); });
+        .catch((error_) => { console.log(`\n${error_.message}`); });
 }
 
 
@@ -36,6 +36,7 @@ mock.module('../../src/gameplay/executarAcao.js', {
 const { menuBanho } = await import('../../src/menu/menuBanho.js');
 
 
+// Abre o menu de banho e devolve o que foi impresso.
 async function banharComSaida(cresim){
 
     const saida = capturarSaida();

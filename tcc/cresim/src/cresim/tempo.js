@@ -1,39 +1,15 @@
-/**
- * REQUISITO 01 - PASSAGEM DO TEMPO (o "relógio" do Cresim)
- *
- * O tempo do Cresim NÃO passa sozinho: ele só anda quando o Cresim faz alguma
- * coisa. Toda ação (dormir, trabalhar, treinar, banho, interagir) termina
- * chamando `consumirTempo()`, que desconta o custo da vida.
- *
- * Conversão usada no jogo:
- *   1 dia do Cresim = 60.000ms  |  vida cheia = 3.600.000ms = 60 dias
- *
- * Este é o arquivo mais importante da regra de negócio: é ele que faz o
- * personagem envelhecer e, no fim, morrer (vida chega a 0).
- */
-
-/**
- * Desconta o tempo de uma ação da vida do Cresim e avança o calendário.
- *
- * @param {object} crescim - o Cresim que está agindo.
- * @param {number} tempo - custo da ação em milissegundos.
- */
+// Gasta tempo do Cresim: reduz a vida, avança o relógio do dia e vira o dia se preciso.
 export function consumirTempo(crescim, tempo){
 
     validaAtributos(crescim, tempo);
 
-    crescim.vida -= tempo;              // envelhece: vida restante diminui
-    crescim.tempoDecorridoNoDia += tempo; // acumula dentro do dia corrente
+    crescim.vida -= tempo;
+    crescim.tempoDecorridoNoDia += tempo;
 
     calcularDia(crescim);
 }
 
-/**
- * Converte o tempo acumulado em dias.
- *
- * É um `while` (e não um `if`) porque uma única ação longa pode atravessar
- * mais de um dia de uma vez — nesse caso o dia precisa avançar várias vezes.
- */
+// A cada 60.000ms acumulados o Cresim passa para o dia seguinte.
 function calcularDia(crescim){
 
     while (crescim.tempoDecorridoNoDia >= 60000 ){
@@ -42,20 +18,17 @@ function calcularDia(crescim){
     }
 }
 
+// Garante que o Cresim é válido e que o tempo cabe no que resta de vida.
 function validaAtributos(crescim, tempo){
 
     if (typeof crescim !== 'object' || crescim === null){
         throw new Error('Crescim inválido, adicione um Crescim válido');
-    };
-
-    if (typeof tempo !== 'number'){
-        throw new Error('Formato inválido, digite um tempo com formato correto');
     }
 
-    // Duas travas importantes:
-    // - tempo > vida  : o Cresim não pode "dever" tempo; a ação simplesmente
-    //                   não acontece se ele não tem vida suficiente para ela.
-    // - tempo <= 0    : impede rejuvenescer ou fazer uma ação de custo zero.
+    if (typeof tempo !== 'number'){
+        throw new TypeError('Formato inválido, digite um tempo com formato correto');
+    }
+
     if ( tempo > crescim.vida || tempo <= 0 ){
         throw new Error('Tempo inválido, adicione um tempo válido');
     }
