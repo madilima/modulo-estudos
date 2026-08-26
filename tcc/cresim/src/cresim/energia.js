@@ -14,10 +14,12 @@ const tempoSoneca = tempoBloco;
 
 // Valida o Cresim e o tempo antes de dormir.
 function validaAtributos(cresim, tempo) {
+  // Cresim precisa ser um objeto válido.
   if (typeof cresim !== 'object' || cresim === null) {
     throw new Error('Cresim inválido, adicione um Cresim válido');
   }
 
+  // Tempo precisa ser número positivo.
   if (typeof tempo !== 'number' || tempo <= 0) {
     throw new Error('Tempo inválido, adicione um número maior que 0');
   }
@@ -36,8 +38,8 @@ function validaAtributos(cresim, tempo) {
 // Converte tempo dormido em energia ganha (base + bônus dos blocos seguidos).
 function calcularGanhoDeEnergia(tempo) {
   const blocos = tempo / tempoBloco;
-  const ganhoBase = ganhoPorBloco * blocos;
-  const ganhoBonus = blocos > 1 ? bonusBloco * (blocos - 1) : 0;
+  const ganhoBase = ganhoPorBloco * blocos; // Cada bloco dá 4 de energia.
+  const ganhoBonus = blocos > 1 ? bonusBloco * (blocos - 1) : 0; // O primeiro bloco não dá bônus, apenas os blocos seguintes.
   return ganhoBase + ganhoBonus;
 }
 
