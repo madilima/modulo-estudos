@@ -16,6 +16,7 @@ Resumos feitos a partir das fichas de aula, com exemplos extras, dicas para quem
 | 7 | Presente dos verbos regulares | [07-presente-verbos-regulares.md](07-presente-verbos-regulares.md) |
 | 8 | Verbos reflexivos — *me levanto, te duchas* | [08-verbos-reflexivos.md](08-verbos-reflexivos.md) |
 | 9 | Verbos como *gustar* — *me gusta, me duele* | [09-verbos-gustar.md](09-verbos-gustar.md) |
+| ✔ | Gabarito dos exercícios das fichas (PDFs) | [gabarito-fichas.md](gabarito-fichas.md) |
 
 Legenda usada nos arquivos:
 - ✅ certo / ❌ errado
