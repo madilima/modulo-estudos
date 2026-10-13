@@ -1,0 +1,74 @@
+.rolagem {
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tabela th {
+  text-align: left;
+  color: var(--suave);
+  font-weight: 500;
+  border-bottom: 1px solid var(--borda);
+  padding: 0.5rem;
+}
+
+.tabela td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.valor {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.entrada {
+  color: var(--verde);
+}
+
+.saida {
+  color: var(--vermelho);
+}
+
+.categoria {
+  font-size: 0.78rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--borda);
+}
+
+.acoes {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.acoes button {
+  border: none;
+  background: transparent;
+  padding: 0.2rem 0.35rem;
+}
+
+.editando {
+  background: var(--destaque-claro);
+}
+
+.vazio {
+  color: var(--suave);
+  text-align: center;
+  padding: 2rem 0;
+}
+
+@media (max-width: 560px) {
+  .categoriaColuna {
+    display: none;
+  }
+
+  .tabela {
+    font-size: 0.85rem;
+  }
+}

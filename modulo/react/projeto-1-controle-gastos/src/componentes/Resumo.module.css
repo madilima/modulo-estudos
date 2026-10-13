@@ -1,0 +1,43 @@
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.cartao {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cartao span {
+  color: var(--suave);
+  font-size: 0.85rem;
+}
+
+.cartao strong {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.saldo {
+  border-width: 2px;
+}
+
+.positivo {
+  color: var(--verde);
+}
+
+.negativo {
+  color: var(--vermelho);
+}
+
+@media (max-width: 560px) {
+  .cartoes {
+    grid-template-columns: 1fr;
+  }
+}

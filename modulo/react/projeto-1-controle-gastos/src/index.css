@@ -1,0 +1,75 @@
+:root {
+  --fundo: #f1f5f9;
+  --painel: #ffffff;
+  --texto: #0f172a;
+  --suave: #64748b;
+  --borda: #e2e8f0;
+  --destaque: #4f46e5;
+  --destaque-claro: #eef2ff;
+  --verde: #15803d;
+  --verde-claro: #dcfce7;
+  --vermelho: #b91c1c;
+  --vermelho-claro: #fee2e2;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0b1120;
+    --painel: #111827;
+    --texto: #e5e7eb;
+    --suave: #9ca3af;
+    --borda: #1f2937;
+    --destaque: #818cf8;
+    --destaque-claro: #1e1b4b;
+    --verde: #4ade80;
+    --verde-claro: #052e16;
+    --vermelho: #f87171;
+    --vermelho-claro: #450a0a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  background: var(--painel);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input[aria-invalid='true'] {
+  border-color: var(--vermelho);
+}
+
+/* Esconde da tela, mas mantém para leitores de tela */
+.somente-leitor-de-tela {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

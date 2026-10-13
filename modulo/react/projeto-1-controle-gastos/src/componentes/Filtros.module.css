@@ -1,0 +1,11 @@
+.filtros {
+  display: grid;
+  /* quantas colunas couberem, cada uma com no mínimo 160px */
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.5rem;
+}
+
+.filtros > * {
+  width: 100%;
+  min-width: 0; /* deixa o campo encolher dentro da coluna */
+}
