@@ -4,8 +4,44 @@
     {
       "name": "portfolio",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--prefix", "portfolio"],
+      "runtimeArgs": ["run", "dev", "--prefix", "modulo/portfolio"],
       "port": 5173
+    },
+    {
+      "name": "react-exemplos",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "modulo/react/exemplos", "--", "--port", "5174", "--strictPort"],
+      "port": 5174
+    },
+    {
+      "name": "react-gastos",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "modulo/react/projeto-1-controle-gastos", "--", "--port", "5175", "--strictPort"],
+      "port": 5175
+    },
+    {
+      "name": "react-loja",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "modulo/react/projeto-2-loja", "--", "--port", "5176", "--strictPort"],
+      "port": 5176
+    },
+    {
+      "name": "next-exemplos",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "modulo/nextjs/exemplos", "--", "--port", "3001"],
+      "port": 3001
+    },
+    {
+      "name": "next-blog",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "modulo/nextjs/projeto-1-blog", "--", "--port", "3002"],
+      "port": 3002
+    },
+    {
+      "name": "next-encurtador",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "modulo/nextjs/projeto-2-encurtador", "--", "--port", "3003"],
+      "port": 3003
     }
   ]
 }

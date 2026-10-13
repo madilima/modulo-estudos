@@ -1,0 +1,12 @@
+/* Tailwind CSS v4: uma linha importa tudo. As classes ficam direto no JSX
+   (ex.: className="rounded-xl bg-indigo-600 px-5 text-white"). */
+@import 'tailwindcss';
+
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+}

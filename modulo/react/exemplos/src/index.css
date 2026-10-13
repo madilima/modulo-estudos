@@ -1,0 +1,302 @@
+:root {
+  --fundo: #f8fafc;
+  --painel: #ffffff;
+  --texto: #0f172a;
+  --suave: #64748b;
+  --borda: #e2e8f0;
+  --destaque: #4f46e5;
+  --verde: #15803d;
+  --vermelho: #b91c1c;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0f172a;
+    --painel: #1e293b;
+    --texto: #e2e8f0;
+    --suave: #94a3b8;
+    --borda: #334155;
+    --destaque: #a5b4fc;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--destaque);
+}
+
+.pagina {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+aside {
+  border-right: 1px solid var(--borda);
+  padding: 1rem;
+  background: var(--painel);
+}
+
+aside h1 {
+  font-size: 1.1rem;
+}
+
+aside nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+aside a {
+  color: inherit;
+  text-decoration: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+}
+
+aside a small {
+  color: var(--suave);
+}
+
+aside a[aria-current='page'] {
+  background: var(--destaque);
+  color: white;
+}
+
+aside a[aria-current='page'] small {
+  color: inherit;
+}
+
+main {
+  padding: 1.5rem 2rem;
+  max-width: 900px;
+}
+
+.arquivo {
+  color: var(--suave);
+}
+
+.palco {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--borda);
+  background: var(--painel);
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input,
+select {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--borda);
+  background: var(--fundo);
+  color: inherit;
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 360px;
+}
+
+.formulario label:not(.linha) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+output {
+  min-width: 3ch;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.erro {
+  color: var(--vermelho);
+  margin: 0;
+}
+
+.sucesso {
+  color: var(--verde);
+}
+
+.destaque {
+  color: var(--destaque);
+}
+
+.cartao {
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.etiqueta {
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+}
+
+.etiqueta-verde {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.etiqueta-cinza {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.riscado {
+  text-decoration: line-through;
+  color: var(--suave);
+}
+
+.relogio {
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.caixa-tema {
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+.tema-claro {
+  background: #fef9c3;
+  color: #1c1917;
+}
+
+.tema-escuro {
+  background: #1c1917;
+  color: #fef9c3;
+}
+
+.selo {
+  font-weight: 700;
+}
+
+.vitrine li {
+  margin-bottom: 0.4rem;
+}
+
+.lista-rolagem {
+  max-height: 200px;
+  overflow: auto;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+
+.grafico {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  height: 160px;
+  padding-top: 1rem;
+}
+
+.barra-grafico {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.barra {
+  width: 32px;
+  background: var(--destaque);
+  border-radius: 4px 4px 0 0;
+}
+
+.mini-app {
+  border: 1px dashed var(--borda);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.mini-app nav a {
+  color: var(--destaque);
+}
+
+.mini-app nav a.active {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.carregando {
+  color: var(--suave);
+  font-style: italic;
+}
+
+.trilho {
+  height: 12px;
+  background: var(--borda);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.preenchimento {
+  height: 100%;
+  background: var(--destaque);
+  transition: width 0.3s;
+}
+
+.caixa-erro {
+  border: 1px solid var(--vermelho);
+  color: var(--vermelho);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  margin: 0.75rem 0;
+}
+
+@media (max-width: 700px) {
+  .pagina {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    border-right: none;
+    border-bottom: 1px solid var(--borda);
+  }
+
+  main {
+    padding: 1rem;
+  }
+}
