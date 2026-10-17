@@ -1,0 +1,70 @@
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font: var(--mat-sys-headline-medium);
+  margin: 0;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.busca {
+  flex: 1 1 18rem;
+}
+
+/* A tabela rola na horizontal dentro da caixa, sem empurrar a página */
+.tabela-container {
+  position: relative;
+  overflow-x: auto;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+}
+
+.carregando {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+}
+
+table {
+  width: 100%;
+  min-width: 46rem;
+}
+
+.titulo {
+  color: var(--mat-sys-primary);
+  font-weight: 500;
+}
+
+.detalhes {
+  display: block;
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.sla {
+  color: var(--mat-sys-error);
+}
+
+.vazio {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+mat-paginator {
+  background: transparent;
+}

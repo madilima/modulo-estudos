@@ -1,0 +1,107 @@
+<!-- 1. Interpolação: {{ expressão }} mostra um valor como texto -->
+<section class="caixa">
+  <h3>1. Interpolação</h3>
+  <p>Produtos cadastrados: {{ produtos().length }}</p>
+  <p>O mais caro é o "{{ maisCaro().nome }}", por {{ maisCaro().preco | currency }}.</p>
+  <p>{{ `Template literal: ${visiveis().length} produto(s) na lista` }}</p>
+  <p>Operador ternário: {{ progresso() >= 100 ? 'concluído!' : 'em andamento' }}</p>
+</section>
+
+<!-- 2. Property binding [prop] e event binding (evento) -->
+<section class="caixa">
+  <h3>2. [propriedade] e (evento)</h3>
+  <label>
+    Filtrar por nome (evento input + $event)
+    <input [value]="filtro()" (input)="aoDigitar($event)" placeholder="Ex.: livro" />
+  </label>
+  <label>
+    <input
+      type="checkbox"
+      [checked]="mostrarEsgotados()"
+      (change)="mostrarEsgotados.set(!mostrarEsgotados())"
+    />
+    Mostrar esgotados
+  </label>
+  <div class="linha">
+    <button type="button" (click)="avancar()">Avançar progresso</button>
+    <!-- [disabled] liga o atributo a uma expressão; arrow function direto no template (recurso recente; versões antigas não aceitam) -->
+    <button
+      type="button"
+      [disabled]="progresso() === 0"
+      (click)="progresso.update((p) => (p >= 20 ? p - 20 : 0))"
+    >
+      Voltar
+    </button>
+  </div>
+</section>
+
+<!-- 3. Bindings de class, style e atributos -->
+<section class="caixa">
+  <h3>3. [class], [style] e [attr]</h3>
+  <div
+    class="fundo-barra"
+    role="progressbar"
+    [attr.aria-valuenow]="progresso()"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-label="Progresso"
+  >
+    <div class="barra" [style.width.%]="progresso()"></div>
+  </div>
+  <p [class.ok]="progresso() >= 100" [class.suave]="progresso() < 100">
+    {{ progresso() }}% concluído
+  </p>
+</section>
+
+<!-- 4. @for com track, variáveis $index/$first/$last/$count e @empty -->
+<section class="caixa">
+  <h3>4. &#64;for, &#64;if e &#64;let</h3>
+  @let lista = visiveis();
+  <ul>
+    @for (produto of lista; track produto.id; let i = $index, primeiro = $first) {
+      <li [class.primeiro]="primeiro">
+        {{ i + 1 }}.
+        <span [class.esgotado]="produto.estoque === 0">{{ produto.nome }}</span>
+        ({{ produto.preco | currency }})
+        @if (produto.estoque === 0) {
+          <strong class="erro">esgotado</strong>
+        } @else if (produto.estoque < 5) {
+          <span class="suave">últimas {{ produto.estoque }} unidades</span>
+        } @else {
+          <span class="ok">em estoque</span>
+        }
+      </li>
+    } @empty {
+      <li class="suave">Nenhum produto encontrado para "{{ filtro() }}".</li>
+    }
+  </ul>
+</section>
+
+<!-- 5. @switch e template reference variable (#nome) -->
+<section class="caixa">
+  <h3>5. &#64;switch e variável de template</h3>
+  <div class="linha" role="group" aria-label="Categoria">
+    <button type="button" (click)="categoria.set('livro')">Livro</button>
+    <button type="button" (click)="categoria.set('curso')">Curso</button>
+    <button type="button" (click)="categoria.set('acessorio')">Acessório</button>
+  </div>
+  @switch (categoria()) {
+    @case ('livro') {
+      <p>📚 Livros têm frete grátis.</p>
+    }
+    @case ('curso') {
+      <p>🎓 Cursos são liberados na hora, sem frete.</p>
+    }
+    @default {
+      <p>⌨️ Acessórios chegam em até 5 dias úteis.</p>
+    }
+  }
+
+  <label>
+    #campo guarda uma referência ao elemento (aperte Enter)
+    <input #campo (keyup.enter)="ultimaTecla.set(campo.value); campo.value = ''" />
+  </label>
+  @if (ultimaTecla()) {
+    <p>Você digitou: <strong>{{ ultimaTecla() }}</strong></p>
+  }
+</section>

@@ -1,0 +1,153 @@
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--mat-sys-primary);
+  text-decoration: none;
+  margin-bottom: 1rem;
+}
+
+.chamado {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin: 0.5rem 0 1.5rem;
+  background: var(--mat-sys-surface-container-lowest);
+}
+
+.numero {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-label-large);
+}
+
+h1 {
+  font: var(--mat-sys-headline-small);
+  margin: 0.25rem 0 0.75rem;
+}
+
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.sla-estourado,
+.sla-texto {
+  color: var(--mat-sys-error);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 500;
+}
+
+.ficha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.ficha dt {
+  font: var(--mat-sys-label-medium);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.ficha dd {
+  margin: 0.15rem 0 0;
+}
+
+.descricao {
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
+.atendimento {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+  padding-top: 1rem;
+}
+
+.atendimento h2 {
+  font: var(--mat-sys-title-medium);
+  margin: 0;
+  width: 100%;
+}
+
+mat-button-toggle-group {
+  flex-wrap: wrap;
+}
+
+.aviso {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  background: var(--mat-sys-tertiary-container);
+  color: var(--mat-sys-on-tertiary-container);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+.conversa h2 {
+  font: var(--mat-sys-title-large);
+}
+
+.conversa ol {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.conversa li {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  max-width: 44rem;
+}
+
+.conversa li.do-atendente {
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+  border-color: transparent;
+  align-self: flex-end;
+}
+
+.autor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin: 0 0 0.25rem;
+}
+
+.autor span {
+  font: var(--mat-sys-body-small);
+  opacity: 0.8;
+}
+
+.texto {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.vazio {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.novo-comentario {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  max-width: 44rem;
+}
+
+.novo-comentario mat-form-field {
+  width: 100%;
+}

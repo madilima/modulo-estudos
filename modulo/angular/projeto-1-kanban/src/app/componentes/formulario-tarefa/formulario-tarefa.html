@@ -1,0 +1,72 @@
+<div class="fundo" (click)="cancelar.emit()" aria-hidden="true"></div>
+
+<!-- cdkTrapFocus: o Tab fica preso dentro do painel; autoCapture foca o primeiro campo -->
+<section
+  class="painel"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="titulo-formulario"
+  cdkTrapFocus
+  [cdkTrapFocusAutoCapture]="true"
+>
+  <h2 id="titulo-formulario">{{ tarefa() ? 'Editar tarefa' : 'Nova tarefa' }}</h2>
+
+  <form [formRoot]="campos">
+    <label>
+      Título
+      <input [formField]="campos.titulo" />
+    </label>
+    @for (erro of erros(campos.titulo()); track erro.kind) {
+      <p class="erro">{{ erro.message }}</p>
+    }
+
+    <label>
+      Descrição <span class="suave">({{ modelo().descricao.length }}/300)</span>
+      <textarea rows="3" [formField]="campos.descricao"></textarea>
+    </label>
+    @for (erro of erros(campos.descricao()); track erro.kind) {
+      <p class="erro">{{ erro.message }}</p>
+    }
+
+    <div class="duas">
+      <label>
+        Prioridade
+        <select [formField]="campos.prioridade">
+          @for (prioridade of prioridades; track prioridade.valor) {
+            <option [value]="prioridade.valor">{{ prioridade.rotulo }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        Prazo
+        <input type="date" [formField]="campos.prazo" />
+      </label>
+    </div>
+    @for (erro of erros(campos.prazo()); track erro.kind) {
+      <p class="erro">{{ erro.message }}</p>
+    }
+
+    <label>
+      Coluna
+      <select [formField]="campos.coluna">
+        @for (coluna of colunas; track coluna.id) {
+          <option [value]="coluna.id">{{ coluna.titulo }}</option>
+        }
+      </select>
+    </label>
+    @for (erro of erros(campos.coluna()); track erro.kind) {
+      <p class="erro">{{ erro.message }}</p>
+    }
+
+    <label>
+      Etiquetas <span class="suave">(separe por vírgula)</span>
+      <input [formField]="campos.etiquetas" placeholder="front, urgente" />
+    </label>
+
+    <div class="botoes">
+      <button type="button" (click)="cancelar.emit()">Cancelar</button>
+      <button type="submit" class="primario">{{ tarefa() ? 'Salvar alterações' : 'Criar tarefa' }}</button>
+    </div>
+  </form>
+</section>

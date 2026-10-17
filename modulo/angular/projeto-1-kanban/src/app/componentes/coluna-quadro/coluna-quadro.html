@@ -1,0 +1,38 @@
+<header>
+  <h2 [id]="'titulo-' + coluna().id">{{ coluna().titulo }}</h2>
+  <span class="contagem" [attr.aria-label]="total() + ' tarefas'">
+    {{ total() }}{{ coluna().limite ? '/' + coluna().limite : '' }}
+  </span>
+</header>
+
+@if (cheia()) {
+  <p class="aviso-limite">Limite atingido: termine algo antes de puxar outra tarefa.</p>
+}
+
+<ul
+  cdkDropList
+  [cdkDropListData]="coluna().id"
+  [cdkDropListEnterPredicate]="podeEntrar"
+  (cdkDropListDropped)="aoSoltar($event)"
+  [attr.aria-labelledby]="'titulo-' + coluna().id"
+>
+  @for (tarefa of tarefas(); track tarefa.id) {
+    <!-- No celular, o arraste só começa depois de segurar 300 ms (senão a página não rola) -->
+    <li cdkDrag [cdkDragData]="tarefa" [cdkDragStartDelay]="{ touch: 300, mouse: 0 }">
+      <app-cartao-tarefa
+        [tarefa]="tarefa"
+        [hoje]="hoje()"
+        [anterior]="vizinhas().anterior"
+        [proxima]="vizinhas().proxima"
+        (editar)="editar.emit(tarefa)"
+        (remover)="remover.emit(tarefa)"
+        (mover)="mover.emit({ id: tarefa.id, coluna: $event.id, antesDe: null })"
+      />
+      <div class="espaco-reservado" *cdkDragPlaceholder></div>
+    </li>
+  } @empty {
+    <li class="vazia">
+      {{ total() > 0 ? 'Nenhuma tarefa passa nos filtros.' : 'Arraste uma tarefa para cá.' }}
+    </li>
+  }
+</ul>

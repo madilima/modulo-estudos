@@ -42,6 +42,24 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--prefix", "modulo/nextjs/projeto-2-encurtador", "--", "--port", "3003"],
       "port": 3003
+    },
+    {
+      "name": "angular-exemplos",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start", "--prefix", "modulo/angular/exemplos", "--", "--port", "4201"],
+      "port": 4201
+    },
+    {
+      "name": "angular-kanban",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start", "--prefix", "modulo/angular/projeto-1-kanban", "--", "--port", "4202"],
+      "port": 4202
+    },
+    {
+      "name": "angular-helpdesk",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start", "--prefix", "modulo/angular/projeto-2-helpdesk", "--", "--port", "4203"],
+      "port": 4203
     }
   ]
 }

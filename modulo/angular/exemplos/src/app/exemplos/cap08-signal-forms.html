@@ -1,0 +1,78 @@
+<!-- <app-erros-campo> (no .ts) mostra os erros de um campo depois que a pessoa sai dele -->
+<div class="caixa">
+  <!-- formRoot: liga o <form> ao cadastro; no submit marca tudo como touched e chama a action -->
+  <form [formRoot]="cadastro">
+    <label>
+      Nome
+      <input [formField]="cadastro.nome" autocomplete="name" />
+    </label>
+    <app-erros-campo [estado]="cadastro.nome()" />
+
+    <label>
+      E-mail (teste ja&#64;existe.com para ver um erro "do servidor")
+      <input type="email" [formField]="cadastro.email" autocomplete="email" />
+    </label>
+    <app-erros-campo [estado]="cadastro.email()" />
+
+    <label>
+      CPF
+      <input [formField]="cadastro.cpf" inputmode="numeric" />
+    </label>
+    <app-erros-campo [estado]="cadastro.cpf()" />
+
+    <label>
+      Idade (campo numérico: o modelo recebe um number)
+      <input type="number" [formField]="cadastro.idade" />
+    </label>
+    <app-erros-campo [estado]="cadastro.idade()" />
+
+    <label>
+      Senha
+      <input type="password" [formField]="cadastro.senha" autocomplete="new-password" />
+    </label>
+    <app-erros-campo [estado]="cadastro.senha()" />
+
+    <label>
+      Confirme a senha
+      <input type="password" [formField]="cadastro.confirmacao" autocomplete="new-password" />
+    </label>
+    <app-erros-campo [estado]="cadastro.confirmacao()" />
+
+    <label>
+      <input type="checkbox" [formField]="cadastro.temCupom" />
+      Tenho um cupom de desconto
+    </label>
+    @if (!cadastro.cupom().hidden()) {
+      <label>
+        Cupom
+        <input [formField]="cadastro.cupom" />
+      </label>
+      <app-erros-campo [estado]="cadastro.cupom()" />
+    }
+
+    <label>
+      <input type="checkbox" [formField]="cadastro.aceite" />
+      Li e aceito os termos
+    </label>
+    <app-erros-campo [estado]="cadastro.aceite()" />
+
+    <div class="linha">
+      <button type="submit" class="primario" [disabled]="cadastro().submitting()">
+        {{ cadastro().submitting() ? 'Enviando...' : 'Criar conta' }}
+      </button>
+      <button type="button" (click)="limpar()">Limpar</button>
+      <span class="suave">
+        {{ cadastro().valid() ? 'válido' : 'inválido' }} ·
+        {{ cadastro().dirty() ? 'alterado' : 'intacto' }}
+      </span>
+    </div>
+  </form>
+</div>
+
+<div class="caixa">
+  <h3>O modelo é um signal comum</h3>
+  <pre>{{ modelo() | json }}</pre>
+  @if (enviado(); as dados) {
+    <p class="ok">Conta criada para {{ dados.nome }}!</p>
+  }
+</div>

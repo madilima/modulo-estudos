@@ -126,6 +126,8 @@ Por isso componentes precisam ser **puros**: o React pode chamá-los várias vez
 | Curva de aprendizado | Média | Mais alta | Mais baixa |
 | Mercado no Brasil | O mais pedido | Forte em bancos e empresas grandes | Menor, mas presente |
 
+> 💡 Para estudar Angular, veja o [material de Angular](../angular/README.md).
+
 ---
 
 ## Onde o React é usado

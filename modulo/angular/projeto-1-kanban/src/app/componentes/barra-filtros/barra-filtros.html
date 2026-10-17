@@ -1,0 +1,22 @@
+<div class="filtros" role="search" aria-label="Filtrar tarefas">
+  <label class="busca">
+    Buscar
+    <input type="search" [formField]="campos.texto" placeholder="Título, descrição ou etiqueta" />
+  </label>
+  <label>
+    Prioridade
+    <select [formField]="campos.prioridade">
+      <option value="todas">Todas</option>
+      @for (prioridade of prioridades; track prioridade.valor) {
+        <option [value]="prioridade.valor">{{ prioridade.rotulo }}</option>
+      }
+    </select>
+  </label>
+  <label class="marcar">
+    <input type="checkbox" [formField]="campos.soAtrasadas" />
+    Só atrasadas
+  </label>
+  @if (ativos()) {
+    <button type="button" (click)="limpar()">Limpar filtros</button>
+  }
+</div>

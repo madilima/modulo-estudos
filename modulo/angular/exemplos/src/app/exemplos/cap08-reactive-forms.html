@@ -1,0 +1,83 @@
+<div class="caixa">
+  <form [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+    <label>
+      Nome
+      <input formControlName="nome" autocomplete="name" />
+    </label>
+    @if (mostrarErro('nome')) {
+      @if (formulario.controls.nome.hasError('required')) {
+        <p class="erro">Informe o nome.</p>
+      } @else {
+        <p class="erro">O nome precisa de 3 letras ou mais.</p>
+      }
+    }
+
+    <label>
+      E-mail
+      <input type="email" formControlName="email" autocomplete="email" />
+    </label>
+    @if (mostrarErro('email')) {
+      <p class="erro">Informe um e-mail válido.</p>
+    }
+
+    <label>
+      CPF (teste com 123.456.789-09)
+      <input formControlName="cpf" inputmode="numeric" />
+    </label>
+    @if (mostrarErro('cpf')) {
+      <p class="erro">
+        {{ formulario.controls.cpf.hasError('cpf') ? 'CPF inválido.' : 'Informe o CPF.' }}
+      </p>
+    }
+
+    <fieldset>
+      <legend>Plano</legend>
+      <label><input type="radio" formControlName="plano" value="basico" /> Básico</label>
+      <label><input type="radio" formControlName="plano" value="pro" /> Pro</label>
+    </fieldset>
+
+    <fieldset formArrayName="telefones">
+      <legend>Telefones (FormArray)</legend>
+      @for (telefone of telefones.controls; track telefone; let i = $index) {
+        <div class="linha">
+          <label class="sem-margem">
+            Telefone {{ i + 1 }}
+            <input [formControlName]="i" placeholder="(51) 99999-9999" />
+          </label>
+          @if (telefones.length > 1) {
+            <button type="button" (click)="removerTelefone(i)">Remover</button>
+          }
+        </div>
+        @if (telefone.invalid && telefone.touched) {
+          <p class="erro">Formato: (51) 99999-9999</p>
+        }
+      }
+      <button type="button" (click)="adicionarTelefone()">+ Telefone</button>
+    </fieldset>
+
+    <label>
+      <input type="checkbox" formControlName="aceite" />
+      Li e aceito os termos
+    </label>
+    @if (mostrarErro('aceite')) {
+      <p class="erro">É preciso aceitar os termos.</p>
+    }
+
+    <div class="linha">
+      <button type="submit" class="primario">Enviar</button>
+      <button type="button" (click)="formulario.reset()">Limpar</button>
+      <span class="suave">
+        Status: {{ formulario.status }} · {{ formulario.dirty ? 'alterado' : 'intacto' }}
+      </span>
+    </div>
+  </form>
+</div>
+
+<div class="caixa">
+  <h3>Valor ao vivo (valueChanges + toSignal)</h3>
+  <pre>{{ valorAtual() | json }}</pre>
+  @if (enviado()) {
+    <h3 class="ok">Enviado!</h3>
+    <pre>{{ enviado() | json }}</pre>
+  }
+</div>

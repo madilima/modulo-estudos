@@ -1,0 +1,26 @@
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--suave);
+}
+
+.busca {
+  flex: 1 1 16rem;
+}
+
+.marcar {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--texto);
+  padding-bottom: 0.45rem;
+}
