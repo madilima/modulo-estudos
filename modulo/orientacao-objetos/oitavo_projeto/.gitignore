@@ -1,0 +1,4 @@
+target/
+dados-banco.csv
+.idea/
+*.iml
