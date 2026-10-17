@@ -1,0 +1,75 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  background: var(--coluna);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 0.7rem;
+  min-height: 18rem;
+}
+
+:host(.cheia) {
+  border-color: var(--amarelo);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.contagem {
+  font-size: 0.8rem;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 0 0.55rem;
+}
+
+.aviso-limite {
+  font-size: 0.8rem;
+  color: var(--amarelo);
+  margin: 0 0 0.5rem;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+  min-height: 4rem;
+}
+
+li[cdkDrag] {
+  cursor: grab;
+}
+
+.vazia {
+  color: var(--suave);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+  border: 2px dashed var(--borda);
+  border-radius: 8px;
+}
+
+/* Classes que o CDK coloca durante o arraste */
+.espaco-reservado {
+  min-height: 4rem;
+  border: 2px dashed var(--destaque);
+  border-radius: 8px;
+  background: transparent;
+}
+
+.cdk-drop-list-dragging li[cdkDrag]:not(.cdk-drag-placeholder) {
+  transition: transform 200ms ease;
+}

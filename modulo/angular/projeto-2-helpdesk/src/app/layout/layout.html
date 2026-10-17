@@ -1,0 +1,69 @@
+<mat-toolbar class="barra">
+  <a routerLink="/painel" class="marca">
+    <mat-icon aria-hidden="true">support_agent</mat-icon>
+    <span>Helpdesk</span>
+  </a>
+
+  <nav aria-label="Principal">
+    <a matButton routerLink="/painel" routerLinkActive="ativo" ariaCurrentWhenActive="page">
+      <mat-icon aria-hidden="true">dashboard</mat-icon>
+      <span class="texto-nav">Painel</span>
+    </a>
+    <a
+      matButton
+      routerLink="/chamados"
+      routerLinkActive="ativo"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+    >
+      <mat-icon aria-hidden="true">list_alt</mat-icon>
+      <span class="texto-nav">Chamados</span>
+    </a>
+    <a matButton routerLink="/chamados/novo" routerLinkActive="ativo" ariaCurrentWhenActive="page">
+      <mat-icon aria-hidden="true">add_circle</mat-icon>
+      <span class="texto-nav">Novo</span>
+    </a>
+  </nav>
+
+  <span class="espaco"></span>
+
+  <button matIconButton [matMenuTriggerFor]="menuUsuario" aria-label="Menu do usuário">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+  <mat-menu #menuUsuario="matMenu" xPosition="before">
+    @if (sessao.usuario(); as usuario) {
+      <div class="quem" role="presentation">
+        <strong>{{ usuario.nome }}</strong>
+        <small>{{ usuario.email }} · {{ usuario.papel }}</small>
+      </div>
+    }
+    <mat-divider />
+    <!-- stopPropagation: clicar no toggle não fecha o menu -->
+    <div class="opcao" role="presentation" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+      <mat-slide-toggle
+        [checked]="configuracaoApi.instavel()"
+        (change)="configuracaoApi.instavel.set($event.checked)"
+      >
+        Simular instabilidade
+      </mat-slide-toggle>
+    </div>
+    <button mat-menu-item (click)="restaurarDados()">
+      <mat-icon>restart_alt</mat-icon>
+      <span>Restaurar dados de exemplo</span>
+    </button>
+    <button mat-menu-item (click)="sessao.sair()">
+      <mat-icon>logout</mat-icon>
+      <span>Sair</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>
+
+@if (configuracaoApi.instavel()) {
+  <p class="faixa-instavel" role="status">
+    Modo instabilidade ligado: 40% das requisições falham (as leituras são repetidas automaticamente).
+  </p>
+}
+
+<main class="conteudo">
+  <router-outlet />
+</main>

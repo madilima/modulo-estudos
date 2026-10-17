@@ -1,0 +1,87 @@
+.pagina {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  min-height: 100vh;
+}
+
+aside {
+  border-right: 1px solid var(--borda);
+  padding: 1rem;
+  background: var(--painel);
+}
+
+aside h1 {
+  font-size: 1.1rem;
+  margin: 0 0 0.8rem;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+nav a {
+  color: inherit;
+  text-decoration: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+}
+
+nav a small {
+  color: var(--suave);
+}
+
+nav a:hover {
+  background: var(--fundo);
+}
+
+nav a.ativo {
+  background: var(--destaque);
+  color: var(--destaque-texto);
+}
+
+nav a.ativo small {
+  color: inherit;
+}
+
+main {
+  padding: 1.2rem 1.5rem;
+  min-width: 0;
+}
+
+main h2 {
+  margin: 0;
+}
+
+.arquivo {
+  color: var(--suave);
+  margin: 0.2rem 0 1.2rem;
+}
+
+/* Celular: o menu vira uma faixa no topo */
+@media (max-width: 760px) {
+  .pagina {
+    /* minmax(0, 1fr): sem isso, o menu (que não quebra linha) alargaria a coluna além da tela */
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  aside {
+    min-width: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--borda);
+  }
+
+  nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  nav a {
+    white-space: nowrap;
+  }
+
+  main {
+    padding: 1rem;
+  }
+}

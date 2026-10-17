@@ -1,0 +1,102 @@
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font: var(--mat-sys-headline-medium);
+  margin: 0;
+}
+
+.sub {
+  margin: 0.25rem 0 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.cartao-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.cartao-link mat-card {
+  transition: border-color 0.2s;
+}
+
+.cartao-link:hover mat-card,
+.cartao-link:focus-visible mat-card {
+  border-color: var(--mat-sys-primary);
+}
+
+mat-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.numero {
+  font: var(--mat-sys-display-small);
+}
+
+.rotulo {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.alerta {
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+.alerta .rotulo {
+  color: inherit;
+}
+
+.erro {
+  color: var(--mat-sys-error);
+}
+
+.recentes h2 {
+  font: var(--mat-sys-title-large);
+}
+
+.recentes ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.recentes li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+.recentes li a {
+  color: var(--mat-sys-primary);
+  flex: 1 1 16rem;
+}
+
+.quando,
+.vazio {
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-small);
+}

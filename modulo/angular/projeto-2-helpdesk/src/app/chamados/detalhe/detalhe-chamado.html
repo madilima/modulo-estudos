@@ -1,0 +1,112 @@
+@let c = atual();
+
+<a routerLink="/chamados" class="voltar"><mat-icon aria-hidden="true">arrow_back</mat-icon> Chamados</a>
+
+@if (ocupado()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Salvando" />
+}
+
+<article class="chamado">
+  <header>
+    <p class="numero">#{{ c.id }} · {{ c.categoria | rotulo: 'categoria' }}</p>
+    <h1>{{ c.titulo }}</h1>
+    <div class="selos">
+      <app-selo tipo="status" [valor]="c.status" />
+      <app-selo tipo="prioridade" [valor]="c.prioridade" />
+      @if (estourado()) {
+        <span class="sla-estourado"><mat-icon aria-hidden="true">timer_off</mat-icon> Fora do prazo</span>
+      }
+    </div>
+  </header>
+
+  <dl class="ficha">
+    <div>
+      <dt>Solicitante</dt>
+      <dd>{{ c.solicitanteNome }}</dd>
+    </div>
+    <div>
+      <dt>Responsável</dt>
+      <dd>{{ c.responsavelNome ?? 'Ninguém ainda' }}</dd>
+    </div>
+    <div>
+      <dt>Aberto em</dt>
+      <dd>{{ c.criadoEm | date: 'dd/MM/yyyy HH:mm' }}</dd>
+    </div>
+    <div>
+      <dt>Prazo (SLA)</dt>
+      <dd [class.sla-texto]="estourado()">
+        {{ prazo() | date: 'dd/MM HH:mm' }}
+        @if (c.status !== 'resolvido') {
+          ({{ prazo() | tempoRelativo }})
+        }
+      </dd>
+    </div>
+  </dl>
+
+  <p class="descricao">{{ c.descricao }}</p>
+
+  @if (sessao.ehAtendente()) {
+    <section class="atendimento" aria-labelledby="titulo-atendimento">
+      <h2 id="titulo-atendimento">Atendimento</h2>
+      @if (!souResponsavel()) {
+        <button matButton="tonal" type="button" (click)="assumir()" [disabled]="ocupado()">
+          <mat-icon>assignment_ind</mat-icon> Assumir este chamado
+        </button>
+      }
+      <mat-button-toggle-group
+        [value]="c.status"
+        (change)="mudarStatus($event)"
+        [disabled]="ocupado()"
+        aria-label="Status do chamado"
+      >
+        @for (s of opcoesStatus; track s) {
+          <mat-button-toggle [value]="s">{{ s | rotulo: 'status' }}</mat-button-toggle>
+        }
+      </mat-button-toggle-group>
+    </section>
+  } @else if (c.status === 'aguardando-cliente') {
+    <p class="aviso" role="status">
+      <mat-icon aria-hidden="true">info</mat-icon>
+      O atendimento está esperando a sua resposta. Comente abaixo para o chamado voltar à fila.
+    </p>
+  }
+</article>
+
+<section class="conversa" aria-labelledby="titulo-conversa">
+  <h2 id="titulo-conversa">Conversa ({{ c.comentarios.length }})</h2>
+  <ol>
+    @for (item of c.comentarios; track item.id) {
+      <li [class.do-atendente]="item.autorPapel === 'atendente'">
+        <p class="autor">
+          <strong>{{ item.autorNome }}</strong>
+          <span>{{ item.autorPapel }} · {{ item.criadoEm | tempoRelativo }}</span>
+        </p>
+        <p class="texto">{{ item.texto }}</p>
+      </li>
+    } @empty {
+      <li class="vazio">Nenhum comentário ainda.</li>
+    }
+  </ol>
+
+  @if (c.status !== 'resolvido') {
+    <form
+      [formGroup]="formComentario"
+      (ngSubmit)="comentar(diretiva)"
+      #diretiva="ngForm"
+      class="novo-comentario"
+    >
+      <mat-form-field>
+        <mat-label>Escreva um comentário</mat-label>
+        <textarea matInput formControlName="texto" rows="3"></textarea>
+        @if (formComentario.controls.texto.hasError('maxlength')) {
+          <mat-error>Máximo de 1000 caracteres.</mat-error>
+        } @else {
+          <mat-error>O comentário está vazio.</mat-error>
+        }
+      </mat-form-field>
+      <button matButton="filled" type="submit" [disabled]="ocupado()">Enviar comentário</button>
+    </form>
+  } @else {
+    <p class="vazio">Chamado resolvido. Para reabrir, um atendente pode mudar o status.</p>
+  }
+</section>

@@ -1,0 +1,149 @@
+/* Estilos globais: variáveis de cor (com modo escuro) e o básico de formulários e botões */
+:root {
+  --fundo: #f8fafc;
+  --painel: #ffffff;
+  --texto: #0f172a;
+  --suave: #64748b;
+  --borda: #e2e8f0;
+  --destaque: #c2185b;
+  --destaque-texto: #ffffff;
+  --verde: #15803d;
+  --vermelho: #b91c1c;
+  --amarelo: #a16207;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0f172a;
+    --painel: #1e293b;
+    --texto: #e2e8f0;
+    --suave: #94a3b8;
+    --borda: #334155;
+    --destaque: #f48fb1;
+    --destaque-texto: #0f172a;
+    --verde: #4ade80;
+    --vermelho: #f87171;
+    --amarelo: #facc15;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--destaque);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: var(--painel);
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--destaque);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+button.primario {
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: var(--destaque-texto);
+}
+
+input,
+select,
+textarea {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: var(--fundo);
+}
+
+input[type='checkbox'] {
+  width: auto;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+label > input:not([type='checkbox']),
+label > select,
+label > textarea {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  margin-top: 0.2rem;
+}
+
+/* Classes que o Angular coloca sozinho nos campos de formulário */
+input.ng-invalid.ng-touched {
+  border-color: var(--vermelho);
+}
+
+.erro {
+  color: var(--vermelho);
+  font-size: 0.9rem;
+  margin: 0.2rem 0 0;
+}
+
+.ok {
+  color: var(--verde);
+}
+
+.suave {
+  color: var(--suave);
+}
+
+.caixa {
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  background: var(--painel);
+}
+
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+pre {
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 0.6rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+}
+
+h3 {
+  margin-top: 0;
+}

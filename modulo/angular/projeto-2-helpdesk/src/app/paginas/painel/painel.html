@@ -1,0 +1,84 @@
+<header class="cabecalho">
+  <div>
+    <h1>{{ saudacao() }}</h1>
+    <p class="sub">
+      {{ sessao.ehAtendente() ? 'Visão de todos os chamados.' : 'Acompanhe os seus chamados.' }}
+    </p>
+  </div>
+  <div class="acoes">
+    <button matButton="outlined" type="button" (click)="recarregar()">
+      <mat-icon>refresh</mat-icon> Atualizar
+    </button>
+    <a matButton="filled" routerLink="/chamados/novo"><mat-icon>add</mat-icon> Novo chamado</a>
+  </div>
+</header>
+
+@if (resumo.isLoading()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Carregando resumo" />
+}
+
+@if (resumo.error()) {
+  <p class="erro" role="alert">
+    Não foi possível carregar o resumo.
+    <button matButton type="button" (click)="resumo.reload()">Tentar de novo</button>
+  </p>
+} @else if (resumo.hasValue()) {
+  @let r = resumo.value();
+  <section class="grade" aria-label="Chamados por status">
+    @for (s of status; track s) {
+      <a class="cartao-link" routerLink="/chamados" [queryParams]="{ status: s }">
+        <mat-card appearance="outlined">
+          <mat-card-content>
+            <span class="numero">{{ r.porStatus[s] }}</span>
+            <span class="rotulo">{{ s | rotulo: 'status' }}</span>
+          </mat-card-content>
+        </mat-card>
+      </a>
+    }
+  </section>
+
+  <section class="grade destaques" aria-label="Destaques">
+    <a class="cartao-link" routerLink="/chamados" [queryParams]="{ prioridade: 'urgente' }">
+      <mat-card appearance="outlined" [class.alerta]="r.urgentesAbertos > 0">
+        <mat-card-content>
+          <mat-icon aria-hidden="true">priority_high</mat-icon>
+          <span class="numero">{{ r.urgentesAbertos }}</span>
+          <span class="rotulo">Urgentes em aberto</span>
+        </mat-card-content>
+      </mat-card>
+    </a>
+    <mat-card appearance="outlined" [class.alerta]="r.foraDoPrazo > 0">
+      <mat-card-content>
+        <mat-icon aria-hidden="true">timer_off</mat-icon>
+        <span class="numero">{{ r.foraDoPrazo }}</span>
+        <span class="rotulo">Fora do prazo (SLA)</span>
+      </mat-card-content>
+    </mat-card>
+    @if (sessao.ehAtendente()) {
+      <mat-card appearance="outlined">
+        <mat-card-content>
+          <mat-icon aria-hidden="true">assignment_ind</mat-icon>
+          <span class="numero">{{ r.meus }}</span>
+          <span class="rotulo">Comigo, não resolvidos</span>
+        </mat-card-content>
+      </mat-card>
+    }
+  </section>
+}
+
+<section class="recentes">
+  <h2>Atualizados recentemente</h2>
+  @if (recentes.hasValue()) {
+    <ul>
+      @for (chamado of recentes.value().itens; track chamado.id) {
+        <li>
+          <a [routerLink]="['/chamados', chamado.id]">#{{ chamado.id }} · {{ chamado.titulo }}</a>
+          <app-selo tipo="status" [valor]="chamado.status" />
+          <span class="quando">{{ chamado.atualizadoEm | tempoRelativo }}</span>
+        </li>
+      } @empty {
+        <li class="vazio">Nenhum chamado ainda.</li>
+      }
+    </ul>
+  }
+</section>

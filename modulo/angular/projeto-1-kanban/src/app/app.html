@@ -1,0 +1,54 @@
+<header class="topo">
+  <div>
+    <h1>Quadro de tarefas</h1>
+    <p class="resumo">
+      {{ store.tarefas().length }} tarefa(s) ·
+      <span [class.alerta]="atrasadas() > 0">{{ atrasadas() }} atrasada(s)</span> ·
+      {{ percentualConcluido() }}% concluído
+    </p>
+  </div>
+  <div class="acoes">
+    <button type="button" class="primario" (click)="abrirNova()">+ Nova tarefa</button>
+    <button type="button" (click)="exportar()">Exportar JSON</button>
+    <button type="button" (click)="limparConcluidas()" [disabled]="totais().feito.length === 0">
+      Limpar concluídas
+    </button>
+    <button type="button" (click)="restaurarExemplo()">Restaurar exemplo</button>
+  </div>
+</header>
+
+<app-barra-filtros [(filtros)]="filtros" />
+
+<p class="aviso" aria-live="polite">{{ aviso() }}</p>
+
+<!-- cdkDropListGroup: as listas de dentro aceitam cartões umas das outras -->
+<main class="quadro" cdkDropListGroup>
+  @for (coluna of colunas; track coluna.id) {
+    <app-coluna-quadro
+      [coluna]="coluna"
+      [tarefas]="visiveis()[coluna.id]"
+      [total]="totais()[coluna.id].length"
+      [hoje]="hoje"
+      (mover)="mover($event)"
+      (editar)="abrirEdicao($event)"
+      (remover)="store.remover($event.id)"
+    />
+  }
+</main>
+
+@if (formularioAberto()) {
+  <app-formulario-tarefa
+    [tarefa]="emEdicao()"
+    [hoje]="hoje"
+    (salvar)="salvar($event)"
+    (cancelar)="fecharFormulario()"
+  />
+}
+
+@if (store.ultimaRemovida(); as tarefa) {
+  <app-aviso-desfazer
+    [tarefa]="tarefa"
+    (desfazer)="store.desfazerRemocao()"
+    (fechar)="store.esquecerRemocao()"
+  />
+}

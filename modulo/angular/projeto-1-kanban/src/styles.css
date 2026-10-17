@@ -1,0 +1,117 @@
+:root {
+  --fundo: #f1f5f9;
+  --coluna: #e2e8f0;
+  --painel: #ffffff;
+  --texto: #0f172a;
+  --suave: #475569;
+  --borda: #cbd5e1;
+  --destaque: #6d28d9;
+  --destaque-texto: #ffffff;
+  --verde: #15803d;
+  --amarelo: #a16207;
+  --vermelho: #b91c1c;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  line-height: 1.45;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0b1120;
+    --coluna: #111827;
+    --painel: #1f2937;
+    --texto: #e5e7eb;
+    --suave: #9ca3af;
+    --borda: #374151;
+    --destaque: #a78bfa;
+    --destaque-texto: #0b1120;
+    --verde: #4ade80;
+    --amarelo: #facc15;
+    --vermelho: #f87171;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: var(--painel);
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--destaque);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.primario {
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: var(--destaque-texto);
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: var(--painel);
+}
+
+textarea {
+  resize: vertical;
+}
+
+:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* Classe configurada em app.config.ts (provideSignalFormsConfig) */
+.campo-invalido {
+  border-color: var(--vermelho);
+}
+
+.erro {
+  color: var(--vermelho);
+  font-size: 0.85rem;
+}
+
+.suave {
+  color: var(--suave);
+}
+
+/* Cópia do cartão que acompanha o mouse durante o arraste (o CDK a coloca no <body>) */
+.cdk-drag-preview {
+  list-style: none;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.25);
+  border-radius: 8px;
+  cursor: grabbing;
+}
+
+.cdk-drag-animating {
+  transition: transform 200ms ease;
+}

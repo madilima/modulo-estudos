@@ -1,0 +1,50 @@
+.cabecalho h1 {
+  font: var(--mat-sys-headline-medium);
+  margin: 0;
+}
+
+.sub {
+  color: var(--mat-sys-on-surface-variant);
+  margin: 0.25rem 0 1.5rem;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 44rem;
+}
+
+.campo-prioridade {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.campo-prioridade span {
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.campo-prioridade small {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+mat-button-toggle-group {
+  flex-wrap: wrap;
+}
+
+.erro {
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+}
+
+.botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

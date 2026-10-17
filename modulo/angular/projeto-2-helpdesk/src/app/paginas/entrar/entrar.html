@@ -1,0 +1,67 @@
+<main class="pagina">
+  <mat-card class="cartao" appearance="outlined">
+    @if (enviando()) {
+      <mat-progress-bar mode="indeterminate" />
+    }
+    <mat-card-content>
+      <h1>
+        <mat-icon aria-hidden="true">support_agent</mat-icon>
+        Helpdesk
+      </h1>
+      <p class="sub">Entre para abrir e acompanhar chamados.</p>
+
+      @if (motivo() === 'expirou') {
+        <p class="alerta" role="alert">Sua sessão expirou. Entre de novo.</p>
+      }
+
+      <form [formGroup]="formulario" (ngSubmit)="entrar()">
+        <mat-form-field>
+          <mat-label>E-mail</mat-label>
+          <input matInput type="email" formControlName="email" autocomplete="username" />
+          @if (formulario.controls.email.hasError('required')) {
+            <mat-error>Informe o e-mail.</mat-error>
+          } @else if (formulario.controls.email.hasError('email')) {
+            <mat-error>E-mail inválido.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Senha</mat-label>
+          <input
+            matInput
+            [type]="mostrarSenha() ? 'text' : 'password'"
+            formControlName="senha"
+            autocomplete="current-password"
+          />
+          <button
+            matIconButton
+            matSuffix
+            type="button"
+            (click)="mostrarSenha.set(!mostrarSenha())"
+            [attr.aria-label]="mostrarSenha() ? 'Esconder senha' : 'Mostrar senha'"
+          >
+            <mat-icon>{{ mostrarSenha() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error>Informe a senha.</mat-error>
+        </mat-form-field>
+
+        @if (erro()) {
+          <p class="alerta" role="alert">{{ erro() }}</p>
+        }
+
+        <button matButton="filled" type="submit" class="entrar" [disabled]="enviando()">
+          {{ enviando() ? 'Entrando...' : 'Entrar' }}
+        </button>
+      </form>
+
+      <section class="teste" aria-labelledby="titulo-teste">
+        <h2 id="titulo-teste">Contas de teste</h2>
+        @for (conta of contasTeste; track conta.id) {
+          <button matButton="outlined" type="button" (click)="preencher(conta.email, conta.senha)">
+            Usar {{ conta.papel }} ({{ conta.nome }})
+          </button>
+        }
+      </section>
+    </mat-card-content>
+  </mat-card>
+</main>

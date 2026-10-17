@@ -1,0 +1,43 @@
+<article [attr.aria-label]="tarefa().titulo">
+  <div class="topo">
+    <span class="prioridade">{{ rotuloPrioridade() }}</span>
+    @if (tarefa().prazo) {
+      <span class="prazo" [attr.data-situacao]="situacao()">
+        @if (situacao() === 'concluida') {
+          Prazo {{ tarefa().prazo | date: 'dd/MM' }}
+        } @else {
+          {{ tarefa().prazo | prazo: hoje() }}
+        }
+      </span>
+    }
+  </div>
+
+  <h3>{{ tarefa().titulo }}</h3>
+
+  @if (tarefa().descricao) {
+    <p class="descricao">{{ tarefa().descricao }}</p>
+  }
+
+  @if (tarefa().etiquetas.length) {
+    <ul class="etiquetas" aria-label="Etiquetas">
+      @for (etiqueta of tarefa().etiquetas; track etiqueta) {
+        <li>#{{ etiqueta }}</li>
+      }
+    </ul>
+  }
+
+  <div class="acoes">
+    @if (anterior(); as coluna) {
+      <button type="button" class="icone" [attr.aria-label]="'Mover para ' + coluna.titulo" [title]="'Mover para ' + coluna.titulo" (click)="mover.emit(coluna)">
+        ←
+      </button>
+    }
+    <button type="button" (click)="editar.emit()">Editar</button>
+    <button type="button" class="perigo" (click)="remover.emit()">Remover</button>
+    @if (proxima(); as coluna) {
+      <button type="button" class="icone" [attr.aria-label]="'Mover para ' + coluna.titulo" [title]="'Mover para ' + coluna.titulo" (click)="mover.emit(coluna)">
+        →
+      </button>
+    }
+  </div>
+</article>
