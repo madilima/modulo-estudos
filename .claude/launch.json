@@ -60,6 +60,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["start", "--prefix", "modulo/angular/projeto-2-helpdesk", "--", "--port", "4203"],
       "port": 4203
+    },
+    {
+      "name": "go-api-biblioteca",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["PORTA=8085", "go", "-C", "modulo/go/projeto-2-api-biblioteca", "run", "./cmd/api"],
+      "port": 8085
     }
   ]
 }
