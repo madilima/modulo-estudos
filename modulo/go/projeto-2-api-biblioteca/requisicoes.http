@@ -1,0 +1,68 @@
+# Requisições prontas para a extensão "REST Client" do VS Code
+# (clique em "Send Request" acima de cada uma). Suba a API antes: ./executar.sh
+
+@base = http://localhost:8080
+@chave = segredo
+
+### Saúde
+GET {{base}}/saude
+
+### Livros (busca, só disponíveis, paginação)
+GET {{base}}/livros?q=machado&disponiveis=true&pagina=1&por_pagina=5
+
+### Um livro
+GET {{base}}/livros/1
+
+### Cadastrar livro
+POST {{base}}/livros
+Content-Type: application/json
+X-API-Key: {{chave}}
+
+{
+  "isbn": "978-85-359-1484-9",
+  "titulo": "Quarto de Despejo",
+  "autor": "Carolina Maria de Jesus",
+  "ano": 1960,
+  "exemplares": 2
+}
+
+### Atualizar livro
+PUT {{base}}/livros/11
+Content-Type: application/json
+X-API-Key: {{chave}}
+
+{
+  "isbn": "978-85-359-1484-9",
+  "titulo": "Quarto de Despejo: Diário de uma Favelada",
+  "autor": "Carolina Maria de Jesus",
+  "ano": 1960,
+  "exemplares": 3
+}
+
+### Cadastrar leitor
+POST {{base}}/leitores
+Content-Type: application/json
+X-API-Key: {{chave}}
+
+{ "nome": "Davi Rocha", "email": "davi@exemplo.com" }
+
+### Situação de um leitor
+GET {{base}}/leitores/2
+
+### Emprestar
+POST {{base}}/emprestimos
+Content-Type: application/json
+X-API-Key: {{chave}}
+
+{ "livro_id": 4, "leitor_id": 3 }
+
+### Atrasados
+GET {{base}}/emprestimos?situacao=atrasado
+
+### Devolver
+POST {{base}}/emprestimos/1/devolucao
+X-API-Key: {{chave}}
+
+### Renovar
+POST {{base}}/emprestimos/2/renovacao
+X-API-Key: {{chave}}

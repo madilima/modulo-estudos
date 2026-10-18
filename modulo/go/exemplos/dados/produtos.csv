@@ -1,0 +1,9 @@
+codigo,nome,categoria,preco,estoque,validade
+1001,Café torrado 500g,mercearia,18.90,40,2027-03-15
+1002,Leite integral 1L,laticínios,6.49,120,2026-11-02
+1003,Iogurte natural,laticínios,3.99,60,2026-10-25
+1004,Fone de ouvido,eletrônicos,89.90,15,
+1005,"Biscoito ""recheado"" 140g",mercearia,4.5,200,2027-01-10
+1006,Queijo minas 500g,laticínios,dezenove,30,2026-11-10
+1007,Carregador USB-C,eletrônicos,59.00,0,
+1008,Pão de forma,padaria,8.99,25,2026-10-21

@@ -1,0 +1,15 @@
+# Arquivos gerados ao rodar os exemplos
+exemplos/saida/
+
+# Executáveis gerados com "go build" (nomes usados nos READMEs)
+projeto-1-analisador-logs/analisador
+projeto-2-api-biblioteca/api
+*.exe
+
+# Relatórios gerados à mão
+projeto-1-analisador-logs/resumo.json
+
+# Cobertura e binários de teste
+*.out
+*.test
+cover.html
