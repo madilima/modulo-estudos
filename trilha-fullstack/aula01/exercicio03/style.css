@@ -1,9 +1,4 @@
-/* ==========================================================================
-   Variáveis
-   ========================================================================== */
-
 :root {
-  /* Cores (paleta do Figma) */
   --cor-primaria: #6604FF;
   --cor-primaria-light: #944FFF;
   --cor-primaria-dark: #330280;
@@ -15,33 +10,13 @@
   --cor-cinza-claro: #EFEFEF;
   --cor-branco: #FFFFFF;
 
-  /* Fontes */
-  --fonte-principal: 'Poppins', Arial, sans-serif;
-  --peso-leve: 300;
-  --peso-regular: 400;
-  --peso-medio: 500;
-  --peso-semi-negrito: 600;
-  --peso-negrito: 700;
-  --peso-extra-negrito: 800;
-  --peso-black: 900;
-
-  /* Layout (escala de 8) */
-  --largura-container: 1280px;
-  --margem-lateral: 80px;
-  --altura-cabecalho: 80px;
-  --raio-borda: 8px;
+  --fonte: 'Poppins', sans-serif;
 }
 
-/* ==========================================================================
-   Base
-   ========================================================================== */
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+* {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 html {
@@ -49,16 +24,16 @@ html {
 }
 
 body {
-  font-family: var(--fonte-principal);
+  font-family: var(--fonte);
   font-size: 16px;
   line-height: 24px;
   color: var(--cor-preto);
   background-color: var(--cor-branco);
+  overflow-x: hidden;
 }
 
 img {
   display: block;
-  max-width: 100%;
 }
 
 ul {
@@ -66,42 +41,37 @@ ul {
 }
 
 section {
-  scroll-margin-top: var(--altura-cabecalho);
+  scroll-margin-top: 80px;
 }
 
 .container {
-  width: min(var(--largura-container), 100% - 2 * var(--margem-lateral));
-  margin-inline: auto;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 80px;
 }
-
-/* ==========================================================================
-   Cabeçalho
-   ========================================================================== */
 
 .cabecalho {
   position: sticky;
   top: 0;
   z-index: 10;
-  height: var(--altura-cabecalho);
   background-color: var(--cor-branco);
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.1);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
 }
 
-.cabecalho__conteudo {
-  height: 100%;
+.cabecalho-conteudo {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  height: 80px;
 }
 
 .logo {
   font-size: 36px;
-  font-weight: var(--peso-black);
+  font-weight: 900;
   line-height: 1;
-  letter-spacing: -0.07em;
+  letter-spacing: -2.5px;
   color: var(--cor-branco);
   text-decoration: none;
-  /* contorno da logo (várias sombras sem desfoque formam a borda) */
   text-shadow:
     3px 0 0 var(--cor-primaria),
     -3px 0 0 var(--cor-primaria),
@@ -118,48 +88,31 @@ section {
   gap: 40px;
 }
 
-.menu__link {
-  display: inline-flex;
-  flex-direction: column;
+.menu a {
   color: var(--cor-preto);
   text-decoration: none;
 }
 
-/* reserva a largura do texto em negrito para o menu não "pular" no hover */
-.menu__link::after {
-  content: attr(data-texto);
-  content: attr(data-texto) / "";
-  height: 0;
-  overflow: hidden;
-  visibility: hidden;
-  font-weight: var(--peso-negrito);
-}
-
-.menu__link:hover,
-.menu__link:focus-visible {
+.menu a:hover {
   color: var(--cor-secundaria);
-  font-weight: var(--peso-negrito);
+  font-weight: 700;
 }
 
-/* ==========================================================================
-   Sobre
-   ========================================================================== */
-
-.sobre__conteudo {
+.sobre {
   position: relative;
-  padding: 48px 0 72px 490px;
+  padding: 48px 0 72px;
 }
 
-.sobre__imagem {
+.sobre-imagem {
   position: absolute;
   top: 14px;
-  left: calc(-1 * var(--margem-lateral));
+  left: 0;
   width: 426px;
   height: 507px;
-  background: url("assets/imagens/sobre-forma.png") no-repeat;
+  background-image: url("assets/imagens/sobre-forma.png");
 }
 
-.sobre__foto {
+.sobre-imagem img {
   position: absolute;
   top: 81px;
   left: 80px;
@@ -169,139 +122,125 @@ section {
   object-fit: cover;
 }
 
-.sobre__texto {
+.sobre-texto {
   max-width: 628px;
+  margin-left: 490px;
 }
 
-.sobre__saudacao {
+.saudacao {
   font-size: 32px;
   line-height: 48px;
 }
 
-.sobre__nome {
+.nome {
   width: fit-content;
   margin-top: 24px;
   font-size: 48px;
   line-height: 72px;
-  font-weight: var(--peso-negrito);
-  background-image: linear-gradient(90deg, var(--cor-secundaria-dark), var(--cor-secundaria));
-  background-clip: text;
+  background: linear-gradient(90deg, var(--cor-secundaria-dark), var(--cor-secundaria));
   -webkit-background-clip: text;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
-.sobre__descricao {
+.descricao {
   margin-top: 8px;
   color: var(--cor-cinza-escuro);
 }
 
-.sobre__nome + .sobre__descricao {
+.nome + .descricao {
   margin-top: 16px;
 }
 
-.sobre__descricao strong {
-  font-weight: var(--peso-semi-negrito);
+.descricao strong {
+  font-weight: 600;
   color: var(--cor-preto);
 }
 
-.sobre__acoes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.botoes {
+  display: flex;
   gap: 24px;
   margin-top: 40px;
 }
 
-/* ==========================================================================
-   Botões
-   ========================================================================== */
-
 .botao {
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   gap: 8px;
+  width: 302px;
   height: 48px;
-  border: 1px solid transparent;
+  border: 1px solid var(--cor-secundaria);
   border-radius: 4px;
-  font-weight: var(--peso-medio);
+  font-weight: 500;
   text-decoration: none;
-  transition: background-color 0.2s, color 0.2s;
 }
 
-.botao__icone {
+.botao img {
   width: 24px;
   height: 24px;
 }
 
-.botao--primario {
+.botao-primario {
+  border-color: var(--cor-secundaria-dark);
   background-color: var(--cor-secundaria-dark);
   color: var(--cor-branco);
 }
 
-.botao--primario:hover {
+.botao-primario:hover {
+  border-color: var(--cor-secundaria);
   background-color: var(--cor-secundaria);
 }
 
-.botao--secundario {
-  border-color: var(--cor-secundaria);
+.botao-secundario {
   background-color: var(--cor-branco);
   color: var(--cor-secundaria);
 }
 
-.botao--secundario:hover {
+.botao-secundario:hover {
   background-color: var(--cor-cinza-claro);
 }
 
-/* ==========================================================================
-   Títulos de seção ("tech Stack", "meus Projetos")
-   ========================================================================== */
-
-.titulo-secao {
-  display: flex;
-  flex-direction: column;
+.titulo {
   color: var(--cor-secundaria-light);
 }
 
-.titulo-secao__leve {
+.titulo span {
+  display: block;
+}
+
+.titulo-pequeno {
   font-size: 48px;
   line-height: 40px;
-  font-weight: var(--peso-regular);
+  font-weight: 400;
 }
 
-.titulo-secao__destaque {
+.titulo-grande {
   font-size: 64px;
   line-height: 56px;
-  font-weight: var(--peso-extra-negrito);
+  font-weight: 800;
 }
 
-.titulo-secao--centralizado {
-  align-items: center;
+.titulo-centro {
+  text-align: center;
   color: var(--cor-branco);
 }
 
-.titulo-secao--centralizado .titulo-secao__leve {
+.titulo-centro .titulo-pequeno {
   font-size: 40px;
   line-height: 32px;
 }
-
-/* ==========================================================================
-   Tech Stack
-   ========================================================================== */
 
 .tech-stack {
   position: relative;
   padding: 72px 0 80px;
   background-color: var(--cor-preto);
-  overflow-x: clip;
 }
 
-/* fita 3D decorativa: sobe por cima do fim da seção Sobre e fica atrás dos cards */
-.tech-stack__fita {
+.fita {
   position: absolute;
   top: -202px;
-  left: calc(50% - 145px);
+  right: -30px;
   width: 895px;
-  max-width: none;
   pointer-events: none;
 }
 
@@ -309,176 +248,146 @@ section {
   position: relative;
 }
 
-.tech-stack__lista {
+.lista-tech {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
   margin-top: 48px;
 }
 
-.tech-card {
+.card-tech {
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   height: 136px;
-  border-radius: var(--raio-borda);
+  border-radius: 8px;
   background-color: var(--cor-branco);
-  box-shadow: 0 4px 8px rgb(0 0 0 / 0.16);
-  font-weight: var(--peso-medio);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.16);
+  font-weight: 500;
 }
 
-.tech-card__icone {
+.card-tech img {
   width: 64px;
   height: 64px;
 }
 
-/* ==========================================================================
-   Projetos
-   ========================================================================== */
-
 .projetos {
   padding: 56px 0 92px;
-  background-color: var(--cor-secundaria-light);
-  background-image:
-    linear-gradient(
-      to bottom,
-      transparent 15%,
-      rgb(183 172 185 / 0.7) 56%,
-      color-mix(in srgb, var(--cor-secundaria-dark) 50%, #A0A0A0) 78%
-    ),
-    url("assets/imagens/textura-papel.png");
+  background-image: url("assets/imagens/textura-papel.png"), linear-gradient(var(--cor-secundaria-light) 15%, #A3BDC6 56%, #598384 78%);
   background-size: cover;
-  background-blend-mode: normal, multiply;
+  background-blend-mode: multiply;
 }
 
-.projetos__lista {
-  display: grid;
-  grid-template-columns: repeat(2, 464px);
+.lista-projetos {
+  display: flex;
   justify-content: center;
   gap: 24px;
   margin-top: 64px;
 }
 
-.projeto-card {
-  height: 100%;
+.card-projeto {
+  display: flex;
+  flex-direction: column;
+  width: 464px;
+  border-radius: 8px;
   overflow: hidden;
-  border-radius: var(--raio-borda);
   background-color: var(--cor-branco);
 }
 
-.projeto-card__imagem {
+.imagem-projeto {
   width: 100%;
   height: 220px;
   object-fit: cover;
 }
 
-.projeto-card__conteudo {
+.card-projeto-texto {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
   padding: 20px 24px 24px;
 }
 
-.projeto-card__titulo {
+.card-projeto h3 {
   font-size: 24px;
   line-height: 32px;
-  font-weight: var(--peso-medio);
+  font-weight: 500;
 }
 
-.projeto-card__descricao {
+.descricao-projeto {
   margin-top: 4px;
-  font-weight: var(--peso-leve);
+  font-weight: 300;
   color: var(--cor-cinza-escuro);
 }
 
-.projeto-card__data {
+.data {
   display: flex;
   align-items: center;
   gap: 4px;
-  margin-top: 24px;
+  margin-top: auto;
+  padding-top: 24px;
   font-size: 14px;
   line-height: 20px;
-  font-weight: var(--peso-leve);
+  font-weight: 300;
   color: var(--cor-cinza-escuro);
 }
 
-.projeto-card__data-icone {
+.data img {
   width: 20px;
   height: 20px;
 }
-
-/* ==========================================================================
-   Contato
-   ========================================================================== */
 
 .contato {
   padding: 56px 0 64px;
   background-color: var(--cor-cinza-claro);
 }
 
-.contato__conteudo {
+.contato-conteudo {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
-.contato__icone {
+.icone-contato {
   width: 64px;
   height: 64px;
 }
 
-.contato__titulo {
+.contato h2 {
   font-size: 40px;
   line-height: 48px;
-  font-weight: var(--peso-medio);
+  font-weight: 500;
   color: var(--cor-secundaria);
 }
 
-.contato__frase {
+.frase {
   font-size: 14px;
   line-height: 20px;
   font-style: italic;
   color: var(--cor-cinza-escuro);
 }
 
-.contato__enderecos {
+.lista-contato {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
   margin-top: 32px;
-  font-style: normal;
 }
 
-.contato__lista {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
+.lista-contato a {
+  display: block;
 }
 
-.contato__link {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 20px;
-  line-height: 32px;
-  color: var(--cor-preto);
-  text-underline-offset: 4px;
-}
-
-.contato__link:hover {
-  color: var(--cor-secundaria);
-}
-
-.contato__link-icone {
+.lista-contato img {
   width: 32px;
   height: 32px;
 }
 
-/* ==========================================================================
-   Rodapé
-   ========================================================================== */
-
 .rodape {
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   height: 80px;
   font-size: 14px;
   color: var(--cor-primaria);
