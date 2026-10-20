@@ -1,0 +1,10 @@
+/* CSS externo: usado pela seção "CSS Externo" */
+
+.externo {
+  color: #b31b1b;
+}
+
+.externo h2,
+.externo h4 {
+  font-weight: normal;
+}

@@ -66,6 +66,12 @@
       "runtimeExecutable": "env",
       "runtimeArgs": ["PORTA=8085", "go", "-C", "modulo/go/projeto-2-api-biblioteca", "run", "./cmd/api"],
       "port": 8085
+    },
+    {
+      "name": "fullstack-aula01",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "5501", "-d", "trilha-fullstack/aula01"],
+      "port": 5501
     }
   ]
 }
