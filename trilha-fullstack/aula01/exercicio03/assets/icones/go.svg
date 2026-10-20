@@ -1,0 +1,9 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(0 34) scale(.64)" stroke="#00ADD8" stroke-linecap="round">
+<path d="M8 13h16M2 20h18M10 27h10" stroke-width="3"/>
+<g transform="skewX(-12) translate(8 0)" stroke-width="7.5">
+<path d="M53 11a16 14 0 1 0 3 9H44"/>
+<ellipse cx="80" cy="20" rx="14" ry="13"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,485 @@
+/* ==========================================================================
+   Variáveis
+   ========================================================================== */
+
+:root {
+  /* Cores (paleta do Figma) */
+  --cor-primaria: #6604FF;
+  --cor-primaria-light: #944FFF;
+  --cor-primaria-dark: #330280;
+  --cor-secundaria: #13AFAA;
+  --cor-secundaria-light: #5AC7C4;
+  --cor-secundaria-dark: #0A5855;
+  --cor-preto: #2A2A2A;
+  --cor-cinza-escuro: #545454;
+  --cor-cinza-claro: #EFEFEF;
+  --cor-branco: #FFFFFF;
+
+  /* Fontes */
+  --fonte-principal: 'Poppins', Arial, sans-serif;
+  --peso-leve: 300;
+  --peso-regular: 400;
+  --peso-medio: 500;
+  --peso-semi-negrito: 600;
+  --peso-negrito: 700;
+  --peso-extra-negrito: 800;
+  --peso-black: 900;
+
+  /* Layout (escala de 8) */
+  --largura-container: 1280px;
+  --margem-lateral: 80px;
+  --altura-cabecalho: 80px;
+  --raio-borda: 8px;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-principal);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--cor-preto);
+  background-color: var(--cor-branco);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+section {
+  scroll-margin-top: var(--altura-cabecalho);
+}
+
+.container {
+  width: min(var(--largura-container), 100% - 2 * var(--margem-lateral));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Cabeçalho
+   ========================================================================== */
+
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--altura-cabecalho);
+  background-color: var(--cor-branco);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.1);
+}
+
+.cabecalho__conteudo {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 36px;
+  font-weight: var(--peso-black);
+  line-height: 1;
+  letter-spacing: -0.07em;
+  color: var(--cor-branco);
+  text-decoration: none;
+  /* contorno da logo (várias sombras sem desfoque formam a borda) */
+  text-shadow:
+    3px 0 0 var(--cor-primaria),
+    -3px 0 0 var(--cor-primaria),
+    0 3px 0 var(--cor-primaria),
+    0 -3px 0 var(--cor-primaria),
+    2px 2px 0 var(--cor-primaria),
+    -2px -2px 0 var(--cor-primaria),
+    2px -2px 0 var(--cor-primaria),
+    -2px 2px 0 var(--cor-primaria);
+}
+
+.menu {
+  display: flex;
+  gap: 40px;
+}
+
+.menu__link {
+  display: inline-flex;
+  flex-direction: column;
+  color: var(--cor-preto);
+  text-decoration: none;
+}
+
+/* reserva a largura do texto em negrito para o menu não "pular" no hover */
+.menu__link::after {
+  content: attr(data-texto);
+  content: attr(data-texto) / "";
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: var(--peso-negrito);
+}
+
+.menu__link:hover,
+.menu__link:focus-visible {
+  color: var(--cor-secundaria);
+  font-weight: var(--peso-negrito);
+}
+
+/* ==========================================================================
+   Sobre
+   ========================================================================== */
+
+.sobre__conteudo {
+  position: relative;
+  padding: 48px 0 72px 490px;
+}
+
+.sobre__imagem {
+  position: absolute;
+  top: 14px;
+  left: calc(-1 * var(--margem-lateral));
+  width: 426px;
+  height: 507px;
+  background: url("assets/imagens/sobre-forma.png") no-repeat;
+}
+
+.sobre__foto {
+  position: absolute;
+  top: 81px;
+  left: 80px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.sobre__texto {
+  max-width: 628px;
+}
+
+.sobre__saudacao {
+  font-size: 32px;
+  line-height: 48px;
+}
+
+.sobre__nome {
+  width: fit-content;
+  margin-top: 24px;
+  font-size: 48px;
+  line-height: 72px;
+  font-weight: var(--peso-negrito);
+  background-image: linear-gradient(90deg, var(--cor-secundaria-dark), var(--cor-secundaria));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.sobre__descricao {
+  margin-top: 8px;
+  color: var(--cor-cinza-escuro);
+}
+
+.sobre__nome + .sobre__descricao {
+  margin-top: 16px;
+}
+
+.sobre__descricao strong {
+  font-weight: var(--peso-semi-negrito);
+  color: var(--cor-preto);
+}
+
+.sobre__acoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+/* ==========================================================================
+   Botões
+   ========================================================================== */
+
+.botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-weight: var(--peso-medio);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.botao__icone {
+  width: 24px;
+  height: 24px;
+}
+
+.botao--primario {
+  background-color: var(--cor-secundaria-dark);
+  color: var(--cor-branco);
+}
+
+.botao--primario:hover {
+  background-color: var(--cor-secundaria);
+}
+
+.botao--secundario {
+  border-color: var(--cor-secundaria);
+  background-color: var(--cor-branco);
+  color: var(--cor-secundaria);
+}
+
+.botao--secundario:hover {
+  background-color: var(--cor-cinza-claro);
+}
+
+/* ==========================================================================
+   Títulos de seção ("tech Stack", "meus Projetos")
+   ========================================================================== */
+
+.titulo-secao {
+  display: flex;
+  flex-direction: column;
+  color: var(--cor-secundaria-light);
+}
+
+.titulo-secao__leve {
+  font-size: 48px;
+  line-height: 40px;
+  font-weight: var(--peso-regular);
+}
+
+.titulo-secao__destaque {
+  font-size: 64px;
+  line-height: 56px;
+  font-weight: var(--peso-extra-negrito);
+}
+
+.titulo-secao--centralizado {
+  align-items: center;
+  color: var(--cor-branco);
+}
+
+.titulo-secao--centralizado .titulo-secao__leve {
+  font-size: 40px;
+  line-height: 32px;
+}
+
+/* ==========================================================================
+   Tech Stack
+   ========================================================================== */
+
+.tech-stack {
+  position: relative;
+  padding: 72px 0 80px;
+  background-color: var(--cor-preto);
+  overflow-x: clip;
+}
+
+/* fita 3D decorativa: sobe por cima do fim da seção Sobre e fica atrás dos cards */
+.tech-stack__fita {
+  position: absolute;
+  top: -202px;
+  left: calc(50% - 145px);
+  width: 895px;
+  max-width: none;
+  pointer-events: none;
+}
+
+.tech-stack .container {
+  position: relative;
+}
+
+.tech-stack__lista {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.tech-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 136px;
+  border-radius: var(--raio-borda);
+  background-color: var(--cor-branco);
+  box-shadow: 0 4px 8px rgb(0 0 0 / 0.16);
+  font-weight: var(--peso-medio);
+}
+
+.tech-card__icone {
+  width: 64px;
+  height: 64px;
+}
+
+/* ==========================================================================
+   Projetos
+   ========================================================================== */
+
+.projetos {
+  padding: 56px 0 92px;
+  background-color: var(--cor-secundaria-light);
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 15%,
+      rgb(183 172 185 / 0.7) 56%,
+      color-mix(in srgb, var(--cor-secundaria-dark) 50%, #A0A0A0) 78%
+    ),
+    url("assets/imagens/textura-papel.png");
+  background-size: cover;
+  background-blend-mode: normal, multiply;
+}
+
+.projetos__lista {
+  display: grid;
+  grid-template-columns: repeat(2, 464px);
+  justify-content: center;
+  gap: 24px;
+  margin-top: 64px;
+}
+
+.projeto-card {
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--raio-borda);
+  background-color: var(--cor-branco);
+}
+
+.projeto-card__imagem {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.projeto-card__conteudo {
+  padding: 20px 24px 24px;
+}
+
+.projeto-card__titulo {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: var(--peso-medio);
+}
+
+.projeto-card__descricao {
+  margin-top: 4px;
+  font-weight: var(--peso-leve);
+  color: var(--cor-cinza-escuro);
+}
+
+.projeto-card__data {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 24px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--peso-leve);
+  color: var(--cor-cinza-escuro);
+}
+
+.projeto-card__data-icone {
+  width: 20px;
+  height: 20px;
+}
+
+/* ==========================================================================
+   Contato
+   ========================================================================== */
+
+.contato {
+  padding: 56px 0 64px;
+  background-color: var(--cor-cinza-claro);
+}
+
+.contato__conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.contato__icone {
+  width: 64px;
+  height: 64px;
+}
+
+.contato__titulo {
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: var(--peso-medio);
+  color: var(--cor-secundaria);
+}
+
+.contato__frase {
+  font-size: 14px;
+  line-height: 20px;
+  font-style: italic;
+  color: var(--cor-cinza-escuro);
+}
+
+.contato__enderecos {
+  margin-top: 32px;
+  font-style: normal;
+}
+
+.contato__lista {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.contato__link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  line-height: 32px;
+  color: var(--cor-preto);
+  text-underline-offset: 4px;
+}
+
+.contato__link:hover {
+  color: var(--cor-secundaria);
+}
+
+.contato__link-icone {
+  width: 32px;
+  height: 32px;
+}
+
+/* ==========================================================================
+   Rodapé
+   ========================================================================== */
+
+.rodape {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  font-size: 14px;
+  color: var(--cor-primaria);
+}

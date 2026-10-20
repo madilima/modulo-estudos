@@ -1,0 +1,946 @@
+/*
+  Flexbox Miau — estilo
+
+  Layout: duas metades. À esquerda, o painel com as instruções e o editor (cor de ameixa);
+  à direita, o tapete sobre o piso de madeira, que fica parado enquanto o painel rola.
+  No celular o tapete vai para cima e continua visível enquanto você digita.
+
+  O jogo tem um visual único (sem tema escuro), como um tabuleiro: todas as cores estão aqui.
+*/
+:root {
+  color-scheme: light;
+
+  /* painel */
+  --ameixa: #4a3158;
+  --ameixa-escura: #34213f;
+  --creme: #f8eef3;
+  --creme-suave: #d6c5dc;
+  --pessego: #ffcf9e;
+  --coral: #e4527a;
+  --coral-halo: rgba(228, 82, 122, 0.38);
+  --branco: #ffffff;
+  --vidro: rgba(255, 255, 255, 0.1);
+  --vidro-forte: rgba(255, 255, 255, 0.2);
+  --sombra: rgba(20, 10, 25, 0.35);
+
+  /* editor */
+  --papel: #f2ebf3;
+  --papel-calha: #ddd0e2;
+  --papel-claro: #fffdfc;
+  --tinta: #2a1f2d;
+  --tinta-suave: #76697f;
+  --cod-seletor: #a03d66;
+  --cod-prop: #5b4891;
+  --cod-valor: #2c6b6a;
+
+  /* cena */
+  --madeira: #9a6a46;
+  --madeira-veio: #85583a;
+  --madeira-luz: rgba(255, 228, 196, 0.05);
+  --tapete: #3a7d7c;
+  --tapete-borda: #2b6463;
+  --tapete-ponto: rgba(255, 255, 255, 0.07);
+  --mostarda: #e7b85a;
+  --franja: #efe2c4;
+  --sombra-gato: rgba(12, 32, 32, 0.3);
+
+  /* tipografia */
+  --fonte-titulo: "Sniglet", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --fonte-texto: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fonte-codigo: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ameixa);
+  color: var(--creme);
+  font-family: var(--fonte-texto);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--pessego);
+  text-underline-offset: 3px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pessego);
+  outline-offset: 2px;
+}
+
+.jogo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100%;
+}
+
+/* ---------- painel ---------- */
+
+.painel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 36px 28px;
+  padding-left: max(clamp(16px, 4vw, 52px), env(safe-area-inset-left, 0px));
+  padding-right: clamp(16px, 3vw, 40px);
+}
+
+.painel > * {
+  width: 100%;
+  max-width: 680px;
+}
+
+.topo {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.logo {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--creme);
+}
+
+.logo span {
+  color: var(--pessego);
+}
+
+.logo-gato {
+  flex: none;
+  width: 1.1em;
+  height: 1em;
+  fill: var(--pessego);
+}
+
+.logo-gato .olho-logo {
+  fill: var(--ameixa);
+}
+
+.niveis {
+  display: flex;
+  border-radius: 8px;
+  background: var(--vidro);
+}
+
+.niveis button {
+  min-height: 40px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.niveis button:hover:not(:disabled) {
+  background: var(--vidro);
+}
+
+.seta {
+  width: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+
+.seta svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.seta:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.niveis .nivel-atual {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-inline: 1px solid var(--vidro);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.caret {
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
+}
+
+.menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(300px, 100%);
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--ameixa-escura);
+  box-shadow: 0 14px 34px var(--sombra);
+}
+
+.menu-titulo {
+  margin: 0 0 10px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--creme-suave);
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.grade button {
+  max-width: 100%;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 6px;
+  background: var(--vidro);
+  font-family: var(--fonte-codigo);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.grade button:hover {
+  background: var(--vidro-forte);
+}
+
+.grade button.feito {
+  background: var(--pessego);
+  color: var(--tinta);
+}
+
+.grade button[aria-current="true"] {
+  box-shadow: 0 0 0 2px var(--creme);
+}
+
+.apagar {
+  margin-top: 12px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  color: var(--creme-suave);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.apagar[data-confirmar] {
+  color: var(--pessego);
+}
+
+/* ---------- instruções ---------- */
+
+.area-jogo {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.instrucoes {
+  position: relative;
+}
+
+.instrucoes p {
+  margin: 0 0 0.75em;
+}
+
+.instrucoes ul {
+  margin: 0 0 0.75em;
+  padding-left: 1.3em;
+}
+
+.instrucoes li {
+  margin: 0.25em 0;
+}
+
+.instrucoes > :last-child {
+  margin-bottom: 0;
+}
+
+.instrucoes strong {
+  font-weight: 700;
+  color: var(--pessego);
+}
+
+.instrucoes code,
+.prop,
+.aprendidas code {
+  padding: 0.08em 0.36em;
+  border-radius: 4px;
+  background: var(--vidro);
+  font-family: var(--fonte-codigo);
+  font-size: 0.86em;
+  color: var(--pessego);
+  white-space: nowrap;
+}
+
+.prop {
+  border: 0;
+  font-weight: 600;
+  line-height: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.prop:hover,
+.prop[aria-expanded="true"] {
+  background: var(--vidro-forte);
+}
+
+.dica {
+  position: absolute;
+  z-index: 20;
+  width: min(360px, 100%);
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--ameixa-escura);
+  box-shadow: 0 14px 34px var(--sombra);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.instrucoes .dica-nome {
+  margin: 0 0 4px;
+  font-family: var(--fonte-codigo);
+  font-weight: 600;
+  color: var(--pessego);
+}
+
+.instrucoes .dica-onde {
+  margin: 0 0 10px;
+  color: var(--creme-suave);
+}
+
+.dica dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 12px;
+}
+
+.dica dt {
+  font-family: var(--fonte-codigo);
+  font-size: 14px;
+  color: var(--pessego);
+}
+
+.dica dd {
+  margin: 0;
+}
+
+/* ---------- editor ---------- */
+
+.editor {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--papel);
+  color: var(--tinta-suave);
+  font-family: var(--fonte-codigo);
+  font-size: 16px;
+  line-height: 26px;
+  box-shadow: 0 3px 0 var(--ameixa-escura);
+}
+
+.numeros {
+  flex: none;
+  width: 46px;
+  padding: 14px 10px 14px 0;
+  background: var(--papel-calha);
+  color: var(--tinta-suave);
+  text-align: right;
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.codigo {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 14px 64px;
+}
+
+.codigo pre {
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.c-sel {
+  color: var(--cod-seletor);
+}
+
+.c-prop {
+  color: var(--cod-prop);
+}
+
+.c-valor {
+  color: var(--cod-valor);
+}
+
+#resposta {
+  display: block;
+  width: calc(100% - 2ch);
+  margin-left: 2ch;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--papel-claro);
+  color: var(--tinta);
+  font: inherit;
+  line-height: inherit;
+  resize: none;
+  overflow: hidden;
+  outline: none;
+}
+
+#resposta:focus-visible {
+  box-shadow: 0 0 0 2px var(--coral);
+}
+
+.proximo {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--coral);
+  color: var(--branco);
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.proximo:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.proximo.pronto {
+  animation: chamar 1.6s ease-in-out infinite;
+}
+
+.avisos {
+  margin: -8px 0 0;
+  min-height: 1.45em;
+  font-size: 15px;
+  color: var(--pessego);
+}
+
+/* ---------- vitória ---------- */
+
+.vitoria {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vitoria h2 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.15;
+  text-wrap: balance;
+  color: var(--pessego);
+}
+
+.vitoria p {
+  margin: 0;
+}
+
+.aprendidas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.botao {
+  align-self: flex-start;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--coral);
+  color: var(--branco);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rodape {
+  margin-top: auto;
+  font-size: 14px;
+  color: var(--creme-suave);
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- cena: piso, tapete e as duas camadas ---------- */
+
+.cena {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding-block: 42px;
+  padding-left: 34px;
+  padding-right: max(34px, env(safe-area-inset-right, 0px));
+  background-color: var(--madeira);
+  background-image:
+    linear-gradient(90deg, var(--madeira-veio) 2px, transparent 2px),
+    repeating-linear-gradient(0deg, var(--madeira-luz) 0 3px, transparent 3px 11px);
+  background-size: 96px 100%, 100% 100%;
+}
+
+/* o tapete nunca fica muito mais alto que largo: sobra piso em volta */
+.moldura {
+  position: relative;
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 8px;
+  background-color: var(--tapete);
+  background-image: radial-gradient(var(--tapete-ponto) 1.6px, transparent 1.8px);
+  background-size: 22px 22px;
+  box-shadow:
+    inset 0 0 0 9px var(--tapete-borda),
+    inset 0 0 0 12px var(--mostarda),
+    inset 0 0 0 15px var(--tapete-borda),
+    0 14px 30px var(--sombra);
+}
+
+/* franjas do tapete */
+.moldura::before,
+.moldura::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  height: 16px;
+  background: repeating-linear-gradient(90deg, var(--franja) 0 3px, transparent 3px 8px);
+}
+
+.moldura::before {
+  bottom: 100%;
+}
+
+.moldura::after {
+  top: 100%;
+}
+
+/* #novelos recebe a solução; #tapete (os gatos) recebe o seu CSS */
+.camada {
+  position: absolute;
+  inset: 26px;
+  display: flex;
+}
+
+#tapete {
+  z-index: 1;
+}
+
+.gato,
+.novelo {
+  width: 20%;
+  height: 20%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.gato {
+  transform-origin: 0 0;
+}
+
+.arte {
+  display: block;
+  overflow: visible;
+}
+
+.novelo .arte {
+  width: 94%;
+  height: 94%;
+}
+
+.gato .arte {
+  width: 78%;
+  height: 78%;
+  filter: drop-shadow(0 3px 0 var(--sombra-gato));
+}
+
+.arte.entrar {
+  animation: entrar 0.32s ease-out both;
+}
+
+.resolvido .gato .arte {
+  animation: pulo 0.6s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.festa .gato .arte {
+  animation: festa 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+
+/* partes do gato */
+.pelo {
+  fill: var(--pelo);
+  stroke: var(--contorno);
+  stroke-width: 1.6;
+}
+
+.rabo {
+  transform-box: view-box;
+  transform-origin: 64px 86px;
+  animation: rabo 3s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * -0.8s);
+}
+
+.rabo-contorno,
+.rabo-pelo {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.rabo-contorno {
+  stroke: var(--contorno);
+  stroke-width: 10.2;
+}
+
+.rabo-pelo {
+  stroke: var(--pelo);
+  stroke-width: 7;
+}
+
+.barriga,
+.pata {
+  fill: var(--barriga);
+}
+
+.pata {
+  stroke: var(--contorno);
+  stroke-width: 1.6;
+}
+
+.orelha {
+  fill: var(--orelha);
+}
+
+.listra {
+  fill: none;
+  stroke: var(--listra);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.olho {
+  fill: var(--olho);
+}
+
+.pupila {
+  fill: var(--pupila);
+}
+
+.brilho {
+  fill: var(--branco);
+}
+
+.nariz {
+  fill: var(--nariz);
+}
+
+.boca,
+.bigode {
+  fill: none;
+  stroke: var(--bigode);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.olhos-abertos,
+.olho-feliz {
+  transition: opacity 0.2s;
+}
+
+.olho-feliz {
+  fill: none;
+  stroke: var(--olho);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+/* quando o gato está em cima do novelo certo, ele fecha os olhos de felicidade */
+.no-novelo .olhos-abertos {
+  opacity: 0;
+}
+
+.no-novelo .olho-feliz {
+  opacity: 1;
+}
+
+/* partes do novelo */
+.la {
+  fill: var(--la);
+  stroke: var(--la-fio);
+  stroke-width: 2.5;
+}
+
+.fios {
+  fill: none;
+  stroke: var(--la-fio);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.brilho-la {
+  fill: none;
+  stroke: var(--la-brilho);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.fio-solto {
+  fill: none;
+  stroke: var(--la);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* cores: o mesmo nome de classe pinta o gato e o novelo */
+.laranja {
+  --pelo: #f28c28;
+  --contorno: #a94f16;
+  --listra: #c4621a;
+  --barriga: #fdd8ad;
+  --orelha: #f5a3b5;
+  --olho: #2a1f2d;
+  --pupila: #2a1f2d;
+  --bigode: #6b3f1d;
+  --nariz: #e7718f;
+  --la: #f8b56e;
+  --la-fio: #d27a33;
+  --la-brilho: #ffdcb0;
+}
+
+.cinza {
+  --pelo: #a7a2b7;
+  --contorno: #67627a;
+  --listra: #7f7a92;
+  --barriga: #e8e5ef;
+  --orelha: #f2a6b8;
+  --olho: #2a1f2d;
+  --pupila: #2a1f2d;
+  --bigode: #4f4a5e;
+  --nariz: #e7718f;
+  --la: #cbc7d6;
+  --la-fio: #8e89a2;
+  --la-brilho: #ecebf2;
+}
+
+.preto {
+  --pelo: #2a2430;
+  --contorno: #6c6180;
+  --listra: #2a2430;
+  --barriga: #3b3443;
+  --orelha: #7a4b62;
+  --olho: #f2cf4a;
+  --pupila: #1a1520;
+  --bigode: #b9b1c6;
+  --nariz: #c9637f;
+  --la: #4a4157;
+  --la-fio: #73678a;
+  --la-brilho: #9285a6;
+}
+
+/* ---------- animações ---------- */
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes pulo {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translateY(-18%) rotate(-4deg);
+  }
+}
+
+@keyframes festa {
+  0%,
+  30%,
+  100% {
+    transform: none;
+  }
+  14% {
+    transform: translateY(-16%);
+  }
+}
+
+@keyframes rabo {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes chamar {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--coral-halo);
+  }
+  50% {
+    box-shadow: 0 0 0 7px var(--coral-halo);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- celular e tablet em pé ---------- */
+
+@media (max-width: 860px) {
+  body {
+    font-size: 16px;
+  }
+
+  .jogo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cena {
+    order: -1;
+    z-index: 10;
+    top: env(safe-area-inset-top, 0px);
+    height: min(44vh, 100vw);
+    box-shadow: 0 6px 18px var(--sombra);
+  }
+
+  .cena {
+    padding-block: 24px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .moldura {
+    box-shadow:
+      inset 0 0 0 6px var(--tapete-borda),
+      inset 0 0 0 8px var(--mostarda),
+      inset 0 0 0 10px var(--tapete-borda),
+      0 10px 20px var(--sombra);
+  }
+
+  .moldura::before,
+  .moldura::after {
+    height: 12px;
+  }
+
+  .camada {
+    inset: 14px;
+  }
+
+  .painel {
+    gap: 18px;
+    padding-block: 22px 24px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .painel > * {
+    max-width: none;
+  }
+
+  .editor {
+    font-size: 14px;
+    line-height: 23px;
+  }
+
+  .numeros {
+    width: 38px;
+    padding-right: 8px;
+  }
+
+  .codigo {
+    padding-inline: 10px;
+  }
+}
