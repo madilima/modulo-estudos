@@ -114,20 +114,23 @@ section {
 
 .sobre-imagem {
   position: absolute;
-  top: 14px;
+  top: 20px;
   left: 0;
-  width: 426px;
-  height: 507px;
-  background-image: url("assets/imagens/sobre-forma.png");
+  width: 469px;
+  height: 450px;
+  background-image: url("assets/imagens/sobre-fundo.png");
+  background-size: cover;
   animation: surgir 0.8s ease-out;
 }
 
 .sobre-imagem img {
   position: absolute;
-  top: 81px;
-  left: 80px;
-  width: 300px;
-  height: 300px;
+  top: 50%;
+  left: 50%;
+  width: 64%;
+  height: auto;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
   border-radius: 50%;
   object-fit: cover;
 }
@@ -278,8 +281,14 @@ section {
   top: -202px;
   right: -30px;
   width: 895px;
+  aspect-ratio: 895 / 749;
+  background-image: var(--degrade), url("assets/imagens/tech-stack-fita.png");
+  background-size: cover;
+  background-blend-mode: hue;
+  mask-image: url("assets/imagens/tech-stack-fita.png");
+  mask-size: cover;
+  filter: brightness(0.75);
   pointer-events: none;
-  animation: flutuar 6s ease-in-out infinite;
 }
 
 .tech-stack .container {
@@ -312,7 +321,7 @@ section {
 
 .projetos {
   padding: 56px 0 92px;
-  background-image: url("assets/imagens/textura-papel.png"), linear-gradient(#5F9894, #95E3DF);
+  background-image: url("assets/imagens/textura-papel.png"), linear-gradient(var(--cor-primaria-light), var(--cor-primaria));
   background-size: cover;
   background-blend-mode: multiply;
 }
@@ -447,15 +456,6 @@ section {
   }
 }
 
-@keyframes flutuar {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
 @keyframes acenar {
   0%, 60%, 100% {
     transform: rotate(0deg);
@@ -502,16 +502,8 @@ section {
   }
 
   .sobre-imagem {
-    width: 320px;
-    height: 381px;
-    background-size: cover;
-  }
-
-  .sobre-imagem img {
-    top: 61px;
-    left: 60px;
-    width: 225px;
-    height: 225px;
+    width: 344px;
+    height: 330px;
   }
 
   .sobre-texto {
@@ -634,18 +626,9 @@ section {
   .sobre-imagem {
     position: relative;
     top: 0;
-    width: 240px;
-    height: 286px;
-    margin: 0 auto -62px;
-    background-size: cover;
-    mask-image: linear-gradient(90deg, transparent, #000000 15%);
-  }
-
-  .sobre-imagem img {
-    top: 46px;
-    left: 45px;
-    width: 170px;
-    height: 170px;
+    width: 266px;
+    height: 255px;
+    margin: -42px auto -34px;
   }
 
   .sobre-texto {
