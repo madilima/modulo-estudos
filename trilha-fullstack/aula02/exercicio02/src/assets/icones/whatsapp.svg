@@ -1,0 +1,10 @@
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="degrade" x1="2" y1="0" x2="22" y2="0" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#6604FF"/>
+<stop offset="1" stop-color="#13AFAA"/>
+</linearGradient>
+</defs>
+<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" stroke="url(#degrade)" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M9.2 7.6c.3-.1.6 0 .8.3l.9 2c.1.3 0 .6-.2.8l-.6.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.6c.2-.2.5-.3.8-.2l2 .9c.3.1.4.5.3.8-.4 1.2-1.5 1.9-2.7 1.7-2.6-.4-5.9-3.7-6.3-6.4-.2-1.2.6-2.3 1.6-2.7Z" fill="url(#degrade)"/>
+</svg>

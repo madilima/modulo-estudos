@@ -1,0 +1,8 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 12h49a2 2 0 0 1 2 2v36a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V21Z" fill="#F4E9C8" stroke="#B8A16B" stroke-width="1.5" stroke-linejoin="round"/>
+<g fill="#2A2A2A">
+<rect x="10" y="17" width="2" height="4"/><rect x="18" y="17" width="2" height="4"/><rect x="30" y="17" width="2" height="4"/><rect x="42" y="17" width="2" height="4"/><rect x="54" y="17" width="2" height="4"/>
+<rect x="14" y="41" width="2" height="4"/><rect x="26" y="41" width="2" height="4"/><rect x="38" y="41" width="2" height="4"/><rect x="50" y="41" width="2" height="4"/>
+</g>
+<text x="33" y="36" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-weight="700" font-size="13" fill="#005CA5">COBOL</text>
+</svg>

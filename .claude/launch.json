@@ -78,6 +78,12 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "5502", "-d", "trilha-fullstack/flexbox-miau"],
       "port": 5502
+    },
+    {
+      "name": "fullstack-aula02-ex02",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "5503", "-d", "trilha-fullstack/aula02/exercicio02/src"],
+      "port": 5503
     }
   ]
 }

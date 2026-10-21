@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maria Pereira | Portfólio</title>
+  <link rel="icon" href="assets/icones/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <input type="checkbox" id="menu-mobile" class="menu-mobile-check">
+      <a href="#sobre" class="logo">MP.dev</a>
+      <label for="menu-mobile" class="botao-menu" aria-label="Abrir e fechar o menu">
+        <img src="assets/icones/menu.svg" alt="" class="icone-menu-abrir">
+        <img src="assets/icones/fechar.svg" alt="" class="icone-menu-fechar">
+      </label>
+      <nav>
+        <ul class="menu">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#tech-stack">Tech Stack</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="sobre" class="sobre">
+      <div class="container">
+        <div class="sobre-imagem">
+          <img src="assets/imagens/perfil.jpg" alt="Foto de Maria Pereira">
+        </div>
+
+        <div class="sobre-texto">
+          <p class="saudacao">Olá! <span class="aceno">👋</span></p>
+          <h1 class="nome">Maria Pereira</h1>
+          <p class="descricao">
+            Desenvolvedora de software apaixonada por criar soluções <strong>eficientes</strong> para
+            problemas <strong>complexos</strong>. Com expertise em desenvolvimento web e experiência em
+            diversas tecnologias, meu foco é entregar produtos de <strong>alta qualidade</strong> que
+            superam as expectativas dos usuários e dos clientes.
+          </p>
+          <p class="descricao">
+            Atualmente trabalho com desenvolvimento web fullstack, buscando sempre aprimorar minhas habilidades em React, Next.js e
+            JavaScript. Também tenho interesse em desenvolvimento em Java, COBOL e banco de dados
+            SQL.
+          </p>
+
+          <div class="botoes">
+            <a href="#contato" class="botao botao-primario">
+              Entre em contato
+              <img src="assets/icones/cafe.svg" alt="">
+            </a>
+            <a href="#projetos" class="botao botao-secundario">
+              Veja os projetos
+              <img src="assets/icones/olho.svg" alt="">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech-stack" class="tech-stack">
+      <img src="assets/imagens/tech-stack-fita.png" alt="" class="fita">
+
+      <div class="container">
+        <h2 class="titulo">
+          <span class="titulo-pequeno">tech</span>
+          <span class="titulo-grande">Stack</span>
+        </h2>
+
+        <ul class="lista-tech">
+          <li class="card-tech">
+            <img src="assets/icones/javascript.svg" alt="">
+            JavaScript
+          </li>
+          <li class="card-tech">
+            <img src="assets/icones/java.svg" alt="">
+            Java
+          </li>
+          <li class="card-tech">
+            <img src="assets/icones/nextjs.svg" alt="">
+            Next.js
+          </li>
+          <li class="card-tech">
+            <img src="assets/icones/react.svg" alt="">
+            React
+          </li>
+          <li class="card-tech">
+            <img src="assets/icones/sql.svg" alt="">
+            SQL
+          </li>
+          <li class="card-tech">
+            <img src="assets/icones/cobol.svg" alt="">
+            COBOL
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projetos" class="projetos">
+      <div class="container">
+        <h2 class="titulo titulo-centro">
+          <span class="titulo-pequeno">meus</span>
+          <span class="titulo-grande">Projetos</span>
+        </h2>
+
+        <ul class="lista-projetos">
+          <li class="card-projeto">
+            <img src="assets/imagens/projeto-material-estudo.jpg" alt="Página inicial do site Material de Estudo" class="imagem-projeto">
+            <div class="card-projeto-texto">
+              <h3>Material de Estudo</h3>
+              <p class="descricao-projeto">Site em JavaScript puro que organiza meu material de estudo.</p>
+              <p class="data">
+                <img src="assets/icones/calendario.svg" alt="">
+                10/2026
+              </p>
+            </div>
+          </li>
+          <li class="card-projeto">
+            <img src="assets/imagens/projeto-favorite-things.jpg" alt="Página inicial do Favorite Things" class="imagem-projeto">
+            <div class="card-projeto-texto">
+              <h3>Favorite Things</h3>
+              <p class="descricao-projeto">Página em React e styled-components com meus filmes, animações, séries, jogos e livros favoritos.</p>
+              <p class="data">
+                <img src="assets/icones/calendario.svg" alt="">
+                09/2026
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contato" class="contato">
+      <div class="container contato-conteudo">
+        <img src="assets/icones/conversa.svg" alt="" class="icone-contato">
+        <h2>Vamos conversar?</h2>
+        <p class="frase">"Quem tem boca vai a Roma"</p>
+
+        <ul class="lista-contato">
+          <li>
+            <a href="mailto:maria.pereira@cwi.com.br">
+              <img src="assets/icones/email.svg" alt="E-mail">
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/5551999040062" target="_blank">
+              <img src="assets/icones/whatsapp.svg" alt="WhatsApp">
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/madi-pereira/" target="_blank">
+              <img src="assets/icones/linkedin.svg" alt="LinkedIn">
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/madilima" target="_blank">
+              <img src="assets/icones/github.svg" alt="GitHub">
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>&copy; 2026 MP.dev</p>
+  </footer>
+</body>
+</html>
