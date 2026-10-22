@@ -1,0 +1,142 @@
+body {
+  background-color: var(--bs-tertiary-bg);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.card {
+  border-color: var(--bs-border-color-translucent);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+.icone-resumo {
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  border-radius: 0.75rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+}
+
+/* Formulários dentro do modal: deixam o corpo rolar e o rodapé fixo */
+.modal-content > form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.lista-checks {
+  max-height: 14rem;
+  overflow-y: auto;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  padding: 0.5rem 0.75rem;
+}
+
+/* Grade semanal: colunas de mesma largura; em telas pequenas a tabela rola para o lado */
+.grade-horarios {
+  table-layout: fixed;
+  min-width: 52rem;
+}
+
+.grade-horarios thead th:first-child {
+  width: 7.5rem;
+}
+
+.grade-horarios th,
+.grade-horarios td {
+  background-color: var(--bs-body-bg);
+}
+
+.grade-celula {
+  position: relative;
+  height: 5.5rem;
+  vertical-align: top;
+  padding-top: 1.35rem !important;
+}
+
+.grade-codigo {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--bs-secondary-color);
+}
+
+.grade-turma {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.3rem;
+  padding: 0.3rem 0.45rem;
+  border: 0;
+  border-left: 3px solid var(--bs-primary);
+  border-radius: 0.35rem;
+  background-color: var(--bs-primary-bg-subtle);
+  color: var(--bs-body-color);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.grade-turma:not(:disabled):hover {
+  background-color: var(--bs-primary-border-subtle);
+}
+
+.grade-turma:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.seletor-horarios .btn {
+  min-width: 3.25rem;
+}
+
+@media (max-width: 575.98px) {
+  .seletor-horarios td,
+  .seletor-horarios th {
+    padding: 0.15rem;
+  }
+
+  .seletor-horarios .btn {
+    min-width: 2.4rem;
+    padding-inline: 0.2rem;
+  }
+}
+
+/* Tela inicial */
+.login-fundo {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #172554 0%, #1d4ed8 55%, #0e7490 100%);
+}
+
+.login-cartao {
+  transition: transform 0.15s ease;
+}
+
+.login-cartao:hover {
+  transform: translateY(-2px);
+}
+
+/* Lista de professores no formulário de turma */
+.opcao-professor {
+  cursor: pointer;
+}
+
+.opcao-professor.active .text-body-secondary {
+  color: rgb(255 255 255 / 0.8) !important;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 0;
+  }
+}

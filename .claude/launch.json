@@ -68,6 +68,12 @@
       "port": 8085
     },
     {
+      "name": "uni-matricula",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "uni/projeto-front"],
+      "port": 5180
+    },
+    {
       "name": "fullstack-aula01",
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "5501", "-d", "trilha-fullstack/aula01"],
