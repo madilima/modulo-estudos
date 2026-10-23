@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login com Luminária</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="sala">
+        <div class="clarao" aria-hidden="true"></div>
+
+        <form class="login-form" id="login" aria-hidden="true">
+            <h2>Login de membro</h2>
+            <input type="text" name="usuario" placeholder="Usuário" autocomplete="off" tabindex="-1">
+            <input type="password" name="senha" placeholder="Senha" autocomplete="off" tabindex="-1">
+            <button type="submit" tabindex="-1">Entrar</button>
+            <p class="aviso" role="status"></p>
+        </form>
+
+        <button class="luminaria" type="button" aria-pressed="false" aria-controls="login">
+            <span class="cabeca"></span>
+            <span class="haste"></span>
+            <span class="base"></span>
+            <span class="legenda">Luminária (clique)</span>
+        </button>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

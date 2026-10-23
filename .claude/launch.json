@@ -90,6 +90,18 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "5503", "-d", "trilha-fullstack/aula02/exercicio02/src"],
       "port": 5503
+    },
+    {
+      "name": "portfolio-rpg",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "5504", "-d", "modulo/portfolio-rpg"],
+      "port": 5504
+    },
+    {
+      "name": "motion",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "5505", "-d", "motion"],
+      "port": 5505
     }
   ]
 }
