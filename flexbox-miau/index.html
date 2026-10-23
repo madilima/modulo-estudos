@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flexbox Miau</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Jogo para aprender CSS flexbox levando cada gato até o novelo de lã da mesma cor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Sniglet:wght@800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main class="jogo">
+  <section class="painel" aria-label="Instruções">
+    <header class="topo">
+      <h1 class="logo">
+        <svg class="logo-gato" viewBox="0 0 40 36" aria-hidden="true">
+          <path d="M4 15 6 1l9.5 7.2Q20 6.8 24.5 8.2L34 1l2 14q3 5.5 0 11-6 9-16 9T4 26q-3-5.5 0-11Z"/>
+          <ellipse class="olho-logo" cx="13.5" cy="20" rx="2.2" ry="2.8"/>
+          <ellipse class="olho-logo" cx="26.5" cy="20" rx="2.2" ry="2.8"/>
+        </svg>
+        Flexbox <span>Miau</span>
+      </h1>
+      <nav class="niveis" aria-label="Níveis">
+        <button type="button" id="anterior" class="seta" aria-label="Nível anterior">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.5 1.5 3 6l5.5 4.5z"/></svg>
+        </button>
+        <button type="button" id="nivel-atual" class="nivel-atual" aria-haspopup="true" aria-expanded="false" aria-controls="menu-niveis">
+          Nível <span id="numero">1</span> de <span id="total">25</span>
+          <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 3.5 6 9l4.5-5.5z"/></svg>
+        </button>
+        <button type="button" id="seguinte" class="seta" aria-label="Próximo nível">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1.5 9 6l-5.5 4.5z"/></svg>
+        </button>
+      </nav>
+      <div id="menu-niveis" class="menu" hidden>
+        <p class="menu-titulo">Escolha um nível</p>
+        <div id="grade-niveis" class="grade"></div>
+        <button type="button" id="apagar" class="apagar">Apagar progresso</button>
+      </div>
+    </header>
+
+    <div id="area-jogo" class="area-jogo">
+      <div id="instrucoes" class="instrucoes"></div>
+
+      <div class="editor">
+        <div id="numeros" class="numeros" aria-hidden="true"></div>
+        <div class="codigo">
+          <pre id="antes"></pre>
+          <textarea id="resposta" rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Seu CSS"></textarea>
+          <pre id="depois"></pre>
+        </div>
+        <button type="button" id="proximo" class="proximo" disabled>Próximo</button>
+      </div>
+
+      <p id="avisos" class="avisos" aria-live="polite"></p>
+    </div>
+
+    <div id="vitoria" class="vitoria" hidden>
+      <h2>Todos os gatos estão com seus novelos!</h2>
+      <p>Você resolveu os <span id="total-vitoria">25</span> níveis usando estas propriedades do flexbox:</p>
+      <ul class="aprendidas">
+        <li><code>justify-content</code></li>
+        <li><code>align-items</code></li>
+        <li><code>flex-direction</code></li>
+        <li><code>order</code></li>
+        <li><code>align-self</code></li>
+        <li><code>flex-wrap</code></li>
+        <li><code>flex-flow</code></li>
+        <li><code>align-content</code></li>
+        <li><code>gap</code></li>
+      </ul>
+      <p>Quer continuar treinando? O <a href="https://cssgridgarden.com/" target="_blank" rel="noopener">Grid Garden</a>, da mesma equipe do Flexbox Froggy, ensina CSS Grid do mesmo jeito.</p>
+      <button type="button" id="jogar-de-novo" class="botao">Jogar de novo</button>
+    </div>
+
+    <footer class="rodape">
+      Inspirado no <a href="https://flexboxfroggy.com/" target="_blank" rel="noopener">Flexbox Froggy</a>, da Codepip. Seu progresso fica salvo neste navegador.
+    </footer>
+  </section>
+
+  <section id="cena" class="cena" aria-label="Tapete com os gatos e os novelos">
+    <div class="moldura">
+      <div id="novelos" class="camada" aria-hidden="true"></div>
+      <div id="tapete" class="camada" aria-hidden="true"></div>
+    </div>
+  </section>
+</main>
+
+<p id="anuncio" class="so-leitor" aria-live="polite"></p>
+
+<script src="niveis.js"></script>
+<script src="jogo.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+:root {
+    --amarelo: #ffd863;
+    --transicao: 0.7s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    padding: 24px;
+    background-color: #0b0d10;
+    justify-content: center;
+    align-items: center;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: #e9ecef;
+}
+
+.sala {
+    position: relative;
+    display: flex;
+    width: min(880px, 100%);
+    min-height: 420px;
+    padding: 48px 64px;
+    border-radius: 18px;
+    overflow: hidden;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(160deg, #262d34, #1a1f25);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* A luz que se espalha pela sala, centrada na cabeça da luminária. */
+.clarao {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 28%, rgba(255, 216, 99, 0.32), rgba(255, 216, 99, 0.08) 35%, transparent 65%);
+    opacity: 0;
+    transition: opacity 0.9s ease;
+    pointer-events: none;
+}
+
+/* ----- Formulário: escondido até a luz acender ----- */
+
+.login-form {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: 100%;
+    max-width: 270px;
+    padding: 28px 24px;
+    flex-direction: column;
+    gap: 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+    text-align: center;
+
+    transform: translateY(-8px) scale(0.995);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s ease, transform var(--transicao);
+}
+
+.login-form h2 {
+    margin-bottom: 4px;
+    font-size: 1.15rem;
+}
+
+.login-form input {
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.3);
+    color: inherit;
+    font: inherit;
+    font-size: 0.85rem;
+    outline: none;
+}
+
+.login-form input:focus {
+    border-color: rgba(255, 216, 99, 0.6);
+}
+
+.login-form button {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--amarelo);
+    color: #1d1a10;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.aviso {
+    min-height: 1em;
+    font-size: 0.75rem;
+    color: #aab2bb;
+}
+
+/* ----- Luminária ----- */
+
+.luminaria {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    margin-right: 24px;
+    padding: 8px;
+    flex-direction: column;
+    align-items: center;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.cabeca {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #3b4148;
+    box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.35);
+    transition: background-color 0.4s ease, box-shadow 0.9s ease, transform 0.2s ease;
+}
+
+.luminaria:active .cabeca {
+    transform: scale(0.94);
+}
+
+.haste {
+    width: 8px;
+    height: 56px;
+    margin-top: 14px;
+    border-radius: 4px;
+    background-color: #5d646c;
+}
+
+.base {
+    width: 48px;
+    height: 12px;
+    margin-top: 6px;
+    border-radius: 6px;
+    background-color: #5d646c;
+}
+
+.legenda {
+    margin-top: 14px;
+    font-size: 0.75rem;
+    color: #aab2bb;
+}
+
+.luminaria:focus-visible {
+    outline: 2px solid var(--amarelo);
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+
+/* ----- Luz acesa ----- */
+
+.sala.acesa .clarao {
+    opacity: 1;
+}
+
+.sala.acesa .cabeca {
+    background-color: var(--amarelo);
+    box-shadow:
+        inset -4px -6px 12px rgba(180, 120, 0, 0.35),
+        0 0 30px 8px rgba(255, 216, 99, 0.55),
+        0 0 110px 40px rgba(255, 216, 99, 0.18);
+}
+
+.sala.acesa .login-form {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* No celular a luminária vai para cima e o formulário fica embaixo. */
+@media (max-width: 640px) {
+    .sala {
+        padding: 36px 24px;
+        flex-direction: column-reverse;
+        gap: 32px;
+    }
+
+    .luminaria {
+        margin-right: 0;
+    }
+
+    .clarao {
+        background: radial-gradient(circle at 50% 14%, rgba(255, 216, 99, 0.32), rgba(255, 216, 99, 0.08) 35%, transparent 65%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-form,
+    .clarao,
+    .cabeca {
+        transition-duration: 0.01s;
+    }
+}
