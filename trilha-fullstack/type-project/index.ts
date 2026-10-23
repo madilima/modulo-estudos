@@ -7,6 +7,10 @@ import type {
 import type { GeneroDeLivro } from "./enums/index.ts";
 import { calculaMedia } from "./utils/index.ts";
 
+
+//livro - callback - filter - map - reduce
+
+
 /**
  * Filtra os livros publicados antes de um determinado ano limite e que possuam
  * nota média de avaliações maior ou igual a 4.0, retornando apenas os seus títulos.
@@ -20,8 +24,12 @@ export const exercicio01 = (
   anoLimite: Livro["anoPublicacao"],
 ): Livro["titulo"][] => { // força o retorno para ser do tipo Livro["titulo"][] mesmo que o map retorne string[]
   return livros
+      //livros
+      // .filter((livro) => livro.anoPublicacao < anoLimite && calculaMedia(livro.avaliacoes) >= 4.0) // poderia fazer assim, mas fica menos legivel
+
     .filter((livro) => livro.anoPublicacao < anoLimite)
-    .filter((livro) => calculaMedia(livro.avaliacoes) >= 4.0)
+    .filter((livro) => calculaMedia(livro.avaliacoes) >= 4.0) // filtra os livros que possuem nota média de avaliações maior ou igual a 4.0
+    // calculaMedia esta calculando a media por .reduce e dividdindo pelo numero de avaliaçoes.
     .map((livro) => livro.titulo);
 };
 
@@ -43,7 +51,7 @@ export const exercicio02 = (
     .filter((livro) => livro.copiasDisponiveis === copiasDisponiveis)
     .map((livro) => { //retorna um novo array com os livros filtrados, mas sem as avaliacoes e com o genero adicionado
       // monto um objeto novo sem as avaliacoes, assim o livro original nao muda
-      return {
+      return { // retorna um novo objeto com as propriedades do livro original, mas sem as avaliacoes e com o genero adicionado
         id: livro.id,
         titulo: livro.titulo,
         autorId: livro.autorId,
@@ -72,7 +80,6 @@ export const exercicio03 = (
     .filter((autor) => livros.some((livro) => livro.autorId === autor.id)) // filtra apenas os autores que possuem livros publicados
     //usa .some para verificar se existe algum livro com o autorId igual ao id do autor,se sim, ele é incluído no array de autores que possuem livros publicados
    // Poderia usar o .find para retornar o item do livro, mas como não precisamos do livro, apenas da existencia dele, o .some é mais performatico
-
     .sort((autorA, autorB) => autorA.nome.localeCompare(autorB.nome))
     // .sort para ordenar os autores pelo nome de forma crescente, usando localeCompare para considerar acentos e caracteres especiais
     // localeCompare retorna um numero negativo se o autorA vem antes do autorB, positivo se vem depois e 0 se são iguais
@@ -159,3 +166,17 @@ export const exercicio05 = (
       {} as Partial<Record<GeneroDeLivro, Livro["titulo"][]>>, // Força a retornar um objeto com chaves do tipo GeneroDeLivro e valor do tipo Livro["titulo"][], mas como é Partial, não é necessário ter todos os generos no objeto de retorno
     ); // Partial = permite que o objeto de retorno tenha apenas algumas das chaves do tipo Record<GeneroDeLivro, Livro["titulo"][]>, ou seja, não é necessário ter todos os generos no objeto de retorno
 };
+
+
+
+// import type { Livro } from "../types/index.ts";
+
+/* 
+
+export const calculaMedia = (avaliacoes: Livro["avaliacoes"]): number =>
+  avaliacoes.reduce((acc, avaliacao) => acc + avaliacao.nota, 0) /
+  (avaliacoes.length || 1); // evita divisao por 0, caso nao tenha avaliaçoes, retorna 0
+
+//. / avaliaçoes.lenght - esta dividindo a soma das notas pelo numero de avaliaçoes, para calcular a media
+
+*/
