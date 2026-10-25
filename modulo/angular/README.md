@@ -23,6 +23,7 @@ Versões usadas: **Angular 22.2 (zoneless, OnPush por padrão, Signal Forms), An
 | 9 | Testes (Vitest, TestBed, HTTP, rotas, harnesses), acessibilidade, build, deploy, SSR | [09-testes-qualidade-deploy.md](09-testes-qualidade-deploy.md) |
 | 10 | 🧰 **Coisas úteis**: colas do CLI e da sintaxe, antigo x moderno, migrações, erros comuns, receitas, bibliotecas | [10-coisas-uteis.md](10-coisas-uteis.md) |
 | 11 | Glossário, 20 perguntas de entrevista e próximos passos | [11-glossario-e-entrevista.md](11-glossario-e-entrevista.md) |
+| 🔎 | **Aprofundamento dos caps. 3 e 6**: `@if`/`@switch`/`@for`/`@empty` em detalhe, pipes prontos e próprios, puros x impuros | [controle-de-fluxo-e-pipes.md](controle-de-fluxo-e-pipes.md) |
 | 🛠️ | **Mini Projeto 1: Quadro Kanban** | [projeto-1-kanban/](projeto-1-kanban/README.md) |
 | 🛠️ | **Mini Projeto 2: Helpdesk (sistema de chamados)** | [projeto-2-helpdesk/](projeto-2-helpdesk/README.md) |
 
@@ -109,6 +110,7 @@ Cada projeto tem um README com o que você pratica, as decisões importantes, a 
 angular/
 ├── README.md                     este índice
 ├── 01 ... 11-*.md                teoria (o 10 é o de coisas úteis)
+├── controle-de-fluxo-e-pipes.md  aprofundamento dos capítulos 3 e 6
 ├── exemplos/                     app com os exemplos dos capítulos
 ├── projeto-1-kanban/
 └── projeto-2-helpdesk/
