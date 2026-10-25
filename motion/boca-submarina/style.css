@@ -1,0 +1,38 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+}
+
+.dica {
+    position: fixed;
+    bottom: 28px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    color: rgba(170, 205, 215, 0.45);
+    pointer-events: none;
+    transition: opacity 1.2s ease;
+}
+
+.dica.sumiu {
+    opacity: 0;
+}
