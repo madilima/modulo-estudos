@@ -815,8 +815,8 @@ const topicos = [
     area: "dados",
     subtitulo: "Os mesmos conceitos, outra ferramenta",
     descricao:
-      "Ciência de dados na linguagem R: vetores, data frames e gráficos com o que já vem no R, e depois tidyverse, estatística e modelos. Começa pelas listas de exercícios com solução comentada.",
-    destaques: ["Vetores", "Data frames", "plot()", "Datasets do R", "tidyverse"],
+      "Ciência de dados na linguagem R em dez capítulos com as saídas reais de cada bloco: tipos e estruturas, funções, importação de dados, dplyr e tidyr, ggplot2, estatística, modelos com tidymodels e relatórios em R Markdown e Quarto. Termina com um guia de armadilhas e de R para quem vem do Python.",
+    destaques: ["Vetores e data frames", "dplyr", "ggplot2", "Testes de hipóteses", "tidymodels"],
     projetos: [
       {
         nome: "Lista 01: primeiros passos",
@@ -850,6 +850,23 @@ const topicos = [
         arquivo: "modulo/ciencia-de-dados-r/exercicios/lista-01-basico.R",
         linhas: [91, 99],
         contem: "vetor_a + vetor_b",
+      },
+      {
+        titulo: "Do dado bruto à resposta com dplyr",
+        nota: "Qual produto mais rendeu em cada loja e quanto ele pesa na receita: seis verbos encadeados pelo pipe.",
+        linguagem: "r",
+        arquivo: "modulo/ciencia-de-dados-r/capitulos/05-dplyr-tidyr.md",
+        bloco: 62,
+        contem: "slice_max(receita, n = 1, by = loja)",
+        destaque: true,
+      },
+      {
+        titulo: "Um gráfico de barras pronto para relatório",
+        nota: "ggplot2 em camadas: geometria, escala em reais, títulos e um tema limpo.",
+        linguagem: "r",
+        arquivo: "modulo/ciencia-de-dados-r/capitulos/06-ggplot2.md",
+        bloco: 14,
+        contem: "label_currency",
       },
     ],
   },
@@ -972,6 +989,7 @@ const regras = [
   ["modulo/analytics/python/", "python"],
   ["modulo/web/python/", "python"],
   ["modulo/analytics/", "analytics"],
+  ["modulo/ciencia-de-dados-r/capitulos/", "r", "Capítulos"],
   ["modulo/ciencia-de-dados-r/exercicios/", "r", "Exercícios"],
   ["modulo/ciencia-de-dados-r/", "r"],
   ["modulo/big_data/", "big-data"],
@@ -1117,7 +1135,7 @@ const linguagens = [
     categoria: "dados",
     etiqueta: "Estatística · Vetorizada",
     contexto: "R 4 · RStudio · tidyverse",
-    destaques: ["Vetores", "Data frames", "plot()"],
+    destaques: ["Vetores", "dplyr", "ggplot2", "tidymodels"],
     topicos: ["r"],
   },
   {

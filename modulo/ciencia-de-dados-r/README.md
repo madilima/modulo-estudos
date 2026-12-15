@@ -8,8 +8,9 @@ Material de estudo de ciência de dados com a linguagem **R**: teoria, exemplos 
 
 | Pasta | O que guarda |
 |-------|--------------|
-| [exemplos/](exemplos/) | Scripts `.R` e notebooks `.Rmd`/`.qmd` usados nos capítulos |
-| [dados/](dados/) | Bases de dados (CSV, Excel etc.) usadas nos exemplos |
+| [capitulos/](capitulos/) | O conteúdo, em dez capítulos, com a saída real de cada bloco de código |
+| [exemplos/](exemplos/) | Arquivos completos usados nos capítulos, como o relatório [`relatorio-vendas.Rmd`](exemplos/relatorio-vendas.Rmd) |
+| [dados/](dados/) | Bases pequenas usadas nos exemplos: vendas de três lojas, cadastro das lojas e clientes em JSON |
 | [exercicios/](exercicios/) | Exercícios e gabaritos |
 
 ## Exercícios
@@ -22,15 +23,18 @@ Material de estudo de ciência de dados com a linguagem **R**: teoria, exemplos 
 
 | # | Tema | Arquivo |
 |---|------|---------|
-| 1 | O que é R, instalação do R e do RStudio/Positron | _a fazer_ |
-| 2 | Tipos, vetores, listas, data frames e fatores | _a fazer_ |
-| 3 | Controle de fluxo, funções e pacotes | _a fazer_ |
-| 4 | Importando dados (`readr`, `readxl`, APIs) | _a fazer_ |
-| 5 | Manipulação de dados com `dplyr` e `tidyr` | _a fazer_ |
-| 6 | Visualização com `ggplot2` | _a fazer_ |
-| 7 | Estatística descritiva e inferencial | _a fazer_ |
-| 8 | Modelos (regressão, classificação) com `tidymodels` | _a fazer_ |
-| 9 | Relatórios com R Markdown / Quarto | _a fazer_ |
+| 1 | O que é R, instalação do R e do RStudio/Positron | [01-o-que-e-r.md](capitulos/01-o-que-e-r.md) |
+| 2 | Tipos, vetores, listas, data frames e fatores | [02-tipos-e-estruturas.md](capitulos/02-tipos-e-estruturas.md) |
+| 3 | Controle de fluxo, funções e pacotes | [03-fluxo-funcoes-pacotes.md](capitulos/03-fluxo-funcoes-pacotes.md) |
+| 4 | Importando dados (`readr`, `readxl`, JSON, APIs, bancos) | [04-importando-dados.md](capitulos/04-importando-dados.md) |
+| 5 | Manipulação de dados com `dplyr` e `tidyr` | [05-dplyr-tidyr.md](capitulos/05-dplyr-tidyr.md) |
+| 6 | Visualização com `ggplot2` | [06-ggplot2.md](capitulos/06-ggplot2.md) |
+| 7 | Estatística descritiva e inferencial | [07-estatistica.md](capitulos/07-estatistica.md) |
+| 8 | Modelos (regressão, classificação) com `tidymodels` | [08-modelos-tidymodels.md](capitulos/08-modelos-tidymodels.md) |
+| 9 | Relatórios com R Markdown / Quarto | [09-relatorios-rmarkdown-quarto.md](capitulos/09-relatorios-rmarkdown-quarto.md) |
+| 10 | Guia rápido: atalhos, armadilhas, R para quem vem do Python, onde continuar | [10-guia-rapido-e-armadilhas.md](capitulos/10-guia-rapido-e-armadilhas.md) |
+
+Todas as saídas dos capítulos são reais: cada bloco foi executado no R 4.6.2, com `dplyr` 1.1, `ggplot2` 4 e `tidymodels` 1.
 
 ## Preparando o ambiente
 
@@ -41,3 +45,5 @@ Material de estudo de ciência de dados com a linguagem **R**: teoria, exemplos 
 ```r
 install.packages(c("tidyverse", "readxl", "tidymodels", "rmarkdown"))
 ```
+
+> ⚠️ No R instalado pelo Homebrew (macOS), o pacote `tidyverse` pode falhar ao compilar o `ragg` e o `textshaping`, que precisam de bibliotecas do sistema: `brew install harfbuzz fribidi freetype libpng`. Os pacotes do tidyverse instalados um a um (`dplyr`, `ggplot2`, `readr`…) funcionam sem elas, e são os que os capítulos carregam.

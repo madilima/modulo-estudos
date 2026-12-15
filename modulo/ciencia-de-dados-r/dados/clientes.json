@@ -1,0 +1,5 @@
+[
+  {"id": 1, "nome": "Ana", "cidade": "Porto Alegre", "compras": [120.5, 89.9]},
+  {"id": 2, "nome": "Bruno", "cidade": "Canoas", "compras": [45.0]},
+  {"id": 3, "nome": "Carla", "cidade": "Porto Alegre", "compras": [210.0, 33.4, 18.75]}
+]
