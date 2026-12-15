@@ -809,6 +809,52 @@ const topicos = [
   },
 
   {
+    id: "r",
+    titulo: "Ciência de Dados com R",
+    sigla: "R",
+    area: "dados",
+    subtitulo: "Os mesmos conceitos, outra ferramenta",
+    descricao:
+      "Ciência de dados na linguagem R: vetores, data frames e gráficos com o que já vem no R, e depois tidyverse, estatística e modelos. Começa pelas listas de exercícios com solução comentada.",
+    destaques: ["Vetores", "Data frames", "plot()", "Datasets do R", "tidyverse"],
+    projetos: [
+      {
+        nome: "Lista 01: primeiros passos",
+        descricao: "Sete exercícios com variáveis, vetores, data frames prontos do R (iris, women, CO2) e o primeiro gráfico.",
+        caminho: "modulo/ciencia-de-dados-r/exercicios/lista-01-basico.R",
+        tecnologias: ["R", "RStudio"],
+      },
+    ],
+    trechos: [
+      {
+        titulo: "Filtrando os pares de um vetor",
+        nota: "O resto da divisão gera um vetor de TRUE/FALSE, e ele mesmo serve de filtro entre colchetes.",
+        linguagem: "r",
+        arquivo: "modulo/ciencia-de-dados-r/exercicios/lista-01-basico.R",
+        linhas: [46, 55],
+        contem: "numeros %% 2 == 0",
+        destaque: true,
+      },
+      {
+        titulo: "Gráfico de dispersão com plot()",
+        nota: "Um recorte das linhas do iris e um gráfico com título, rótulos e cor, sem nenhum pacote extra.",
+        linguagem: "r",
+        arquivo: "modulo/ciencia-de-dados-r/exercicios/lista-01-basico.R",
+        linhas: [72, 84],
+        contem: "plot(",
+      },
+      {
+        titulo: "Soma de vetores posição por posição",
+        nota: "No R as operações já são vetorizadas: não precisa de laço para somar dois vetores.",
+        linguagem: "r",
+        arquivo: "modulo/ciencia-de-dados-r/exercicios/lista-01-basico.R",
+        linhas: [91, 99],
+        contem: "vetor_a + vetor_b",
+      },
+    ],
+  },
+
+  {
     id: "big-data",
     titulo: "Big Data",
     sigla: "BIG",
@@ -926,6 +972,8 @@ const regras = [
   ["modulo/analytics/python/", "python"],
   ["modulo/web/python/", "python"],
   ["modulo/analytics/", "analytics"],
+  ["modulo/ciencia-de-dados-r/exercicios/", "r", "Exercícios"],
+  ["modulo/ciencia-de-dados-r/", "r"],
   ["modulo/big_data/", "big-data"],
   ["modulo/resumos/typescript-resumo.md", "typescript"],
   ["modulo/resumos/modulo/", "java", "Resumos"],
@@ -1061,6 +1109,16 @@ const linguagens = [
     contexto: "Python 3 · pandas · NumPy",
     destaques: ["DataFrames", "List comprehension", "Flask"],
     topicos: ["python", "analytics"],
+  },
+  {
+    id: "r",
+    nome: "R",
+    sigla: "R",
+    categoria: "dados",
+    etiqueta: "Estatística · Vetorizada",
+    contexto: "R 4 · RStudio · tidyverse",
+    destaques: ["Vetores", "Data frames", "plot()"],
+    topicos: ["r"],
   },
   {
     id: "sql",

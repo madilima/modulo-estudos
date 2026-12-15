@@ -28,6 +28,8 @@
     "c++": "cpp",
     c: "cpp",
     py: "python",
+    r: "r",
+    rscript: "r",
     python: "python",
     sql: "sql",
     postgres: "sql",
@@ -67,6 +69,7 @@
     java: "Java",
     cpp: "C++",
     python: "Python",
+    r: "R",
     sql: "SQL",
     html: "HTML",
     css: "CSS",
@@ -103,6 +106,9 @@
       "def|class|return|if|elif|else|for|while|break|continue|import|from|as|with|try|" +
       "except|finally|raise|lambda|yield|global|nonlocal|assert|pass|del|in|is|not|and|" +
       "or|None|True|False|self|async|await",
+    r:
+      "if|else|for|while|repeat|function|return|next|break|in|library|require|" +
+      "TRUE|FALSE|NULL|NA|NA_integer_|NA_real_|NA_character_|Inf|NaN",
     sql:
       "SELECT|FROM|WHERE|GROUP|BY|ORDER|HAVING|JOIN|LEFT|RIGHT|INNER|OUTER|FULL|CROSS|ON|AS|" +
       "AND|OR|NOT|IN|EXISTS|BETWEEN|LIKE|ILIKE|IS|NULL|INSERT|INTO|VALUES|UPDATE|SET|DELETE|" +
@@ -184,6 +190,14 @@
       ["chave", chave(PALAVRAS.python)],
       ["tipo", TIPO],
       ["funcao", /\b[a-zA-Z_]\w*(?=\s*\()/],
+    ],
+    r: [
+      ["comentario", /#[^\n]*/],
+      ["texto", /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/],
+      ["numero", /\b\d[\d_]*(?:\.\d+)?(?:e[+-]?\d+)?L?\b/],
+      ["chave", chave(PALAVRAS.r)],
+      ["anotacao", /%[^%\n]*%|<<?-|->>?|\|>/],
+      ["funcao", /\b[a-zA-Z_.][\w.]*(?=\s*\()/],
     ],
     sql: [
       ["comentario", /--[^\n]*|\/\*[\s\S]*?\*\//],
