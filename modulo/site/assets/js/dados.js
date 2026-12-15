@@ -4068,13 +4068,13 @@ window.DADOS = {
       "sigla": "R",
       "area": "dados",
       "subtitulo": "Os mesmos conceitos, outra ferramenta",
-      "descricao": "Ciência de dados na linguagem R: vetores, data frames e gráficos com o que já vem no R, e depois tidyverse, estatística e modelos. Começa pelas listas de exercícios com solução comentada.",
+      "descricao": "Ciência de dados na linguagem R em dez capítulos com as saídas reais de cada bloco: tipos e estruturas, funções, importação de dados, dplyr e tidyr, ggplot2, estatística, modelos com tidymodels e relatórios em R Markdown e Quarto. Termina com um guia de armadilhas e de R para quem vem do Python.",
       "destaques": [
-        "Vetores",
-        "Data frames",
-        "plot()",
-        "Datasets do R",
-        "tidyverse"
+        "Vetores e data frames",
+        "dplyr",
+        "ggplot2",
+        "Testes de hipóteses",
+        "tidymodels"
       ],
       "projetos": [
         {
@@ -4097,9 +4097,109 @@ window.DADOS = {
           "formato": "markdown",
           "titulo": "Ciência de Dados: programação em R",
           "resumo": "Material de estudo de ciência de dados com a linguagem R: teoria, exemplos que rodam, exercícios e projetos.",
-          "palavras": 285,
-          "minutos": 1,
+          "palavras": 397,
+          "minutos": 2,
           "grupo": "Visão geral"
+        },
+        {
+          "apelido": "modulo-ciencia-de-dados-r-capitulos-01-o-que-e-r",
+          "caminho": "modulo/ciencia-de-dados-r/capitulos/01-o-que-e-r.md",
+          "formato": "markdown",
+          "titulo": "Capítulo 1: o que é R e como começar",
+          "resumo": "R é uma linguagem feita por estatísticos, para análise de dados. Ela nasceu em 1993 como uma versão livre da linguagem S e hoje é mantida pelo R Core Team, com mais de 20 mil pa…",
+          "palavras": 1098,
+          "minutos": 5,
+          "grupo": "Capítulos"
+        },
+        {
+          "apelido": "modulo-ciencia-de-dados-r-capitulos-02-tipos-e-estruturas",
+          "caminho": "modulo/ciencia-de-dados-r/capitulos/02-tipos-e-estruturas.md",
+          "formato": "markdown",
+          "titulo": "Capítulo 2: tipos, vetores, listas, data frames e fatores",
+          "resumo": "Tudo no R é um objeto, e quase tudo é um vetor. Entender as estruturas deste capítulo é o que separa \"copiar código\" de \"saber o que o código faz\".",
+          "palavras": 2138,
+          "minutos": 11,
+          "grupo": "Capítulos"
+        },
+        {
+          "apelido": "modulo-ciencia-de-dados-r-capitulos-03-fluxo-funcoes-pacotes",
+          "caminho": "modulo/ciencia-de-dados-r/capitulos/03-fluxo-funcoes-pacotes.md",
+          "formato": "markdown",
+          "titulo": "Capítulo 3: controle de fluxo, funções e pacotes",
+          "resumo": "Decidir (if), repetir (for, while) e empacotar código em funções. No R existe um detalhe que muda tudo: como as operações já são vetorizadas, laços aparecem bem menos do que em…",
+          "palavras": 1554,
+          "minutos": 8,
+          "grupo": "Capítulos"
+        },
+        {
+          "apelido": "modulo-ciencia-de-dados-r-capitulos-04-importando-dados",
+          "caminho": "modulo/ciencia-de-dados-r/capitulos/04-importando-dados.md",
+          "formato": "markdown",
+          "titulo": "Capítulo 4: importando dados",
+          "resumo": "Antes de analisar, é preciso trazer os dados para o R. Este capítulo cobre os formatos que mais aparecem: CSV, Excel, JSON, APIs e bancos de dados.",
+          "palavras": 1728,
+          "minutos": 9,
+          "grupo": "Capítulos"
+        },
+        {
+          "apelido": "modulo-ciencia-de-dados-r-capitulos-05-dplyr-tidyr",
+          "caminho": "modulo/ciencia-de-dados-r/capitulos/05-dplyr-tidyr.md",
+          "formato": "markdown",
+          "titulo": "Capítulo 5: manipulação de dados com dplyr e tidyr",
+          "resumo": "A maior parte do tempo de uma análise vai para arrumar os dados: filtrar, criar colunas, agrupar, juntar tabelas e mudar o formato. O dplyr e o tidyr fazem isso com verbos que s…",
+          "palavras": 2433,
+          "minutos": 12,
+          "grupo": "Capítulos"
+        },
+        {
+          "apelido": "modulo-ciencia-de-dados-r-capitulos-06-ggplot2",
+          "caminho": "modulo/ciencia-de-dados-r/capitulos/06-ggplot2.md",
+          "formato": "markdown",
+          "titulo": "Capítulo 6: visualização com ggplot2",
+          "resumo": "O ggplot2 monta gráficos em camadas, a partir de uma ideia chamada gramática dos gráficos: todo gráfico é a combinação de dados, um mapeamento (que coluna vai em qual eixo, cor…",
+          "palavras": 1059,
+          "minutos": 5,
+          "grupo": "Capítulos"
+        },
+        {
+          "apelido": "modulo-ciencia-de-dados-r-capitulos-07-estatistica",
+          "caminho": "modulo/ciencia-de-dados-r/capitulos/07-estatistica.md",
+          "formato": "markdown",
+          "titulo": "Capítulo 7: estatística descritiva e inferencial",
+          "resumo": "Foi para isso que o R nasceu. Quase tudo deste capítulo vem do pacote stats, que já está carregado: não precisa instalar nada.",
+          "palavras": 1954,
+          "minutos": 10,
+          "grupo": "Capítulos"
+        },
+        {
+          "apelido": "modulo-ciencia-de-dados-r-capitulos-08-modelos-tidymodels",
+          "caminho": "modulo/ciencia-de-dados-r/capitulos/08-modelos-tidymodels.md",
+          "formato": "markdown",
+          "titulo": "Capítulo 8: modelos com tidymodels",
+          "resumo": "O capítulo 7 ajustou uma reta com lm(). Aqui o objetivo muda: prever bem dados que o modelo nunca viu. O tidymodels organiza esse trabalho em etapas com a mesma cara para qualqu…",
+          "palavras": 1512,
+          "minutos": 8,
+          "grupo": "Capítulos"
+        },
+        {
+          "apelido": "modulo-ciencia-de-dados-r-capitulos-09-relatorios-rmarkdown-quarto",
+          "caminho": "modulo/ciencia-de-dados-r/capitulos/09-relatorios-rmarkdown-quarto.md",
+          "formato": "markdown",
+          "titulo": "Capítulo 9: relatórios com R Markdown e Quarto",
+          "resumo": "Uma análise só termina quando alguém consegue lê-la. Com R Markdown e Quarto, texto, código, tabelas e gráficos ficam no mesmo arquivo, e o relatório é gerado de novo com um cli…",
+          "palavras": 973,
+          "minutos": 5,
+          "grupo": "Capítulos"
+        },
+        {
+          "apelido": "modulo-ciencia-de-dados-r-capitulos-10-guia-rapido-e-armadilhas",
+          "caminho": "modulo/ciencia-de-dados-r/capitulos/10-guia-rapido-e-armadilhas.md",
+          "formato": "markdown",
+          "titulo": "Capítulo 10: guia rápido, armadilhas e próximos passos",
+          "resumo": "O que é útil ter à mão depois dos capítulos: os atalhos, as surpresas que todo mundo encontra no R, a tradução de Python para R e onde continuar estudando.",
+          "palavras": 1430,
+          "minutos": 7,
+          "grupo": "Capítulos"
         },
         {
           "apelido": "modulo-ciencia-de-dados-r-exercicios-lista-01-basico",
@@ -4122,8 +4222,8 @@ window.DADOS = {
           "grupo": "Exercícios"
         }
       ],
-      "minutos": 8,
-      "totalTrechos": 3
+      "minutos": 89,
+      "totalTrechos": 5
     },
     {
       "id": "big-data",
@@ -5857,6 +5957,32 @@ window.DADOS = {
       "executavel": false
     },
     {
+      "id": "r--do-dado-bruto-a-resposta-com-dplyr",
+      "topico": "r",
+      "titulo": "Do dado bruto à resposta com dplyr",
+      "nota": "Qual produto mais rendeu em cada loja e quanto ele pesa na receita: seis verbos encadeados pelo pipe.",
+      "linguagem": "r",
+      "arquivo": "modulo/ciencia-de-dados-r/capitulos/05-dplyr-tidyr.md",
+      "referencia": "bloco 63",
+      "tipo": "trecho",
+      "destaque": true,
+      "linhas": 8,
+      "executavel": false
+    },
+    {
+      "id": "r--um-grafico-de-barras-pronto-para-relatorio",
+      "topico": "r",
+      "titulo": "Um gráfico de barras pronto para relatório",
+      "nota": "ggplot2 em camadas: geometria, escala em reais, títulos e um tema limpo.",
+      "linguagem": "r",
+      "arquivo": "modulo/ciencia-de-dados-r/capitulos/06-ggplot2.md",
+      "referencia": "bloco 15",
+      "tipo": "trecho",
+      "destaque": false,
+      "linhas": 11,
+      "executavel": false
+    },
+    {
       "id": "big-data--do-dado-bruto-ao-resultado-de-negocio",
       "topico": "big-data",
       "titulo": "Do dado bruto ao resultado de negócio",
@@ -6150,7 +6276,8 @@ window.DADOS = {
     "cobol--tabela-price-em-um-compute": " PROCEDURE DIVISION.\n 0000-PRINCIPAL.\n     PERFORM 1000-CALCULAR-PARCELA\n     PERFORM 2000-MOSTRAR-CABECALHO\n     MOVE WS-VALOR-FINANCIADO TO WS-SALDO-DEVEDOR\n     PERFORM 3000-CALCULAR-MES\n         VARYING WS-N FROM 1 BY 1\n         UNTIL WS-N > WS-QTD-PARCELAS\n     PERFORM 4000-MOSTRAR-TOTAIS\n     STOP RUN.\n\n*----------------------------------------------------------------\n* PMT = PV * I / (1 - (1 + I) ** -N)\n*----------------------------------------------------------------\n 1000-CALCULAR-PARCELA.\n     COMPUTE WS-PARCELA ROUNDED =\n         WS-VALOR-FINANCIADO * WS-TAXA-MENSAL\n         / (1 - (1 + WS-TAXA-MENSAL) ** (- WS-QTD-PARCELAS)).",
     "banco-de-dados--quem-mais-comprou-vinho": "SELECT\n  pessoa_id,\n  nome_pessoa,\n  tipo_pessoa,                       -- F = pessoa física, J = pessoa jurídica (empresa)\n  COUNT(*)         AS qtd_compras,\n  SUM(qtde)        AS total_garrafas,\n  SUM(valor_item)  AS total_gasto\nFROM investigacao_compra\nWHERE data_compra >= DATE '2024-11-18' - INTERVAL '6 months'   -- 6 meses antes do crime\nGROUP BY pessoa_id, nome_pessoa, tipo_pessoa\nHAVING COUNT(*) > 1                                            -- mais de 1 compra\nORDER BY total_gasto DESC;",
     "python--pandas-na-pratica": "df = pd.DataFrame({\n    \"produto\": [\"Mouse\", \"Teclado\", \"Monitor\", \"Cabo\"],\n    \"preco\":   [45.0, 120.0, 890.0, 15.0],\n    \"estoque\": [30, 12, 5, 100],\n    \"setor\":   [\"Perif\", \"Perif\", \"Tela\", \"Acess\"]\n})\nprint(df)\n#    produto  preco  estoque  setor\n# 0    Mouse   45.0       30  Perif\n# 1  Teclado  120.0       12  Perif\n# 2  Monitor  890.0        5   Tela\n# 3     Cabo   15.0      100  Acess",
-    "r--filtrando-os-pares-de-um-vetor": "numeros <- 1:10   # o \":\" cria a sequência 1, 2, 3, ..., 10\nnumeros\n\n# %% é o operador de RESTO da divisão.\n# Um número é par quando o resto da divisão por 2 é zero.\nnumeros %% 2 == 0   # mostra TRUE/FALSE para cada posição\n\n# Usando esse TRUE/FALSE entre colchetes, ficam só os TRUE\npares <- numeros[numeros %% 2 == 0]\nprint(pares)  # 2 4 6 8 10"
+    "r--filtrando-os-pares-de-um-vetor": "numeros <- 1:10   # o \":\" cria a sequência 1, 2, 3, ..., 10\nnumeros\n\n# %% é o operador de RESTO da divisão.\n# Um número é par quando o resto da divisão por 2 é zero.\nnumeros %% 2 == 0   # mostra TRUE/FALSE para cada posição\n\n# Usando esse TRUE/FALSE entre colchetes, ficam só os TRUE\npares <- numeros[numeros %% 2 == 0]\nprint(pares)  # 2 4 6 8 10",
+    "r--do-dado-bruto-a-resposta-com-dplyr": "# qual produto mais rendeu em cada loja, e quanto ele representa da receita da loja?\nvendas |>\n  drop_na(quantidade) |>\n  mutate(receita = quantidade * preco_unitario) |>\n  summarise(receita = sum(receita), .by = c(loja, produto)) |>\n  mutate(participacao = round(receita / sum(receita) * 100, 1), .by = loja) |>\n  slice_max(receita, n = 1, by = loja) |>\n  arrange(desc(receita))"
   },
   "linguagens": [
     {
@@ -6317,13 +6444,14 @@ window.DADOS = {
       "contexto": "R 4 · RStudio · tidyverse",
       "destaques": [
         "Vetores",
-        "Data frames",
-        "plot()"
+        "dplyr",
+        "ggplot2",
+        "tidymodels"
       ],
       "topicos": [
         "r"
       ],
-      "total": 3,
+      "total": 5,
       "amostra": "r--filtrando-os-pares-de-um-vetor"
     },
     {
