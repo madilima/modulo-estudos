@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Peregrino</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="topo">
+    <!--
+      Peças reaproveitadas: texturas de hachura, o filtro que deixa o traço
+      tremido como tinta e o peregrino visto de lado.
+    -->
+    <svg class="definicoes" aria-hidden="true">
+        <defs>
+            <pattern id="hachura" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="7" stroke="#15120f" stroke-width="1.3" />
+            </pattern>
+            <pattern id="hachura-densa" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="4" stroke="#15120f" stroke-width="1.4" />
+            </pattern>
+            <radialGradient id="sombra-esfera" cx="0.3" cy="0.28" r="0.85">
+                <stop offset="0.38" stop-color="#000" />
+                <stop offset="1" stop-color="#fff" />
+            </radialGradient>
+            <mask id="mascara-esfera" maskContentUnits="objectBoundingBox">
+                <rect width="1" height="1" fill="url(#sombra-esfera)" />
+            </mask>
+            <radialGradient id="sol-vermelho" cx="0.42" cy="0.38" r="0.75">
+                <stop offset="0" stop-color="#ad281c" />
+                <stop offset="1" stop-color="#560d09" />
+            </radialGradient>
+            <filter id="tinta" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="ruido" />
+                <feDisplacementMap in="SourceGraphic" in2="ruido" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            <clipPath id="corte-janela">
+                <circle cx="800" cy="450" r="262" />
+            </clipPath>
+
+            <!-- Peregrino de lado, andando para a direita. Os pés ficam em y = 0. -->
+            <symbol id="peregrino-lado" viewBox="-100 -270 200 280">
+                <g filter="url(#tinta)">
+                    <line x1="62" y1="-250" x2="78" y2="6" stroke="#15120f" stroke-width="5" stroke-linecap="round" />
+                    <path d="M 8 -255 C 30 -255 42 -235 40 -212 C 38 -200 46 -185 60 -172 L 64 -160 C 52 -150 45 -140 43 -120 C 46 -80 52 -40 50 0 L -20 0 C -40 -2 -70 6 -92 -4 C -70 -40 -50 -120 -40 -170 C -34 -205 -20 -250 8 -255 Z" fill="#a87a32" stroke="#15120f" stroke-width="3" />
+                    <path d="M -40 -170 C -50 -120 -70 -40 -92 -4 L -28 -2 C -30 -60 -24 -130 -18 -195 C -20 -225 -30 -205 -40 -170 Z" fill="url(#hachura-densa)" />
+                    <path d="M 34 -230 C 46 -222 46 -198 37 -190 C 28 -195 25 -221 34 -230 Z" fill="#15120f" />
+                    <path d="M -8 -185 C -13 -125 -18 -62 -26 -2 M 14 -168 C 11 -112 13 -52 9 -2 M 32 -140 C 34 -92 38 -42 36 -2" fill="none" stroke="#15120f" stroke-width="2" />
+                    <ellipse cx="34" cy="1" rx="15" ry="4.5" fill="#15120f" />
+                </g>
+            </symbol>
+        </defs>
+    </svg>
+
+    <nav class="menu" aria-label="Seções">
+        <a href="#topo">Experiência</a>
+        <span class="atual">Capítulo I</span>
+        <span>Coleção</span>
+    </nav>
+
+    <div class="papel" aria-hidden="true"></div>
+
+    <main>
+        <!-- 1. Capa: o título sobe e as nuvens tomam a tela -->
+        <section class="cena capa" style="--altura: 180vh">
+            <div class="palco">
+                <div class="clarao" aria-hidden="true"></div>
+                <h1 class="titulo">
+                    <small>O</small>
+                    <strong>Peregrino</strong>
+                    <em>uma história em quadrinhos para rolar</em>
+                </h1>
+                <div class="nuvens nuvens-fundo" aria-hidden="true"><svg class="borda" data-nuvens="11"></svg><div class="corpo"></div></div>
+                <div class="nuvens nuvens-frente" aria-hidden="true"><svg class="borda" data-nuvens="4"></svg><div class="corpo"></div></div>
+                <p class="dica">Role para começar <span aria-hidden="true">↓</span></p>
+            </div>
+        </section>
+
+        <!-- 2. Céu: ele atravessa a tela enquanto os quadros entram -->
+        <section class="cena ceu" style="--altura: 320vh">
+            <div class="palco">
+                <div class="nuvens nuvens-fundo" aria-hidden="true"><svg class="borda" data-nuvens="11"></svg><div class="corpo"></div></div>
+                <div class="nuvens nuvens-frente" aria-hidden="true"><svg class="borda" data-nuvens="4"></svg><div class="corpo"></div></div>
+                <svg class="riscos-chao" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+
+                <svg class="andarilho" viewBox="-100 -270 200 280" aria-hidden="true">
+                    <use href="#peregrino-lado" x="-100" y="-270" width="200" height="280" />
+                </svg>
+
+                <div class="quadro quadro-a" aria-hidden="true">
+                    <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">
+                        <rect width="300" height="200" fill="#15120f" />
+                        <g filter="url(#tinta)">
+                            <path d="M -10 210 L -10 60 C 50 -5 190 -10 262 70 C 288 100 296 150 300 210 Z" fill="#a87a32" stroke="#15120f" stroke-width="3" />
+                            <path d="M -10 210 L -10 60 C 30 20 70 8 110 6 C 70 40 40 120 30 210 Z" fill="url(#hachura-densa)" />
+                            <path d="M 78 210 C 88 122 150 72 222 112 C 244 142 250 176 246 210 Z" fill="#15120f" />
+                            <path d="M 208 122 C 230 138 238 168 232 210 L 216 210 C 222 172 218 142 208 122 Z" fill="#e2c69b" />
+                            <path d="M 196 150 L 214 154" stroke="#e2c69b" stroke-width="2.5" stroke-linecap="round" />
+                            <path d="M 120 30 C 170 25 220 50 250 90 M 140 50 C 185 52 215 75 238 105" fill="none" stroke="#15120f" stroke-width="2" />
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="quadro quadro-b" aria-hidden="true">
+                    <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">
+                        <rect width="300" height="200" fill="#ebe3cf" />
+                        <g filter="url(#tinta)">
+                            <path d="M 0 150 C 60 146 140 155 300 148 M 0 170 C 80 166 180 175 300 168 M 20 190 C 90 186 200 194 290 188" fill="none" stroke="#15120f" stroke-width="1.5" />
+                            <ellipse cx="120" cy="150" rx="80" ry="6" fill="#15120f" opacity="0.35" />
+                            <line x1="190" y1="-10" x2="205" y2="160" stroke="#15120f" stroke-width="6" stroke-linecap="round" />
+                            <path d="M 30 -10 L 170 -10 C 175 40 172 90 176 128 C 140 136 110 128 80 138 C 60 130 40 136 22 128 C 26 80 24 40 30 -10 Z" fill="#a87a32" stroke="#15120f" stroke-width="3" />
+                            <path d="M 30 -10 L 80 -10 C 76 40 74 90 80 138 C 60 130 40 136 22 128 C 26 80 24 40 30 -10 Z" fill="url(#hachura)" />
+                            <path d="M 120 128 C 140 122 168 126 178 138 C 160 144 132 142 118 140 Z" fill="#15120f" />
+                        </g>
+                    </svg>
+                </div>
+
+                <p class="legenda" style="--entra: 0.05; --sai: 0.45; left: 6vw; top: 46vh">Há quarenta dias o peregrino caminha. Ninguém sabe o que ele procura.</p>
+                <p class="legenda" style="--entra: 0.5; --sai: 0.95; right: 6vw; top: 46vh">Na quadragésima noite, um zumbido baixo atravessa as nuvens.</p>
+            </div>
+        </section>
+
+        <!-- 3. Perfil: um quadro grande sobe com o rosto dele -->
+        <section class="cena perfil" style="--altura: 220vh">
+            <div class="palco">
+                <svg class="velocidade" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+                <div class="quadro quadro-grande" aria-hidden="true">
+                    <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+                        <rect width="600" height="400" fill="#d9cdb2" />
+                        <rect x="300" y="-10" width="270" height="330" fill="#efe8d6" stroke="#15120f" stroke-width="3" />
+                        <g transform="translate(-20 -70)" filter="url(#tinta)">
+                            <path d="M 120 500 C 140 430 200 395 280 385 C 330 380 380 392 420 410 C 470 432 510 470 520 500 Z" fill="#a87a32" stroke="#15120f" stroke-width="3" />
+                            <path d="M 120 500 C 140 430 200 395 280 385 C 262 420 250 460 248 500 Z" fill="url(#hachura-densa)" />
+                            <path d="M 318 330 L 322 392 C 340 398 360 396 372 388 L 368 318 Z" fill="#e2c69b" stroke="#15120f" stroke-width="3" />
+                            <path d="M 322 340 L 324 390 C 334 392 340 392 346 390 L 344 330 Z" fill="url(#hachura)" />
+                            <path d="M 330 150 C 360 142 388 158 396 186 C 398 196 397 204 400 212 L 414 238 C 416 244 410 248 402 248 C 404 254 402 258 398 261 C 404 265 401 271 395 272 C 399 277 397 282 392 284 C 394 296 390 308 378 316 C 366 322 350 322 336 326 L 318 330 C 300 300 300 200 330 150 Z" fill="#e2c69b" stroke="#15120f" stroke-width="3" stroke-linejoin="round" />
+                            <path d="M 340 300 C 352 306 366 306 376 300 M 336 286 C 346 292 358 292 368 288" fill="none" stroke="#15120f" stroke-width="1.5" />
+                            <path d="M 368 205 C 374 210 382 210 389 205" fill="none" stroke="#15120f" stroke-width="2.5" stroke-linecap="round" />
+                            <path d="M 360 192 C 371 185 384 185 395 190" fill="none" stroke="#15120f" stroke-width="3.5" stroke-linecap="round" />
+                            <path d="M 330 140 C 300 120 250 125 225 160 C 200 200 205 260 200 320 C 195 380 180 430 170 470 L 240 470 C 255 420 280 380 300 345 C 312 320 316 280 318 240 C 322 200 335 175 352 160 C 370 148 390 152 398 168 C 392 140 362 128 330 140 Z" fill="#15120f" />
+                            <g class="mechas" fill="none" stroke-linecap="round">
+                                <path d="M 250 170 C 240 240 238 320 214 420" stroke="#d9cdb2" stroke-width="1.5" opacity="0.5" />
+                                <path d="M 280 160 C 270 230 268 300 252 380" stroke="#d9cdb2" stroke-width="1.2" opacity="0.4" />
+                                <path d="M 225 175 C 190 230 180 320 150 410" stroke="#15120f" stroke-width="3" />
+                                <path d="M 215 200 C 185 260 172 330 140 380" stroke="#15120f" stroke-width="2" />
+                            </g>
+                        </g>
+                    </svg>
+                    <div class="quadro quadro-dentro">
+                        <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice">
+                            <rect width="320" height="240" fill="#ebe3cf" />
+                            <rect width="320" height="120" fill="#15120f" />
+                            <path d="M 0 120 C 40 95 70 110 100 92 C 130 105 170 85 200 100 C 240 88 280 104 320 92 L 320 130 L 0 130 Z" fill="#ebe3cf" />
+                            <use href="#peregrino-lado" x="100" y="70" width="110" height="160" />
+                        </svg>
+                    </div>
+                </div>
+                <p class="legenda" style="--entra: 0.3; --sai: 1.2; left: 8vw; bottom: 9vh">Então ele finalmente vê aquilo que buscava desde o primeiro passo.</p>
+            </div>
+        </section>
+
+        <!-- 4. Estrutura: esfera, escadaria e o portal com o sol vermelho -->
+        <section class="cena estrutura" style="--altura: 420vh">
+            <div class="palco">
+                <div class="mundo">
+                    <svg class="arte" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <rect width="1600" height="900" fill="#ebe3cf" />
+                        <g class="horizonte"></g>
+                        <rect y="560" width="1600" height="340" fill="#e2d8bf" />
+                        <g class="grama"></g>
+                        <g class="degraus"></g>
+
+                        <g filter="url(#tinta)">
+                            <rect x="845" y="178" width="190" height="16" fill="#ebe3cf" stroke="#15120f" stroke-width="3" />
+                            <rect x="860" y="190" width="160" height="410" fill="#ebe3cf" stroke="#15120f" stroke-width="3" />
+                            <g class="portal-linhas"></g>
+                            <circle cx="940" cy="420" r="74" fill="#ebe3cf" stroke="#15120f" stroke-width="3" />
+                            <circle class="sol" cx="940" cy="420" r="58" fill="url(#sol-vermelho)" stroke="#15120f" stroke-width="5" />
+                        </g>
+
+                        <g class="esfera">
+                            <circle cx="600" cy="250" r="165" fill="#ebe3cf" />
+                            <circle cx="600" cy="250" r="165" fill="url(#hachura-densa)" mask="url(#mascara-esfera)" />
+                            <g class="pontilhado"></g>
+                            <circle cx="600" cy="250" r="165" fill="none" stroke="#15120f" stroke-width="3" filter="url(#tinta)" />
+                        </g>
+
+                        <g class="de-costas" transform="translate(300 905) scale(1.1)" filter="url(#tinta)">
+                            <path d="M -40 -330 C -90 -320 -110 -280 -115 -240 C -125 -150 -140 -60 -150 0 L 140 0 C 130 -70 118 -160 110 -240 C 105 -285 85 -318 40 -330 Z" fill="#a87a32" stroke="#15120f" stroke-width="3" />
+                            <path d="M -40 -330 C -90 -320 -110 -280 -115 -240 C -125 -150 -140 -60 -150 0 L -35 0 C -45 -110 -52 -220 -40 -330 Z" fill="url(#hachura-densa)" />
+                            <path d="M 10 -320 C 5 -220 15 -110 5 0 M 55 -310 C 70 -200 80 -100 85 0 M -60 -300 C -75 -200 -85 -100 -95 0" fill="none" stroke="#15120f" stroke-width="2" />
+                            <path d="M -46 -336 C -20 -318 20 -318 46 -336 C 42 -306 -42 -306 -46 -336 Z" fill="#15120f" />
+                            <path d="M -34 -342 C -42 -384 -26 -424 4 -424 C 36 -422 46 -386 38 -344 C 28 -330 -24 -330 -34 -342 Z" fill="#15120f" />
+                            <g class="cabelo" fill="none" stroke="#15120f" stroke-linecap="round">
+                                <path d="M 20 -405 C 60 -410 95 -395 130 -405" stroke-width="5" />
+                                <path d="M 30 -390 C 70 -390 100 -375 140 -383" stroke-width="4" />
+                                <path d="M 34 -374 C 70 -369 95 -354 125 -356" stroke-width="3" />
+                                <path d="M 28 -360 C 56 -350 80 -336 104 -332" stroke-width="2" />
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+                <div class="vermelhao" aria-hidden="true"></div>
+                <p class="legenda" style="--entra: 0.06; --sai: 0.42; left: 6vw; top: 9vh">Uma estrutura impossível se ergue diante dele. O zumbido vem do portal circular. Sem acreditar, ele para por um instante.</p>
+            </div>
+        </section>
+
+        <!-- 5. Cortina: segure e mova a mão; depois o pano se abre para a janela -->
+        <section class="cena cortina" style="--altura: 480vh">
+            <div class="palco">
+                <div class="janela" aria-hidden="true">
+                    <svg class="arte" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+                        <rect width="1600" height="900" fill="#ebe3cf" />
+                        <g class="colunas" filter="url(#tinta)"></g>
+                        <g filter="url(#tinta)">
+                            <rect x="200" y="96" width="1200" height="30" fill="#ebe3cf" stroke="#15120f" stroke-width="3" />
+                            <circle cx="800" cy="450" r="300" fill="#ebe3cf" stroke="#15120f" stroke-width="5" />
+                            <circle cx="800" cy="450" r="262" fill="url(#sol-vermelho)" stroke="#15120f" stroke-width="5" />
+                        </g>
+                        <g class="manchas-vermelhas" clip-path="url(#corte-janela)"></g>
+                        <g clip-path="url(#corte-janela)">
+                            <g class="silhueta" transform="translate(800 716) scale(0.92)">
+                                <path d="M -40 -330 C -90 -320 -110 -280 -115 -240 C -125 -150 -140 -60 -150 0 L 140 0 C 130 -70 118 -160 110 -240 C 105 -285 85 -318 40 -330 Z" fill="#15120f" />
+                                <path d="M -34 -342 C -42 -384 -26 -424 4 -424 C 36 -422 46 -386 38 -344 C 28 -330 -24 -330 -34 -342 Z" fill="#15120f" />
+                                <g class="cabelo" fill="none" stroke="#15120f" stroke-linecap="round">
+                                    <path d="M 20 -405 C 60 -410 95 -395 130 -405" stroke-width="6" />
+                                    <path d="M 30 -390 C 70 -390 100 -375 140 -383" stroke-width="5" />
+                                    <path d="M 34 -374 C 70 -369 95 -354 125 -356" stroke-width="4" />
+                                    <path d="M 28 -360 C 56 -350 80 -336 104 -332" stroke-width="3" />
+                                    <path d="M -20 -410 C -40 -380 -46 -350 -60 -330" stroke-width="3" />
+                                </g>
+                            </g>
+                        </g>
+                        <g class="balaustrada" filter="url(#tinta)"></g>
+                    </svg>
+                </div>
+
+                <div class="pano pano-esquerdo" aria-hidden="true"><svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice"></svg></div>
+                <div class="pano pano-direito" aria-hidden="true"><svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice"></svg></div>
+
+                <svg id="mao" viewBox="0 0 500 400" aria-hidden="true"></svg>
+
+                <p class="segure" aria-hidden="true">Segure<br>e mova</p>
+                <p class="legenda" style="--entra: 0.12; --sai: 0.55; left: 6vw; top: 12vh">Atrás do vermelho, algo respira. Com o coração apertado, ele estende a mão.</p>
+                <p class="legenda" style="--entra: 0.8; --sai: 1.2; left: 6vw; top: 40vh">Respirando fundo, ele entra.</p>
+            </div>
+        </section>
+
+        <section class="fim">
+            <h2>Fim do Capítulo I</h2>
+            <p>Ilustrado com SVG e código. Inspirado no reel “Art dressed as a website”, de @samanastudios.</p>
+            <a href="#topo">Voltar ao início</a>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

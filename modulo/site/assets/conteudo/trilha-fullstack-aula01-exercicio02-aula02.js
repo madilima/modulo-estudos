@@ -1,0 +1,3 @@
+/* Gerado por gerar-dados.js a partir de trilha-fullstack/aula01/exercicio02/aula02.md */
+window.CONTEUDO = window.CONTEUDO || {};
+window.CONTEUDO["trilha-fullstack-aula01-exercicio02-aula02"] = {"caminho":"trilha-fullstack/aula01/exercicio02/aula02.md","titulo":"Aula02","markdown":"Exercício 2\nFlexbox\nBaixar o zip compartilhado no Whatsapp (html e css), faça local no seu computador;\nAlinhar os blocos enumerados em linha, com fluxo reverso (de trás pra frente);\nAlinhar tudo no centro da tela;\nJustificar de forma que tenha espaço entre os blocos e em volta dos blocos\n","imagens":{},"links":{}};
