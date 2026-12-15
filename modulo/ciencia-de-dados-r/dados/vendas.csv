@@ -1,0 +1,21 @@
+data,loja,produto,categoria,quantidade,preco_unitario
+2026-01-05,Centro,Café 500g,Mercearia,12,18.90
+2026-01-05,Centro,Leite 1L,Laticínios,30,5.49
+2026-01-08,Zona Sul,Café 500g,Mercearia,8,18.90
+2026-01-12,Zona Sul,Queijo 400g,Laticínios,5,32.00
+2026-01-15,Centro,Pão de forma,Padaria,20,9.99
+2026-01-20,Zona Norte,Leite 1L,Laticínios,25,5.49
+2026-01-26,Zona Norte,Café 500g,Mercearia,10,19.50
+2026-02-02,Centro,Queijo 400g,Laticínios,7,32.00
+2026-02-03,Zona Sul,Pão de forma,Padaria,18,9.99
+2026-02-09,Zona Norte,Biscoito,Mercearia,40,4.25
+2026-02-14,Centro,Café 500g,Mercearia,15,19.50
+2026-02-17,Zona Sul,Leite 1L,Laticínios,,5.49
+2026-02-23,Zona Norte,Queijo 400g,Laticínios,4,33.50
+2026-03-02,Centro,Biscoito,Mercearia,35,4.25
+2026-03-06,Zona Sul,Café 500g,Mercearia,9,19.50
+2026-03-11,Zona Norte,Pão de forma,Padaria,22,10.49
+2026-03-16,Centro,Leite 1L,Laticínios,28,5.79
+2026-03-20,Zona Sul,Biscoito,Mercearia,30,4.25
+2026-03-25,Zona Norte,Café 500g,Mercearia,11,19.50
+2026-03-30,Centro,Queijo 400g,Laticínios,6,33.50
