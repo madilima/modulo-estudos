@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Módulo Estudos · Playground Interativo</title>
+    <meta
+      name="description"
+      content="O jogo Flexbox Miau, um laboratório de JavaScript e as animações, mini-apps e páginas do repositório, tudo rodando dentro do site."
+    />
+    <meta name="theme-color" content="#f2dcee" />
+    <script src="assets/js/tema.js"></script>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=Source+Code+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/paginas.css" />
+  </head>
+  <body data-secao="playground">
+    <div class="moldura">
+      <div class="mesa">
+        <main id="conteudo">
+          <!-- ============ Abertura ============ -->
+          <section class="faixa">
+            <div class="envolucro pilha" style="--vao: 1.25rem">
+              <div class="abertura abertura--com-placar">
+                <div class="abertura__texto">
+                  <span><span class="etiqueta etiqueta--lilas">● Tudo roda aqui, no navegador</span></span>
+                  <h1 class="titulo-pagina">Playground <span class="marca-texto">interativo</span></h1>
+                  <p class="texto-grande">
+                    Onde o estudo vira coisa que mexe: um jogo para treinar flexbox, um laboratório para rodar
+                    JavaScript e as animações, mini-apps e páginas que nasceram das aulas.
+                  </p>
+                </div>
+                <div class="placar" data-placar></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="envolucro conteudo pilha" style="--vao: 2.5rem">
+            <!-- ============ Jogo em destaque + laboratório ============ -->
+            <div class="vitrine">
+              <section data-jogo aria-label="Jogo em destaque"></section>
+              <section data-laboratorio aria-label="Laboratório de JavaScript"></section>
+            </div>
+
+            <!-- ============ Galeria ============ -->
+            <section>
+              <div class="secao-cabeca">
+                <div class="secao-cabeca__titulo">
+                  <span class="caixa-icone caixa-icone--grande" data-icone="play"></span>
+                  <div>
+                    <h2 class="titulo-secao">Galeria</h2>
+                    <p class="secao-cabeca__sub">Clique em um cartão para abrir a demo em uma moldura, sem sair do site.</p>
+                  </div>
+                </div>
+                <div class="rolagem-x" role="group" aria-label="Filtrar por categoria" data-categorias></div>
+              </div>
+
+              <div class="pilha" style="--vao: 2.25rem" data-galeria></div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="assets/js/dados.js"></script>
+    <script src="assets/js/codigos.js"></script>
+    <script src="assets/js/realce.js"></script>
+    <script src="assets/js/nucleo.js"></script>
+    <script src="assets/js/componentes.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/paginas/playground.js"></script>
+  </body>
+</html>

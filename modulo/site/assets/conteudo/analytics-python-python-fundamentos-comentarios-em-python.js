@@ -1,3 +1,0 @@
-/* Gerado por gerar-dados.js a partir de analytics/python/python_fundamentos/Comentários em Python.ipynb */
-window.CONTEUDO = window.CONTEUDO || {};
-window.CONTEUDO["analytics-python-python-fundamentos-comentarios-em-python"] = {"caminho":"analytics/python/python_fundamentos/Comentários em Python.ipynb","titulo":"Comentários em Python","markdown":"```python\n#Comentários de uma linha\n\n#Serve para comentários de uma única linha\nprint('Olá!') #comentário\n```\n\n```saida\nOlá!\n```\n\n```python\n#Comentários em várias linhas\n#comentário1\n#comentário2\n#comentário3\n\n'''\nComentários\nde\nvárias\nlinhas\n'''\n```\n\n```python\n\"\"\"\nComentários\nde\nvárias\nlinhas\n\"\"\"\n```","imagens":{}};

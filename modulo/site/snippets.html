@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Módulo Estudos · Snippets &amp; Exemplos</title>
+    <meta
+      name="description"
+      content="Trechos de código recortados dos arquivos reais do repositório, com filtros por linguagem, trilha e tipo."
+    />
+    <meta name="theme-color" content="#f2dcee" />
+    <script src="assets/js/tema.js"></script>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=Source+Code+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/paginas.css" />
+  </head>
+  <body data-secao="snippets">
+    <div class="moldura">
+      <div class="mesa">
+        <main id="conteudo">
+          <div class="envolucro faixa"><div class="abertura">
+            <h1 class="titulo-pagina">Snippets &amp; <span class="marca-texto">exemplos</span></h1>
+            <p class="texto-grande">Trechos recortados dos arquivos reais do repositório, com filtros por linguagem, tipo e trilha.</p>
+          </div></div>
+
+          <!-- ============ Faixa de status ============ -->
+          <div class="faixa faixa--fina">
+            <div class="envolucro fileira fileira--entre" style="--vao: 0.75rem">
+              <div class="fileira" style="--vao: 0.75rem">
+                <span class="pilula"><span data-icone="chaves"></span><span data-total></span></span>
+              </div>
+              <label class="fileira rotulo" style="--vao: 0.5rem">
+                Ordenar:
+                <select class="campo" data-ordem style="width: auto">
+                  <option value="trilha">Ordem das trilhas</option>
+                  <option value="curtos">Mais curtos primeiro</option>
+                  <option value="longos">Mais longos primeiro</option>
+                  <option value="az">Título (A–Z)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="envolucro conteudo com-filtros">
+            <!-- ============ Filtros ============ -->
+            <aside class="com-filtros__lateral pilha" style="--vao: 1.25rem" aria-label="Filtros">
+              <details class="cartao filtros-caixa" data-filtros open>
+                <summary class="cartao__cabeca cartao__cabeca--suave">
+                  <span class="cartao__titulo"><span data-icone="filtro"></span>Filtros</span>
+                  <span class="etiqueta etiqueta--lilas" data-ativos hidden></span>
+                </summary>
+
+                <div class="cartao__corpo filtros">
+                  <div class="filtros__grupo">
+                    <label class="rotulo" for="consulta">Título, nota ou arquivo</label>
+                    <div class="campo-com-icone">
+                      <span data-icone="busca"></span>
+                      <input class="campo" id="consulta" type="search" data-consulta placeholder="ex: reduce, cpf…" autocomplete="off" spellcheck="false" />
+                    </div>
+                  </div>
+
+                  <div class="filtros__separador"></div>
+
+                  <fieldset class="filtros__grupo" style="border: 0; padding: 0; margin: 0">
+                    <legend class="rotulo" style="padding: 0; margin-bottom: 0.5rem">Linguagem</legend>
+                    <div class="filtros__lista" data-linguagens></div>
+                  </fieldset>
+
+                  <div class="filtros__separador"></div>
+
+                  <div class="filtros__grupo">
+                    <span class="rotulo">Tipo</span>
+                    <div class="filtros__chips" role="group" aria-label="Tipo de trecho" data-tipos></div>
+                  </div>
+
+                  <div class="filtros__separador"></div>
+
+                  <div class="filtros__grupo">
+                    <span class="rotulo">Trilha</span>
+                    <div class="filtros__chips" role="group" aria-label="Trilha" data-topicos></div>
+                  </div>
+
+                  <button type="button" class="botao botao--bloco" data-limpar>
+                    Limpar filtros <span data-icone="fechar"></span>
+                  </button>
+                </div>
+              </details>
+
+              <div class="cartao cartao--suave">
+                <div class="cartao__corpo" style="gap: 0.375rem">
+                  <span class="rotulo fileira" style="--vao: 0.375rem; color: var(--primaria)">
+                    <span data-icone="lampada"></span>Dica de teclado
+                  </span>
+                  <p class="texto-pequeno">
+                    Aperte <kbd>/</kbd> ou <kbd>Ctrl K</kbd> em qualquer página para buscar em trilhas, textos,
+                    trechos e demos de uma vez.
+                  </p>
+                </div>
+              </div>
+            </aside>
+
+            <!-- ============ Lista ============ -->
+            <section class="lista-snippets" aria-label="Trechos de código">
+              <div class="filtros-ativos" data-resumo></div>
+              <div class="lista-snippets" data-lista></div>
+
+              <div class="vazio" data-vazio hidden>
+                <strong>Nenhum trecho com esses filtros</strong>
+                <span class="texto-pequeno">Remova um filtro ou limpe todos para ver o catálogo inteiro.</span>
+              </div>
+
+              <nav class="paginacao" aria-label="Paginação" data-paginacao></nav>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="assets/js/dados.js"></script>
+    <script src="assets/js/codigos.js"></script>
+    <script src="assets/js/realce.js"></script>
+    <script src="assets/js/nucleo.js"></script>
+    <script src="assets/js/componentes.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/paginas/snippets.js"></script>
+  </body>
+</html>

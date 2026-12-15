@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Módulo Estudos · Linguagens</title>
+    <meta
+      name="description"
+      content="As linguagens do caderno de estudos, cada uma com um trecho de código real, os assuntos praticados e as trilhas em que aparece."
+    />
+    <meta name="theme-color" content="#f2dcee" />
+    <script src="assets/js/tema.js"></script>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=Source+Code+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/paginas.css" />
+  </head>
+  <body data-secao="linguagens">
+    <div class="moldura">
+      <div class="mesa">
+        <main id="conteudo">
+          <!-- ============ Abertura ============ -->
+          <section class="faixa">
+            <div class="envolucro pilha" style="--vao: 1.25rem">
+              <div class="abertura abertura--com-placar">
+                <div class="abertura__texto">
+                  <span><span class="etiqueta etiqueta--lilas">● Referência · código real do repositório</span></span>
+                  <h1 class="titulo-pagina">Linguagens &amp; <span class="marca-texto">ecossistemas</span></h1>
+                  <p class="texto-grande">
+                    A mesma coleção de trechos, agora vista por linguagem. Cada cartão traz um recorte de um arquivo
+                    que existe no repositório, os assuntos praticados e as trilhas em que a linguagem aparece.
+                  </p>
+                </div>
+                <div class="placar" data-placar></div>
+              </div>
+
+              <label class="campo-grande">
+                <span data-icone="terminal"></span>
+                <span class="so-leitor">Filtrar linguagens</span>
+                <input
+                  type="search"
+                  data-consulta
+                  placeholder="Filtrar por linguagem, assunto ou trilha (ex: signals, join, flexbox)…"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <kbd>Esc limpa</kbd>
+              </label>
+
+              <div class="rolagem-x" role="group" aria-label="Filtrar por categoria" data-categorias></div>
+            </div>
+          </section>
+
+          <!-- ============ Catálogo ============ -->
+          <div class="envolucro conteudo">
+            <div class="secao-cabeca">
+              <div class="fileira" style="--vao: 0.75rem">
+                <h2 class="titulo-secao">Catálogo</h2>
+                <span class="etiqueta" data-contagem></span>
+              </div>
+              <span class="rotulo fileira" style="--vao: 0.375rem">
+                <span data-icone="copiar"></span>O botão copiar leva o trecho inteiro, não só a amostra
+              </span>
+            </div>
+
+            <div class="grade-linguagens" data-linguagens></div>
+
+            <div class="vazio" data-vazio hidden>
+              <strong>Nenhuma linguagem com esse filtro</strong>
+              <span class="texto-pequeno">Tente outro termo ou limpe o campo.</span>
+            </div>
+
+            <section class="faixa-final">
+              <div class="pilha" style="--vao: 0.75rem">
+                <span><span class="etiqueta etiqueta--neutro">Do texto para a prática</span></span>
+                <h2 class="titulo-pagina" style="font-size: 1.75rem">Quer ver o código funcionando?</h2>
+                <p class="texto-grande">
+                  O playground reúne o jogo Flexbox Miau, um laboratório para rodar JavaScript direto no navegador
+                  e as animações e mini-apps do repositório.
+                </p>
+              </div>
+              <div class="pilha" style="--vao: 0.75rem">
+                <a class="botao botao--primario botao--bloco" href="playground.html">
+                  Abrir o playground <span data-icone="seta-direita"></span>
+                </a>
+                <a class="botao botao--bloco" href="laboratorio.html">
+                  Laboratório de JavaScript <span data-icone="terminal"></span>
+                </a>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="assets/js/dados.js"></script>
+    <script src="assets/js/realce.js"></script>
+    <script src="assets/js/nucleo.js"></script>
+    <script src="assets/js/componentes.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/paginas/linguagens.js"></script>
+  </body>
+</html>

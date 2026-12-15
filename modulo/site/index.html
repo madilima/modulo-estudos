@@ -2,175 +2,93 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Maria Pereira · Estudos & Projetos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Módulo Estudos · Tópicos de Estudo</title>
     <meta
       name="description"
-      content="Portfólio de estudos em desenvolvimento e dados: resumos, projetos e trechos de código reais organizados por tópico."
+      content="Caderno de estudos de Maria Pereira: resumos, trechos de código reais e projetos organizados por trilha, do HTML ao COBOL."
     />
-    <link rel="stylesheet" href="assets/css/estilo.css" />
+    <meta name="theme-color" content="#f2dcee" />
+    <script src="assets/js/tema.js"></script>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#9670;</text></svg>"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=Source+Code+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
     />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/paginas.css" />
   </head>
-  <body>
-    <!-- ================= Cabeçalho ================= -->
-    <header class="topo">
-      <div class="topo__interno">
-        <a href="index.html" class="marca" data-marca></a>
-        <nav class="menu" data-menu aria-label="Navegação principal"></nav>
-        <button class="botao-menu" aria-label="Abrir menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-      <nav class="menu-movel" data-menu aria-label="Navegação"></nav>
-    </header>
+  <body data-secao="topicos">
+    <div class="moldura">
+      <div class="mesa">
+        <main id="conteudo" class="envolucro conteudo colunas">
+          <div class="colunas__principal">
+            <!-- ============ Abertura ============ -->
+            <section class="abertura">
+              <h1 class="titulo-pagina">O que vamos estudar hoje, <span class="marca-texto">dev?</span></h1>
+              <p class="texto-grande">
+                Resumos escritos com as minhas palavras, trechos recortados de código que roda e projetos com
+                teste. Tudo organizado por trilha, do HTML ao COBOL.
+              </p>
+              <div class="fileira" data-selos></div>
+            </section>
 
-    <main>
-      <!-- ================= Hero ================= -->
-      <section class="hero">
-        <div class="envolucro">
-          <div class="hero__grade">
-            <div>
-              <p class="rotulo">Estudos &amp; Portfólio · 2026</p>
-              <h1 class="hero__titulo">
-               Material de estudo
-              
-              </h1>
-              <p class="hero__texto" data-hero-texto></p>
-              <div class="hero__acoes">
-                <a class="botao botao--cheio" href="#topicos">Material de estudo</a>
-                <a class="botao" href="#projetos">Exemplos</a>
+            <section data-destaque aria-label="Continuar estudando"></section>
+
+            <div class="metricas" data-metricas></div>
+
+            <!-- ============ Trilhas ============ -->
+            <section id="trilhas" class="secao">
+              <div class="secao-cabeca">
+                <div>
+                  <h2 class="titulo-secao">Trilhas de estudo</h2>
+                  <p class="secao-cabeca__sub" data-contagem-trilhas aria-live="polite"></p>
+                </div>
+                <a class="link-seta" href="linguagens.html">Ver por linguagem</a>
               </div>
-            </div>
 
-            <!-- A "foto de capa": um trecho recortado de um projeto real. -->
-            <figure class="hero__cartao" data-hero-cartao style="margin: 0"></figure>
+              <div class="rolagem-x" role="group" aria-label="Filtrar trilhas por área" data-areas></div>
+              <div class="lista-trilhas" data-trilhas></div>
+              <button type="button" class="botao botao--suave botao--centro" data-todas-trilhas></button>
+            </section>
+
+            <!-- ============ Trecho do dia ============ -->
+            <section class="secao" aria-label="Trecho do dia" data-do-dia></section>
+
+            <!-- ============ Movimento ============ -->
+            <section class="secao">
+              <div class="secao-cabeca">
+                <div>
+                  <h2 class="titulo-secao">Laboratório de movimento</h2>
+                  <p class="secao-cabeca__sub">Três animações do repositório por dia. Clique para ver rodando.</p>
+                </div>
+                <a class="link-seta" href="playground.html">Ver a galeria</a>
+              </div>
+              <div class="grade-demos" data-movimento></div>
+            </section>
           </div>
-        </div>
-      </section>
 
-      <!-- ================= Letreiro ================= -->
-      <div class="letreiro" aria-hidden="true">
-        <div class="letreiro__trilha" data-letreiro></div>
+          <aside class="colunas__lateral" aria-label="Atalhos e atividade">
+            <section data-perfil></section>
+            <section data-jogo></section>
+            <section id="postits" class="secao" data-postits></section>
+            <section data-quiz></section>
+            <section data-semana></section>
+            <section data-recentes></section>
+          </aside>
+        </main>
       </div>
-
-      <!-- ================= Sobre ================= -->
-      <section class="secao secao--sem-linha" id="sobre">
-        <div class="envolucro">
-          <div class="cabecalho-secao">
-            <div>
-              <p class="rotulo">01 — Sobre</p>
-              <h2 class="titulo-secao">Um caderno de estudos<br />que virou <span class="enfase">portfólio</span></h2>
-            </div>
-          </div>
-
-          <div class="sobre">
-            <div class="sobre__texto revela" data-sobre-texto></div>
-            <div class="metodo revela" data-metodo></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= Tópicos ================= -->
-      <section class="secao" id="topicos">
-        <div class="envolucro">
-          <div class="cabecalho-secao">
-            <div>
-              <p class="rotulo">02 — Leitura</p>
-              <h2 class="titulo-secao">Material de estudo</h2>
-            </div>
-          </div>
-
-          <div class="grade-topicos" data-topicos></div>
-        </div>
-      </section>
-
-      <!-- ================= 03. Exemplos ================= -->
-      <section class="secao" id="projetos">
-        <div class="envolucro">
-          <div class="cabecalho-secao">
-            <div>
-              <p class="rotulo">03 — Prática</p>
-              <h2 class="titulo-secao">Exemplos</h2>
-            </div>
-          </div>
-
-          <div class="lista-projetos" data-projetos></div>
-        </div>
-      </section>
-
-      <!-- ================= 04. Códigos ================= -->
-      <section class="secao" id="trechos">
-        <div class="envolucro">
-          <div class="cabecalho-secao">
-            <div>
-              <p class="rotulo">04 — Código</p>
-              <h2 class="titulo-secao">Códigos</h2>
-            </div>
-          </div>
-
-          <div class="filtros" data-filtros role="group" aria-label="Filtrar por linguagem"></div>
-          <div class="galeria" data-galeria></div>
-        </div>
-      </section>
-
-      <!-- ================= Projetos publicados ================= -->
-      <section class="secao" id="publicados">
-        <div class="envolucro">
-          <div class="cabecalho-secao">
-            <div>
-              <p class="rotulo">05 — No ar</p>
-              <h2 class="titulo-secao">Projetos publicados</h2>
-            </div>
-            <p class="texto-secao">
-              O que saiu do estudo e virou aplicação: front-ends no ar e APIs em Node, TypeScript e
-              Java. Cada cartão leva ao site e ao código.
-            </p>
-          </div>
-
-          <div class="grade-publicados" data-publicados></div>
-        </div>
-      </section>
-
-      <!-- ================= Repositórios ================= -->
-      <section class="secao" id="github">
-        <div class="envolucro">
-          <div class="cabecalho-secao">
-            <div>
-              <p class="rotulo">06 — GitHub</p>
-              <h2 class="titulo-secao">Outros repositórios</h2>
-            </div>
-            <p class="texto-secao">
-              Exercícios e projetos menores que continuam os mesmos assuntos em outras stacks.
-            </p>
-          </div>
-
-          <div class="grade-repos revela" data-repos></div>
-        </div>
-      </section>
-
-      <!-- ================= Chamada final ================= -->
-      <section class="secao" id="contato">
-        <div class="envolucro chamada">
-          <h2>Vamos conversar<br />sobre <span class="enfase">código</span>?</h2>
-          <p>
-            Se algo aqui despertou curiosidade — um projeto, uma solução, um jeito de organizar o
-            estudo — o repositório inteiro está aberto.
-          </p>
-          <div class="chamada__acoes" data-contato></div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="envolucro">
-      <div class="rodape" data-rodape></div>
-    </footer>
+    </div>
 
     <script src="assets/js/dados.js"></script>
     <script src="assets/js/realce.js"></script>
-    <script src="assets/js/comum.js"></script>
-    <script src="assets/js/app.js"></script>
+    <script src="assets/js/nucleo.js"></script>
+    <script src="assets/js/componentes.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/postits.js"></script>
+    <script src="assets/js/paginas/inicio.js"></script>
   </body>
 </html>

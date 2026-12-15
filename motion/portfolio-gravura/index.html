@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maria Pereira · Portfólio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Sancreek&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- GSAP + ScrollTrigger para as cenas presas na rolagem; Lenis para a rolagem macia -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Texturas de hachura, o filtro de traço tremido e os degradês usados nos desenhos -->
+    <svg class="definicoes" aria-hidden="true">
+        <defs>
+            <pattern id="hachura" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#171411" stroke-width="1.1" />
+            </pattern>
+            <pattern id="hachura-densa" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="3.5" stroke="#171411" stroke-width="1.2" />
+            </pattern>
+            <radialGradient id="luz-esfera" cx="0.3" cy="0.28" r="0.85">
+                <stop offset="0.38" stop-color="#000" />
+                <stop offset="1" stop-color="#fff" />
+            </radialGradient>
+            <mask id="mascara-esfera" maskContentUnits="objectBoundingBox">
+                <rect width="1" height="1" fill="url(#luz-esfera)" />
+            </mask>
+            <radialGradient id="sol" cx="0.42" cy="0.38" r="0.75">
+                <stop offset="0" stop-color="#8f2016" />
+                <stop offset="1" stop-color="#3f0907" />
+            </radialGradient>
+            <linearGradient id="madeira" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4a0c09" />
+                <stop offset="0.35" stop-color="#7d1912" />
+                <stop offset="1" stop-color="#6a140f" />
+            </linearGradient>
+            <filter id="tinta" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="ruido" />
+                <feDisplacementMap in="SourceGraphic" in2="ruido" scale="3" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            <clipPath id="corte-janela">
+                <circle cx="800" cy="450" r="262" />
+            </clipPath>
+        </defs>
+    </svg>
+
+    <header class="topo">
+        <a class="assinatura" href="#capa">Maria Pereira<span>portfólio · 2026</span></a>
+        <nav class="menu" aria-label="Seções">
+            <a href="#sobre">Sobre</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <div class="papel" aria-hidden="true"></div>
+
+    <main>
+        <!-- 1. Capa: o título sobe e um monte de nuvem cresce até virar o céu -->
+        <section class="capa" id="capa">
+            <svg class="pinceladas" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+            <div class="capa-texto">
+                <h1 class="titulo">
+                    <small>o portfólio de</small>
+                    <span>Maria</span>
+                    <span>Pereira</span>
+                </h1>
+                <p class="subtitulo">Desenvolvedora · front-end &amp; design</p>
+            </div>
+            <svg class="monte" viewBox="-200 0 2000 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+            <p class="dica">Role para entrar <span aria-hidden="true">↓</span></p>
+        </section>
+
+        <!-- 2. Página de quadrinhos: painéis em velocidades diferentes -->
+        <section class="pagina" id="sobre">
+            <p class="capitulo">Capítulo I — Sobre mim</p>
+
+            <div class="painel p-ceu" data-velocidade="0.06">
+                <svg class="arte" data-arte="ceu" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+            </div>
+            <div class="legenda l-oi" data-velocidade="-0.12">
+                <p>Oi! Eu sou a Maria. Tenho 23 anos, moro no Rio Grande do Sul e estudo Análise e Desenvolvimento de Sistemas na UNISINOS.</p>
+            </div>
+
+            <div class="painel p-esfera" data-velocidade="0.12">
+                <svg class="arte" data-arte="colinas" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+                <div class="legenda dentro">
+                    <p>Sou desenvolvedora e gosto de transformar cada assunto que estudo num resumo com as minhas palavras — e logo depois num projeto que roda e tem teste.</p>
+                </div>
+            </div>
+            <svg class="esfera-solta" data-arte="esfera" data-velocidade="0.32" viewBox="0 0 400 400" aria-hidden="true"></svg>
+
+            <div class="painel p-ferramentas" data-velocidade="-0.04">
+                <svg class="arte" data-arte="ondas" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+                <div class="ferramentas">
+                    <h2>Ferramentas</h2>
+                    <ul>
+                        <li>JavaScript</li>
+                        <li>TypeScript</li>
+                        <li>React</li>
+                        <li>Next.js</li>
+                        <li>HTML &amp; CSS</li>
+                        <li>Java</li>
+                        <li>SQL</li>
+                        <li>COBOL</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="legenda l-foco" data-velocidade="0.18">
+                <p>Meu interesse mais forte é o front-end: interfaces que contam uma história enquanto você rola a página.</p>
+            </div>
+        </section>
+
+        <!-- 3. Projetos: a cena fica presa e a câmera se aproxima do sol do
+             monólito até a imagem de perto tomar o lugar da paisagem -->
+        <section class="cena-projetos" id="projetos">
+            <div class="palco-projetos">
+                <p class="capitulo">Capítulo II — Projetos</p>
+                <div class="painel quadro-zoom">
+                    <svg class="arte camada-paisagem" data-arte="paisagem" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+                    <svg class="arte camada-perto" data-arte="perto" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+                    <div class="legenda dentro canto l-estrutura" data-cena>
+                        <p>Uma estrutura se ergue no horizonte. É ali que ficam os projetos: cada um é algo que eu construí para aprender de verdade.</p>
+                    </div>
+                    <div class="legenda dentro canto-baixo l-arraste" data-cena>
+                        <p>Logo abaixo, segure e arraste para passar por eles.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Tábuas vermelhas: presas na tela enquanto os cards passam -->
+        <section class="vermelho" aria-label="Lista de projetos">
+            <svg class="madeira" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect x="-100" y="-100" width="1800" height="1100" fill="url(#madeira)" />
+                <g class="veios"></g>
+            </svg>
+            <div class="trilho">
+                <!-- Troque estes textos pelos seus projetos. A arte de cada card vem de data-arte. -->
+                <article class="card">
+                    <svg data-arte="card-sol" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+                    <span class="numero">01</span>
+                    <h3>Controle de Gastos</h3>
+                    <p>Registra despesas por categoria e mostra para onde o dinheiro está indo.</p>
+                    <ul class="tags"><li>React</li><li>Vite</li></ul>
+                    <a href="#">Ver projeto</a>
+                </article>
+                <article class="card">
+                    <svg data-arte="card-elos" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+                    <span class="numero">02</span>
+                    <h3>Encurtador de Links</h3>
+                    <p>Transforma URLs longas em links curtos e conta os cliques de cada um.</p>
+                    <ul class="tags"><li>Next.js</li><li>SQL</li></ul>
+                    <a href="#">Ver projeto</a>
+                </article>
+                <article class="card">
+                    <svg data-arte="card-colunas" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+                    <span class="numero">03</span>
+                    <h3>Kanban</h3>
+                    <p>Quadro de tarefas com colunas para organizar o que falta, o que anda e o que acabou.</p>
+                    <ul class="tags"><li>Angular</li><li>TypeScript</li></ul>
+                    <a href="#">Ver projeto</a>
+                </article>
+                <article class="card">
+                    <svg data-arte="card-livros" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+                    <span class="numero">04</span>
+                    <h3>API de Biblioteca</h3>
+                    <p>API REST para cadastrar livros e controlar empréstimos e devoluções.</p>
+                    <ul class="tags"><li>Go</li><li>REST</li></ul>
+                    <a href="#">Ver projeto</a>
+                </article>
+                <article class="card">
+                    <svg data-arte="card-esfera" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+                    <span class="numero">05</span>
+                    <h3>Este portfólio</h3>
+                    <p>Ilustrações em SVG, cenas presas na rolagem e transições feitas com GSAP.</p>
+                    <ul class="tags"><li>GSAP</li><li>SVG</li></ul>
+                    <a href="#capa">Voltar ao topo</a>
+                </article>
+            </div>
+            <p class="segure" aria-hidden="true">Segure<br>e mova</p>
+        </section>
+
+        <!-- 5. Janela: a cena se afasta e o contato aparece dentro do círculo -->
+        <section class="contato" id="contato">
+            <div class="janela">
+                <svg class="arte" data-arte="janela" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <rect width="1600" height="900" fill="#e7e2d7" />
+                    <g class="colunas" filter="url(#tinta)"></g>
+                    <g filter="url(#tinta)">
+                        <rect x="200" y="96" width="1200" height="30" fill="#e7e2d7" stroke="#171411" stroke-width="3" />
+                        <circle cx="800" cy="450" r="300" fill="#e7e2d7" stroke="#171411" stroke-width="5" />
+                        <circle cx="800" cy="450" r="262" fill="url(#sol)" stroke="#171411" stroke-width="5" />
+                    </g>
+                    <g class="manchas" clip-path="url(#corte-janela)"></g>
+                    <g class="balaustrada" filter="url(#tinta)"></g>
+                </svg>
+            </div>
+            <div class="conteudo">
+                <p class="capitulo-claro">Capítulo III</p>
+                <h2>Vamos conversar?</h2>
+                <a class="email" href="mailto:madulpereira28@gmail.com">madulpereira28@gmail.com</a>
+                <ul class="redes">
+                    <li><a href="https://github.com/madilima">GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/madi-pereira">LinkedIn</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>Maria Pereira · 2026 · ilustrações feitas em SVG, cenas com GSAP.</p>
+        <p>Inspirado no reel “Art dressed as a website”, de @samanastudios.</p>
+    </footer>
+</body>
+</html>

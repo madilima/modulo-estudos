@@ -2,43 +2,58 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Leitura · Maria Pereira</title>
-    <meta name="description" content="Texto de estudo completo, com explicações e código." />
-    <link rel="stylesheet" href="assets/css/estilo.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Módulo Estudos · Leitura</title>
+    <meta name="description" content="Um texto do caderno de estudos, com sumário e progresso de leitura." />
+    <meta name="theme-color" content="#f2dcee" />
+    <script src="assets/js/tema.js"></script>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#9670;</text></svg>"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=Source+Code+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
     />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/paginas.css" />
+    <link rel="stylesheet" href="assets/css/leitura.css" />
   </head>
-  <body>
-    <header class="topo">
-      <div class="topo__interno">
-        <a href="index.html" class="marca" data-marca></a>
-        <nav class="menu" data-menu aria-label="Navegação principal"></nav>
-        <button class="botao-menu" aria-label="Abrir menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-      <nav class="menu-movel" data-menu aria-label="Navegação"></nav>
-    </header>
+  <body data-secao="topicos">
+    <!-- Quanto do texto já passou pela tela -->
+    <div class="rolagem-lida" aria-hidden="true"><div class="rolagem-lida__barra" data-rolagem></div></div>
 
-    <main>
-      <div class="envolucro">
-        <div class="leitura" data-leitura>
-          <p class="aviso" style="margin-top: 9rem">Carregando o texto…</p>
-        </div>
-      </div>
-    </main>
+    <div class="moldura">
+      <div class="mesa">
+        <main id="conteudo">
+          <section class="faixa">
+            <div class="envolucro pilha" style="--vao: 0.875rem" data-topo></div>
+          </section>
 
-    <footer class="envolucro">
-      <div class="rodape" data-rodape></div>
-    </footer>
+          <div class="envolucro conteudo leitura">
+            <div style="min-width: 0">
+              <div class="folha">
+                <article class="artigo" data-artigo>
+                  <p class="carregando">Carregando o texto…</p>
+                </article>
+                <div class="concluir" data-concluir hidden></div>
+              </div>
+              <nav class="vizinhos" aria-label="Outros textos da trilha" data-vizinhos></nav>
+            </div>
+
+            <aside class="leitura__lateral" aria-label="Sumário e trilha" data-lateral></aside>
+          </div>
+        </main>
+      </div>
+    </div>
 
     <script src="assets/js/dados.js"></script>
     <script src="assets/js/realce.js"></script>
     <script src="assets/js/markdown.js"></script>
-    <script src="assets/js/comum.js"></script>
-    <script src="assets/js/leitura.js"></script>
+    <script src="assets/js/nucleo.js"></script>
+    <script src="assets/js/componentes.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/postits.js"></script>
+    <script src="assets/js/paginas/leitura.js"></script>
   </body>
 </html>
