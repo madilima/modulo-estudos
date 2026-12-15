@@ -1,6 +1,6 @@
 /* Arquivo gerado por gerar-dados.js — não edite à mão. */
 window.DADOS = {
-  "geradoEm": "2026-11-16",
+  "geradoEm": "2026-12-15",
   "perfil": {
     "nome": "Maria Pereira",
     "nomeCompleto": "Maria Eduarda Lima Pereira",
@@ -4063,6 +4063,69 @@ window.DADOS = {
       "totalTrechos": 0
     },
     {
+      "id": "r",
+      "titulo": "Ciência de Dados com R",
+      "sigla": "R",
+      "area": "dados",
+      "subtitulo": "Os mesmos conceitos, outra ferramenta",
+      "descricao": "Ciência de dados na linguagem R: vetores, data frames e gráficos com o que já vem no R, e depois tidyverse, estatística e modelos. Começa pelas listas de exercícios com solução comentada.",
+      "destaques": [
+        "Vetores",
+        "Data frames",
+        "plot()",
+        "Datasets do R",
+        "tidyverse"
+      ],
+      "projetos": [
+        {
+          "nome": "Lista 01: primeiros passos",
+          "descricao": "Sete exercícios com variáveis, vetores, data frames prontos do R (iris, women, CO2) e o primeiro gráfico.",
+          "caminho": "modulo/ciencia-de-dados-r/exercicios/lista-01-basico.R",
+          "tecnologias": [
+            "R",
+            "RStudio"
+          ],
+          "leitura": null,
+          "github": "https://github.com/madilima/modulo-estudos/blob/main/modulo/ciencia-de-dados-r/exercicios/lista-01-basico.R"
+        }
+      ],
+      "numero": "14",
+      "materiais": [
+        {
+          "apelido": "modulo-ciencia-de-dados-r-readme",
+          "caminho": "modulo/ciencia-de-dados-r/README.md",
+          "formato": "markdown",
+          "titulo": "Ciência de Dados: programação em R",
+          "resumo": "Material de estudo de ciência de dados com a linguagem R: teoria, exemplos que rodam, exercícios e projetos.",
+          "palavras": 285,
+          "minutos": 1,
+          "grupo": "Visão geral"
+        },
+        {
+          "apelido": "modulo-ciencia-de-dados-r-exercicios-lista-01-basico",
+          "caminho": "modulo/ciencia-de-dados-r/exercicios/lista-01-basico.md",
+          "formato": "markdown",
+          "titulo": "Lista 01: primeiros passos em R",
+          "resumo": "Soluções comentadas, em nível inicial. O código completo, pronto para rodar, está em lista-01-basico.R.",
+          "palavras": 1238,
+          "minutos": 6,
+          "grupo": "Exercícios"
+        },
+        {
+          "apelido": "modulo-ciencia-de-dados-r-exercicios-lista-01-enunciado",
+          "caminho": "modulo/ciencia-de-dados-r/exercicios/lista-01-enunciado.md",
+          "formato": "markdown",
+          "titulo": "Lista 01: enunciado",
+          "resumo": "",
+          "palavras": 171,
+          "minutos": 1,
+          "grupo": "Exercícios"
+        }
+      ],
+      "minutos": 8,
+      "totalTrechos": 3
+    },
+    {
       "id": "big-data",
       "titulo": "Big Data",
       "sigla": "BIG",
@@ -4077,7 +4140,7 @@ window.DADOS = {
         "Visualização"
       ],
       "projetos": [],
-      "numero": "14",
+      "numero": "15",
       "materiais": [
         {
           "apelido": "modulo-big-data-big-data-fundamentos",
@@ -4118,7 +4181,7 @@ window.DADOS = {
         "C++"
       ],
       "projetos": [],
-      "numero": "15",
+      "numero": "16",
       "materiais": [
         {
           "apelido": "leetcode-solucoes-leetcode-java",
@@ -4208,7 +4271,7 @@ window.DADOS = {
           "github": "https://github.com/madilima/modulo-estudos/tree/main/modulo/portfolio-rpg"
         }
       ],
-      "numero": "16",
+      "numero": "17",
       "materiais": [
         {
           "apelido": "modulo-portfolio-readme",
@@ -4300,7 +4363,7 @@ window.DADOS = {
         "Gustar"
       ],
       "projetos": [],
-      "numero": "17",
+      "numero": "18",
       "materiais": [
         {
           "apelido": "idiomas-espanhol-readme",
@@ -5755,6 +5818,45 @@ window.DADOS = {
       "executavel": false
     },
     {
+      "id": "r--filtrando-os-pares-de-um-vetor",
+      "topico": "r",
+      "titulo": "Filtrando os pares de um vetor",
+      "nota": "O resto da divisão gera um vetor de TRUE/FALSE, e ele mesmo serve de filtro entre colchetes.",
+      "linguagem": "r",
+      "arquivo": "modulo/ciencia-de-dados-r/exercicios/lista-01-basico.R",
+      "referencia": "linhas 46–55",
+      "tipo": "trecho",
+      "destaque": true,
+      "linhas": 10,
+      "executavel": false
+    },
+    {
+      "id": "r--grafico-de-dispersao-com-plot",
+      "topico": "r",
+      "titulo": "Gráfico de dispersão com plot()",
+      "nota": "Um recorte das linhas do iris e um gráfico com título, rótulos e cor, sem nenhum pacote extra.",
+      "linguagem": "r",
+      "arquivo": "modulo/ciencia-de-dados-r/exercicios/lista-01-basico.R",
+      "referencia": "linhas 72–84",
+      "tipo": "trecho",
+      "destaque": false,
+      "linhas": 13,
+      "executavel": false
+    },
+    {
+      "id": "r--soma-de-vetores-posicao-por-posicao",
+      "topico": "r",
+      "titulo": "Soma de vetores posição por posição",
+      "nota": "No R as operações já são vetorizadas: não precisa de laço para somar dois vetores.",
+      "linguagem": "r",
+      "arquivo": "modulo/ciencia-de-dados-r/exercicios/lista-01-basico.R",
+      "referencia": "linhas 91–99",
+      "tipo": "trecho",
+      "destaque": false,
+      "linhas": 9,
+      "executavel": false
+    },
+    {
       "id": "big-data--do-dado-bruto-ao-resultado-de-negocio",
       "topico": "big-data",
       "titulo": "Do dado bruto ao resultado de negócio",
@@ -6047,7 +6149,8 @@ window.DADOS = {
     "go--validar-cpf-o-padrao-valor-error": "// somenteDigitos remove pontos, traço e espaços.\n// Devolve erro se encontrar letras ou outros símbolos.\nfunc somenteDigitos(cpf string) (string, error) {\n\tvar sb strings.Builder\n\tfor _, r := range cpf {\n\t\tswitch {\n\t\tcase r >= '0' && r <= '9':\n\t\t\tsb.WriteRune(r)\n\t\tcase strings.ContainsRune(separadoresAceitos, r):\n\t\t\t// ignora\n\t\tdefault:\n\t\t\treturn \"\", fmt.Errorf(\"%w: %q\", ErrCaractereLixo, r)\n\t\t}\n\t}\n\treturn sb.String(), nil\n}\n\n// digitoVerificador calcula um dígito a partir dos primeiros n dígitos.\n// Pesos: n+1, n, ..., 2. Resto < 2 vira 0; senão, 11 - resto.\nfunc digitoVerificador(digitos []int) int {\n\tsoma := 0\n\tpeso := len(digitos) + 1\n\tfor _, d := range digitos {\n\t\tsoma += d * peso\n\t\tpeso--\n\t}\n\tresto := soma % 11\n\tif resto < 2 {\n\t\treturn 0\n\t}\n\treturn 11 - resto\n}",
     "cobol--tabela-price-em-um-compute": " PROCEDURE DIVISION.\n 0000-PRINCIPAL.\n     PERFORM 1000-CALCULAR-PARCELA\n     PERFORM 2000-MOSTRAR-CABECALHO\n     MOVE WS-VALOR-FINANCIADO TO WS-SALDO-DEVEDOR\n     PERFORM 3000-CALCULAR-MES\n         VARYING WS-N FROM 1 BY 1\n         UNTIL WS-N > WS-QTD-PARCELAS\n     PERFORM 4000-MOSTRAR-TOTAIS\n     STOP RUN.\n\n*----------------------------------------------------------------\n* PMT = PV * I / (1 - (1 + I) ** -N)\n*----------------------------------------------------------------\n 1000-CALCULAR-PARCELA.\n     COMPUTE WS-PARCELA ROUNDED =\n         WS-VALOR-FINANCIADO * WS-TAXA-MENSAL\n         / (1 - (1 + WS-TAXA-MENSAL) ** (- WS-QTD-PARCELAS)).",
     "banco-de-dados--quem-mais-comprou-vinho": "SELECT\n  pessoa_id,\n  nome_pessoa,\n  tipo_pessoa,                       -- F = pessoa física, J = pessoa jurídica (empresa)\n  COUNT(*)         AS qtd_compras,\n  SUM(qtde)        AS total_garrafas,\n  SUM(valor_item)  AS total_gasto\nFROM investigacao_compra\nWHERE data_compra >= DATE '2024-11-18' - INTERVAL '6 months'   -- 6 meses antes do crime\nGROUP BY pessoa_id, nome_pessoa, tipo_pessoa\nHAVING COUNT(*) > 1                                            -- mais de 1 compra\nORDER BY total_gasto DESC;",
-    "python--pandas-na-pratica": "df = pd.DataFrame({\n    \"produto\": [\"Mouse\", \"Teclado\", \"Monitor\", \"Cabo\"],\n    \"preco\":   [45.0, 120.0, 890.0, 15.0],\n    \"estoque\": [30, 12, 5, 100],\n    \"setor\":   [\"Perif\", \"Perif\", \"Tela\", \"Acess\"]\n})\nprint(df)\n#    produto  preco  estoque  setor\n# 0    Mouse   45.0       30  Perif\n# 1  Teclado  120.0       12  Perif\n# 2  Monitor  890.0        5   Tela\n# 3     Cabo   15.0      100  Acess"
+    "python--pandas-na-pratica": "df = pd.DataFrame({\n    \"produto\": [\"Mouse\", \"Teclado\", \"Monitor\", \"Cabo\"],\n    \"preco\":   [45.0, 120.0, 890.0, 15.0],\n    \"estoque\": [30, 12, 5, 100],\n    \"setor\":   [\"Perif\", \"Perif\", \"Tela\", \"Acess\"]\n})\nprint(df)\n#    produto  preco  estoque  setor\n# 0    Mouse   45.0       30  Perif\n# 1  Teclado  120.0       12  Perif\n# 2  Monitor  890.0        5   Tela\n# 3     Cabo   15.0      100  Acess",
+    "r--filtrando-os-pares-de-um-vetor": "numeros <- 1:10   # o \":\" cria a sequência 1, 2, 3, ..., 10\nnumeros\n\n# %% é o operador de RESTO da divisão.\n# Um número é par quando o resto da divisão por 2 é zero.\nnumeros %% 2 == 0   # mostra TRUE/FALSE para cada posição\n\n# Usando esse TRUE/FALSE entre colchetes, ficam só os TRUE\npares <- numeros[numeros %% 2 == 0]\nprint(pares)  # 2 4 6 8 10"
   },
   "linguagens": [
     {
@@ -6204,6 +6307,24 @@ window.DADOS = {
       ],
       "total": 5,
       "amostra": "python--pandas-na-pratica"
+    },
+    {
+      "id": "r",
+      "nome": "R",
+      "sigla": "R",
+      "categoria": "dados",
+      "etiqueta": "Estatística · Vetorizada",
+      "contexto": "R 4 · RStudio · tidyverse",
+      "destaques": [
+        "Vetores",
+        "Data frames",
+        "plot()"
+      ],
+      "topicos": [
+        "r"
+      ],
+      "total": 3,
+      "amostra": "r--filtrando-os-pares-de-um-vetor"
     },
     {
       "id": "sql",
