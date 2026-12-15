@@ -1,0 +1,527 @@
+/*
+  base.css — fundação do site
+
+  Tokens de cor, tipografia e espaçamento do protótipo "Lumina Learn" (Stitch),
+  mais o reset, a moldura da página e os utilitários de layout.
+
+  A regra visual: profundidade vem de tom, não de contorno. O fundo é rosado, a
+  moldura é lilás, a mesa é branca e os cartões são pastel; sombra só aparece,
+  bem difusa, no que é clicável. No tema escuro os mesmos degraus viram
+  azul-marinho e o acento passa a ciano.
+*/
+
+:root {
+  color-scheme: light;
+
+  /* degraus da página, de fora para dentro */
+  --fundo: #fff7fa;
+  --moldura: #f2dcee;
+  --mesa: #ffffff;
+  --cartao: #fdf1fa;
+  --superficie: #ffffff; /* o que fica em cima de um cartão */
+  --realce: #f4e4f0; /* ao passar o mouse, trilhos de barra */
+  --realce-forte: #eedeea;
+
+  /* cartões pastel */
+  --lavanda: #f5f0fc;
+  --orquidea: #fceffb;
+  --rosa: #fdf0f6;
+
+  /* tinta */
+  --tinta: #211921;
+  --tinta-2: #514250;
+  --tinta-3: #6f5f6d;
+  --contorno: #d5c0d2;
+  --contorno-suave: #eedeea;
+
+  /* acentos */
+  --primaria: #7e0090;
+  --primaria-viva: #9e23b0;
+  --sobre-primaria: #ffffff;
+  --primaria-suave: #f3e0f6;
+  --secundaria: #6c44c3;
+  --sobre-secundaria: #ffffff;
+  --secundaria-suave: #eae2fb;
+  --terciaria: #8f0052;
+  --sobre-terciaria: #ffffff;
+  --terciaria-suave: #fbdfec;
+
+  /* estados */
+  --certo: #17603f;
+  --certo-suave: #dcf7eb;
+  --erro: #ba1a1a;
+  --erro-suave: #ffe4e1;
+
+  /* post-its: papel é papel nos dois temas */
+  --nota-manteiga: #fef5c8;
+  --nota-menta: #dcf7eb;
+  --nota-rosa: #ffe4ec;
+  --nota-lilas: #ede8ff;
+  --sobre-nota: #1c1b22;
+
+  /* código: tela escura nos dois temas */
+  --codigo: #241a33;
+  --codigo-barra: #31244a;
+  --codigo-texto: #efe6f8;
+  --codigo-suave: #a898bd;
+  --codigo-linha: #43345c;
+  --codigo-acento: #fbaaff;
+
+  /* tipografia */
+  --fonte: "Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --titulo: "Plus Jakarta Sans", "Instrument Sans", system-ui, sans-serif;
+  --mono: "Source Code Pro", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* forma e profundidade */
+  --raio-p: 8px;
+  --raio: 12px;
+  --raio-m: 16px;
+  --raio-g: 24px;
+  --raio-gg: 32px;
+  --raio-total: 999px;
+  --traco: 1px solid var(--contorno-suave);
+  --sombra-1: 0 1px 3px rgba(89, 20, 99, 0.1);
+  --sombra-2: 0 12px 28px -10px rgba(89, 20, 99, 0.16);
+  --sombra-3: 0 24px 60px -15px rgba(126, 0, 144, 0.2);
+
+  /* movimento: as três curvas do protótipo */
+  --rapido: 150ms ease-out;
+  --entrar: 240ms cubic-bezier(0.2, 0, 0, 1);
+  --mola: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* espaço */
+  --borda-pagina: 0px;
+  --margem: 1rem;
+  --topo-altura: 3.75rem; /* barra fixa do celular; no desktop não existe */
+}
+
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+
+  --fundo: #04132b;
+  --moldura: #000e26;
+  --mesa: #04132b;
+  --cartao: #111f38;
+  --superficie: #1c2a43;
+  --realce: #27354f;
+  --realce-forte: #2c3953;
+
+  --lavanda: #111f38;
+  --orquidea: #111f38;
+  --rosa: #111f38;
+
+  --tinta: #d7e2ff;
+  --tinta-2: #bdc8cf;
+  --tinta-3: #98a5ad;
+  --contorno: #3e4c63;
+  --contorno-suave: #22304a;
+
+  --primaria: #61d4ff;
+  --primaria-viva: #61d4ff;
+  --sobre-primaria: #003545;
+  --primaria-suave: #163a56;
+  --secundaria: #adc6ff;
+  --sobre-secundaria: #002e6a;
+  --secundaria-suave: #24365c;
+  --terciaria: #43d9e9;
+  --sobre-terciaria: #00363b;
+  --terciaria-suave: #123f4f;
+
+  --certo: #8fe3bd;
+  --certo-suave: #143f3a;
+  --erro: #ffb4ab;
+  --erro-suave: #4a2230;
+
+  --codigo: #000e26;
+  --codigo-barra: #0d1b34;
+  --codigo-texto: #d7e2ff;
+  --codigo-suave: #8593ad;
+  --codigo-linha: #22304a;
+  --codigo-acento: #61d4ff;
+
+  --sombra-1: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --sombra-2: 0 12px 28px -10px rgba(0, 0, 0, 0.5);
+  --sombra-3: 0 24px 60px -15px rgba(0, 0, 0, 0.6);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --margem: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --borda-pagina: 1rem;
+    --margem: 2rem;
+    --topo-altura: 0px;
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --borda-pagina: 1.5rem;
+  }
+}
+
+/* ---------- reset ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--topo-altura) + 1.25rem);
+  background: var(--fundo);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: var(--borda-pagina);
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--fonte);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote,
+pre {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--primaria);
+  color: var(--sobre-primaria);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primaria);
+  outline-offset: 2px;
+}
+
+/* ---------- moldura: trilho à esquerda, mesa à direita ---------- */
+
+.moldura {
+  width: 100%;
+  max-width: 90rem;
+  min-height: calc(100vh - 2 * var(--borda-pagina));
+  margin-inline: auto;
+  background: var(--moldura);
+}
+
+/*
+  A mesa já nasce na segunda coluna pelo CSS: o trilho é montado por script e
+  o conteúdo não pode pular de lugar quando ele chega.
+*/
+.mesa {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--mesa);
+  border-radius: var(--raio-g) var(--raio-g) 0 0;
+}
+
+.mesa > main {
+  flex: 1;
+}
+
+@media (min-width: 64rem) {
+  .moldura {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    padding: 0.5rem;
+    border-radius: var(--raio-gg);
+    box-shadow: var(--sombra-3);
+  }
+
+  .mesa {
+    grid-column: 2;
+    grid-row: 1;
+    border-radius: var(--raio-g);
+  }
+}
+
+/* ---------- tipografia ---------- */
+
+.titulo-pagina {
+  font-family: var(--titulo);
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--primaria);
+  text-wrap: balance;
+}
+
+.titulo-secao {
+  font-family: var(--titulo);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+.titulo-cartao {
+  font-family: var(--titulo);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.texto-grande {
+  max-width: 46rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--tinta-2);
+  text-wrap: pretty;
+}
+
+.texto-pequeno {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
+.rotulo {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: var(--tinta-3);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+/* Quem está aprendendo precisa ver "!=" e "=>" como se digita, sem ligaduras. */
+html {
+  font-variant-ligatures: no-contextual;
+}
+
+/* A palavra em destaque dos títulos. */
+.marca-texto {
+  color: transparent;
+  background: linear-gradient(90deg, var(--secundaria), var(--terciaria));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.marca-texto::selection {
+  color: var(--sobre-primaria);
+}
+
+/* ---------- layout ---------- */
+
+.envolucro {
+  width: 100%;
+  padding-inline: var(--margem);
+}
+
+/* Abertura das páginas internas. */
+.faixa {
+  padding-block: 0.5rem 1rem;
+}
+
+.faixa--fina {
+  padding-block: 0.625rem;
+}
+
+/* Barra que acompanha a rolagem, sob a barra fixa do celular. */
+.faixa--grudada {
+  position: sticky;
+  top: var(--topo-altura);
+  z-index: 30;
+  background: var(--mesa);
+  border-bottom: var(--traco);
+}
+
+.conteudo {
+  padding-block: 1.25rem 2.5rem;
+}
+
+.pilha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vao, 1rem);
+}
+
+.fileira {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vao, 0.5rem);
+}
+
+.fileira--entre {
+  justify-content: space-between;
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pular {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1.125rem;
+  background: var(--primaria);
+  border-radius: var(--raio-total);
+  font-weight: 600;
+  color: var(--sobre-primaria);
+  transform: translateY(-200%);
+}
+
+.pular:focus {
+  transform: none;
+}
+
+.icone {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icone rect {
+  rx: 2.5px;
+}
+
+.icone--cheio {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Rolagem horizontal das barras de filtro, sem barra visível. */
+.rolagem-x {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: calc(var(--margem) * -1);
+  padding: 0.25rem var(--margem);
+}
+
+.rolagem-x::-webkit-scrollbar {
+  display: none;
+}
+
+.rolagem-x > * {
+  flex: none;
+}
+
+/* No desktop não há o que arrastar: os filtros quebram de linha. */
+@media (min-width: 64rem) {
+  .rolagem-x {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+/* ---------- movimento ---------- */
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes flutuar {
+  50% {
+    transform: translateY(-7px) rotate(var(--giro, 0deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

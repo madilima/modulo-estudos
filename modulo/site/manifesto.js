@@ -1,0 +1,1447 @@
+/**
+ * manifesto.js — o que entra no site, declarado à mão.
+ *
+ * Aqui não há lógica: só a descrição do conteúdo (perfil, trilhas, linguagens
+ * e o que roda no playground). Quem lê os arquivos do repositório e transforma
+ * isto em dados para o navegador é o `gerar-dados.js`.
+ *
+ * Todos os caminhos são relativos à RAIZ DO REPOSITÓRIO (modulo-estudos/).
+ */
+
+const perfil = {
+  nome: "Maria Pereira",
+  nomeCompleto: "Maria Eduarda Lima Pereira",
+  papel: "Desenvolvedora de Software",
+  bio: "Estudo Análise e Desenvolvimento de Sistemas na UNISINOS e trabalho com JavaScript, TypeScript, React e Java. Meu método é simples: cada assunto vira um resumo escrito com as minhas palavras e, logo depois, um projeto que roda e tem teste.",
+  github: "https://github.com/madilima",
+  linkedin: "https://www.linkedin.com/in/madi-pereira",
+  portfolio: "https://madu.dev",
+  email: "madulpereira28@gmail.com",
+  repositorio: "https://github.com/madilima/modulo-estudos",
+  ramo: "main",
+};
+
+// As áreas viram os filtros da página inicial.
+const areas = [
+  { id: "frontend", titulo: "Front-end" },
+  { id: "backend", titulo: "Back-end" },
+  { id: "dados", titulo: "Dados" },
+  { id: "fundamentos", titulo: "Fundamentos" },
+  { id: "extras", titulo: "Projetos & extras" },
+];
+
+// ---------------------------------------------------------------------------
+// Trilhas de estudo
+//
+// Cada trecho de código é recortado de um arquivo real, de um destes jeitos:
+//   linhas: [10, 45]   intervalo de linhas (1-indexado, inclusivo)
+//   bloco: 2           o terceiro bloco ``` de um arquivo .md
+//   inteiro: true      o arquivo todo
+// `contem` é uma trava: se o recorte não tiver aquele texto, o gerador falha
+// em vez de publicar um trecho que saiu do lugar.
+// ---------------------------------------------------------------------------
+
+const topicos = [
+  {
+    id: "fundamentos",
+    titulo: "Fundamentos da Web",
+    sigla: "WEB",
+    area: "fundamentos",
+    subtitulo: "O que sustenta o resto",
+    descricao:
+      "Como a internet funciona por baixo dos panos, o papel do front e do back, o terminal e o Git: os conceitos que reaparecem em todas as outras trilhas.",
+    destaques: ["Cliente e servidor", "HTTP", "Git", "Terminal", "Segurança da informação"],
+    projetos: [],
+    trechos: [],
+  },
+
+  {
+    id: "html-css",
+    titulo: "HTML & CSS",
+    sigla: "HTML",
+    area: "frontend",
+    subtitulo: "Páginas construídas do zero",
+    descricao:
+      "Estrutura semântica, formulários, imagens e layout com Flexbox, praticados em páginas completas: de uma ficha de filme a um site institucional de três páginas e ao meu portfólio.",
+    destaques: ["Semântica", "Flexbox", "Formulários", "Box model", "Responsivo"],
+    projetos: [
+      {
+        nome: "Flexbox Miau",
+        descricao: "Jogo de 25 níveis para treinar flexbox: cada gato precisa chegar ao novelo da mesma cor.",
+        caminho: "flexbox-miau/",
+        tecnologias: ["HTML", "CSS", "JavaScript"],
+        demo: "flexbox-miau",
+      },
+      {
+        nome: "Portfólio pessoal",
+        descricao: "Reprodução da versão desktop de um layout do Figma, só com HTML e CSS.",
+        caminho: "trilha-fullstack/aula01/exercicio03/",
+        tecnologias: ["HTML", "CSS"],
+        demo: "portfolio-html",
+      },
+      {
+        nome: "Página Lorem",
+        descricao: "Site de três páginas (home, sobre, contato) com CSS organizado por página.",
+        caminho: "modulo/HTML/atividades/pagina_lorem/",
+        tecnologias: ["HTML", "CSS"],
+        demo: "pagina-lorem",
+      },
+      {
+        nome: "Ficha de filme",
+        descricao: "Página sobre A Noiva Cadáver, com uma versão comentada linha a linha para estudo.",
+        caminho: "modulo/HTML/atividades/filme/",
+        tecnologias: ["HTML", "CSS"],
+        demo: "ficha-filme",
+      },
+      {
+        nome: "Post de Instagram",
+        descricao: "Reprodução da interface de um post, treinando alinhamento e ícones.",
+        caminho: "modulo/HTML/atividades/post_instagram/",
+        tecnologias: ["HTML", "CSS"],
+        demo: "post-instagram",
+      },
+    ],
+    trechos: [
+      {
+        titulo: "O esqueleto de toda página",
+        nota: "O boilerplate que todo documento HTML precisa ter.",
+        linguagem: "html",
+        arquivo: "modulo/HTML/resumo.md",
+        bloco: 0,
+        destaque: true,
+      },
+      {
+        titulo: "Flexbox: fluxo reverso e tudo no centro",
+        nota: "Exercício da trilha: blocos em linha, de trás para frente, centralizados na tela.",
+        linguagem: "css",
+        arquivo: "trilha-fullstack/aula01/exercicio02/flexbox.css",
+        linhas: [1, 20],
+        contem: "flex-direction: row-reverse",
+      },
+      {
+        titulo: "Cabeçalho semântico do portfólio",
+        nota: "header, nav e lista: a estrutura diz o que cada parte é antes de qualquer CSS.",
+        linguagem: "html",
+        arquivo: "trilha-fullstack/aula01/exercicio03/index.html",
+        linhas: [14, 26],
+        contem: '<header class="cabecalho">',
+      },
+      {
+        titulo: "Botões: base, primário e secundário",
+        nota: "Uma classe com o que é comum e duas variações que só trocam as cores.",
+        linguagem: "css",
+        arquivo: "trilha-fullstack/aula01/exercicio03/style.css",
+        linhas: [165, 201],
+        contem: ".botao-primario:hover",
+        destaque: true,
+      },
+      {
+        titulo: "Flexbox Miau: os gatos pulam em onda",
+        nota: "Cada gato recebe um índice em --i, e o calc() transforma o índice em atraso.",
+        linguagem: "css",
+        arquivo: "flexbox-miau/estilo.css",
+        linhas: [636, 648],
+        contem: "animation-delay: calc(var(--i, 0) * 70ms)",
+      },
+    ],
+  },
+
+  {
+    id: "javascript",
+    titulo: "JavaScript",
+    sigla: "JS",
+    area: "frontend",
+    subtitulo: "Cinco projetos testados",
+    descricao:
+      "Funções, arrays, objetos, classes, módulos e consumo de API, sempre com testes. Cada projeto isola um assunto novo e reaproveita o anterior.",
+    destaques: ["Arrays", "Programação funcional", "Classes", "Módulos", "Jest", "API"],
+    projetos: [
+      {
+        nome: "Calculadora",
+        descricao: "Uma função que acumula operações sobre uma lista de valores, com o caso inválido tratado.",
+        caminho: "modulo/javascript/projetos/calculadora/",
+        tecnologias: ["JavaScript", "Jest"],
+      },
+      {
+        nome: "Super Array",
+        descricao: "Reimplementação de push, pop, forEach, map e filter sem usar nenhum método nativo.",
+        caminho: "modulo/javascript/projetos/super_array/",
+        tecnologias: ["JavaScript", "Classes"],
+      },
+      {
+        nome: "Films Array",
+        descricao: "Filtros e buscas sobre um catálogo de séries usando filter, map, some e reduce.",
+        caminho: "modulo/javascript/projetos/films_array/",
+        tecnologias: ["JavaScript", "API"],
+      },
+      {
+        nome: "Poke",
+        descricao: "Pokémon imutáveis: subir de level e evoluir sempre devolvendo um objeto novo.",
+        caminho: "modulo/javascript/projetos/poke/",
+        tecnologias: ["JavaScript", "Imutabilidade"],
+      },
+      {
+        nome: "Corrida Maluca",
+        descricao: "Projeto final: domínio separado da API, rodadas puras e narração da corrida.",
+        caminho: "modulo/javascript/projetos/corrida_maluca/",
+        tecnologias: ["JavaScript", "Jest", "HTTP"],
+      },
+      {
+        nome: "Mini-apps de DOM",
+        descricao: "Calculadora, cronômetro, contador, conversor de temperatura, sorteador e um jogo de adivinhação.",
+        caminho: "modulo/projetos-JS/",
+        tecnologias: ["JavaScript", "DOM"],
+        demo: "calculadora",
+      },
+    ],
+    trechos: [
+      {
+        titulo: "Super Array: push e pop na mão",
+        nota: "Sem método nativo: só índice e length, como a linguagem faz por baixo.",
+        linguagem: "javascript",
+        arquivo: "modulo/javascript/projetos/super_array/src/super-array.js",
+        linhas: [9, 36],
+        contem: "this.itens[this.itens.length] = item",
+        destaque: true,
+      },
+      {
+        titulo: "Poke: evoluir sem mutar",
+        nota: "Cada operação devolve um objeto novo; a lista original nunca é tocada.",
+        linguagem: "javascript",
+        arquivo: "modulo/javascript/projetos/poke/src/pokemon.js",
+        linhas: [33, 61],
+        contem: "export function evoluir",
+      },
+      {
+        titulo: "Corrida Maluca: uma rodada",
+        nota: "Todos jogam olhando o mesmo estado inicial, então ninguém leva vantagem pela ordem.",
+        linguagem: "javascript",
+        arquivo: "modulo/javascript/projetos/corrida_maluca/src/dominio/corrida.js",
+        linhas: [26, 64],
+        contem: "export function executarRodada",
+      },
+      {
+        titulo: "Films Array: funcional puro",
+        nota: "filter, map e some resolvendo buscas de catálogo sem um único for.",
+        linguagem: "javascript",
+        arquivo: "modulo/javascript/projetos/films_array/src/metodos.js",
+        linhas: [12, 39],
+        contem: "export function possuiAtorNoElenco",
+        destaque: true,
+      },
+      {
+        titulo: "Flexbox Miau: a técnica FLIP",
+        nota: "Mede onde o gato estava, aplica o CSS novo e anima só a diferença com element.animate().",
+        linguagem: "javascript",
+        arquivo: "flexbox-miau/jogo.js",
+        linhas: [257, 270],
+        contem: "gato.animate(",
+      },
+      {
+        titulo: "Calculadora: acumulador",
+        nota: "A conta começa no primeiro valor e vai acumulando os demais.",
+        linguagem: "javascript",
+        arquivo: "modulo/javascript/projetos/calculadora/index.js",
+        linhas: [15, 48],
+        contem: "return resultado;",
+      },
+    ],
+  },
+
+  {
+    id: "typescript",
+    titulo: "TypeScript",
+    sigla: "TS",
+    area: "frontend",
+    subtitulo: "JavaScript com contrato",
+    descricao:
+      "Tipos, interfaces, generics e utilitários aplicados em exercícios sobre o acervo de uma biblioteca virtual: filtrar, transformar e agregar dados sem perder a tipagem pelo caminho.",
+    destaques: ["Tipos e interfaces", "Generics", "Utility types", "Enums", "Indexed access"],
+    projetos: [
+      {
+        nome: "Biblioteca virtual",
+        descricao: "Exercícios de transformação de dados tipados com filter, map e reduce: livros, leitores e autores.",
+        caminho: "trilha-fullstack/type-project/",
+        tecnologias: ["TypeScript"],
+      },
+    ],
+    trechos: [
+      {
+        titulo: "Filtrar e mapear sem perder o tipo",
+        nota: "O retorno usa indexed access (Livro[\"titulo\"]): se o tipo do campo mudar, a função acompanha.",
+        linguagem: "typescript",
+        arquivo: "trilha-fullstack/type-project/solucao/index.ts",
+        linhas: [18, 30],
+        contem: "export const exercicio01",
+        destaque: true,
+      },
+    ],
+    exemplos: [
+      {
+        arquivos: [
+          {
+            arquivo: "trilha-fullstack/type-project/solucao/index.ts",
+            titulo: "Biblioteca virtual: os exercícios resolvidos",
+            nota: "Filtrar, transformar e agregar o acervo mantendo os tipos do começo ao fim.",
+          },
+        ],
+        linguagem: "typescript",
+      },
+    ],
+  },
+
+  {
+    id: "react",
+    titulo: "React",
+    sigla: "RE",
+    area: "frontend",
+    subtitulo: "Do básico ao intermediário",
+    descricao:
+      "Componentes, estado, efeitos, hooks avançados e as Actions do React 19, com um app de exemplos por capítulo e dois mini projetos completos e testados.",
+    destaques: ["Componentes", "useState", "useEffect", "useReducer + Context", "React Router", "Vitest"],
+    projetos: [
+      {
+        nome: "Exemplos por capítulo",
+        descricao: "Um app com o código de cada capítulo: do JSX às Actions do React 19.",
+        caminho: "modulo/react/exemplos/",
+        tecnologias: ["React 19", "Vite", "TypeScript"],
+      },
+      {
+        nome: "Mini projeto 1: Controle de Gastos",
+        descricao: "Entradas e saídas com filtros, saldo e exportação para CSV; os dados ficam salvos no navegador.",
+        caminho: "modulo/react/projeto-1-controle-gastos/",
+        tecnologias: ["React", "useReducer", "Context"],
+      },
+      {
+        nome: "Mini projeto 2: Loja com carrinho",
+        descricao: "Catálogo com busca e paginação, carrinho com frete e checkout que preenche o endereço pelo CEP.",
+        caminho: "modulo/react/projeto-2-loja/",
+        tecnologias: ["React", "React Router 8", "API"],
+      },
+    ],
+    trechos: [
+      {
+        titulo: "useLocalStorage: um useState que se salva",
+        nota: "Hook personalizado com inicialização preguiçosa e sincronização por efeito.",
+        linguagem: "typescript",
+        arquivo: "modulo/react/exemplos/src/hooks/useLocalStorage.ts",
+        inteiro: true,
+        contem: "export function useLocalStorage",
+        destaque: true,
+      },
+    ],
+    exemplos: [
+      {
+        pasta: "modulo/react/exemplos/src/exemplos/",
+        filtro: /\.(tsx|ts)$/,
+        excluir: /\.test\.tsx$/,
+        linguagem: "typescript",
+      },
+      { arquivos: ["modulo/react/exemplos/src/hooks/useBuscaCep.ts"], linguagem: "typescript" },
+    ],
+  },
+
+  {
+    id: "nextjs",
+    titulo: "Next.js",
+    sigla: "NX",
+    area: "frontend",
+    subtitulo: "React com servidor",
+    descricao:
+      "App Router, Server e Client Components, cache e streaming, Server Actions com Zod, SEO e autenticação: tudo escrito lendo a documentação da versão instalada.",
+    destaques: ["App Router", "Server Components", "Cache", "Server Actions", "SEO", "Autenticação"],
+    projetos: [
+      {
+        nome: "Exemplos por capítulo",
+        descricao: "Rotas, dados com cache, actions, route handlers e tratamento de erro em um app só.",
+        caminho: "modulo/nextjs/exemplos/",
+        tecnologias: ["Next.js 16", "React 19", "Zod"],
+      },
+      {
+        nome: "Mini projeto 1: Blog em Markdown",
+        descricao: "Blog 100% estático: posts em Markdown, tags, busca, RSS, sitemap e imagem de compartilhamento por post.",
+        caminho: "modulo/nextjs/projeto-1-blog/",
+        tecnologias: ["Next.js", "Markdown", "SEO"],
+      },
+      {
+        nome: "Mini projeto 2: Encurtador de links",
+        descricao: "Full-stack: links curtos com apelido, painel de cliques protegido por senha e uma API JSON.",
+        caminho: "modulo/nextjs/projeto-2-encurtador/",
+        tecnologias: ["Next.js", "Zod", "SQLite"],
+      },
+    ],
+    trechos: [
+      {
+        titulo: "Server Action validada com Zod",
+        nota: "O navegador pode mandar qualquer coisa: a validação acontece sempre no servidor.",
+        linguagem: "typescript",
+        arquivo: "modulo/nextjs/exemplos/app/acoes/actions.ts",
+        inteiro: true,
+        contem: "export async function enviarRecado",
+        destaque: true,
+      },
+      {
+        titulo: "Route Handler: POST /api/eco",
+        nota: "Uma API de um arquivo só, com JSON inválido tratado como erro 400.",
+        linguagem: "typescript",
+        arquivo: "modulo/nextjs/exemplos/app/api/eco/route.ts",
+        inteiro: true,
+        contem: "export async function POST",
+      },
+    ],
+    exemplos: [
+      {
+        arquivos: [
+          "modulo/nextjs/exemplos/app/rotas/[slug]/page.tsx",
+          "modulo/nextjs/exemplos/app/servidor-cliente/page.tsx",
+          "modulo/nextjs/exemplos/app/servidor-cliente/contador.tsx",
+          "modulo/nextjs/exemplos/app/dados/page.tsx",
+          "modulo/nextjs/exemplos/app/acoes/formulario-recado.tsx",
+          "modulo/nextjs/exemplos/app/erro/error.tsx",
+          "modulo/nextjs/exemplos/lib/recados.ts",
+          "modulo/nextjs/exemplos/proxy.ts",
+        ],
+        linguagem: "typescript",
+      },
+    ],
+  },
+
+  {
+    id: "angular",
+    titulo: "Angular",
+    sigla: "NG",
+    area: "frontend",
+    subtitulo: "O jeito atual: signals e zoneless",
+    descricao:
+      "Componentes standalone, signals, injeção de dependência, RxJS, rotas e Signal Forms, com um capítulo só de coisas úteis e dois mini projetos testados.",
+    destaques: ["Signals", "@if / @for", "Serviços e DI", "RxJS", "Rotas", "Signal Forms"],
+    projetos: [
+      {
+        nome: "Exemplos por capítulo",
+        descricao: "Templates, signals, serviços, HTTP, pipes, rotas e formulários em um app navegável.",
+        caminho: "modulo/angular/exemplos/",
+        tecnologias: ["Angular 22", "TypeScript", "Vitest"],
+      },
+      {
+        nome: "Mini projeto 1: Quadro Kanban",
+        descricao: "Três colunas, tarefas com prioridade e prazo, limite na coluna Fazendo e exportação em JSON.",
+        caminho: "modulo/angular/projeto-1-kanban/",
+        tecnologias: ["Angular", "Signals", "localStorage"],
+      },
+      {
+        nome: "Mini projeto 2: Helpdesk",
+        descricao: "Chamados de suporte com login, painel, filtros e paginação na URL, e uma API simulada no navegador.",
+        caminho: "modulo/angular/projeto-2-helpdesk/",
+        tecnologias: ["Angular Material", "Reactive Forms"],
+      },
+    ],
+    trechos: [
+      {
+        titulo: "Carrinho: um store com signals",
+        nota: "O signal de verdade é privado; para fora só saem leituras e valores derivados.",
+        linguagem: "typescript",
+        arquivo: "modulo/angular/exemplos/src/app/exemplos/carrinho.ts",
+        linhas: [17, 46],
+        contem: "private readonly _itens = signal",
+        destaque: true,
+      },
+      {
+        titulo: "Pipe de CPF",
+        nota: "Um pipe puro de dez linhas: {{ valor | cpf }}.",
+        linguagem: "typescript",
+        arquivo: "modulo/angular/exemplos/src/app/compartilhado/cpf-pipe.ts",
+        inteiro: true,
+        contem: "@Pipe({ name: 'cpf' })",
+      },
+    ],
+    exemplos: [
+      {
+        pasta: "modulo/angular/exemplos/src/app/exemplos/",
+        filtro: /^[^/]+\.ts$/,
+        excluir: /\.spec\.ts$|carrinho\.ts$/,
+        linguagem: "typescript",
+      },
+    ],
+  },
+
+  {
+    id: "java",
+    titulo: "Java & Orientação a Objetos",
+    sigla: "JV",
+    area: "backend",
+    subtitulo: "Nove projetos em Java",
+    descricao:
+      "Os quatro pilares aplicados em projetos que crescem em dificuldade: de uma calculadora com testes a um banco digital e um delivery com concorrência, passando pelo Java moderno (records, sealed, streams).",
+    destaques: ["Abstração", "Encapsulamento", "Herança", "Polimorfismo", "Streams", "JUnit"],
+    projetos: [
+      {
+        nome: "1º projeto: Calculadora",
+        descricao: "Primeiro contato com classes, métodos e testes automatizados.",
+        caminho: "modulo/orientacao-objetos/primeiro_projeto/",
+        tecnologias: ["Java", "JUnit"],
+      },
+      {
+        nome: "2º projeto: Batalha ninja",
+        descricao: "Ninjas, jutsus e uma batalha por turnos para exercitar estado e validação.",
+        caminho: "modulo/orientacao-objetos/segundo_projeto/",
+        tecnologias: ["Java", "Composição"],
+      },
+      {
+        nome: "3º projeto: Mercado da bola",
+        descricao: "Jogadores por posição e negociação: herança e polimorfismo em um domínio real.",
+        caminho: "modulo/orientacao-objetos/terceiro_projeto/",
+        tecnologias: ["Java", "Herança"],
+      },
+      {
+        nome: "4º projeto: Exploração espacial",
+        descricao: "Recursos, prioridades e enums governando uma missão.",
+        caminho: "modulo/orientacao-objetos/quarto_projeto/",
+        tecnologias: ["Java", "enum"],
+      },
+      {
+        nome: "5º projeto: Army manager",
+        descricao: "Classe abstrata e interfaces de habilitação decidindo quem pode pilotar o quê.",
+        caminho: "modulo/orientacao-objetos/quinto_projeto/",
+        tecnologias: ["Java", "Interfaces"],
+      },
+      {
+        nome: "6º projeto: Dicionário",
+        descricao: "Dois mapas, exceção própria e encapsulamento levado a sério.",
+        caminho: "modulo/orientacao-objetos/sexto_projeto/",
+        tecnologias: ["Java", "Map"],
+      },
+      {
+        nome: "7º projeto: Batalha Pokémon",
+        descricao: "Tipos, movimentos, itens, sorteio injetável e testes por toda parte.",
+        caminho: "modulo/orientacao-objetos/setimo_projeto/",
+        tecnologias: ["Java", "JUnit", "Strategy"],
+      },
+      {
+        nome: "8º projeto: Banco digital",
+        descricao: "sealed, records, BigDecimal, exceções de negócio, arquivos CSV e Streams.",
+        caminho: "modulo/orientacao-objetos/oitavo_projeto/",
+        tecnologias: ["Java 25", "Maven", "Streams"],
+      },
+      {
+        nome: "9º projeto: Delivery de restaurante",
+        descricao: "Strategy, Repository e pedidos processados em paralelo com virtual threads.",
+        caminho: "modulo/orientacao-objetos/nono_projeto/",
+        tecnologias: ["Java 25", "Concorrência", "JUnit"],
+      },
+    ],
+    trechos: [
+      {
+        titulo: "Pokemon: a classe base da arena",
+        nota: "Atributos privados, vida com limites e a aleatoriedade injetada para poder testar.",
+        linguagem: "java",
+        arquivo: "modulo/orientacao-objetos/setimo_projeto/main/java/batalha/Pokemon.java",
+        linhas: [18, 43],
+        contem: "public abstract class Pokemon",
+        destaque: true,
+      },
+      {
+        titulo: "Veículo: classe abstrata",
+        nota: "O que todo veículo tem em comum fica aqui; o que muda vira método abstrato.",
+        linguagem: "java",
+        arquivo: "modulo/orientacao-objetos/quinto_projeto/Veiculo.java",
+        linhas: [5, 28],
+        contem: "public abstract boolean tripulacaoValida();",
+      },
+      {
+        titulo: "Dicionário: encapsulamento na prática",
+        nota: "Dois mapas privados, dois métodos públicos: o resto é detalhe de implementação.",
+        linguagem: "java",
+        arquivo: "modulo/orientacao-objetos/sexto_projeto/Dicionario.java",
+        linhas: [24, 47],
+        contem: "public Dicionario()",
+      },
+      {
+        titulo: "Interfaces: implementando um contrato",
+        nota: "Exemplo da aula: um celular que também é câmera.",
+        linguagem: "java",
+        arquivo: "modulo/orientacao-objetos/aula17-interfaces.md",
+        bloco: 3,
+      },
+    ],
+    exemplos: [
+      { pasta: "modulo/orientacao-objetos/exemplos/", filtro: /^Cap\d+.*\.java$/, linguagem: "java" },
+    ],
+  },
+
+  {
+    id: "go",
+    titulo: "Go",
+    sigla: "GO",
+    area: "backend",
+    subtitulo: "Simples, compilado e concorrente",
+    descricao:
+      "Tipos, slices, structs e interfaces implícitas, erros como valores, testes e concorrência com goroutines e canais, fechando com uma CLI de análise de logs e uma API REST.",
+    destaques: ["Slices e maps", "Interfaces", "Erros", "Goroutines", "Generics", "net/http"],
+    projetos: [
+      {
+        nome: "Exemplos por capítulo",
+        descricao: "Doze programas que rodam: de um olá mundo a um servidor HTTP com desligamento gracioso.",
+        caminho: "modulo/go/exemplos/",
+        tecnologias: ["Go 1.27"],
+      },
+      {
+        nome: "Mini projeto 1: Analisador de Logs",
+        descricao: "CLI que lê logs de acesso em paralelo e mostra erros, rotas lentas (p95, p99) e quem exagera nas requisições.",
+        caminho: "modulo/go/projeto-1-analisador-logs/",
+        tecnologias: ["Go", "CLI", "Concorrência"],
+      },
+      {
+        nome: "Mini projeto 2: API REST de Biblioteca",
+        descricao: "Livros, leitores e empréstimos com prazo, renovação e multa, só com a biblioteca padrão do Go.",
+        caminho: "modulo/go/projeto-2-api-biblioteca/",
+        tecnologias: ["Go", "net/http", "REST"],
+      },
+    ],
+    trechos: [
+      {
+        titulo: "Validar CPF: o padrão valor, error",
+        nota: "Funções pequenas que devolvem o resultado e o motivo da falha, sem exceções.",
+        linguagem: "go",
+        arquivo: "modulo/go/exemplos/ex04-cpf/main.go",
+        linhas: [26, 57],
+        contem: "func digitoVerificador",
+        destaque: true,
+      },
+    ],
+    exemplos: [{ pasta: "modulo/go/exemplos/", filtro: /^ex\d+[^/]*\/main\.go$/, linguagem: "go" }],
+  },
+
+  {
+    id: "cobol",
+    titulo: "COBOL",
+    sigla: "CBL",
+    area: "backend",
+    subtitulo: "O batch que move os bancos",
+    descricao:
+      "Estrutura do programa, PIC e níveis, aritmética com ROUNDED, arquivos sequenciais e indexados, copybooks e balance line, com dois batches no estilo do mercado: folha de pagamento e processamento bancário.",
+    destaques: ["PIC e níveis", "COMPUTE", "PERFORM", "Arquivos", "Copybooks", "JCL · DB2 · CICS"],
+    projetos: [
+      {
+        nome: "Exemplos por capítulo",
+        descricao: "Onze programas compilados com GnuCOBOL, do hello world ao SORT.",
+        caminho: "modulo/cobol/exemplos/",
+        tecnologias: ["GnuCOBOL 3.2"],
+      },
+      {
+        nome: "Mini projeto 1: Folha de Pagamento",
+        descricao: "Batch que calcula horas extras, INSS e IRRF, emite a folha por departamento e gera a remessa do banco.",
+        caminho: "modulo/cobol/projeto-1-folha-pagamento/",
+        tecnologias: ["COBOL", "Arquivos", "Relatório"],
+      },
+      {
+        nome: "Mini projeto 2: Processamento Bancário",
+        descricao: "Batch noturno de um banco: aplica os movimentos do dia nas contas com balance line e gera extrato e rejeitados.",
+        caminho: "modulo/cobol/projeto-2-processamento-bancario/",
+        tecnologias: ["COBOL", "Copybooks", "Balance line"],
+      },
+    ],
+    trechos: [
+      {
+        titulo: "Tabela Price em um COMPUTE",
+        nota: "PMT = PV * i / (1 - (1 + i) ** -n), com ROUNDED cuidando dos centavos.",
+        linguagem: "cobol",
+        arquivo: "modulo/cobol/exemplos/ex04-financiamento.cbl",
+        linhas: [31, 48],
+        contem: "COMPUTE WS-PARCELA ROUNDED",
+        destaque: true,
+      },
+    ],
+    exemplos: [{ pasta: "modulo/cobol/exemplos/", filtro: /^ex\d+[^/]*\.cbl$/, linguagem: "cobol" }],
+  },
+
+  {
+    id: "banco-de-dados",
+    titulo: "Banco de Dados",
+    sigla: "SQL",
+    area: "backend",
+    subtitulo: "SQL, joins e uma investigação",
+    descricao:
+      "Modelagem, consultas e relacionamentos em SQL, terminando em uma tarefa final que usa consultas para descobrir quem roubou uma carga de vinho.",
+    destaques: ["SELECT", "JOIN", "GROUP BY", "Subqueries", "Transações"],
+    projetos: [
+      {
+        nome: "Tarefa final: o roubo do vinho",
+        descricao: "Uma investigação inteira conduzida por consultas SQL, com a explicação de cada passo.",
+        caminho: "modulo/banco_dados/tarefa_final/tarefa-final-SQL.md",
+        tecnologias: ["PostgreSQL", "Postbird"],
+      },
+      {
+        nome: "SQLite no Google Colab",
+        descricao: "Banco relacional dentro do notebook: criação, queries e JOINs.",
+        caminho: "modulo/analytics/python/coletando_os_dados/Aula 3.10_Usando_SQLite_no_Google_Colab.ipynb",
+        tecnologias: ["SQLite", "Python"],
+      },
+    ],
+    trechos: [
+      {
+        titulo: "Quem mais comprou vinho",
+        nota: "A consulta que expôs a receptadora: agrupamento, HAVING e um recorte de 6 meses.",
+        linguagem: "sql",
+        arquivo: "modulo/banco_dados/tarefa_final/tarefa-final-SQL.md",
+        bloco: 0,
+        destaque: true,
+      },
+      {
+        titulo: "IN versus EXISTS",
+        nota: "Subquery aninhada: EXISTS para quando basta saber que existe pelo menos uma linha.",
+        linguagem: "sql",
+        arquivo: "modulo/banco_dados/subqueries.md",
+        bloco: 2,
+      },
+      {
+        titulo: "Funções de grupo",
+        nota: "Agregação com GROUP BY, a base de qualquer relatório.",
+        linguagem: "sql",
+        arquivo: "modulo/banco_dados/funcao-grupo.md",
+        bloco: 4,
+      },
+    ],
+  },
+
+  {
+    id: "python",
+    titulo: "Python",
+    sigla: "PY",
+    area: "dados",
+    subtitulo: "Fundamentos, pandas e NumPy",
+    descricao:
+      "Do primeiro print às estruturas de dados, funções e módulos, e depois a dupla pandas + NumPy, que é onde o Python vira ferramenta de análise. Os notebooks aparecem com código, saída e gráficos.",
+    destaques: ["Listas e dicionários", "Funções", "List comprehension", "DataFrames", "Arrays"],
+    projetos: [
+      {
+        nome: "To-Do List (terminal)",
+        descricao: "Lista de tarefas em Python puro: adicionar, concluir, salvar e carregar de JSON.",
+        caminho: "modulo/analytics/python/todo-list-python.py",
+        tecnologias: ["Python"],
+      },
+      {
+        nome: "To-Do List (web)",
+        descricao: "A mesma lógica do terminal, agora servida por Flask com templates.",
+        caminho: "modulo/web/python/app.py",
+        tecnologias: ["Python", "Flask"],
+      },
+      {
+        nome: "Mini projeto pandas + NumPy",
+        descricao: "Cruzamento de vendas e produtos para responder perguntas de negócio.",
+        caminho: "modulo/analytics/python/python_mini_projeto_pandas_numpy/projeto_pandas_np.ipynb",
+        tecnologias: ["Jupyter", "pandas", "NumPy"],
+      },
+      {
+        nome: "Desafio TechStore",
+        descricao: "Análise de vendas de ponta a ponta: leitura do CSV, receita por produto e gráficos.",
+        caminho: "modulo/analytics/python/python_desafio_coletando_dados/analise_vendas_techstore.py",
+        tecnologias: ["Python", "pandas", "matplotlib"],
+      },
+      {
+        nome: "Desafio Shoply",
+        descricao: "Base de pedidos de e-commerce explorada em notebook, do carregamento às conclusões.",
+        caminho: "modulo/analytics/python/python_desafio_shoply/desafio_de_dados_shoply.ipynb",
+        tecnologias: ["Jupyter", "pandas"],
+      },
+      {
+        nome: "Churn de SaaS: dados em insights",
+        descricao: "Caso completo com testes estatísticos, regressão e árvores para prever cancelamento.",
+        caminho: "modulo/analytics/python/python_desafio_transformando_dados_em_insights/gabarito.py",
+        tecnologias: ["Python", "scikit-learn"],
+      },
+    ],
+    trechos: [
+      {
+        titulo: "To-Do List em Flask",
+        nota: "As mesmas funções do programa de terminal, agora respondendo ao navegador.",
+        linguagem: "python",
+        arquivo: "modulo/web/python/app.py",
+        linhas: [27, 51],
+        contem: "def adicionar_tarefa",
+      },
+      {
+        titulo: "pandas na prática",
+        nota: "Um DataFrame criado a partir de um dicionário de listas, a forma mais comum.",
+        linguagem: "python",
+        arquivo: "modulo/analytics/python/pandas.md",
+        bloco: 7,
+        contem: "pd.DataFrame",
+        destaque: true,
+      },
+      {
+        titulo: "NumPy: arrays de verdade",
+        nota: "Operações vetorizadas, o motivo de o NumPy existir.",
+        linguagem: "python",
+        arquivo: "modulo/analytics/python/numpy.md",
+        bloco: 11,
+        contem: "np.array",
+      },
+      {
+        titulo: "Receita total do TechStore",
+        nota: "Leitura do CSV, exploração inicial e a receita total: o começo de toda análise.",
+        linguagem: "python",
+        arquivo: "modulo/analytics/python/python_desafio_coletando_dados/analise_vendas_techstore.py",
+        linhas: [10, 41],
+        contem: "receita_total",
+      },
+      {
+        titulo: "Limpando uma base de clientes",
+        nota: "Valores ausentes preenchidos pela mediana: antes de analisar, é preciso poder confiar no dado.",
+        linguagem: "python",
+        arquivo: "modulo/analytics/python/python_desafio_tratando_dados/tratamento_dados_gabarito.py",
+        linhas: [41, 67],
+        contem: "fillna(idade_mediana)",
+      },
+    ],
+  },
+
+  {
+    id: "analytics",
+    titulo: "Data Analytics",
+    sigla: "DA",
+    area: "dados",
+    subtitulo: "Da pergunta ao insight",
+    descricao:
+      "A trilha completa de análise de dados: entender o problema, coletar, tratar, explorar e comunicar. Inclui estatística aplicada, hipóteses, KPIs e modelos preditivos.",
+    destaques: ["Análise exploratória", "Estatística", "Hipóteses", "KPIs", "Machine Learning"],
+    projetos: [],
+    trechos: [],
+  },
+
+  {
+    id: "big-data",
+    titulo: "Big Data",
+    sigla: "BIG",
+    area: "dados",
+    subtitulo: "Volume, velocidade, variedade",
+    descricao:
+      "Fundamentos de Big Data: os 5 V's, a natureza dos dados, mineração, o caminho coleta → tratamento → análise e a relação com IA, Machine Learning e Deep Learning.",
+    destaques: ["5 V's", "Data Mining", "Pipeline de dados", "IA · ML · DL", "Visualização"],
+    projetos: [],
+    trechos: [
+      {
+        titulo: "Do dado bruto ao resultado de negócio",
+        nota: "O caminho que um dado percorre até virar decisão: o resumo visual do módulo.",
+        linguagem: "texto",
+        arquivo: "modulo/big_data/big_data_fundamentos.md",
+        bloco: 0,
+      },
+      {
+        titulo: "Hierarquia IA → ML → Deep Learning",
+        nota: "Cada camada é um subconjunto da anterior, e não um sinônimo dela.",
+        linguagem: "texto",
+        arquivo: "modulo/big_data/big_data_fundamentos.md",
+        bloco: 2,
+      },
+      {
+        titulo: "Pipeline de visualização de dados",
+        nota: "Do ambiente físico até a percepção humana, com retroalimentação.",
+        linguagem: "texto",
+        arquivo: "modulo/big_data/big_data_fundamentos.md",
+        bloco: 3,
+      },
+    ],
+  },
+
+  {
+    id: "algoritmos",
+    titulo: "Algoritmos",
+    sigla: "ALG",
+    area: "fundamentos",
+    subtitulo: "LeetCode em Java e C++",
+    descricao:
+      "Problemas clássicos resolvidos e explicados: escolha da estrutura, complexidade e a mesma solução escrita em duas linguagens.",
+    destaques: ["Hash map", "Dois ponteiros", "Complexidade", "Java", "C++"],
+    projetos: [],
+    trechos: [],
+    // Aqui não faz sentido escolher a dedo: toda solução resolvida vira um
+    // trecho, com o nome do problema tirado do título da seção.
+    trechosDeArquivos: [
+      { arquivo: "leetcode/solucoes_leetcode.md" },
+      { arquivo: "leetcode/solucoes_leetcode_java.md", nota: "Solução em Java" },
+    ],
+  },
+
+  {
+    id: "projetos",
+    titulo: "Projetos & TCC",
+    sigla: "TCC",
+    area: "extras",
+    subtitulo: "Onde tudo se junta",
+    descricao:
+      "Os projetos maiores: The Cresims, um jogo de console em Node.js inspirado em The Sims; o UniMatrícula, sistema de matrícula em React; e os portfólios que nasceram deste caderno.",
+    destaques: ["Node.js", "Jest", "React", "Express", "Planejamento"],
+    projetos: [
+      {
+        nome: "The Cresims (TCC)",
+        descricao: "Jogo de console: crie personagens, administre energia, higiene, carreira e relacionamentos.",
+        caminho: "modulo/tcc/cresim/",
+        tecnologias: ["Node.js", "Jest"],
+      },
+      {
+        nome: "UniMatrícula",
+        descricao: "Sistema universitário de matrícula e atendimento, com visão de secretaria e de aluno.",
+        caminho: "uni/projeto-front/",
+        tecnologias: ["React", "Bootstrap", "Express"],
+      },
+      {
+        nome: "Caderno & portfólio em React",
+        descricao: "Feed com tudo o que foi escrito no repositório, progresso de leitura e projetos no ar.",
+        caminho: "modulo/portfolio/",
+        tecnologias: ["React", "TypeScript", "Vite"],
+      },
+      {
+        nome: "Terras Intermédias",
+        descricao: "Portfólio em forma de RPG 2D, com menu de jogo e cena desenhada em canvas.",
+        caminho: "modulo/portfolio-rpg/",
+        tecnologias: ["HTML", "CSS", "Canvas"],
+        demo: "terras-intermedias",
+      },
+    ],
+    trechos: [],
+  },
+
+  {
+    id: "espanhol",
+    titulo: "Espanhol",
+    sigla: "ES",
+    area: "extras",
+    subtitulo: "Gramática básica (A1/A2)",
+    descricao:
+      "Resumos feitos a partir das fichas de aula, com exemplos extras, dicas para quem fala português e exercícios com gabarito.",
+    destaques: ["Artigos", "Demonstrativos", "Possessivos", "Verbos regulares", "Reflexivos", "Gustar"],
+    projetos: [],
+    trechos: [],
+  },
+];
+
+// ---------------------------------------------------------------------------
+// De qual trilha é cada arquivo de estudo (.md e .ipynb)
+// A primeira regra que casar com o começo do caminho vence, então as mais
+// específicas vêm antes. O terceiro item, opcional, fixa o nome do grupo em
+// que esses textos aparecem dentro da trilha.
+// ---------------------------------------------------------------------------
+
+const regras = [
+  ["modulo/analytics/python/", "python"],
+  ["modulo/web/python/", "python"],
+  ["modulo/analytics/", "analytics"],
+  ["modulo/big_data/", "big-data"],
+  ["modulo/resumos/typescript-resumo.md", "typescript"],
+  ["modulo/resumos/modulo/", "java", "Resumos"],
+  ["modulo/resumos/", "fundamentos"],
+  ["modulo/revisao_questionario_grau_a.md", "fundamentos"],
+  ["leetcode/", "algoritmos"],
+  ["modulo/HTML/", "html-css"],
+  ["trilha-fullstack/type-project/", "typescript"],
+  ["trilha-fullstack/", "html-css", "Trilha fullstack"],
+  ["flexbox-miau/", "html-css", "Flexbox Miau"],
+  ["modulo/banco_dados/", "banco-de-dados"],
+  ["modulo/orientacao-objetos/conceitos-javascript_2.md", "javascript"],
+  ["modulo/javascript/", "javascript"],
+  ["modulo/orientacao-objetos/", "java"],
+  ["modulo/react/", "react"],
+  ["modulo/nextjs/", "nextjs"],
+  ["modulo/angular/", "angular"],
+  ["modulo/go/", "go"],
+  ["modulo/cobol/", "cobol"],
+  ["modulo/tcc/", "projetos", "The Cresims (TCC)"],
+  ["modulo/portfolio/", "projetos", "Caderno & portfólio"],
+  ["uni/", "projetos", "UniMatrícula"],
+  ["idiomas/espanhol/", "espanhol"],
+];
+
+// Pastas que nunca são lidas. `module/` é a versão antiga de `modulo/`:
+// indexar as duas mostraria tudo em dobro.
+const ignorarPastas = [
+  ".git",
+  ".claude",
+  ".vscode",
+  "node_modules",
+  ".next",
+  ".angular",
+  ".vite",
+  "dist",
+  "build",
+  "out",
+  "coverage",
+  "target",
+  "__pycache__",
+  "module",
+  "modulo/site",
+];
+
+// Arquivos .md que existem no repositório mas não são material de estudo.
+const ignorarArquivos = [
+  /(^|\/)AGENTS\.md$/,
+  /^modulo\/nextjs\/projeto-1-blog\/conteudo\//, // posts de exemplo do blog
+];
+
+// ---------------------------------------------------------------------------
+// Linguagens: a mesma coleção de trechos, vista por linguagem
+// ---------------------------------------------------------------------------
+
+const linguagens = [
+  {
+    id: "javascript",
+    nome: "JavaScript",
+    sigla: "JS",
+    categoria: "web",
+    etiqueta: "Dinâmica · Multiparadigma",
+    contexto: "ES2024 · navegador e Node",
+    destaques: ["Arrays", "Funções puras", "Classes", "Módulos"],
+    topicos: ["javascript"],
+  },
+  {
+    id: "typescript",
+    nome: "TypeScript",
+    sigla: "TS",
+    categoria: "web",
+    etiqueta: "Tipagem estática",
+    contexto: "TypeScript 6 · strict",
+    destaques: ["Generics", "Utility types", "Interfaces", "Signals"],
+    topicos: ["typescript", "react", "nextjs", "angular"],
+  },
+  {
+    id: "html",
+    nome: "HTML",
+    sigla: "HT",
+    categoria: "web",
+    etiqueta: "Marcação semântica",
+    contexto: "HTML5",
+    destaques: ["Semântica", "Formulários", "Acessibilidade"],
+    topicos: ["html-css"],
+  },
+  {
+    id: "css",
+    nome: "CSS",
+    sigla: "CS",
+    categoria: "web",
+    etiqueta: "Layout e estilo",
+    contexto: "Flexbox · box model",
+    destaques: ["Flexbox", "Seletores", "Position", "Responsivo"],
+    topicos: ["html-css"],
+  },
+  {
+    id: "java",
+    nome: "Java",
+    sigla: "JV",
+    categoria: "backend",
+    etiqueta: "Orientada a objetos",
+    contexto: "Java 25 LTS · Maven · JUnit",
+    destaques: ["Records", "Streams", "Interfaces", "sealed"],
+    topicos: ["java", "algoritmos"],
+  },
+  {
+    id: "go",
+    nome: "Go",
+    sigla: "GO",
+    categoria: "backend",
+    etiqueta: "Compilada · Concorrente",
+    contexto: "Go 1.27",
+    destaques: ["Goroutines", "Canais", "Interfaces", "Erros"],
+    topicos: ["go"],
+  },
+  {
+    id: "cobol",
+    nome: "COBOL",
+    sigla: "CB",
+    categoria: "backend",
+    etiqueta: "Batch · Mainframe",
+    contexto: "GnuCOBOL 3.2",
+    destaques: ["PIC", "PERFORM", "Arquivos", "Copybooks"],
+    topicos: ["cobol"],
+  },
+  {
+    id: "python",
+    nome: "Python",
+    sigla: "PY",
+    categoria: "dados",
+    etiqueta: "Multiparadigma · Dados",
+    contexto: "Python 3 · pandas · NumPy",
+    destaques: ["DataFrames", "List comprehension", "Flask"],
+    topicos: ["python", "analytics"],
+  },
+  {
+    id: "sql",
+    nome: "SQL",
+    sigla: "SQL",
+    categoria: "dados",
+    etiqueta: "Relacional · Declarativa",
+    contexto: "PostgreSQL · SQLite",
+    destaques: ["JOIN", "GROUP BY", "Subqueries", "Transações"],
+    topicos: ["banco-de-dados"],
+  },
+];
+
+const categoriasDeLinguagem = [
+  { id: "web", titulo: "Web & front-end" },
+  { id: "backend", titulo: "Back-end & sistemas" },
+  { id: "dados", titulo: "Dados" },
+];
+
+// ---------------------------------------------------------------------------
+// Playground: tudo o que abre e roda dentro do site
+// `caminho` aponta para o arquivo .html que entra na moldura.
+// ---------------------------------------------------------------------------
+
+const demos = [
+  // ----- jogos -----
+  {
+    id: "flexbox-miau",
+    titulo: "Flexbox Miau",
+    categoria: "jogo",
+    destaque: true,
+    descricao:
+      "Escreva CSS para levar cada gato até o novelo de lã da mesma cor. São 25 níveis, do justify-content a um desafio final que junta tudo.",
+    caminho: "flexbox-miau/index.html",
+    tecnologias: ["HTML", "CSS", "JavaScript"],
+    comoUsar: [
+      "Digite as propriedades de flexbox no editor: os gatos se movem a cada tecla.",
+      "Clique no nome de uma propriedade nas instruções para ver os valores que ela aceita.",
+      "Quando todos chegam aos novelos, aperte Enter ou o botão Próximo.",
+      "O menu “Nível X de 25” permite pular de nível; o progresso fica salvo no navegador.",
+    ],
+    leitura: "flexbox-miau/README.md",
+    progresso: { chave: "flexbox-miau:v1", total: 25 },
+  },
+  {
+    id: "adivinhe-o-numero",
+    titulo: "Guessing Game",
+    categoria: "jogo",
+    descricao:
+      "Adivinhe o número entre 1 e 100 em até dez tentativas. O jogo conversa pelas caixas de diálogo do navegador e avisa se o palpite foi alto ou baixo.",
+    caminho: "modulo/projetos-JS/guessing/index.html",
+    tecnologias: ["JavaScript", "prompt / alert"],
+    // O jogo abre caixas de diálogo assim que carrega: só começa com um clique.
+    iniciarComClique: true,
+    comoUsar: [
+      "Ao iniciar, o navegador abre uma caixa pedindo o palpite.",
+      "Para jogar de novo, use o botão Reiniciar.",
+    ],
+  },
+
+  // ----- animações e experiências -----
+  {
+    id: "terras-intermedias",
+    titulo: "Terras Intermédias",
+    categoria: "animacao",
+    descricao: "Meu portfólio em forma de RPG 2D: tela de abertura, menu de jogo e uma cena desenhada em canvas.",
+    caminho: "modulo/portfolio-rpg/index.html",
+    tecnologias: ["Canvas", "CSS", "JavaScript"],
+  },
+  {
+    id: "dragao",
+    titulo: "Dragão Interativo",
+    categoria: "animacao",
+    descricao: "Um dragão de ossos que voa atrás do mouse: uma corrente de nós em que cada vértebra segue a da frente.",
+    caminho: "motion/dragao/index.html",
+    tecnologias: ["Canvas", "JavaScript"],
+  },
+  {
+    id: "gato",
+    titulo: "Gato Interativo",
+    categoria: "animacao",
+    descricao: "Um gato de ossos que anda atrás do mouse e abana a cauda quando fica parado.",
+    caminho: "motion/gato/index.html",
+    tecnologias: ["Canvas", "JavaScript"],
+  },
+  {
+    id: "escorpiao-cursor",
+    titulo: "Escorpião Cursor",
+    categoria: "animacao",
+    descricao: "Uma criatura de esqueleto que persegue o cursor fazendo curvas, com vértebras e costelas que acompanham o corpo.",
+    caminho: "motion/escorpiao-cursor/index.html",
+    tecnologias: ["Canvas", "JavaScript"],
+  },
+  {
+    id: "monstro-eletrico",
+    titulo: "Monstro Elétrico",
+    categoria: "animacao",
+    descricao: "Um núcleo de luz segue o mouse e estica tentáculos de Bézier até as estrelas ao alcance.",
+    caminho: "motion/monstro-eletrico/index.html",
+    tecnologias: ["Canvas", "Curvas de Bézier"],
+  },
+  {
+    id: "boca-submarina",
+    titulo: "Boca Submarina",
+    categoria: "animacao",
+    descricao: "O mar profundo, com neve marinha, peixes e olhos piscando ao longe. Clique para lançar uma onda.",
+    caminho: "motion/boca-submarina/index.html",
+    tecnologias: ["Canvas", "JavaScript"],
+  },
+  {
+    id: "forma-de-vida",
+    titulo: "Forma de Vida",
+    categoria: "animacao",
+    descricao: "Uma criatura de arame que nada no fundo do mar, feita com Three.js.",
+    caminho: "motion/forma-de-vida/index.html",
+    tecnologias: ["Three.js", "WebGL"],
+  },
+  {
+    id: "o-peregrino",
+    titulo: "O Peregrino",
+    categoria: "animacao",
+    descricao: "Uma história em quadrinhos para rolar: cada cena é um palco preso ao topo enquanto a página desce.",
+    caminho: "motion/peregrino/index.html",
+    tecnologias: ["CSS", "Scroll", "SVG"],
+  },
+  {
+    id: "portfolio-gravura",
+    titulo: "Portfólio em gravura",
+    categoria: "animacao",
+    descricao: "Um portfólio montado como página de quadrinhos em nanquim, com cenas presas por ScrollTrigger.",
+    caminho: "motion/portfolio-gravura/index.html",
+    tecnologias: ["GSAP", "ScrollTrigger"],
+  },
+  {
+    id: "lua",
+    titulo: "Fases da Lua",
+    categoria: "animacao",
+    descricao: "A sombra atravessa a lua e desenha cada fase: cheia, minguante, nova, crescente e cheia de novo.",
+    caminho: "motion/lua/index.html",
+    tecnologias: ["GSAP", "CSS"],
+  },
+  {
+    id: "morcego-pixel",
+    titulo: "Morcego em pixel art",
+    categoria: "animacao",
+    descricao: "Cada quadro é desenhado em texto e vira box-shadow: quem anima é o CSS, com steps().",
+    caminho: "motion/morcego-pixel/index.html",
+    tecnologias: ["CSS", "box-shadow"],
+  },
+  {
+    id: "login-luminaria",
+    titulo: "Login com luminária",
+    categoria: "animacao",
+    descricao: "Clique na luminária para acender a sala e revelar o formulário. É só demonstração: nada é enviado.",
+    caminho: "motion/login-luminaria/index.html",
+    tecnologias: ["CSS", "JavaScript"],
+  },
+  {
+    id: "lampada-404",
+    titulo: "Página 404 com lâmpada",
+    categoria: "animacao",
+    descricao: "Página de erro 404 com uma lâmpada e um céu de estrelas feito só com CSS.",
+    caminho: "motion/lampada-404/index.html",
+    tecnologias: ["CSS"],
+  },
+  {
+    id: "planeta",
+    titulo: "Planeta em órbita",
+    categoria: "animacao",
+    descricao: "Um planeta com sombra, animado só com CSS.",
+    caminho: "motion/planet/index.html",
+    tecnologias: ["CSS"],
+  },
+
+  // ----- mini-apps -----
+  {
+    id: "calculadora",
+    titulo: "Calculadora",
+    categoria: "mini-app",
+    descricao: "Calculadora com teclado na tela, DEL e RESET.",
+    caminho: "modulo/projetos-JS/calculator/index.html",
+    tecnologias: ["JavaScript", "DOM"],
+  },
+  {
+    id: "relogio-cronometro",
+    titulo: "Relógio & cronômetro",
+    categoria: "mini-app",
+    descricao: "Relógio digital com cronômetro de iniciar, parar e zerar.",
+    caminho: "modulo/projetos-JS/clock-stopwatch/index.html",
+    tecnologias: ["JavaScript", "setInterval"],
+  },
+  {
+    id: "contador",
+    titulo: "Contador",
+    categoria: "mini-app",
+    descricao: "Aumentar, diminuir e zerar: o primeiro exercício de eventos.",
+    caminho: "modulo/projetos-JS/counter/index.html",
+    tecnologias: ["JavaScript", "DOM"],
+  },
+  {
+    id: "conversor-temperatura",
+    titulo: "Conversor de temperatura",
+    categoria: "mini-app",
+    descricao: "Converte entre Celsius e Fahrenheit a partir de um formulário.",
+    caminho: "modulo/projetos-JS/temperature/index.html",
+    tecnologias: ["JavaScript", "Formulários"],
+  },
+  {
+    id: "sorteador",
+    titulo: "Sorteador de números",
+    categoria: "mini-app",
+    descricao: "Sorteia números aleatórios a cada clique.",
+    caminho: "modulo/projetos-JS/number_generator/index.html",
+    tecnologias: ["JavaScript", "Math.random"],
+  },
+
+  // ----- páginas -----
+  {
+    id: "portfolio-html",
+    titulo: "Portfólio pessoal",
+    categoria: "pagina",
+    descricao: "Meu portfólio em HTML e CSS puros, reproduzindo um layout do Figma.",
+    caminho: "trilha-fullstack/aula01/exercicio03/index.html",
+    tecnologias: ["HTML", "CSS"],
+  },
+  {
+    id: "pagina-lorem",
+    titulo: "Página Lorem",
+    categoria: "pagina",
+    descricao: "Site institucional de três páginas: home, sobre e contato.",
+    caminho: "modulo/HTML/atividades/pagina_lorem/pages/index.html",
+    tecnologias: ["HTML", "CSS"],
+  },
+  {
+    id: "ficha-filme",
+    titulo: "A Noiva Cadáver",
+    categoria: "pagina",
+    descricao: "Ficha do filme de Tim Burton, escrita com HTML comentado linha a linha.",
+    caminho: "modulo/HTML/atividades/filme/index.html",
+    tecnologias: ["HTML", "CSS"],
+  },
+  {
+    id: "elden-ring",
+    titulo: "Elden Ring",
+    categoria: "pagina",
+    descricao: "Página temática sobre as Terras Intermédias.",
+    caminho: "modulo/HTML/atividades/elden/index.html",
+    tecnologias: ["HTML", "CSS"],
+  },
+  {
+    id: "red-dead-redemption-2",
+    titulo: "Red Dead Redemption 2",
+    categoria: "pagina",
+    descricao: "Página longa sobre o fim do Velho Oeste.",
+    caminho: "modulo/HTML/atividades/red-dead-redemption-2/index.html",
+    tecnologias: ["HTML", "CSS"],
+  },
+  {
+    id: "post-instagram",
+    titulo: "Post de Instagram",
+    categoria: "pagina",
+    descricao: "Reprodução da interface de um post.",
+    caminho: "modulo/HTML/atividades/post_instagram/pages/index.html",
+    tecnologias: ["HTML", "CSS"],
+  },
+  {
+    id: "livro",
+    titulo: "Livro HTML/CSS",
+    categoria: "pagina",
+    descricao: "Atividade de página de conteúdo, com teste visual automatizado.",
+    caminho: "modulo/HTML/atividades/livro/pages/index.html",
+    tecnologias: ["HTML", "CSS"],
+  },
+];
+
+const categoriasDeDemo = [
+  { id: "jogo", titulo: "Jogos", descricao: "Para jogar aqui mesmo, sem sair do site." },
+  { id: "animacao", titulo: "Animações & experiências", descricao: "Canvas, CSS e scroll: mexa o mouse." },
+  { id: "mini-app", titulo: "Mini-apps", descricao: "Exercícios de DOM e eventos." },
+  { id: "pagina", titulo: "Páginas", descricao: "HTML e CSS construídos do zero." },
+];
+
+// ---------------------------------------------------------------------------
+// Projetos publicados fora deste repositório (aparecem na trilha "Projetos & TCC")
+// ---------------------------------------------------------------------------
+
+const publicados = [
+  {
+    nome: "HairDay",
+    descricao: "Simulador de agendamento de horários, feito para treinar manipulação de DOM e estado sem framework.",
+    tecnologias: ["JavaScript", "HTML", "CSS"],
+    repositorio: "https://github.com/madilima/hairday",
+    site: "http://dayforhair.madu.dev",
+  },
+  {
+    nome: "Convert",
+    descricao: "Conversor de moedas estrangeiras para real, com cotação e formatação de valores.",
+    tecnologias: ["JavaScript", "HTML", "CSS"],
+    repositorio: "https://github.com/madilima/convert",
+    site: "https://convert.madu.dev",
+  },
+  {
+    nome: "Refund System",
+    descricao: "Aplicação de reembolsos com autenticação, criação de pedidos e acompanhamento das respostas.",
+    tecnologias: ["TypeScript", "ReactJS", "Tailwind"],
+    repositorio: "https://github.com/madilima/refund-system",
+    site: "https://refundsystem.madu.dev",
+  },
+  {
+    nome: "VSCode Portfolio",
+    descricao: "Meu portfólio pessoal, com a interface inspirada no editor: arquivos, abas e explorador.",
+    tecnologias: ["TypeScript", "ReactJS", "Tailwind"],
+    repositorio: "https://github.com/madilima/vscode-portfolio",
+    site: "https://madu.dev",
+  },
+  {
+    nome: "Refund System — API",
+    descricao: "Backend das solicitações de reembolso: envio de comprovantes e retorno das respostas.",
+    tecnologias: ["TypeScript", "Node.js", "Express"],
+    repositorio: "https://github.com/madilima/refund-system-backend",
+    site: null,
+  },
+  {
+    nome: "RocketLog",
+    descricao: "API de entregas com perfis de vendedor e cliente, envios e rastreio por status.",
+    tecnologias: ["TypeScript", "Node.js", "Express"],
+    repositorio: "https://github.com/madilima/rocketlog",
+    site: null,
+  },
+  {
+    nome: "Support Ticket",
+    descricao: "API de chamados de suporte: abertura, atualização, filtro por status e encerramento.",
+    tecnologias: ["JavaScript", "Node.js", "Express"],
+    repositorio: "https://github.com/madilima/support-ticket",
+    site: null,
+  },
+  {
+    nome: "Gestão de Vagas",
+    descricao: "API para criar, atualizar, listar e remover vagas de emprego: o mesmo Java dos projetos de OO, agora com Spring.",
+    tecnologias: ["Java", "Spring"],
+    repositorio: "https://github.com/madilima/gestao_vagas",
+    site: null,
+  },
+  {
+    nome: "Senhor dos Anéis",
+    descricao: "Simulador de batalhas orientado a objetos: personagens, raças, classes e regras de combate.",
+    tecnologias: ["Java", "Orientação a Objetos"],
+    repositorio: "https://github.com/madilima/senhor-dos-aneis",
+    site: null,
+  },
+];
+
+// Outros repositórios públicos, listados de forma compacta.
+const repositorios = [
+  { nome: "pokemon", linguagem: "JavaScript", nota: "Batalha Pokémon no navegador." },
+  { nome: "refund", linguagem: "JavaScript", nota: "Primeira versão do reembolso." },
+  { nome: "front_gestao_vagas", linguagem: "Java", nota: "Front da gestão de vagas." },
+  { nome: "API-restaurant", linguagem: "TypeScript", nota: "API de restaurante." },
+  { nome: "gallery-plus", linguagem: "TypeScript", nota: "Galeria de fotos." },
+  { nome: "pizzashop-web", linguagem: "TypeScript", nota: "Painel de pedidos." },
+  { nome: "keras-tensorflow", linguagem: "Jupyter", nota: "Redes neurais na prática." },
+  { nome: "portal-noticias", linguagem: "HTML", nota: "Portal de notícias." },
+  { nome: "projeto-travelgram-css", linguagem: "HTML", nota: "Layout de viagens." },
+  { nome: "filme-html", linguagem: "HTML", nota: "Página sobre um filme." },
+  { nome: "zingen", linguagem: "CSS", nota: "Página de letras de música." },
+  { nome: "patins-animation", linguagem: "CSS", nota: "Animação em CSS puro." },
+  { nome: "filme-recomendacao", linguagem: "CSS", nota: "Recomendação de filmes." },
+  { nome: "banco", linguagem: "Java", nota: "Exercício de conta bancária." },
+];
+
+module.exports = {
+  perfil,
+  areas,
+  topicos,
+  regras,
+  ignorarPastas,
+  ignorarArquivos,
+  linguagens,
+  categoriasDeLinguagem,
+  demos,
+  categoriasDeDemo,
+  publicados,
+  repositorios,
+};

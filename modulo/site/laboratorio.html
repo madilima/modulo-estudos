@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Módulo Estudos · Laboratório de JavaScript</title>
+    <meta
+      name="description"
+      content="Editor e console para rodar JavaScript no navegador, com exemplos tirados dos resumos de estudo."
+    />
+    <meta name="theme-color" content="#f2dcee" />
+    <script src="assets/js/tema.js"></script>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=Source+Code+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/paginas.css" />
+  </head>
+  <body data-secao="laboratorio">
+    <div class="moldura">
+      <div class="mesa">
+        <main id="conteudo">
+          <section class="faixa" style="padding-block: 1.25rem">
+            <div class="envolucro pilha" style="--vao: 0.75rem">
+              <nav class="caminho" aria-label="Você está em">
+                <a href="playground.html">Playground Interativo</a><span>/</span><span>Laboratório</span>
+              </nav>
+              <div class="fileira fileira--entre" style="--vao: 1rem">
+                <h1 class="titulo-pagina" style="font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem)">
+                  Laboratório de <span class="marca-texto">JavaScript</span>
+                </h1>
+                <div class="fileira" style="--vao: 0.5rem">
+                  <span class="pilula"><span class="selo__ponto"></span>Roda no seu navegador</span>
+                  <span class="pilula pilula--neutra">Isolado da página</span>
+                  <span class="pilula pilula--neutra">Limite: 3 segundos</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="envolucro conteudo laboratorio">
+            <!-- ============ Lado: sobre o exemplo e a lista ============ -->
+            <div class="laboratorio__lado">
+              <section class="cartao" data-sobre></section>
+
+              <section class="cartao">
+                <div class="cartao__cabeca cartao__cabeca--suave">
+                  <h2 class="cartao__titulo"><span data-icone="lista"></span>Exemplos que rodam</h2>
+                  <span class="etiqueta etiqueta--lilas" data-total></span>
+                </div>
+                <div class="lista-exemplos" data-exemplos></div>
+              </section>
+
+              <section class="cartao cartao--suave">
+                <div class="cartao__cabeca">
+                  <h2 class="cartao__titulo"><span data-icone="alerta"></span>O que este laboratório não faz</h2>
+                </div>
+                <div class="cartao__corpo">
+                  <p class="texto-pequeno">
+                    O código roda em um <em>Web Worker</em>: não existe <code class="mono">document</code>, nem
+                    <code class="mono">require</code>/<code class="mono">import</code>. É o lugar certo para lógica pura —
+                    funções, arrays, objetos, classes — e para ver o que cada <code class="mono">console.log</code> imprime.
+                  </p>
+                </div>
+              </section>
+            </div>
+
+            <!-- ============ Mesa: editor e console ============ -->
+            <div class="laboratorio__mesa">
+              <figure class="janela janela--alta">
+                <figcaption class="janela__barra">
+                  <span class="janela__esquerda">
+                    <span class="janela__luzes" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="janela__titulo" data-nome>exemplo.js</span>
+                  </span>
+                  <span class="janela__acoes">
+                    <button type="button" class="janela__botao" data-restaurar>Restaurar</button>
+                    <button type="button" class="janela__botao" data-copiar><span data-rotulo>Copiar</span></button>
+                  </span>
+                </figcaption>
+
+                <div class="editor" data-editor>
+                  <div class="editor__numeros" data-numeros aria-hidden="true"></div>
+                  <div class="editor__area">
+                    <pre class="editor__realce" data-realce aria-hidden="true"></pre>
+                    <textarea
+                      class="editor__entrada"
+                      data-entrada
+                      spellcheck="false"
+                      autocapitalize="off"
+                      autocomplete="off"
+                      autocorrect="off"
+                      aria-label="Código JavaScript"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="janela__rodape">
+                  <span data-medidas></span>
+                  <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> roda · <kbd>Tab</kbd> indenta</span>
+                </div>
+              </figure>
+
+              <section class="cartao console" aria-label="Console">
+                <div class="cartao__cabeca">
+                  <h2 class="cartao__titulo"><span data-icone="terminal"></span>Console / saída</h2>
+                  <span class="etiqueta etiqueta--neutro" data-estado>Pronto</span>
+                </div>
+                <div class="console__tela" data-saida role="log" aria-live="polite" tabindex="0"></div>
+                <div class="console__acoes">
+                  <button type="button" class="botao botao--primario" data-rodar>
+                    <span data-icone="play"></span>Rodar código
+                  </button>
+                  <button type="button" class="botao" data-limpar>Limpar console</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="assets/js/dados.js"></script>
+    <script src="assets/js/codigos.js"></script>
+    <script src="assets/js/realce.js"></script>
+    <script src="assets/js/nucleo.js"></script>
+    <script src="assets/js/componentes.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/paginas/laboratorio.js"></script>
+  </body>
+</html>

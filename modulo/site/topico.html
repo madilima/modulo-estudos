@@ -2,110 +2,50 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tópico · Maria Pereira</title>
-    <meta name="description" content="Material de estudo, exemplos e código de um tópico." />
-    <link rel="stylesheet" href="assets/css/estilo.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Módulo Estudos · Trilha</title>
+    <meta name="description" content="Uma trilha de estudo: os textos em ordem, os projetos e os trechos de código." />
+    <meta name="theme-color" content="#f2dcee" />
+    <script src="assets/js/tema.js"></script>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#9670;</text></svg>"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=Source+Code+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
     />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/paginas.css" />
   </head>
-  <body>
-    <header class="topo">
-      <div class="topo__interno">
-        <a href="index.html" class="marca" data-marca></a>
-        <nav class="menu" data-menu aria-label="Navegação principal"></nav>
-        <button class="botao-menu" aria-label="Abrir menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
+  <body data-secao="topicos">
+    <div class="moldura">
+      <div class="mesa">
+        <main id="conteudo">
+          <!-- Cabeçalho da trilha: título, descrição e progresso -->
+          <section class="faixa">
+            <div class="envolucro pilha" style="--vao: 1rem" data-topo></div>
+          </section>
+
+          <!-- Atalhos para as seções da página -->
+          <div class="faixa faixa--fina faixa--grudada" data-faixa-abas>
+            <div class="envolucro">
+              <nav class="rolagem-x" aria-label="Seções da trilha" data-abas></nav>
+            </div>
+          </div>
+
+          <!-- Material de estudo, projetos e trechos -->
+          <div class="envolucro conteudo" data-corpo></div>
+        </main>
       </div>
-      <nav class="menu-movel" data-menu aria-label="Navegação"></nav>
-    </header>
-
-    <main>
-      <!-- ================= Capa do tópico ================= -->
-      <section class="capa-topico">
-        <div class="envolucro">
-          <a class="voltar" href="index.html#topicos">← Todos os tópicos</a>
-          <p class="rotulo" data-numero></p>
-          <h1 data-titulo></h1>
-          <div class="capa-topico__meta">
-            <div>
-              <p class="cartao__sub" data-subtitulo></p>
-              <p class="texto-secao" style="max-width: 60ch; margin-top: 0.75rem" data-descricao></p>
-              <div class="etiquetas" data-etiquetas></div>
-            </div>
-            <div class="ficha revela" data-ficha></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= 1. Material de estudo ================= -->
-      <section class="secao" id="material">
-        <div class="envolucro">
-          <div class="cabecalho-secao">
-            <div>
-              <p class="rotulo">01 — Leitura</p>
-              <h2 class="titulo-secao">Material de estudo</h2>
-            </div>
-            <p class="texto-secao">
-              Os resumos escritos ao longo do módulo. Clique para ler o texto completo, com as
-              explicações e o código no meio delas.
-            </p>
-          </div>
-
-          <ul class="lista-materiais revela" data-materiais></ul>
-        </div>
-      </section>
-
-      <!-- ================= 2. Exemplos ================= -->
-      <section class="secao" data-secao-projetos id="exemplos">
-        <div class="envolucro">
-          <div class="cabecalho-secao">
-            <div>
-              <p class="rotulo">02 — Prática</p>
-              <h2 class="titulo-secao">Exemplos</h2>
-            </div>
-            <p class="texto-secao">
-              Os projetos em que a teoria acima virou algo que roda — cada um com o caminho dentro
-              do repositório.
-            </p>
-          </div>
-
-          <div class="lista-projetos" data-projetos></div>
-        </div>
-      </section>
-
-      <!-- ================= 3. Códigos ================= -->
-      <section class="secao" id="codigos">
-        <div class="envolucro">
-          <div class="cabecalho-secao">
-            <div>
-              <p class="rotulo">03 — Código</p>
-              <h2 class="titulo-secao">Códigos</h2>
-            </div>
-            <p class="texto-secao">
-              Recortes reais dos arquivos do repositório, com o caminho e as linhas de origem.
-            </p>
-          </div>
-
-          <div data-trechos></div>
-        </div>
-      </section>
-
-      <div class="envolucro">
-        <nav class="paginacao" data-paginacao aria-label="Outros tópicos"></nav>
-      </div>
-    </main>
-
-    <footer class="envolucro">
-      <div class="rodape" data-rodape></div>
-    </footer>
+    </div>
 
     <script src="assets/js/dados.js"></script>
+    <script src="assets/js/codigos.js"></script>
     <script src="assets/js/realce.js"></script>
-    <script src="assets/js/comum.js"></script>
-    <script src="assets/js/topico.js"></script>
+    <script src="assets/js/nucleo.js"></script>
+    <script src="assets/js/componentes.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/paginas/topico.js"></script>
   </body>
 </html>
