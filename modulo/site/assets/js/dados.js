@@ -2773,7 +2773,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Dicionários Aninhados",
           "resumo": "",
-          "palavras": 162,
+          "palavras": 271,
           "minutos": 1,
           "grupo": "Estruturas de dados"
         },
@@ -2793,8 +2793,8 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "✅ Gabarito - Pack de Exercícios Estruturas de Dados em Python",
           "resumo": "Este notebook contém as soluções comentadas de todos os exercícios.",
-          "palavras": 4458,
-          "minutos": 22,
+          "palavras": 5187,
+          "minutos": 26,
           "grupo": "Estruturas de dados"
         },
         {
@@ -2803,8 +2803,8 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Introdução a Conjuntos",
           "resumo": "Um set é uma coleção não ordenada, mutável e que não permite elementos duplicados.",
-          "palavras": 273,
-          "minutos": 1,
+          "palavras": 351,
+          "minutos": 2,
           "grupo": "Estruturas de dados"
         },
         {
@@ -2812,8 +2812,8 @@ window.DADOS = {
           "caminho": "modulo/analytics/python/python_estrutura_de_dados/Introdução a Dicionários.ipynb",
           "formato": "notebook",
           "titulo": "Introdução a Dicionários",
-          "resumo": "Um dicionário em Python é uma coleção não ordenada e mutável, composta por pares de chave e valor (key: value)",
-          "palavras": 139,
+          "resumo": "Um dicionário em Python é uma coleção mutável, que mantém a ordem de inserção (desde o Python 3.7),, composta por pares de chave e valor (key: value)",
+          "palavras": 151,
           "minutos": 1,
           "grupo": "Estruturas de dados"
         },
@@ -2823,7 +2823,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Introdução a listas",
           "resumo": "Uma lista é uma estrutura de dados que pode ser utilizada para armazenar  vários elementos, de forma ordenada, utilizando um índice como referência. Ela pode receber valores num…",
-          "palavras": 130,
+          "palavras": 181,
           "minutos": 1,
           "grupo": "Estruturas de dados"
         },
@@ -2833,7 +2833,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Listas Aninhadas em Python",
           "resumo": "Uma lista aninhada é uma estrutura de dados onde listas estão dentro de outras listas. Vamos explorar a criação, acesso, modificação e iteração dessas estruturas.",
-          "palavras": 157,
+          "palavras": 239,
           "minutos": 1,
           "grupo": "Estruturas de dados"
         },
@@ -2843,7 +2843,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Métodos de Conjunto",
           "resumo": "",
-          "palavras": 94,
+          "palavras": 120,
           "minutos": 1,
           "grupo": "Estruturas de dados"
         },
@@ -2853,7 +2853,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Métodos de Lista",
           "resumo": "",
-          "palavras": 232,
+          "palavras": 248,
           "minutos": 1,
           "grupo": "Estruturas de dados"
         },
@@ -2863,8 +2863,8 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Percorrendo dicionários e Métodos",
           "resumo": "",
-          "palavras": 290,
-          "minutos": 1,
+          "palavras": 347,
+          "minutos": 2,
           "grupo": "Estruturas de dados"
         },
         {
@@ -2883,7 +2883,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Retornando chaves e valores de um dicionário",
           "resumo": "",
-          "palavras": 306,
+          "palavras": 325,
           "minutos": 2,
           "grupo": "Estruturas de dados"
         },
@@ -2893,8 +2893,8 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Tuplas",
           "resumo": "Uma tupla é uma estrutura de dados utilizada também para armazenar mais de um dado por vez na mesma estrutura. Porém, ela tem características diferentes de uma lista.",
-          "palavras": 252,
-          "minutos": 1,
+          "palavras": 356,
+          "minutos": 2,
           "grupo": "Estruturas de dados"
         },
         {
@@ -2913,7 +2913,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Como criar um módulo no Google Colab",
           "resumo": "",
-          "palavras": 83,
+          "palavras": 96,
           "minutos": 1,
           "grupo": "Funções e módulos"
         },
@@ -2933,7 +2933,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Parâmetros",
           "resumo": "Você pode enviar valores para as funções através dos parâmetros. Esses valores são enviados dentro dos parênteses das funções. Você pode enviar um ou mais valores, desde que sep…",
-          "palavras": 407,
+          "palavras": 466,
           "minutos": 2,
           "grupo": "Funções e módulos"
         },
@@ -2943,7 +2943,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Funções com retorno",
           "resumo": "",
-          "palavras": 202,
+          "palavras": 279,
           "minutos": 1,
           "grupo": "Funções e módulos"
         },
@@ -2963,8 +2963,8 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "✅ Gabarito - Pack de Exercícios Funções e Módulos em Python",
           "resumo": "Este notebook contém as soluções comentadas de todos os exercícios.",
-          "palavras": 4645,
-          "minutos": 23,
+          "palavras": 5078,
+          "minutos": 25,
           "grupo": "Funções e módulos"
         },
         {
@@ -2973,8 +2973,8 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "FUNÇÕES",
           "resumo": "Funções são blocos de código que executam uma tarefa específica. Elas são definidas uma vez e podem ser reutilizadas sempre que necessário.",
-          "palavras": 766,
-          "minutos": 4,
+          "palavras": 902,
+          "minutos": 5,
           "grupo": "Funções e módulos"
         },
         {
@@ -2983,7 +2983,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "List Comprehension",
           "resumo": "List Comprehension é uma forma concisa e elegante de criar listas a partir de iteráveis, como listas, ranges e outros.",
-          "palavras": 316,
+          "palavras": 315,
           "minutos": 2,
           "grupo": "Funções e módulos"
         },
@@ -3003,7 +3003,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Comentários em Python",
           "resumo": "",
-          "palavras": 41,
+          "palavras": 75,
           "minutos": 1,
           "grupo": "Fundamentos"
         },
@@ -3013,7 +3013,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Entrada de Dados em Python",
           "resumo": "",
-          "palavras": 161,
+          "palavras": 173,
           "minutos": 1,
           "grupo": "Fundamentos"
         },
@@ -3033,7 +3033,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Formatação de Strings",
           "resumo": "As f-strings são uma maneira de inserir variáveis e expressões diretamente dentro de uma string, de forma fácil e legível.",
-          "palavras": 195,
+          "palavras": 278,
           "minutos": 1,
           "grupo": "Fundamentos"
         },
@@ -3043,8 +3043,8 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "✅ Gabarito - Pack de Exercícios Python Fundamentos",
           "resumo": "Este notebook contém as soluções comentadas de todos os exercícios.",
-          "palavras": 3895,
-          "minutos": 19,
+          "palavras": 4434,
+          "minutos": 22,
           "grupo": "Fundamentos"
         },
         {
@@ -3053,7 +3053,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "If elif else",
           "resumo": "As estruturas condicionais são utilizadas para que o programa tome uma decisão com base em uma condição, que pode ser verdadeira ou falsa. Caso a condição seja verdadeira, ele r…",
-          "palavras": 259,
+          "palavras": 258,
           "minutos": 1,
           "grupo": "Fundamentos"
         },
@@ -3063,7 +3063,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Laço de Repetição FOR",
           "resumo": "O for é uma estrutura de repetição usada para percorrer uma sequência de dados como listas, strings, intervalos numéricos, entre outros.",
-          "palavras": 165,
+          "palavras": 253,
           "minutos": 1,
           "grupo": "Fundamentos"
         },
@@ -3073,7 +3073,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Laço de Repetição While",
           "resumo": "O laço de repetição while é uma estrutura de repetição que continua executando um bloco de código enquanto a condição definida for verdadeira.",
-          "palavras": 186,
+          "palavras": 237,
           "minutos": 1,
           "grupo": "Fundamentos"
         },
@@ -3083,7 +3083,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Operadores Aritméticos",
           "resumo": "Os operadores aritméticos são utilizados para realizar cálculos matemáticos entre números (Que podem estar dentro de variáveis)",
-          "palavras": 195,
+          "palavras": 199,
           "minutos": 1,
           "grupo": "Fundamentos"
         },
@@ -3093,7 +3093,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Operadores de Atribuição",
           "resumo": "Os operadores de atribuição são usados para armazenar valores em variáveis, e também para atualizar esses valores com base em operações matemáticas ou lógicas.",
-          "palavras": 193,
+          "palavras": 218,
           "minutos": 1,
           "grupo": "Fundamentos"
         },
@@ -3102,8 +3102,8 @@ window.DADOS = {
           "caminho": "modulo/analytics/python/python_fundamentos/Operadores Lógicos.ipynb",
           "formato": "notebook",
           "titulo": "Operadores Lógicos",
-          "resumo": "Os operadores lógicos são usados para conectar duas ou mais expressões booleanas, ou seja, expressões que retornam True ou False.\"",
-          "palavras": 144,
+          "resumo": "Os operadores lógicos são usados para conectar duas ou mais expressões booleanas, ou seja, expressões que retornam True ou False.",
+          "palavras": 150,
           "minutos": 1,
           "grupo": "Fundamentos"
         },
@@ -3112,8 +3112,8 @@ window.DADOS = {
           "caminho": "modulo/analytics/python/python_fundamentos/Operadores Relacionais.ipynb",
           "formato": "notebook",
           "titulo": "Operadores Relacionais",
-          "resumo": "Os Operadores relacionais servem para comparar valores. O resultado de uma comparação sempre será um valor booleano: True (verdadeiro) ou False (falso).\"",
-          "palavras": 125,
+          "resumo": "Os Operadores relacionais servem para comparar valores. O resultado de uma comparação sempre será um valor booleano: True (verdadeiro) ou False (falso).",
+          "palavras": 141,
           "minutos": 1,
           "grupo": "Fundamentos"
         },
@@ -3123,7 +3123,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Percorrendo e Fatiando Strings",
           "resumo": "",
-          "palavras": 76,
+          "palavras": 115,
           "minutos": 1,
           "grupo": "Fundamentos"
         },
@@ -3133,7 +3133,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Saída de Dados em Python",
           "resumo": "",
-          "palavras": 132,
+          "palavras": 172,
           "minutos": 1,
           "grupo": "Fundamentos"
         },
@@ -3143,8 +3143,8 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "STRINGS",
           "resumo": "Uma string é uma variável do tipo texto. Ela possui diversos métodos em Python. O tipo de dados de uma string em Python é o str. Vamos conhecer os principais métodos de string.",
-          "palavras": 407,
-          "minutos": 2,
+          "palavras": 530,
+          "minutos": 3,
           "grupo": "Fundamentos"
         },
         {
@@ -3153,7 +3153,7 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "Variáveis e Tipos de Dados",
           "resumo": "",
-          "palavras": 105,
+          "palavras": 130,
           "minutos": 1,
           "grupo": "Fundamentos"
         },
@@ -3163,9 +3163,139 @@ window.DADOS = {
           "formato": "notebook",
           "titulo": "While True, Break e Continue",
           "resumo": "",
-          "palavras": 114,
+          "palavras": 196,
           "minutos": 1,
           "grupo": "Fundamentos"
+        },
+        {
+          "apelido": "modulo-analytics-python-python-intermediario-01-conversao-de-tipos",
+          "caminho": "modulo/analytics/python/python_intermediario/01_Conversao_de_tipos.ipynb",
+          "formato": "notebook",
+          "titulo": "Conversão de tipos, None e valores verdadeiros",
+          "resumo": "Todo valor em Python tem um tipo, e muitas vezes é preciso trocar de um tipo para outro: o input() devolve texto, a conta precisa de número, o relatório precisa de texto de novo…",
+          "palavras": 518,
+          "minutos": 3,
+          "grupo": "Intermediario"
+        },
+        {
+          "apelido": "modulo-analytics-python-python-intermediario-02-condicionais-ternario-e-match",
+          "caminho": "modulo/analytics/python/python_intermediario/02_Condicionais_ternario_e_match.ipynb",
+          "formato": "notebook",
+          "titulo": "Condicionais além do if: comparações encadeadas, ternário e match",
+          "resumo": "Depois do if, elif e else, há atalhos que deixam as decisões mais curtas e legíveis: comparações encadeadas, o if em uma linha (ternário), o operador in e o match, que escolhe e…",
+          "palavras": 408,
+          "minutos": 2,
+          "grupo": "Intermediario"
+        },
+        {
+          "apelido": "modulo-analytics-python-python-intermediario-03-lacos-range-enumerate-zip",
+          "caminho": "modulo/analytics/python/python_intermediario/03_Lacos_range_enumerate_zip.ipynb",
+          "formato": "notebook",
+          "titulo": "Laços com range, enumerate e zip",
+          "resumo": "O for fica bem mais útil com três funções: range() gera sequências de números, enumerate() entrega a posição junto com o item e zip() percorre duas listas ao mesmo tempo.",
+          "palavras": 549,
+          "minutos": 3,
+          "grupo": "Intermediario"
+        },
+        {
+          "apelido": "modulo-analytics-python-python-intermediario-04-listas-ordenacao-e-copias",
+          "caminho": "modulo/analytics/python/python_intermediario/04_Listas_ordenacao_e_copias.ipynb",
+          "formato": "notebook",
+          "titulo": "Listas: ordenação, busca e cópias",
+          "resumo": "Além de inserir e remover, as listas sabem se ordenar, contar e localizar itens. E há uma armadilha importante: atribuir uma lista a outra variável não cria uma cópia.",
+          "palavras": 504,
+          "minutos": 3,
+          "grupo": "Intermediario"
+        },
+        {
+          "apelido": "modulo-analytics-python-python-intermediario-05-dicionarios-e-sets-na-pratica",
+          "caminho": "modulo/analytics/python/python_intermediario/05_Dicionarios_e_sets_na_pratica.ipynb",
+          "formato": "notebook",
+          "titulo": "Dicionários e sets na prática",
+          "resumo": "Um dicionário guarda pares chave e valor; um set guarda elementos sem repetição. Aqui os dois aparecem em uso: incluir, apagar, buscar com valor padrão, contar e comparar.",
+          "palavras": 725,
+          "minutos": 4,
+          "grupo": "Intermediario"
+        },
+        {
+          "apelido": "modulo-analytics-python-python-intermediario-06-compreensoes",
+          "caminho": "modulo/analytics/python/python_intermediario/06_Compreensoes.ipynb",
+          "formato": "notebook",
+          "titulo": "Compreensões: list, dict, set e geradores",
+          "resumo": "A list comprehension monta uma lista em uma linha. A mesma ideia vale para dicionários, sets e para expressões geradoras, que produzem os valores sob demanda sem guardar tudo na…",
+          "palavras": 564,
+          "minutos": 3,
+          "grupo": "Intermediario"
+        },
+        {
+          "apelido": "modulo-analytics-python-python-intermediario-07-funcoes-escopo-map-filter",
+          "caminho": "modulo/analytics/python/python_intermediario/07_Funcoes_escopo_map_filter.ipynb",
+          "formato": "notebook",
+          "titulo": "Funções: escopo, documentação e funções que recebem funções",
+          "resumo": "Depois de criar funções com parâmetros e retorno, vale saber onde cada variável existe (escopo), como documentar a função, devolver mais de um valor e usar funções como argument…",
+          "palavras": 638,
+          "minutos": 3,
+          "grupo": "Intermediario"
+        },
+        {
+          "apelido": "modulo-analytics-python-python-intermediario-08-tratamento-de-erros",
+          "caminho": "modulo/analytics/python/python_intermediario/08_Tratamento_de_erros.ipynb",
+          "formato": "notebook",
+          "titulo": "Tratamento de erros: try, except, else, finally e raise",
+          "resumo": "Quando algo dá errado durante a execução, o Python lança uma exceção e o programa para. Com try e except dá para capturar o erro, avisar a pessoa e seguir em frente.",
+          "palavras": 883,
+          "minutos": 4,
+          "grupo": "Intermediario"
+        },
+        {
+          "apelido": "modulo-analytics-python-python-intermediario-09-arquivos-txt-csv-json",
+          "caminho": "modulo/analytics/python/python_intermediario/09_Arquivos_txt_csv_json.ipynb",
+          "formato": "notebook",
+          "titulo": "Arquivos: texto, CSV e JSON",
+          "resumo": "Para guardar dados entre uma execução e outra, o programa precisa escrever e ler arquivos. O with open(...) abre o arquivo e garante que ele seja fechado no fim, mesmo se der er…",
+          "palavras": 671,
+          "minutos": 3,
+          "grupo": "Intermediario"
+        },
+        {
+          "apelido": "modulo-analytics-python-python-intermediario-10-biblioteca-padrao",
+          "caminho": "modulo/analytics/python/python_intermediario/10_Biblioteca_padrao.ipynb",
+          "formato": "notebook",
+          "titulo": "Biblioteca padrão: datas, sorteios, estatística e contagens",
+          "resumo": "O Python já vem com muitos módulos prontos, sem instalar nada. Este notebook passa pelos mais usados no dia a dia: datetime, random, math, statistics e collections.",
+          "palavras": 473,
+          "minutos": 2,
+          "grupo": "Intermediario"
+        },
+        {
+          "apelido": "modulo-analytics-python-python-intermediario-11-classes-e-objetos",
+          "caminho": "modulo/analytics/python/python_intermediario/11_Classes_e_objetos.ipynb",
+          "formato": "notebook",
+          "titulo": "Classes e objetos",
+          "resumo": "Uma classe é um molde que junta dados (atributos) e comportamentos (métodos). Cada objeto criado a partir dela tem os seus próprios valores. É a base da programação orientada a…",
+          "palavras": 634,
+          "minutos": 3,
+          "grupo": "Intermediario"
+        },
+        {
+          "apelido": "modulo-analytics-python-python-intermediario-exercicios",
+          "caminho": "modulo/analytics/python/python_intermediario/exercicios.ipynb",
+          "formato": "notebook",
+          "titulo": "📚 Pack de Exercícios - Python Intermediário",
+          "resumo": "Exercícios que juntam os assuntos desta pasta: conversão de tipos, laços com enumerate e zip, ordenação, dicionários, compreensões, tratamento de erros, arquivos e classes. As s…",
+          "palavras": 699,
+          "minutos": 3,
+          "grupo": "Intermediario"
+        },
+        {
+          "apelido": "modulo-analytics-python-python-intermediario-gabarito",
+          "caminho": "modulo/analytics/python/python_intermediario/gabarito.ipynb",
+          "formato": "notebook",
+          "titulo": "✅ Gabarito - Pack de Exercícios Python Intermediário",
+          "resumo": "Soluções comentadas dos exercícios de exercicios.ipynb. Tente resolver antes de consultar!",
+          "palavras": 647,
+          "minutos": 3,
+          "grupo": "Intermediario"
         },
         {
           "apelido": "modulo-analytics-python-python-numpy-atributos-array",
@@ -3758,7 +3888,7 @@ window.DADOS = {
           "grupo": "Questões e revisão"
         }
       ],
-      "minutos": 558,
+      "minutos": 611,
       "totalTrechos": 5
     },
     {
