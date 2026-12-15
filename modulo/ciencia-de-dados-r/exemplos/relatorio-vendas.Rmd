@@ -1,0 +1,42 @@
+---
+title: "Vendas do 1º trimestre"
+author: "Maria Pereira"
+date: "2026-04-01"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+library(readr)
+library(dplyr)
+library(ggplot2)
+vendas <- read_csv("../dados/vendas.csv", show_col_types = FALSE) |>
+  mutate(receita = quantidade * preco_unitario)
+```
+
+## Resumo
+
+No trimestre foram registradas `r nrow(vendas)` vendas em
+`r n_distinct(vendas$loja)` lojas, com receita total de
+R$ `r format(sum(vendas$receita, na.rm = TRUE), big.mark = ".", decimal.mark = ",", nsmall = 2)`.
+
+## Receita por loja
+
+```{r tabela}
+vendas |>
+  summarise(receita = sum(receita, na.rm = TRUE), .by = loja) |>
+  arrange(desc(receita)) |>
+  knitr::kable(digits = 2, col.names = c("Loja", "Receita (R$)"))
+```
+
+## Evolução mensal
+
+```{r grafico, fig.width=7, fig.height=4}
+vendas |>
+  filter(!is.na(receita)) |>
+  mutate(mes = lubridate::floor_date(data, "month")) |>
+  summarise(receita = sum(receita), .by = c(mes, loja)) |>
+  ggplot(aes(mes, receita, color = loja)) +
+  geom_line(linewidth = 1) +
+  labs(x = NULL, y = "Receita (R$)", color = "Loja")
+```
