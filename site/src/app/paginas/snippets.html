@@ -1,0 +1,222 @@
+<div class="envolucro faixa">
+  <div class="abertura">
+    <h1 class="titulo-pagina">Snippets &amp; <span class="marca-texto">exemplos</span></h1>
+    <p class="texto-grande">Trechos recortados dos arquivos reais do repositório, com filtros por linguagem, tipo e trilha.</p>
+  </div>
+</div>
+
+<!-- ============ Faixa de status ============ -->
+<div class="faixa faixa--fina">
+  <div class="envolucro fileira fileira--entre" style="--vao: 0.75rem">
+    <div class="fileira" style="--vao: 0.75rem">
+      <span class="pilula"><svg icone="chaves"></svg><span>{{ totalCatalogado }}</span></span>
+    </div>
+    <label class="fileira rotulo" style="--vao: 0.5rem">
+      Ordenar:
+      <select #ordem class="campo" style="width: auto" [value]="estado().ordem" (change)="ordenar(ordem.value)">
+        <option value="trilha">Ordem das trilhas</option>
+        <option value="curtos">Mais curtos primeiro</option>
+        <option value="longos">Mais longos primeiro</option>
+        <option value="az">Título (A–Z)</option>
+      </select>
+    </label>
+  </div>
+</div>
+
+<div class="envolucro conteudo com-filtros">
+  <!-- ============ Filtros ============ -->
+  <aside class="com-filtros__lateral pilha" style="--vao: 1.25rem" aria-label="Filtros">
+    <details class="cartao filtros-caixa" [open]="filtrosAbertos">
+      <summary class="cartao__cabeca cartao__cabeca--suave">
+        <span class="cartao__titulo"><svg icone="filtro"></svg>Filtros</span>
+        <span class="etiqueta etiqueta--lilas" [hidden]="ativos() === 0">{{ ativos() }} {{ ativos() === 1 ? 'ativo' : 'ativos' }}</span>
+      </summary>
+
+      <div class="cartao__corpo filtros">
+        <div class="filtros__grupo">
+          <label class="rotulo" for="consulta">Título, nota ou arquivo</label>
+          <div class="campo-com-icone">
+            <svg icone="busca"></svg>
+            <input
+              #campo
+              class="campo"
+              id="consulta"
+              type="search"
+              placeholder="ex: reduce, cpf…"
+              autocomplete="off"
+              spellcheck="false"
+              [value]="textoDigitado()"
+              (input)="digitar(campo.value)"
+            />
+          </div>
+        </div>
+
+        <div class="filtros__separador"></div>
+
+        <fieldset class="filtros__grupo" style="border: 0; padding: 0; margin: 0">
+          <legend class="rotulo" style="padding: 0; margin-bottom: 0.5rem">Linguagem</legend>
+          <div class="filtros__lista">
+            @for (opcao of opcoesDeLinguagem(); track opcao.id) {
+              <label class="marcar">
+                <input #caixa type="checkbox" [value]="opcao.id" [checked]="opcao.marcada" (change)="alternarLinguagem(opcao.id, caixa.checked)" />
+                <span class="marcar__texto">{{ opcao.rotulo }}</span><span class="marcar__conta">{{ opcao.total }}</span>
+              </label>
+            }
+          </div>
+        </fieldset>
+
+        <div class="filtros__separador"></div>
+
+        <div class="filtros__grupo">
+          <span class="rotulo">Tipo</span>
+          <div class="filtros__chips" role="group" aria-label="Tipo de trecho">
+            @for (tipo of opcoesDeTipo(); track tipo.id) {
+              <button type="button" class="chip chip--roxo" [attr.aria-pressed]="estado().tipo === tipo.id" (click)="escolherTipo(tipo.id)">
+                {{ tipo.titulo }} ({{ tipo.total }})
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="filtros__separador"></div>
+
+        <div class="filtros__grupo">
+          <span class="rotulo">Trilha</span>
+          <div class="filtros__chips" role="group" aria-label="Trilha">
+            @for (trilha of opcoesDeTrilha(); track trilha.id) {
+              <button
+                type="button"
+                class="chip chip--roxo"
+                [attr.aria-pressed]="estado().t === trilha.id"
+                [disabled]="trilha.total === 0 && estado().t !== trilha.id"
+                [style.opacity]="trilha.total === 0 && estado().t !== trilha.id ? 0.4 : null"
+                (click)="escolherTrilha(trilha.id)"
+              >
+                #{{ trilha.titulo }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <button type="button" class="botao botao--bloco" (click)="limpar()">Limpar filtros <svg icone="fechar"></svg></button>
+      </div>
+    </details>
+
+    <div class="cartao cartao--suave">
+      <div class="cartao__corpo" style="gap: 0.375rem">
+        <span class="rotulo fileira" style="--vao: 0.375rem; color: var(--primaria)"><svg icone="lampada"></svg>Dica de teclado</span>
+        <p class="texto-pequeno">
+          Aperte <kbd>/</kbd> ou <kbd>Ctrl K</kbd> em qualquer página para buscar em trilhas, textos, trechos e demos de
+          uma vez.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ Lista ============ -->
+  <section class="lista-snippets" id="lista-snippets" aria-label="Trechos de código">
+    <div class="filtros-ativos">
+      @if (estado().s) {
+        <span class="filtros-ativos__lista">
+          <span class="rotulo">Mostrando 1 trecho:</span>
+          <button type="button" class="filtro-ativo" [attr.aria-label]="'Remover filtro ' + encontrados()[0].titulo" (click)="remover('s', '')">
+            {{ encontrados()[0].titulo }}<svg icone="fechar"></svg>
+          </button>
+        </span>
+        <button type="button" class="link-seta" (click)="remover('s', '')">Ver o catálogo inteiro</button>
+      } @else {
+        <span class="filtros-ativos__lista">
+          <span class="rotulo">{{ etiquetas().length ? 'Filtros ativos:' : 'Sem filtros: catálogo inteiro' }}</span>
+          @for (etiqueta of etiquetas(); track etiqueta.chave + etiqueta.valor) {
+            <button type="button" class="filtro-ativo" [attr.aria-label]="'Remover filtro ' + etiqueta.rotulo" (click)="remover(etiqueta.chave, etiqueta.valor)">
+              {{ etiqueta.rotulo }}<svg icone="fechar"></svg>
+            </button>
+          }
+        </span>
+        <span class="rotulo">{{ plural(encontrados().length, 'trecho') }}</span>
+      }
+    </div>
+
+    <div class="lista-snippets">
+      @for (trecho of daPagina(); track trecho.id) {
+        @let trilha = trilhaDe(trecho);
+        <article class="cartao snippet" [class.is-alvo]="trecho.id === estado().s" [id]="'s-' + trecho.id">
+          <div class="snippet__cabeca">
+            <span class="fileira" style="--vao: 0.375rem">
+              <span class="etiqueta etiqueta--roxo">{{ rotulo(trecho.linguagem) }}</span>
+              <a class="etiqueta etiqueta--neutro" [link]="'/trilha/' + trilha.id" title="Abrir a trilha">#{{ trilha.titulo }}</a>
+              @if (trecho.tipo === 'arquivo') {
+                <span class="etiqueta etiqueta--lilas">Arquivo completo</span>
+              }
+            </span>
+            <span class="rotulo">{{ plural(trecho.linhas, 'linha') }}</span>
+          </div>
+          <div class="cartao__corpo">
+            <div>
+              <h2 class="snippet__titulo">{{ trecho.titulo }}</h2>
+              @if (trecho.nota) {
+                <p class="texto-pequeno" style="margin-top: 0.25rem">{{ trecho.nota }}</p>
+              }
+            </div>
+            <figure [janela]="trecho"></figure>
+            <div class="snippet__pe">
+              @if (trecho.rodar) {
+                <span class="comando" title="Como rodar este arquivo">{{ trecho.rodar }}</span>
+              } @else {
+                <span class="rotulo fileira" style="--vao: 0.375rem"><svg icone="verificado"></svg>Recortado do repositório</span>
+              }
+              <span class="fileira" style="--vao: 0.5rem">
+                <button salvar="trecho" [item]="trecho.id"></button>
+                <a class="botao botao--pequeno botao--primario" [link]="'/trilha/' + trilha.id + '#trechos'">
+                  Abrir trilha<svg icone="seta-direita"></svg>
+                </a>
+              </span>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    @if (encontrados().length === 0) {
+      <div class="vazio">
+        <strong>Nenhum trecho com esses filtros</strong>
+        <span class="texto-pequeno">Remova um filtro ou limpe todos para ver o catálogo inteiro.</span>
+      </div>
+    }
+
+    @if (paginas() > 1) {
+      <nav class="paginacao" aria-label="Paginação">
+        <span class="rotulo">{{ exibindo() }}</span>
+        <div class="paginacao__numeros">
+          <button type="button" class="chip" [disabled]="pagina() === 1" [style.opacity]="pagina() === 1 ? 0.4 : null" (click)="irParaPagina(pagina() - 1)">
+            <svg icone="seta-esquerda"></svg>Anterior
+          </button>
+          @for (n of numeros(); track $index) {
+            @if (n === '…') {
+              <span class="rotulo" style="align-self: center">…</span>
+            } @else {
+              <button
+                type="button"
+                class="chip chip--roxo"
+                [attr.aria-pressed]="n === pagina()"
+                [attr.aria-current]="n === pagina() ? 'page' : null"
+                (click)="irParaPagina(n)"
+              >
+                {{ n }}
+              </button>
+            }
+          }
+          <button
+            type="button"
+            class="chip"
+            [disabled]="pagina() === paginas()"
+            [style.opacity]="pagina() === paginas() ? 0.4 : null"
+            (click)="irParaPagina(pagina() + 1)"
+          >
+            Próxima<svg icone="seta-direita"></svg>
+          </button>
+        </div>
+      </nav>
+    }
+  </section>
+</div>

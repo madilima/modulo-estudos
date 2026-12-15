@@ -1,0 +1,186 @@
+<!-- Quanto do texto já passou pela tela -->
+<div class="rolagem-lida" aria-hidden="true">
+  <div class="rolagem-lida__barra" [style.width.%]="percorrido() * 100"></div>
+</div>
+
+@if (ficha(); as ficha) {
+  @let trilha = topico()!;
+  <section class="faixa">
+    <div class="envolucro pilha" style="--vao: 0.875rem">
+      <nav class="caminho" aria-label="Você está em">
+        <a link="/">Tópicos de Estudo</a><span>/</span>
+        <a [link]="'/trilha/' + trilha.id">{{ trilha.titulo }}</a><span>/</span>
+        <span>{{ ficha.grupo }}</span><span>/</span>
+        <span class="etiqueta etiqueta--lilas">{{ lugar() }}</span>
+      </nav>
+      <div class="leitura-topo">
+        <div class="pilha" style="--vao: 0.75rem">
+          <h1 class="leitura-topo__titulo">{{ ficha.titulo }}</h1>
+          <div class="fileira" style="--vao: 0.5rem" data-esconder-no-foco>
+            <a class="pilula" [link]="'/trilha/' + trilha.id">{{ trilha.titulo }}</a>
+            <span class="pilula pilula--neutra"><svg icone="relogio"></svg>{{ duracao(ficha.minutos) }} de leitura</span>
+            <span class="pilula pilula--neutra">{{ ficha.palavras.toLocaleString('pt-BR') }} palavras</span>
+            @if (ficha.formato === 'notebook') {
+              <span class="pilula"><svg icone="grafico"></svg>Notebook</span>
+            }
+          </div>
+          <a
+            class="leitura-topo__arquivo"
+            data-esconder-no-foco
+            [href]="github()"
+            target="_blank"
+            rel="noopener"
+            title="Abrir o arquivo no GitHub"
+            ><svg icone="arquivo"></svg>{{ ficha.caminho }}</a
+          >
+        </div>
+        <div class="leitura-topo__acoes">
+          <button salvar="leitura" [item]="ficha.apelido" classe="botao"></button>
+          <button
+            type="button"
+            class="botao"
+            [class.is-ativo]="ui.modoFoco()"
+            [attr.aria-pressed]="ui.modoFoco()"
+            title="Mostra só o texto (Esc sai)"
+            (click)="alternarFoco()"
+          >
+            <svg icone="foco"></svg><span>{{ ui.modoFoco() ? 'Sair do foco' : 'Modo foco' }}</span>
+          </button>
+          <button
+            type="button"
+            class="botao"
+            [class.is-ativo]="lida()"
+            [class.botao--primario]="!lida()"
+            [attr.aria-pressed]="lida()"
+            (click)="alternarLida()"
+          >
+            <svg [icone]="lida() ? 'check' : 'verificado'"></svg><span>{{ lida() ? 'Lido' : 'Marcar como lido' }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="envolucro conteudo leitura">
+    <div style="min-width: 0">
+      <div class="folha">
+        @switch (estado().tipo) {
+          @case ('carregando') {
+            <article class="artigo" #artigo><p class="carregando">Carregando o texto…</p></article>
+          }
+          @case ('erro') {
+            <article class="artigo" #artigo>
+              <blockquote class="aviso aviso--cuidado">
+                <p><strong>Não foi possível carregar este texto.</strong></p>
+                <p>
+                  O arquivo <code>dados/conteudo/{{ ficha.apelido }}.json</code> não foi encontrado. Rode
+                  <code>npm run dados</code> para gerar o conteúdo de novo.
+                </p>
+              </blockquote>
+            </article>
+          }
+          @case ('pronto') {
+            @let convertido = $any(estado()).convertido;
+            <article class="artigo" #artigo [innerHTML]="convertido.html | html" (click)="cliqueNoArtigo($event)"></article>
+
+            <div class="concluir" [class.is-lida]="lida()">
+              <div>
+                <strong class="titulo-cartao">{{ lida() ? 'Texto concluído' : 'Terminou a leitura?' }}</strong>
+                <p class="texto-pequeno">
+                  {{
+                    lida()
+                      ? 'Ele conta no progresso da trilha ' + trilha.titulo + '.'
+                      : 'Marque como lido para o progresso da trilha andar.'
+                  }}
+                </p>
+              </div>
+              <div class="fileira" style="--vao: 0.625rem">
+                <button type="button" class="botao" [class.botao--primario]="!lida()" [attr.aria-pressed]="lida()" (click)="alternarLida()">
+                  @if (lida()) {
+                    <svg icone="recarregar"></svg><span>Desmarcar</span>
+                  } @else {
+                    <svg icone="check"></svg><span>Marcar como lido</span>
+                  }
+                </button>
+                @if (lida() && proxima(); as proxima) {
+                  <a class="botao botao--primario" [link]="'/leitura/' + proxima.apelido">Próximo texto<svg icone="seta-direita"></svg></a>
+                }
+              </div>
+            </div>
+          }
+        }
+      </div>
+
+      <nav class="vizinhos" aria-label="Outros textos da trilha">
+        @if (anterior(); as anterior) {
+          <a class="vizinho" [link]="'/leitura/' + anterior.apelido">
+            <span class="rotulo">← Anterior</span>
+            <span class="vizinho__titulo">{{ anterior.titulo }}</span>
+            <span class="rotulo">{{ duracao(anterior.minutos) }}</span>
+          </a>
+        }
+        @if (proxima(); as proxima) {
+          <a class="vizinho vizinho--proximo" [link]="'/leitura/' + proxima.apelido">
+            <span class="rotulo">Próximo →</span>
+            <span class="vizinho__titulo">{{ proxima.titulo }}</span>
+            <span class="rotulo">{{ duracao(proxima.minutos) }}</span>
+          </a>
+        }
+      </nav>
+    </div>
+
+    <aside class="leitura__lateral" aria-label="Sumário e trilha">
+      @if (sumarioItens().itens.length > 1) {
+        <nav class="cartao" aria-label="Neste texto">
+          <div class="cartao__cabeca cartao__cabeca--suave">
+            <h2 class="cartao__titulo"><svg icone="lista"></svg>Neste texto</h2>
+            <span class="rotulo">{{ sumarioItens().itens.length }}</span>
+          </div>
+          <div class="sumario" #sumario>
+            @for (item of sumarioItens().itens; track item.apelido) {
+              <a
+                [href]="'#' + item.apelido"
+                [attr.data-nivel]="item.nivelVisual"
+                [attr.aria-current]="item.apelido === ativo() ? 'true' : null"
+                (click)="irPara($event, item.apelido)"
+                >{{ item.texto }}</a
+              >
+            }
+          </div>
+        </nav>
+      }
+
+      <div class="cartao cartao--suave" data-cartao-trilha>
+        <div class="cartao__corpo">
+          <div class="fileira" style="--vao: 0.625rem; flex-wrap: nowrap">
+            <span [sigla]="trilha" [pequena]="true"></span>
+            <a class="titulo-cartao" style="font-size: 1rem" [link]="'/trilha/' + trilha.id">{{ trilha.titulo }}</a>
+          </div>
+          <div [progresso]="andamento()"></div>
+          <a class="botao botao--pequeno botao--bloco" [link]="'/trilha/' + trilha.id + '#material'">
+            Ver a trilha inteira<svg icone="seta-direita"></svg>
+          </a>
+        </div>
+      </div>
+
+      <section><article postits [leitura]="ficha.apelido"></article></section>
+    </aside>
+  </div>
+} @else {
+  <!-- Texto inexistente -->
+  <section class="faixa">
+    <div class="envolucro pilha" style="--vao: 0.875rem">
+      <h1 class="leitura-topo__titulo">Texto <span class="marca-texto">não encontrado</span></h1>
+      <p class="texto-grande">Esse endereço não corresponde a nenhum texto do caderno. Ele pode ter sido renomeado.</p>
+    </div>
+  </section>
+  <div class="envolucro conteudo leitura">
+    <div class="folha">
+      <article class="artigo">
+        <p>
+          Volte para as <a link="/#trilhas">trilhas de estudo</a> ou aperte <kbd>Ctrl K</kbd> para buscar pelo título.
+        </p>
+      </article>
+    </div>
+  </div>
+}

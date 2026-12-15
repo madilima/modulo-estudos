@@ -1,0 +1,263 @@
+<div class="colunas__principal">
+  <!-- ============ Abertura ============ -->
+  <section class="abertura">
+    <h1 class="titulo-pagina">O que vamos estudar hoje, <span class="marca-texto">dev?</span></h1>
+    <p class="texto-grande">
+      Resumos escritos com as minhas palavras, trechos recortados de código que roda e projetos com teste. Tudo
+      organizado por trilha, do HTML ao COBOL, passando por ciência de dados.
+    </p>
+    <div class="fileira">
+      <span class="pilula pilula--neutra"><svg icone="livro"></svg>{{ selos.textos }}</span>
+      <span class="pilula pilula--neutra">{{ selos.atualizado }}</span>
+    </div>
+  </section>
+
+  <!-- ============ Continuar estudando ============ -->
+  @let d = destaque();
+  <section aria-label="Continuar estudando">
+    <article class="destaque">
+      <div class="destaque__texto">
+        <span class="rotulo">
+          {{ d.comecou ? 'Continue de onde parou' : 'Comece por aqui' }} ·
+          <a [link]="'/trilha/' + d.topico.id">{{ d.topico.titulo }}</a>
+        </span>
+        <h2 class="destaque__titulo">{{ d.proxima ? d.proxima.titulo : 'Trilha concluída' }}</h2>
+        <div [progresso]="d.andamento"></div>
+        <div class="fileira" style="--vao: 0.875rem">
+          <a class="botao botao--primario" [link]="d.link">
+            {{ d.andamento.feitas > 0 ? 'Continuar estudo' : 'Começar trilha' }}<svg icone="seta-direita"></svg>
+          </a>
+          <span class="texto-pequeno">{{ d.restante }} restantes</span>
+        </div>
+      </div>
+      <div class="destaque__cena" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+        <svg gato pelo="#a37cfe" olho="#211921"></svg>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ Métricas ============ -->
+  <div class="metricas">
+    @for (cartao of metricas(); track cartao.rotulo) {
+      <a class="metrica" [class]="cartao.cor ? 'metrica metrica--' + cartao.cor : 'metrica'" [link]="cartao.link">
+        <span class="metrica__topo">
+          <span class="rotulo">{{ cartao.rotulo }}</span>
+          <span [class]="cartao.caixa ? 'caixa-icone caixa-icone--' + cartao.caixa : 'caixa-icone'">
+            <svg [icone]="cartao.icone"></svg>
+          </span>
+        </span>
+        <span>
+          <span class="metrica__numero">{{ cartao.numero }}</span>
+          <span class="texto-pequeno" style="display: block">{{ cartao.texto }}</span>
+        </span>
+      </a>
+    }
+  </div>
+
+  <!-- ============ Trilhas ============ -->
+  <section id="trilhas" class="secao">
+    <div class="secao-cabeca">
+      <div>
+        <h2 class="titulo-secao">Trilhas de estudo</h2>
+        <p class="secao-cabeca__sub" aria-live="polite">{{ contagemTrilhas() }}</p>
+      </div>
+      <a class="link-seta" link="/linguagens">Ver por linguagem</a>
+    </div>
+
+    <div class="rolagem-x" role="group" aria-label="Filtrar trilhas por área">
+      @for (area of areas; track area.id) {
+        <button type="button" class="chip" [attr.aria-pressed]="area.id === areaAtiva()" (click)="areaAtiva.set(area.id)">
+          {{ area.titulo }} ({{ area.total }})
+        </button>
+      }
+    </div>
+
+    <div class="lista-trilhas">
+      @for (topico of trilhasVisiveis(); track topico.id) {
+        <article [cartaoTopico]="topico"></article>
+      }
+    </div>
+
+    @if (mostraBotaoTodas()) {
+      <button type="button" class="botao botao--suave botao--centro" [attr.aria-expanded]="todasAbertas()" (click)="alternarTodas()">
+        {{ todasAbertas() ? 'Mostrar menos' : 'Mostrar as ' + totalTrilhas + ' trilhas' }}
+      </button>
+    }
+  </section>
+
+  <!-- ============ Trecho do dia ============ -->
+  @if (trechoDoDia; as trecho) {
+    <section class="secao" aria-label="Trecho do dia">
+      <figure [janela]="trecho" alta pe [titulo]="'Trecho do dia · ' + trecho.arquivo.split('/').pop()">
+        <span nota><strong>{{ trecho.titulo }}.</strong> {{ trecho.nota }}</span>
+        <a class="botao botao--primario" [link]="'/snippets?s=' + trecho.id"><svg icone="chaves"></svg>Ver nos snippets</a>
+      </figure>
+    </section>
+  }
+
+  <!-- ============ Movimento ============ -->
+  <section class="secao">
+    <div class="secao-cabeca">
+      <div>
+        <h2 class="titulo-secao">Laboratório de movimento</h2>
+        <p class="secao-cabeca__sub">Três animações do repositório por dia. Clique para ver rodando.</p>
+      </div>
+      <a class="link-seta" link="/playground">Ver a galeria</a>
+    </div>
+    <div class="grade-demos">
+      @for (demo of animacoes; track demo.id) {
+        <a [cartaoDemo]="demo" [link]="'/jogar/' + demo.id"></a>
+      }
+    </div>
+  </section>
+</div>
+
+<aside class="colunas__lateral" aria-label="Atalhos e atividade">
+  <!-- ============ Perfil ============ -->
+  <section>
+    <div class="perfil">
+      <span class="perfil__foto" aria-hidden="true">{{ iniciais }}</span>
+      <span class="perfil__texto">
+        <strong>{{ perfil.nome }}</strong>
+        <span class="texto-pequeno">{{ perfil.papel }}</span>
+      </span>
+      <span class="pilula" [title]="lidas() + ' de ' + totalDeTextos + ' textos lidos'">
+        {{ ((lidas() / totalDeTextos) * 100).toFixed(0) }}% lido
+      </span>
+    </div>
+  </section>
+
+  <!-- ============ Jogo ============ -->
+  @if (jogo; as jogo) {
+    <section>
+      <article class="cartao chamada-jogo">
+        <div class="cartao__cabeca cartao__cabeca--lilas">
+          <h2 class="cartao__titulo"><svg icone="jogo"></svg>Jogar agora</h2>
+          <span class="etiqueta etiqueta--neutro">{{ jogo.progresso ? jogo.progresso.total + ' níveis' : 'Jogo' }}</span>
+        </div>
+        <div class="cartao__corpo">
+          <div class="chamada-jogo__cena" aria-hidden="true">
+            <svg gato pelo="#a37cfe" olho="#211921"></svg>
+            <svg gato pelo="#ffffff" olho="#211921"></svg>
+            <svg gato pelo="#3a2340" olho="#a37cfe"></svg>
+          </div>
+          <h3 class="titulo-cartao">{{ jogo.titulo }}</h3>
+          <p class="texto-pequeno">{{ jogo.descricao }}</p>
+          @if (jogo.progresso; as progresso) {
+            <div
+              [progresso]="{ feitas: resolvidos(), total: progresso.total }"
+              [rotulo]="resolvidos() + ' de ' + progresso.total + ' níveis resolvidos'"
+            ></div>
+          }
+          <a class="botao botao--primario botao--bloco" [link]="'/jogar/' + jogo.id">
+            {{ resolvidos() > 0 ? 'Continuar jogando' : 'Jogar aqui no site' }}<svg icone="play"></svg>
+          </a>
+        </div>
+      </article>
+    </section>
+  }
+
+  <!-- ============ Post-its ============ -->
+  <section id="postits" class="secao">
+    <article postits></article>
+  </section>
+
+  <!-- ============ Desafio relâmpago ============ -->
+  @if (pergunta(); as pergunta) {
+    <section>
+      <article class="cartao cartao--suave">
+        <div class="cartao__cabeca cartao__cabeca--lilas">
+          <h2 class="cartao__titulo"><svg icone="raio"></svg>Desafio relâmpago</h2>
+          <span class="etiqueta etiqueta--neutro">{{ dados.dados.quiz.length }} perguntas</span>
+        </div>
+        <div class="cartao__corpo">
+          <span class="rotulo" style="color: var(--secundaria)">{{ trilhaDaPergunta(pergunta) }}</span>
+          <p class="quiz__pergunta">{{ pergunta.pergunta }}</p>
+          <div class="quiz__opcoes">
+            @for (opcao of pergunta.opcoes; track $index) {
+              <button
+                type="button"
+                class="quiz__opcao"
+                [class.is-certa]="escolhida() !== null && $index === pergunta.correta"
+                [class.is-errada]="escolhida() === $index && $index !== pergunta.correta"
+                [disabled]="escolhida() !== null"
+                (click)="responder($index)"
+              >
+                <span class="quiz__letra">{{ letras[$index] }}</span><span>{{ opcao }}</span>
+              </button>
+            }
+          </div>
+          <div aria-live="polite">
+            @if (escolhida() !== null) {
+              <div class="quiz__resposta">
+                <strong>{{ escolhida() === pergunta.correta ? '✓ Certa resposta' : '✗ Não foi dessa vez' }}</strong>
+                {{ pergunta.explicacao || 'A alternativa correta está marcada em verde.' }}
+              </div>
+              <div class="fileira" style="--vao: 0.5rem; margin-top: 0.75rem">
+                <button type="button" class="botao botao--pequeno botao--lilas" (click)="outraPergunta()">
+                  <svg icone="recarregar"></svg>Outra pergunta
+                </button>
+                <a class="botao botao--pequeno" [link]="'/leitura/' + pergunta.leitura">Ler o texto</a>
+              </div>
+            }
+          </div>
+        </div>
+      </article>
+    </section>
+  }
+
+  <!-- ============ Atividade semanal ============ -->
+  @let s = semana();
+  <section>
+    <article class="cartao cartao--suave">
+      <div class="cartao__cabeca">
+        <h2 class="cartao__titulo"><svg icone="calendario"></svg>Atividade semanal</h2>
+        <span class="rotulo" style="color: var(--secundaria)">{{ s.leituras }}</span>
+      </div>
+      <div class="cartao__corpo">
+        <p class="texto-pequeno">Textos marcados como lidos nos últimos 7 dias.</p>
+        <div class="semana" role="img" [attr.aria-label]="s.descricao">
+          @for (dia of s.dias; track dia.inicio) {
+            <div class="semana__dia" [attr.data-tem]="dia.total ? '' : null" [attr.data-hoje]="dia.hoje ? '' : null">
+              <span class="semana__valor">{{ dia.total || '' }}</span>
+              <span class="semana__barra" [style.height.%]="dia.altura"></span>
+              <span class="semana__rotulo">{{ dia.hoje ? 'hoje' : dia.rotulo }}</span>
+            </div>
+          }
+        </div>
+        @if (s.total === 0) {
+          <p class="texto-pequeno">Marque um texto como lido e ele aparece aqui.</p>
+        } @else {
+          <div class="fileira fileira--entre rotulo" style="padding-top: 0.25rem">
+            <span>Média: {{ s.media }} por dia</span>
+            <span>{{ lidas() }} de {{ totalDeTextos }} no total</span>
+          </div>
+        }
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ Abertos por último ============ -->
+  <section>
+    <article class="cartao">
+      <div class="cartao__cabeca cartao__cabeca--suave">
+        <h2 class="cartao__titulo"><svg icone="relogio"></svg>Abertos por último</h2>
+      </div>
+      @if (recentes().length === 0) {
+        <div class="cartao__corpo">
+          <div class="vazio">
+            <strong>Nenhum texto aberto ainda</strong>
+            <span class="texto-pequeno">Escolha uma trilha e o histórico começa a aparecer aqui.</span>
+          </div>
+        </div>
+      } @else {
+        <div class="lista-leituras">
+          @for (leitura of recentes(); track leitura.apelido) {
+            <a [linhaLeitura]="leitura" [comResumo]="false" [link]="'/leitura/' + leitura.apelido"></a>
+          }
+        </div>
+      }
+    </article>
+  </section>
+</aside>

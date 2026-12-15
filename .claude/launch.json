@@ -2,21 +2,21 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "caderno-tech",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "port": 4210
+    },
+    {
       "name": "portfolio",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "madulpereira28-pratica-portfolio-round-final", "start", "--", "--port", "4300"],
       "port": 4300
     },
     {
-      "name": "site",
+      "name": "animacoes",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "5510"],
-      "port": 5510
-    },
-    {
-      "name": "motion",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "5505", "-d", "motion"],
+      "runtimeArgs": ["-m", "http.server", "5505", "-d", "animacoes"],
       "port": 5505
     }
   ]

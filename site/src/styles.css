@@ -1,0 +1,17 @@
+/*
+  Caderno Tech — estilos globais.
+
+  O visual segue o protótipo "Lumina Learn" feito no Stitch: moldura lilás com
+  menu lateral, mesa branca arredondada e cartões em tons pastel. Os quatro
+  arquivos vieram do site em JavaScript puro e continuam valendo como estão:
+  os componentes Angular geram o mesmo HTML que eles esperam.
+*/
+@import './styles/base.css';
+@import './styles/componentes.css';
+@import './styles/paginas.css';
+@import './styles/leitura.css';
+
+/* As páginas entram no <router-outlet> como <main>; a moldura não muda. */
+app-root {
+  display: contents;
+}

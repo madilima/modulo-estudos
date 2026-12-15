@@ -1,0 +1,117 @@
+<!-- ============ Abertura ============ -->
+<section class="faixa">
+  <div class="envolucro pilha" style="--vao: 1.25rem">
+    <div class="abertura abertura--com-placar">
+      <div class="abertura__texto">
+        <span><span class="etiqueta etiqueta--lilas">● Referência · código real do repositório</span></span>
+        <h1 class="titulo-pagina">Linguagens &amp; <span class="marca-texto">ecossistemas</span></h1>
+        <p class="texto-grande">
+          A mesma coleção de trechos, agora vista por linguagem. Cada cartão traz um recorte de um arquivo que existe
+          no repositório, os assuntos praticados e as trilhas em que a linguagem aparece.
+        </p>
+      </div>
+      <div class="placar">
+        <span class="rotulo">Total indexado</span>
+        <span class="placar__numero">{{ placar.numero }}</span>
+        <span class="mono texto-pequeno">{{ placar.trechos }}</span>
+      </div>
+    </div>
+
+    <label class="campo-grande">
+      <svg icone="terminal"></svg>
+      <span class="so-leitor">Filtrar linguagens</span>
+      <input
+        #campo
+        type="search"
+        placeholder="Filtrar por linguagem, assunto ou trilha (ex: signals, join, flexbox)…"
+        autocomplete="off"
+        spellcheck="false"
+        (input)="consulta.set(campo.value)"
+        (keydown.escape)="limparComEsc($event, campo)"
+      />
+      <kbd>Esc limpa</kbd>
+    </label>
+
+    <div class="rolagem-x" role="group" aria-label="Filtrar por categoria">
+      @for (opcao of categorias; track opcao.id) {
+        <button type="button" class="chip chip--roxo" [attr.aria-pressed]="opcao.id === categoria()" (click)="categoria.set(opcao.id)">
+          {{ opcao.titulo }} ({{ opcao.total }})
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ Catálogo ============ -->
+<div class="envolucro conteudo">
+  <div class="secao-cabeca">
+    <div class="fileira" style="--vao: 0.75rem">
+      <h2 class="titulo-secao">Catálogo</h2>
+      <span class="etiqueta">{{ contagem() }}</span>
+    </div>
+    <span class="rotulo fileira" style="--vao: 0.375rem">
+      <svg icone="copiar"></svg>O botão copiar leva o trecho inteiro, não só a amostra
+    </span>
+  </div>
+
+  <div class="grade-linguagens">
+    @for (cartao of visiveis(); track cartao.linguagem.id) {
+      <article class="cartao linguagem">
+        <div class="linguagem__cabeca">
+          <span [sigla]="cartao.linguagem"></span>
+          <h3 class="linguagem__nome">{{ cartao.linguagem.nome }}</h3>
+          <span class="etiqueta etiqueta--lilas">{{ cartao.linguagem.etiqueta }}</span>
+          <span class="linguagem__contexto">{{ cartao.linguagem.contexto }}</span>
+        </div>
+        <div class="cartao__corpo">
+          <div class="fileira fileira--entre">
+            <span class="etiqueta">{{ cartao.tituloDaAmostra }}</span>
+            <span class="rotulo">{{ cartao.total }}</span>
+          </div>
+          <figure [janela]="cartao.amostra" [amostra]="linhasDaAmostra" compacta [rodape]="false"></figure>
+          <div class="fileira" style="--vao: 0.375rem">
+            @for (nome of cartao.linguagem.destaques; track nome) {
+              <span class="etiqueta etiqueta--fina">{{ nome }}</span>
+            }
+          </div>
+          <div class="fileira rotulo" style="--vao: 0.375rem; margin-top: auto">
+            Trilhas:
+            @for (trilha of cartao.trilhas; track trilha.id; let ultimo = $last) {
+              <a class="link-seta" [link]="'/trilha/' + trilha.id">{{ trilha.titulo }}</a>
+              @if (!ultimo) {
+                <span aria-hidden="true">·</span>
+              }
+            }
+          </div>
+        </div>
+        <div class="cartao__pe">
+          <a class="botao botao--primario botao--bloco" [link]="'/snippets?ling=' + cartao.linguagem.id">
+            Explorar {{ cartao.linguagem.nome }}<svg icone="seta-direita"></svg>
+          </a>
+        </div>
+      </article>
+    }
+  </div>
+
+  @if (visiveis().length === 0) {
+    <div class="vazio">
+      <strong>Nenhuma linguagem com esse filtro</strong>
+      <span class="texto-pequeno">Tente outro termo ou limpe o campo.</span>
+    </div>
+  }
+
+  <section class="faixa-final">
+    <div class="pilha" style="--vao: 0.75rem">
+      <span><span class="etiqueta etiqueta--neutro">Do texto para a prática</span></span>
+      <h2 class="titulo-pagina" style="font-size: 1.75rem">Quer ver o código funcionando?</h2>
+      <p class="texto-grande">
+        O playground reúne o jogo Flexbox Miau, um laboratório para rodar JavaScript direto no navegador e as
+        animações e mini-apps do repositório.
+      </p>
+    </div>
+    <div class="pilha" style="--vao: 0.75rem">
+      <a class="botao botao--primario botao--bloco" link="/playground">Abrir o playground <svg icone="seta-direita"></svg></a>
+      <a class="botao botao--bloco" link="/laboratorio">Laboratório de JavaScript <svg icone="terminal"></svg></a>
+    </div>
+  </section>
+</div>

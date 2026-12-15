@@ -1,0 +1,128 @@
+<!-- ============ Abertura ============ -->
+<section class="faixa">
+  <div class="envolucro pilha" style="--vao: 1.25rem">
+    <div class="abertura abertura--com-placar">
+      <div class="abertura__texto">
+        <span><span class="etiqueta etiqueta--lilas">● Tudo roda aqui, no navegador</span></span>
+        <h1 class="titulo-pagina">Playground <span class="marca-texto">interativo</span></h1>
+        <p class="texto-grande">
+          Onde o estudo vira coisa que mexe: um jogo para treinar flexbox, um laboratório para rodar JavaScript e as
+          animações, mini-apps e páginas que nasceram das aulas.
+        </p>
+      </div>
+      <div class="placar">
+        <span class="rotulo">No ar agora</span>
+        <span class="placar__numero">{{ placar.numero }}</span>
+        <span class="mono texto-pequeno">{{ placar.sub }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="envolucro conteudo pilha" style="--vao: 2.5rem">
+  <!-- ============ Jogo em destaque + laboratório ============ -->
+  <div class="vitrine">
+    <section aria-label="Jogo em destaque">
+      @if (jogo; as jogo) {
+        <article class="jogo-destaque">
+          <div class="jogo-destaque__texto">
+            <div class="fileira" style="--vao: 0.375rem">
+              <span class="etiqueta etiqueta--roxo"><svg icone="jogo"></svg>Jogo</span>
+              @if (jogo.progresso) {
+                <span class="etiqueta etiqueta--lilas">{{ jogo.progresso.total }} níveis</span>
+              }
+              @for (nome of jogo.tecnologias; track nome) {
+                <span class="etiqueta etiqueta--fina">{{ nome }}</span>
+              }
+            </div>
+            <h2 class="titulo-pagina" style="font-size: 2rem">{{ jogo.titulo }}</h2>
+            <p class="texto-grande">{{ jogo.descricao }}</p>
+            @if (jogo.progresso; as progresso) {
+              <div
+                [progresso]="{ feitas: resolvidos(), total: progresso.total }"
+                [rotulo]="resolvidos() + ' de ' + progresso.total + ' níveis resolvidos'"
+              ></div>
+            }
+            <div class="fileira" style="--vao: 0.75rem; margin-top: auto">
+              <a class="botao botao--primario" [link]="'/jogar/' + jogo.id">
+                <svg icone="play"></svg>{{ resolvidos() > 0 ? 'Continuar jogando' : 'Jogar agora' }}
+              </a>
+              @if (jogo.leitura) {
+                <a class="botao" [link]="'/leitura/' + jogo.leitura"><svg icone="livro"></svg>Como funciona por dentro</a>
+              }
+            </div>
+          </div>
+          <div class="jogo-destaque__cena" aria-hidden="true">
+            <div class="janela" [innerHTML]="cena | html"></div>
+            <div class="tapete">
+              <svg gato pelo="#ffffff" olho="#211921"></svg>
+              <svg gato pelo="#3a2340" olho="#a37cfe"></svg>
+              <svg gato pelo="#fee9a0" olho="#211921"></svg>
+            </div>
+          </div>
+        </article>
+      }
+    </section>
+
+    <section aria-label="Laboratório de JavaScript">
+      <article class="cartao cartao--suave" style="height: 100%">
+        <div class="cartao__cabeca cartao__cabeca--lilas">
+          <h2 class="cartao__titulo"><svg icone="terminal"></svg>Laboratório JS</h2>
+          <span class="etiqueta etiqueta--neutro">{{ laboratorio.exemplos }}</span>
+        </div>
+        <div class="cartao__corpo">
+          <p class="texto-pequeno" style="font-size: 0.875rem">
+            Um editor e um console para rodar JavaScript sem instalar nada. Os exemplos vêm dos blocos de código de
+            {{ laboratorio.resumos }} e podem ser editados à vontade.
+          </p>
+          <div class="console__tela" style="min-height: 0; font-size: 0.75rem">
+            <div class="console__linha">const dobro = (n) =&gt; n * 2</div>
+            <div class="console__linha">[1, 2, 3].map(dobro)</div>
+            <div class="console__linha console__linha--fim">[ 2, 4, 6 ]</div>
+          </div>
+          <a class="botao botao--primario botao--bloco" style="margin-top: auto" link="/laboratorio">
+            Abrir o laboratório<svg icone="seta-direita"></svg>
+          </a>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <!-- ============ Galeria ============ -->
+  <section>
+    <div class="secao-cabeca">
+      <div class="secao-cabeca__titulo">
+        <span class="caixa-icone caixa-icone--grande"><svg icone="play"></svg></span>
+        <div>
+          <h2 class="titulo-secao">Galeria</h2>
+          <p class="secao-cabeca__sub">Clique em um cartão para abrir a demo em uma moldura, sem sair do site.</p>
+        </div>
+      </div>
+      <div class="rolagem-x" role="group" aria-label="Filtrar por categoria">
+        @for (opcao of opcoes; track opcao.id) {
+          <button type="button" class="chip" [attr.aria-pressed]="opcao.id === categoria()" (click)="categoria.set(opcao.id)">
+            {{ opcao.titulo }} ({{ opcao.total }})
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="pilha" style="--vao: 2.25rem">
+      @for (item of galeria(); track item.id) {
+        <div>
+          <div class="fileira" style="--vao: 0.625rem; margin-bottom: 1rem">
+            <span class="caixa-icone"><svg [icone]="icones[item.id]"></svg></span>
+            <h3 class="titulo-cartao">{{ item.titulo }}</h3>
+            <span class="etiqueta">{{ item.demos.length }}</span>
+            <span class="texto-pequeno">{{ item.descricao }}</span>
+          </div>
+          <div class="grade-demos">
+            @for (demo of item.demos; track demo.id) {
+              <a [cartaoDemo]="demo" [link]="'/jogar/' + demo.id"></a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</div>

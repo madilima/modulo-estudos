@@ -1,0 +1,144 @@
+<a class="pular" href="#conteudo" (click)="pularParaConteudo($event)">Pular para o conteúdo</a>
+
+<div class="moldura">
+  <!-- ============ Trilho lateral (no celular, a barra fixa do alto) ============ -->
+  <header class="trilho">
+    <div class="trilho__topo">
+      <a class="marca" link="/" [attr.aria-label]="nome + ', página inicial'">
+        <span class="marca__icone"><svg icone="terminal"></svg></span>
+        <span class="marca__nome">{{ nome }}</span>
+      </a>
+      <div class="trilho__acoes">
+        <button type="button" class="botao-icone" aria-label="Buscar" (click)="ui.abrir('busca')">
+          <svg icone="busca"></svg>
+        </button>
+        <ng-container *ngTemplateOutlet="botaoSalvos" />
+        <ng-container *ngTemplateOutlet="botaoTema" />
+      </div>
+    </div>
+
+    <nav class="trilho__nav" aria-label="Seções">
+      @for (secao of secoes; track secao.id) {
+        <a class="trilho__link" [link]="secao.link" [attr.aria-current]="secao.id === secaoAtual() ? 'page' : null">
+          <svg [icone]="secao.icone"></svg><span>{{ secao.titulo }}</span>
+        </a>
+      }
+    </nav>
+
+    <div class="trilho__pe">
+      <div class="sequencia">
+        <span class="sequencia__rotulo">Sequência de estudo</span>
+        <span class="sequencia__linha">
+          <strong>{{ diasSeguidos() }}</strong><span>{{ diasNaSemana() }} de 7 na semana</span>
+        </span>
+        <span class="barra" aria-hidden="true"><i [style.width.%]="(diasNaSemana() / 7) * 100"></i></span>
+      </div>
+      <button type="button" class="trilho__link" (click)="tema.alternar()">
+        <svg [icone]="escuro() ? 'sol' : 'lua'"></svg><span>{{ escuro() ? 'Tema claro' : 'Tema escuro' }}</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mesa">
+    <!-- ============ Topo da mesa: busca e atalhos (só no desktop) ============ -->
+    <div class="topo envolucro">
+      <button type="button" class="busca-gatilho" (click)="ui.abrir('busca')">
+        <svg icone="busca"></svg><span>Buscar textos, trechos, demos…</span><kbd>Ctrl K</kbd>
+      </button>
+      <div class="topo__acoes">
+        <ng-container *ngTemplateOutlet="botaoSalvos" />
+        <a class="botao-icone" [href]="perfil.github" target="_blank" rel="noopener" [attr.aria-label]="'GitHub de ' + perfil.nome">
+          <svg icone="github"></svg>
+        </a>
+        <ng-container *ngTemplateOutlet="botaoTema" />
+      </div>
+    </div>
+
+    <router-outlet />
+
+    <!-- ============ Rodapé ============ -->
+    <footer class="rodape">
+      <div class="envolucro">
+        <div class="rodape__grade">
+          <div class="pilha" style="--vao: 0.75rem">
+            <div class="fileira" style="--vao: 0.625rem">
+              <span class="caixa-icone caixa-icone--grande"><svg icone="codigo"></svg></span>
+              <strong class="titulo-cartao">{{ nome }}</strong>
+            </div>
+            <p class="texto-pequeno">{{ perfil.bio }}</p>
+            <span><span class="etiqueta etiqueta--neutro">Atualizado em {{ atualizadoEm }}</span></span>
+          </div>
+
+          <div>
+            <h2 class="rodape__titulo">Índice de linguagens</h2>
+            <div class="rodape__siglas">
+              @for (linguagem of linguagens; track linguagem.id) {
+                <a class="rodape__sigla" [link]="'/snippets?ling=' + linguagem.id" [title]="linguagem.nome">{{ linguagem.sigla }}</a>
+              }
+            </div>
+            <p class="texto-pequeno" style="margin-top: 0.875rem">
+              {{ totalTrechos }} trechos recortados dos arquivos reais do repositório.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="rodape__titulo">Trilhas</h2>
+            <ul class="rodape__lista">
+              @for (topico of trilhasMaiores; track topico.id) {
+                <li><a [link]="'/trilha/' + topico.id"><svg icone="seta-direita"></svg>{{ topico.titulo }}</a></li>
+              }
+              <li><a link="/#trilhas"><svg icone="seta-direita"></svg>Ver as {{ totalTrilhas }} trilhas</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="rodape__titulo">Contato</h2>
+            <ul class="rodape__lista">
+              <li><a [href]="perfil.github" target="_blank" rel="noopener"><svg icone="github"></svg>GitHub</a></li>
+              <li><a [href]="perfil.linkedin" target="_blank" rel="noopener"><svg icone="linkedin"></svg>LinkedIn</a></li>
+              <li><a [href]="perfil.portfolio" target="_blank" rel="noopener"><svg icone="externo"></svg>Portfólio</a></li>
+              <li><a [href]="'mailto:' + perfil.email"><svg icone="email"></svg>{{ perfil.email }}</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rodape__base">
+          <span>© {{ ano }} {{ perfil.nomeCompleto }} · feito em Angular, com signals e sem zone.js</span>
+          <a [href]="perfil.repositorio" target="_blank" rel="noopener">Repositório no GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ Cortina: busca e painel de salvos ============ -->
+@switch (ui.cortina()) {
+  @case ('busca') {
+    <div class="cortina" (mousedown)="cliqueNaCortina($event)"><div busca></div></div>
+  }
+  @case ('salvos') {
+    <div class="cortina cortina--lado" (mousedown)="cliqueNaCortina($event)"><aside salvos></aside></div>
+  }
+}
+
+@if (ui.aviso(); as mensagem) {
+  <div class="aviso-flutuante" role="status"><svg icone="check"></svg><span>{{ mensagem }}</span></div>
+}
+
+<ng-template #botaoSalvos>
+  <button type="button" class="botao-icone" aria-label="Itens salvos" (click)="ui.abrir('salvos')">
+    <svg icone="marcador"></svg>
+    <span class="botao-icone__conta" [hidden]="totalSalvos() === 0">{{ totalSalvos() }}</span>
+  </button>
+</ng-template>
+
+<ng-template #botaoTema>
+  <button
+    type="button"
+    class="botao-icone"
+    [attr.aria-label]="'Mudar para o ' + (escuro() ? 'tema claro' : 'tema escuro')"
+    (click)="tema.alternar()"
+  >
+    <svg [icone]="escuro() ? 'sol' : 'lua'"></svg>
+  </button>
+</ng-template>

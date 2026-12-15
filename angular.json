@@ -1,0 +1,98 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": false
+  },
+  "newProjectRoot": "projetos",
+  "projects": {
+    "caderno-tech": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": { "skipTests": true },
+        "@schematics/angular:directive": { "skipTests": true },
+        "@schematics/angular:service": { "skipTests": true },
+        "@schematics/angular:pipe": { "skipTests": true }
+      },
+      "root": "",
+      "sourceRoot": "site/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "site/src/main.ts",
+            "index": "site/src/index.html",
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              { "glob": "**/*", "input": "site/public" },
+              { "glob": "**/*", "input": "jogos", "output": "repo/jogos" },
+              { "glob": "**/*", "input": "animacoes", "output": "repo/animacoes" },
+              {
+                "glob": "**/*",
+                "input": "projetos/exemplos/javascript-mini-apps",
+                "output": "repo/projetos/exemplos/javascript-mini-apps"
+              },
+              {
+                "glob": "**/*",
+                "input": "projetos/exemplos/html-css-atividades",
+                "output": "repo/projetos/exemplos/html-css-atividades"
+              },
+              {
+                "glob": "**/*",
+                "input": "front-end/html-css/trilha-fullstack",
+                "output": "repo/front-end/html-css/trilha-fullstack"
+              },
+              {
+                "glob": "**/*.{png,jpg,jpeg,gif,svg,webp}",
+                "input": ".",
+                "output": "repo",
+                "ignore": [
+                  "**/node_modules/**",
+                  "**/dist/**",
+                  "**/.next/**",
+                  "**/.angular/**",
+                  ".git/**",
+                  "site/**",
+                  "arquivo/**",
+                  "java/spring-boot/**",
+                  "jogos/**",
+                  "animacoes/**",
+                  "projetos/exemplos/javascript-mini-apps/**",
+                  "projetos/exemplos/html-css-atividades/**",
+                  "front-end/html-css/trilha-fullstack/**"
+                ]
+              }
+            ],
+            "styles": ["site/src/styles.css"]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
+                { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": { "port": 4210 },
+          "configurations": {
+            "production": { "buildTarget": "caderno-tech:build:production" },
+            "development": { "buildTarget": "caderno-tech:build:development" }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    }
+  }
+}

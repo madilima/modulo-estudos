@@ -1,0 +1,11 @@
+# Dependências e saídas de build (vale para o site e para os projetos)
+node_modules/
+dist/
+.angular/
+.next/
+target/
+__pycache__/
+.DS_Store
+
+# Repositório do curso de Spring Boot: tem Git e remoto próprios
+java/spring-boot/modulo-java/
