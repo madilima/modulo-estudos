@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Caderno Tech</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Caderno Tech: o caderno de estudos de Maria Pereira — resumos, trechos de código reais e projetos organizados por trilha, do HTML ao COBOL, passando por ciência de dados."
+    />
+    <meta name="theme-color" content="#f2dcee" />
+    <link rel="icon" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=Source+Code+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    />
+    <script>
+      // Claro ou escuro decidido antes da primeira pintura (senão quem usa o
+      // tema escuro veria um clarão branco). O TemaService assume depois.
+      (function () {
+        var tema = null;
+        try {
+          tema = localStorage.getItem("estudos:tema");
+        } catch (erro) {}
+        if (tema !== "claro" && tema !== "escuro") {
+          tema = matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+        }
+        document.documentElement.dataset.tema = tema;
+      })();
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+    <p id="falha" hidden style="padding: 2rem; font-family: sans-serif">
+      Não foi possível abrir o Caderno Tech. Rode <code>npm run dados</code> e depois <code>npm start</code>.
+    </p>
+  </body>
+</html>

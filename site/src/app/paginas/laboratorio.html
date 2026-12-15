@@ -1,0 +1,153 @@
+<section class="faixa" style="padding-block: 1.25rem">
+  <div class="envolucro pilha" style="--vao: 0.75rem">
+    <nav class="caminho" aria-label="Você está em">
+      <a link="/playground">Playground Interativo</a><span>/</span><span>Laboratório</span>
+    </nav>
+    <div class="fileira fileira--entre" style="--vao: 1rem">
+      <h1 class="titulo-pagina" style="font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem)">
+        Laboratório de <span class="marca-texto">JavaScript</span>
+      </h1>
+      <div class="fileira" style="--vao: 0.5rem">
+        <span class="pilula"><span class="selo__ponto"></span>Roda no seu navegador</span>
+        <span class="pilula pilula--neutra">Isolado da página</span>
+        <span class="pilula pilula--neutra">Limite: 3 segundos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="envolucro conteudo laboratorio">
+  <!-- ============ Lado: sobre o exemplo e a lista ============ -->
+  <div class="laboratorio__lado">
+    <section class="cartao">
+      <div class="cartao__cabeca cartao__cabeca--lilas">
+        <h2 class="cartao__titulo"><svg icone="chaves"></svg>No editor agora</h2>
+        @if (atual().id) {
+          <span class="etiqueta etiqueta--neutro">{{ atual().id.replace('lab-', '#') }}</span>
+        }
+      </div>
+      <div class="cartao__corpo">
+        <div>
+          <h3 class="titulo-cartao">{{ atual().titulo }}</h3>
+          @if (atual().secao) {
+            <span class="rotulo">{{ atual().secao }}</span>
+          }
+        </div>
+        @if (leitura(); as leitura) {
+          <p class="texto-pequeno">
+            Bloco de código do texto <strong>{{ leitura.titulo }}</strong>, da trilha {{ trilhaDaLeitura()?.titulo }}.
+            Edite à vontade: “Restaurar” volta ao original.
+          </p>
+          <a class="botao botao--pequeno" style="align-self: flex-start" [link]="'/leitura/' + leitura.apelido">
+            <svg icone="livro"></svg>Ler o texto de origem
+          </a>
+        } @else {
+          <p class="texto-pequeno">Escreva qualquer JavaScript e aperte <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.</p>
+        }
+      </div>
+    </section>
+
+    <section class="cartao">
+      <div class="cartao__cabeca cartao__cabeca--suave">
+        <h2 class="cartao__titulo"><svg icone="lista"></svg>Exemplos que rodam</h2>
+        <span class="etiqueta etiqueta--lilas">{{ total }}</span>
+      </div>
+      <div class="lista-exemplos">
+        @for (grupo of grupos; track $index) {
+          <div class="rotulo lista-exemplos__grupo">{{ grupo.origem }}</div>
+          @for (exemplo of grupo.itens; track exemplo.id) {
+            <button
+              type="button"
+              class="exemplo"
+              [attr.aria-current]="exemplo.id === atual().id ? 'true' : null"
+              (click)="escolher(exemplo.id)"
+            >
+              <svg icone="play"></svg>
+              <span class="exemplo__texto">
+                {{ exemplo.titulo }}
+                @if (exemplo.secao) {
+                  <span class="exemplo__secao">{{ exemplo.secao }}</span>
+                }
+              </span>
+            </button>
+          }
+        } @empty {
+          <p class="texto-pequeno" style="padding: 1rem">Nenhum exemplo gerado ainda.</p>
+        }
+      </div>
+    </section>
+
+    <section class="cartao cartao--suave">
+      <div class="cartao__cabeca">
+        <h2 class="cartao__titulo"><svg icone="alerta"></svg>O que este laboratório não faz</h2>
+      </div>
+      <div class="cartao__corpo">
+        <p class="texto-pequeno">
+          O código roda em um <em>Web Worker</em>: não existe <code class="mono">document</code>, nem
+          <code class="mono">require</code>/<code class="mono">import</code>. É o lugar certo para lógica pura — funções,
+          arrays, objetos, classes — e para ver o que cada <code class="mono">console.log</code> imprime.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ Mesa: editor e console ============ -->
+  <div class="laboratorio__mesa" #mesa>
+    <figure class="janela janela--alta">
+      <figcaption class="janela__barra">
+        <span class="janela__esquerda">
+          <span class="janela__luzes" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="janela__titulo">{{ nomeDoArquivo() }}</span>
+        </span>
+        <span class="janela__acoes">
+          <button type="button" class="janela__botao" (click)="restaurar()">Restaurar</button>
+          <button type="button" class="janela__botao" [class.is-feito]="copiado() !== 'Copiar'" (click)="copiarCodigo()">
+            <span>{{ copiado() }}</span>
+          </button>
+        </span>
+      </figcaption>
+
+      <div class="editor" [style.height.px]="altura() || null">
+        <div class="editor__numeros" #numeros aria-hidden="true">{{ numeracao() }}</div>
+        <div class="editor__area">
+          <pre class="editor__realce" #realce aria-hidden="true" [innerHTML]="realcado() | html"></pre>
+          <textarea
+            #entrada
+            class="editor__entrada"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            aria-label="Código JavaScript"
+            (input)="digitar()"
+            (scroll)="sincronizarRolagem()"
+            (keydown)="tecla($event)"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="janela__rodape">
+        <span>{{ medidas() }}</span>
+        <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> roda · <kbd>Tab</kbd> indenta</span>
+      </div>
+    </figure>
+
+    <section class="cartao console" aria-label="Console">
+      <div class="cartao__cabeca">
+        <h2 class="cartao__titulo"><svg icone="terminal"></svg>Console / saída</h2>
+        <span [class]="'etiqueta etiqueta--' + estado().cor">{{ estado().texto }}</span>
+      </div>
+      <div class="console__tela" #saida role="log" aria-live="polite" tabindex="0">
+        @for (linha of linhas(); track $index) {
+          <div [class]="linha.tipo === 'log' ? 'console__linha' : 'console__linha console__linha--' + linha.tipo">{{ linha.texto }}</div>
+        } @empty {
+          <span class="console__vazio">// A saída de cada console.log aparece aqui.</span>
+        }
+      </div>
+      <div class="console__acoes">
+        <button type="button" class="botao botao--primario" (click)="rodar()"><svg icone="play"></svg>Rodar código</button>
+        <button type="button" class="botao" (click)="limpar()">Limpar console</button>
+      </div>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,140 @@
+@if (ficha(); as demo) {
+  <!-- Título, tecnologias e ações da demo -->
+  <section class="faixa" style="padding-block: 1.25rem">
+    <div class="envolucro pilha" style="--vao: 0.75rem">
+      <nav class="caminho" aria-label="Você está em">
+        <a link="/playground">Playground Interativo</a><span>/</span><span>{{ categoria()?.titulo }}</span>
+      </nav>
+      <div class="fileira fileira--entre" style="--vao: 1rem">
+        <div class="pilha" style="--vao: 0.5rem">
+          <h1 class="titulo-pagina" style="font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem)">{{ demo.titulo }}</h1>
+          <div class="fileira" style="--vao: 0.375rem">
+            <span class="etiqueta etiqueta--roxo"><svg [icone]="icones[demo.categoria]"></svg>{{ categoria()?.titulo }}</span>
+            @for (nome of demo.tecnologias; track nome) {
+              <span class="etiqueta etiqueta--neutro">{{ nome }}</span>
+            }
+          </div>
+        </div>
+        <div class="fileira" style="--vao: 0.625rem">
+          <button type="button" class="botao" (click)="carregar()"><svg icone="recarregar"></svg>Reiniciar</button>
+          <button type="button" class="botao" (click)="telaCheia()"><svg icone="tela-cheia"></svg>Tela cheia</button>
+          <a class="botao" [href]="demo.url" target="_blank" rel="noopener"><svg icone="externo"></svg>Nova aba</a>
+          <button salvar="demo" [item]="demo.id" classe="botao"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="envolucro conteudo pilha" style="--vao: 1.75rem">
+    <!-- O palco: a moldura em que a demo roda -->
+    <div>
+      <div class="palco" #moldura>
+        <div class="janela__barra">
+          <span class="janela__esquerda">
+            <span class="janela__luzes" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="janela__titulo">{{ demo.caminho }}</span>
+          </span>
+          <span class="palco__status">{{ status() }}</span>
+        </div>
+        <div class="palco__tela">
+          @if (rodando()) {
+            @for (rodada of [rodada()]; track rodada) {
+              <iframe #quadro [title]="demo.titulo" allow="fullscreen; autoplay" [src]="endereco()" (load)="carregou(quadro)"></iframe>
+            }
+          } @else {
+            <div class="palco__inicio">
+              <span class="caixa-icone caixa-icone--grande"><svg [icone]="icones[demo.categoria]"></svg></span>
+              <strong class="titulo-secao">{{ demo.titulo }}</strong>
+              <p style="max-width: 28rem">{{ demo.descricao }}</p>
+              <button type="button" class="botao botao--lilas" (click)="carregar()"><svg icone="play"></svg>Iniciar</button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Como usar, código-fonte e outras demos -->
+    <div class="grade-info">
+      <section class="cartao">
+        <div class="cartao__cabeca cartao__cabeca--lilas">
+          <h2 class="cartao__titulo">
+            <svg [icone]="ehJogo() ? 'jogo' : 'lampada'"></svg>{{ ehJogo() ? 'Como jogar' : 'Sobre esta demo' }}
+          </h2>
+        </div>
+        <div class="cartao__corpo">
+          <p style="font-size: 1rem; line-height: 1.6">{{ demo.descricao }}</p>
+          @if (demo.comoUsar) {
+            <ol class="passos">
+              @for (passo of demo.comoUsar; track $index) {
+                <li><span>{{ passo }}</span></li>
+              }
+            </ol>
+          }
+          @if (demo.progresso; as progresso) {
+            <div>
+              <div
+                [progresso]="{ feitas: resolvidos(), total: progresso.total }"
+                [rotulo]="resolvidos() + ' de ' + progresso.total + ' níveis resolvidos'"
+              ></div>
+            </div>
+          }
+        </div>
+      </section>
+
+      <div class="pilha" style="--vao: 1.5rem">
+        <section class="cartao cartao--suave">
+          <div class="cartao__cabeca"><h2 class="cartao__titulo"><svg icone="codigo"></svg>Código-fonte</h2></div>
+          <div class="cartao__corpo">
+            <span class="projeto__caminho">{{ demo.caminho }}</span>
+            <p class="texto-pequeno">A demo roda a partir dos arquivos originais do repositório, sem cópia nem adaptação.</p>
+            <div class="fileira" style="--vao: 0.5rem">
+              <a class="botao botao--pequeno" [href]="demo.github" target="_blank" rel="noopener"><svg icone="github"></svg>Ver no GitHub</a>
+              @if (demo.leitura) {
+                <a class="botao botao--pequeno botao--lilas" [link]="'/leitura/' + demo.leitura"><svg icone="livro"></svg>Ler o README</a>
+              }
+            </div>
+          </div>
+        </section>
+
+        @if (sugestoes().length) {
+          <section class="cartao">
+            <div class="cartao__cabeca cartao__cabeca--suave">
+              <h2 class="cartao__titulo"><svg icone="play"></svg>Mais {{ categoria()?.titulo?.toLowerCase() }}</h2>
+              <a class="link-seta" link="/playground">Ver tudo</a>
+            </div>
+            <div class="lista-leituras">
+              @for (item of sugestoes(); track item.id) {
+                <a class="leitura-linha" [link]="'/jogar/' + item.id">
+                  <span class="caixa-icone"><svg [icone]="icones[item.categoria]"></svg></span>
+                  <span class="leitura-linha__texto">
+                    <span class="leitura-linha__titulo">{{ item.titulo }}</span>
+                    <span class="leitura-linha__resumo">{{ item.descricao }}</span>
+                  </span>
+                  <span class="leitura-linha__meta"><svg icone="seta-direita"></svg></span>
+                </a>
+              }
+            </div>
+          </section>
+        }
+
+        @if (ehJogo()) {
+          <section><article postits></article></section>
+        }
+      </div>
+    </div>
+  </div>
+} @else {
+  <section class="faixa" style="padding-block: 1.25rem">
+    <div class="envolucro pilha" style="--vao: 0.75rem">
+      <h1 class="titulo-pagina">Demo <span class="marca-texto">não encontrada</span></h1>
+      <p class="texto-grande">Esse endereço não corresponde a nada no playground. Escolha uma das demos abaixo.</p>
+    </div>
+  </section>
+  <div class="envolucro conteudo pilha" style="--vao: 1.75rem">
+    <div class="grade-demos">
+      @for (demo of dados.dados.demos; track demo.id) {
+        <a [cartaoDemo]="demo" [link]="'/jogar/' + demo.id"></a>
+      }
+    </div>
+  </div>
+}

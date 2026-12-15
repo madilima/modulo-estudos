@@ -1,0 +1,248 @@
+@if (topico(); as topico) {
+  <!-- Cabeçalho da trilha: título, descrição e progresso -->
+  <section class="faixa">
+    <div class="envolucro pilha" style="--vao: 1rem">
+      <nav class="caminho" aria-label="Você está em">
+        <a link="/">Tópicos de Estudo</a><span>/</span>
+        <span>{{ area()?.titulo }}</span><span>/</span>
+        <span class="etiqueta etiqueta--lilas">Trilha {{ topico.numero }}</span>
+      </nav>
+      <div class="trilha-topo">
+        <div class="pilha" style="--vao: 0.875rem">
+          <div class="trilha-topo__titulo">
+            <span [sigla]="topico"></span>
+            <div>
+              <h1 class="titulo-pagina">{{ topico.titulo }}</h1>
+              <span class="abertura__comando">{{ topico.subtitulo }}</span>
+            </div>
+          </div>
+          <p class="texto-grande" style="max-width: 46rem">{{ topico.descricao }}</p>
+          <div class="fileira" style="--vao: 0.375rem">
+            @for (nome of topico.destaques; track nome) {
+              <span class="etiqueta etiqueta--neutro etiqueta--fina">{{ nome }}</span>
+            }
+          </div>
+        </div>
+
+        @if (andamento().total > 0) {
+          <div class="cartao cartao--claro">
+            <div class="cartao__corpo">
+              <div [progresso]="andamento()"></div>
+              <span class="rotulo fileira" style="--vao: 0.375rem; color: var(--tinta-2)">
+                <svg icone="relogio"></svg>{{ duracao(topico.minutos) }} de leitura no total
+              </span>
+              @if (proxima(); as proxima) {
+                <span class="texto-pequeno"><strong>A seguir:</strong> {{ proxima.titulo }}</span>
+                <a class="botao botao--primario botao--bloco" [link]="'/leitura/' + proxima.apelido">
+                  {{ andamento().feitas > 0 ? 'Continuar' : 'Começar a ler' }}<svg icone="seta-direita"></svg>
+                </a>
+              } @else {
+                <span class="etiqueta etiqueta--menta" style="align-self: flex-start"><svg icone="check"></svg>Trilha concluída</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Atalhos para as seções da página -->
+  <div class="faixa faixa--fina faixa--grudada">
+    <div class="envolucro">
+      <nav class="rolagem-x" aria-label="Seções da trilha">
+        @for (aba of abas(); track aba.id) {
+          <a class="chip" [href]="'#' + aba.id" (click)="$event.preventDefault(); rolarPara(aba.id)">
+            <svg [icone]="aba.icone"></svg>{{ aba.titulo }} ({{ aba.total }})
+          </a>
+        }
+      </nav>
+    </div>
+  </div>
+
+  <!-- Material de estudo, projetos e trechos -->
+  <div class="envolucro conteudo" data-corpo>
+    @if (topico.materiais.length) {
+      <section class="secao" id="material">
+        <div class="secao-cabeca">
+          <div class="secao-cabeca__titulo">
+            <span class="caixa-icone caixa-icone--grande"><svg icone="livro"></svg></span>
+            <div>
+              <h2 class="titulo-secao">Material de estudo</h2>
+              <p class="secao-cabeca__sub">
+                {{ plural(topico.materiais.length, 'texto') }} em ordem de leitura · {{ duracao(topico.minutos) }}
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="pilha" style="--vao: 1.5rem">
+          @for (grupo of grupos(); track grupo.nome) {
+            <article class="cartao grupo-leituras">
+              <div class="cartao__cabeca">
+                <h3 class="cartao__titulo">{{ grupo.nome }}</h3>
+                <span class="fileira" style="--vao: 0.5rem">
+                  <span class="rotulo">{{ grupo.minutos }}</span>
+                  <span class="etiqueta" [class.etiqueta--menta]="grupo.completo" [class.etiqueta--neutro]="!grupo.completo">
+                    {{ grupo.lidos }}/{{ grupo.itens.length }} lidos
+                  </span>
+                </span>
+              </div>
+              <div class="lista-leituras">
+                @for (material of grupo.itens; track material.apelido) {
+                  <a [linhaLeitura]="material" [link]="'/leitura/' + material.apelido"></a>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    }
+
+    @if (topico.projetos.length) {
+      <section class="secao" id="projetos">
+        <div class="secao-cabeca">
+          <div class="secao-cabeca__titulo">
+            <span class="caixa-icone caixa-icone--grande"><svg icone="pasta"></svg></span>
+            <div>
+              <h2 class="titulo-secao">Projetos</h2>
+              <p class="secao-cabeca__sub">Onde o assunto saiu do texto e virou código.</p>
+            </div>
+          </div>
+        </div>
+        <div class="grade-projetos">
+          @for (projeto of topico.projetos; track projeto.caminho) {
+            <article class="cartao projeto">
+              <div class="cartao__corpo">
+                <div class="fileira" style="--vao: 0.375rem">
+                  @for (nome of projeto.tecnologias; track nome) {
+                    <span class="etiqueta etiqueta--lilas">{{ nome }}</span>
+                  }
+                </div>
+                <h3 class="titulo-cartao">{{ projeto.nome }}</h3>
+                <p class="texto-pequeno">{{ projeto.descricao }}</p>
+                <span class="projeto__caminho">{{ projeto.caminho }}</span>
+                <div class="projeto__acoes">
+                  @if (projeto.demo) {
+                    <a class="botao botao--pequeno botao--primario" [link]="'/jogar/' + projeto.demo"><svg icone="play"></svg>Abrir aqui</a>
+                  }
+                  @if (projeto.leitura) {
+                    <a class="botao botao--pequeno" [link]="'/leitura/' + projeto.leitura"><svg icone="livro"></svg>Ler o projeto</a>
+                  }
+                  <a class="botao botao--pequeno" [href]="projeto.github" target="_blank" rel="noopener"><svg icone="github"></svg>Código</a>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    }
+
+    @if (mostraPublicados()) {
+      <section class="secao" id="publicados">
+        <div class="secao-cabeca">
+          <div class="secao-cabeca__titulo">
+            <span class="caixa-icone caixa-icone--grande"><svg icone="externo"></svg></span>
+            <div>
+              <h2 class="titulo-secao">No ar</h2>
+              <p class="secao-cabeca__sub">O que saiu do estudo e virou aplicação, em outros repositórios.</p>
+            </div>
+          </div>
+          <a class="link-seta" [href]="dados.dados.perfil.github" target="_blank" rel="noopener">GitHub<svg icone="externo"></svg></a>
+        </div>
+        <div class="grade-projetos">
+          @for (projeto of dados.dados.publicados; track projeto.nome) {
+            <article class="cartao cartao--suave projeto">
+              <div class="cartao__corpo">
+                <div class="fileira" style="--vao: 0.375rem">
+                  @for (nome of projeto.tecnologias; track nome) {
+                    <span class="etiqueta etiqueta--neutro">{{ nome }}</span>
+                  }
+                </div>
+                <h3 class="titulo-cartao">{{ projeto.nome }}</h3>
+                <p class="texto-pequeno">{{ projeto.descricao }}</p>
+                <div class="projeto__acoes">
+                  @if (projeto.site) {
+                    <a class="botao botao--pequeno botao--primario" [href]="projeto.site" target="_blank" rel="noopener">
+                      <svg icone="externo"></svg>Abrir o site
+                    </a>
+                  }
+                  <a class="botao botao--pequeno" [href]="projeto.repositorio" target="_blank" rel="noopener"><svg icone="github"></svg>Código</a>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+        @if (dados.dados.repositorios.length) {
+          <div class="cartao" style="margin-top: 1.5rem">
+            <div class="cartao__cabeca cartao__cabeca--suave">
+              <h3 class="cartao__titulo"><svg icone="github"></svg>Outros repositórios</h3>
+              <span class="rotulo">{{ dados.dados.repositorios.length }}</span>
+            </div>
+            <div class="lista-leituras">
+              @for (repositorio of dados.dados.repositorios; track repositorio.nome) {
+                <a class="leitura-linha" [href]="dados.dados.perfil.github + '/' + repositorio.nome" target="_blank" rel="noopener">
+                  <span class="leitura-linha__texto">
+                    <span class="leitura-linha__titulo mono">{{ repositorio.nome }}</span>
+                    <span class="leitura-linha__resumo">{{ repositorio.nota }}</span>
+                  </span>
+                  <span class="leitura-linha__meta">
+                    <span class="etiqueta etiqueta--fina">{{ repositorio.linguagem }}</span><svg icone="externo"></svg>
+                  </span>
+                </a>
+              }
+            </div>
+          </div>
+        }
+      </section>
+    }
+
+    @if (trechos().length) {
+      <section class="secao" id="trechos">
+        <div class="secao-cabeca">
+          <div class="secao-cabeca__titulo">
+            <span class="caixa-icone caixa-icone--grande"><svg icone="chaves"></svg></span>
+            <div>
+              <h2 class="titulo-secao">Trechos de código</h2>
+              <p class="secao-cabeca__sub">Recortados dos arquivos reais do repositório.</p>
+            </div>
+          </div>
+          <a class="link-seta" [link]="'/snippets?t=' + topico.id">Ver os {{ trechos().length }}<svg icone="seta-direita"></svg></a>
+        </div>
+        <div class="pilha" style="--vao: 1.5rem">
+          @for (trecho of vitrine(); track trecho.id) {
+            <article class="cartao snippet">
+              <div class="cartao__corpo">
+                <div>
+                  <h3 class="snippet__titulo">{{ trecho.titulo }}</h3>
+                  @if (trecho.nota) {
+                    <p class="texto-pequeno" style="margin-top: 0.25rem">{{ trecho.nota }}</p>
+                  }
+                </div>
+                <figure [janela]="trecho"></figure>
+              </div>
+            </article>
+          }
+          @if (trechos().length > vitrine().length) {
+            <a class="botao botao--lilas" style="align-self: flex-start" [link]="'/snippets?t=' + topico.id">
+              Ver todos os {{ trechos().length }} trechos desta trilha<svg icone="seta-direita"></svg>
+            </a>
+          }
+        </div>
+      </section>
+    }
+  </div>
+} @else {
+  <!-- Trilha inexistente -->
+  <section class="faixa">
+    <div class="envolucro pilha" style="--vao: 1rem">
+      <h1 class="titulo-pagina">Trilha <span class="marca-texto">não encontrada</span></h1>
+      <p class="texto-grande">O endereço não corresponde a nenhuma trilha. Escolha uma das {{ dados.dados.topicos.length }} abaixo.</p>
+    </div>
+  </section>
+  <div class="envolucro conteudo" data-corpo>
+    <div class="lista-trilhas">
+      @for (topico of dados.dados.topicos; track topico.id) {
+        <article [cartaoTopico]="topico"></article>
+      }
+    </div>
+  </div>
+}

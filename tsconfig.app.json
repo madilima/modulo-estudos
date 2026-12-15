@@ -1,0 +1,10 @@
+/* Caderno Tech: o código do site mora em site/src. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist/out-tsc",
+    "types": []
+  },
+  "include": ["site/src/**/*.ts"],
+  "exclude": ["site/src/**/*.spec.ts"]
+}
