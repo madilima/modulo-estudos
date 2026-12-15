@@ -8,6 +8,12 @@
       "port": 4300
     },
     {
+      "name": "site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "5510"],
+      "port": 5510
+    },
+    {
       "name": "motion",
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "5505", "-d", "motion"],
