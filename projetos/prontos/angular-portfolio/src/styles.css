@@ -1,0 +1,216 @@
+/* =========================================================
+   Estilos globais do portfólio
+   Tokens de cor/tipografia + peças usadas por todas as seções
+   (card da seção, cabeçalho, chips e botões). Visual plano:
+   sem brilhos, sombras, gradientes ou traços decorativos.
+   ========================================================= */
+
+:root {
+  --cor-fundo: #0a1420;
+  --cor-card: #0f1d2b;
+  --cor-elevada: #15273a;
+  --cor-borda: rgba(120, 211, 193, 0.14);
+  --cor-borda-forte: rgba(120, 211, 193, 0.35);
+  --cor-destaque: #78d3c1;
+  --cor-texto: #e3fff7;
+  --cor-texto-suave: rgba(227, 255, 247, 0.68);
+
+  --fonte: 'Poppins', sans-serif;
+  /* números, datas e chips */
+  --fonte-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Largura máxima do conteúdo e respiro lateral */
+  --largura-conteudo: 1120px;
+  --margem-lateral: 32px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --margem-lateral: 16px;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ao clicar no menu, a seção para logo abaixo da barra fixa */
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+body {
+  font-family: var(--fonte);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------- Seção (card) ---------- */
+
+.secao {
+  padding: 48px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 20px;
+  background-color: var(--cor-card);
+}
+
+.secao-topo {
+  max-width: 720px;
+  margin-bottom: 32px;
+}
+
+.secao-rotulo {
+  margin-bottom: 8px;
+  font-family: var(--fonte-mono);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
+}
+
+.secao-titulo {
+  margin-bottom: 12px;
+  font-size: clamp(28px, 3.4vw, 36px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.destaque {
+  color: var(--cor-destaque);
+}
+
+.secao-bio {
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--cor-texto-suave);
+}
+
+.secao-bio strong {
+  font-weight: 500;
+  color: var(--cor-texto);
+}
+
+/* Subtítulo dentro de uma seção (ex.: "Technical training") */
+.subsecao-titulo {
+  margin: 40px 0 16px;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+/* ---------- Chips (tecnologias, tópicos) ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips li {
+  padding: 4px 10px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background-color: var(--cor-fundo);
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--cor-destaque);
+}
+
+/* ---------- Botões ---------- */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--cor-destaque);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.botao svg {
+  width: 16px;
+  height: 16px;
+}
+
+.botao-principal {
+  background-color: var(--cor-destaque);
+  color: var(--cor-fundo);
+}
+
+.botao-principal:hover {
+  background-color: #96e0d1;
+}
+
+.botao-secundario {
+  background-color: transparent;
+  color: var(--cor-destaque);
+}
+
+.botao-secundario:hover {
+  background-color: rgba(120, 211, 193, 0.1);
+}
+
+.botao:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .secao {
+    padding: 28px 20px;
+    border-radius: 16px;
+  }
+
+  .secao-bio {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

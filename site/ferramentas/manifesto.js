@@ -319,8 +319,28 @@ const topicos = [
         caminho: "projetos/prontos/react-loja/",
         tecnologias: ["React", "React Router 8", "API"],
       },
+      {
+        nome: "Favorite Things",
+        descricao: "Página dos meus filmes, séries, jogos e livros favoritos, com styled-components, rotas por hash, tema claro/escuro e um gato em pixel art.",
+        caminho: "projetos/prontos/react-favorite-things/",
+        tecnologias: ["React 19", "styled-components", "Vite"],
+      },
+      {
+        nome: "VSCode Portfolio",
+        descricao: "Portfólio com a cara do VS Code: explorador, abas, realce com Shiki e troca de idioma.",
+        caminho: "projetos/prontos/react-vscode-portfolio/",
+        tecnologias: ["React", "TypeScript", "Tailwind"],
+      },
     ],
     trechos: [
+      {
+        titulo: "Um roteador por hash com useSyncExternalStore",
+        nota: "Favorite Things: a rota mora no navegador, e o hook liga o React ao evento hashchange.",
+        linguagem: "javascript",
+        arquivo: "projetos/prontos/react-favorite-things/src/router.js",
+        inteiro: true,
+        contem: "export function useRoute",
+      },
       {
         titulo: "useLocalStorage: um useState que se salva",
         nota: "Hook personalizado com inicialização preguiçosa e sincronização por efeito.",
@@ -435,8 +455,22 @@ const topicos = [
         caminho: "projetos/prontos/angular-helpdesk/",
         tecnologias: ["Angular Material", "Reactive Forms"],
       },
+      {
+        nome: "Portfólio em Angular",
+        descricao: "Meu portfólio: signals, serviço de idioma, IntersectionObserver no menu e um dragão em canvas.",
+        caminho: "projetos/prontos/angular-portfolio/",
+        tecnologias: ["Angular", "Signals", "Vitest"],
+      },
     ],
     trechos: [
+      {
+        titulo: "Serviço de idioma com signal e effect",
+        nota: "Portfólio em Angular: tr() lê o signal, e o effect mantém lang, título e descrição em dia.",
+        linguagem: "typescript",
+        arquivo: "projetos/prontos/angular-portfolio/src/app/i18n/idioma.ts",
+        linhas: [27, 55],
+        contem: "export class IdiomaService",
+      },
       {
         titulo: "Carrinho: um store com signals",
         nota: "O signal de verdade é privado; para fora só saem leituras e valores derivados.",
@@ -965,6 +999,102 @@ const topicos = [
   },
 
   {
+    id: "spring-angular",
+    titulo: "Spring Boot + Angular",
+    sigla: "SB",
+    area: "backend",
+    subtitulo: "Quatro sistemas full stack",
+    descricao:
+      "APIs REST em Spring Boot com front em Angular: uma rede social com JWT, uma biblioteca, um banco digital e um controle de estoque, com regras de negócio no domínio e testes.",
+    destaques: ["Spring Boot", "JPA", "Spring Security", "Flyway", "Angular", "JUnit + Mockito"],
+    projetos: [
+      {
+        nome: "Lê+ (biblioteca)",
+        descricao: "Livros, usuários, empréstimos, renovações e multas, com as regras dentro das entidades.",
+        caminho: "projetos/prontos/spring-angular-biblioteca-lemais/",
+        tecnologias: ["Spring Boot", "PostgreSQL", "Flyway", "Angular"],
+      },
+      {
+        nome: "Meu Caixa",
+        descricao: "Banco digital: contas com herança e polimorfismo, Pix, investimentos com IR e gráficos de gastos.",
+        caminho: "projetos/prontos/spring-angular-meu-caixa/",
+        tecnologias: ["Spring Boot", "PostgreSQL", "POO", "Angular"],
+      },
+      {
+        nome: "Kardex",
+        descricao: "Estoque com lotes e validade (FEFO/FIFO), histórico imutável, alertas agendados e relatórios em CSV e PDF.",
+        caminho: "projetos/prontos/spring-angular-kardex/",
+        tecnologias: ["Spring Boot", "MySQL", "Spring Security", "Angular"],
+      },
+      {
+        nome: "Konecta",
+        descricao: "Rede social com feed, amizades, chat, comunidades e painel de admin; login com JWT assinado por RSA.",
+        caminho: "projetos/prontos/spring-angular-konecta/",
+        tecnologias: ["Spring Boot", "PostgreSQL", "JWT", "Angular"],
+      },
+    ],
+    trechos: [
+      {
+        titulo: "FEFO/FIFO em um Comparator",
+        nota: "A ordem de saída dos lotes do Kardex: validade mais próxima primeiro, sem validade por último, empate pela data de entrada.",
+        linguagem: "java",
+        arquivo: "projetos/prontos/spring-angular-kardex/back/src/main/java/br/com/kardex/domain/Lote.java",
+        linhas: [38, 41],
+        contem: "ORDEM_DE_SAIDA",
+        destaque: true,
+      },
+      {
+        titulo: "Baixa gulosa em vários lotes",
+        nota: "A saída percorre os lotes na ordem FEFO e tira de cada um o máximo possível até zerar o que falta.",
+        linguagem: "java",
+        arquivo: "projetos/prontos/spring-angular-kardex/back/src/main/java/br/com/kardex/domain/Produto.java",
+        linhas: [150, 183],
+        contem: "falta.min(lote.getSaldo())",
+      },
+      {
+        titulo: "Devolução que pode gerar multa",
+        nota: "Modelo rico do Lê+: a entidade fecha o empréstimo, libera o livro e devolve um Optional com a multa.",
+        linguagem: "java",
+        arquivo: "projetos/prontos/spring-angular-biblioteca-lemais/back/src/main/java/br/com/lemais/domain/Emprestimo.java",
+        linhas: [129, 142],
+        contem: "public Optional<Multa> devolver",
+      },
+      {
+        titulo: "Travar duas contas sem deadlock",
+        nota: "Meu Caixa: SELECT ... FOR UPDATE sempre do menor id para o maior.",
+        linguagem: "java",
+        arquivo: "projetos/prontos/spring-angular-meu-caixa/back/src/main/java/br/com/meucaixa/service/CarregadorDeContas.java",
+        linhas: [32, 42],
+        contem: "origemId < destinoId",
+      },
+      {
+        titulo: "Enum como estratégia: IR regressivo",
+        nota: "Cada constante implementa o método abstrato do seu jeito.",
+        linguagem: "java",
+        arquivo: "projetos/prontos/spring-angular-meu-caixa/back/src/main/java/br/com/meucaixa/domain/RegimeTributario.java",
+        linhas: [13, 39],
+        contem: "public abstract BigDecimal aliquota",
+      },
+      {
+        titulo: "Gerando um JWT no login",
+        nota: "Konecta: o id do usuário vai no sub e o papel no scope; o token vale 10 minutos.",
+        linguagem: "java",
+        arquivo: "projetos/prontos/spring-angular-konecta/api/src/main/java/br/com/konecta/service/auth/LoginService.java",
+        linhas: [39, 48],
+        contem: "JwtClaimsSet.builder()",
+      },
+      {
+        titulo: "Interceptor que envia o token",
+        nota: "Konecta no Angular: o Bearer em toda chamada e volta ao login quando a API responde 401.",
+        linguagem: "typescript",
+        arquivo: "projetos/prontos/spring-angular-konecta/app/src/app/auth/auth.interceptor.ts",
+        linhas: [15, 37],
+        contem: "export const authInterceptor",
+      },
+    ],
+  },
+
+  {
     id: "projetos",
     titulo: "Projetos & TCC",
     sigla: "TCC",
@@ -1059,6 +1189,11 @@ const regras = [
   ["projetos/prontos/go-", "go", "Projetos"],
   ["back-end/cobol/", "cobol"],
   ["projetos/prontos/cobol-", "cobol", "Projetos"],
+  // O quarto item fixa a ordem dos grupos: do projeto mais simples ao mais completo.
+  ["projetos/prontos/spring-angular-biblioteca-lemais/", "spring-angular", "Lê+", 10],
+  ["projetos/prontos/spring-angular-meu-caixa/", "spring-angular", "Meu Caixa", 11],
+  ["projetos/prontos/spring-angular-kardex/", "spring-angular", "Kardex", 12],
+  ["projetos/prontos/spring-angular-konecta/", "spring-angular", "Konecta", 13],
   ["projetos/prontos/the-cresims-tcc/", "projetos", "The Cresims (TCC)"],
   ["projetos/prontos/portfolio/", "projetos", "Caderno & portfólio"],
   ["projetos/prontos/unimatricula/", "projetos", "UniMatrícula"],
@@ -1091,6 +1226,7 @@ const ignorarPastas = [
 const ignorarArquivos = [
   /(^|\/)AGENTS\.md$/,
   /^projetos\/prontos\/nextjs-blog\/conteudo\//, // posts de exemplo do blog
+  /^projetos\/prontos\/react-vscode-portfolio\/src\/assets\//, // textos do próprio portfólio
 ];
 
 // ---------------------------------------------------------------------------
@@ -1116,7 +1252,7 @@ const linguagens = [
     etiqueta: "Tipagem estática",
     contexto: "TypeScript 6 · strict",
     destaques: ["Generics", "Utility types", "Interfaces", "Signals"],
-    topicos: ["typescript", "react", "nextjs", "angular"],
+    topicos: ["typescript", "react", "nextjs", "angular", "spring-angular"],
   },
   {
     id: "html",
@@ -1146,7 +1282,7 @@ const linguagens = [
     etiqueta: "Orientada a objetos",
     contexto: "Java 25 LTS · Maven · JUnit",
     destaques: ["Records", "Streams", "Interfaces", "sealed"],
-    topicos: ["java", "algoritmos"],
+    topicos: ["java", "algoritmos", "spring-angular"],
   },
   {
     id: "go",

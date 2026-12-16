@@ -1,0 +1,91 @@
+<app-topo [navegacao]="true" />
+
+<main class="pagina">
+  <header class="cabecalho">
+    <div>
+      <h1 class="titulo-pagina">Comunidades</h1>
+      <p class="subtitulo">
+        {{ total() }} {{ total() === 1 ? 'comunidade' : 'comunidades' }} na rede
+      </p>
+    </div>
+
+    <div class="ferramentas">
+      <form class="busca" role="search" (ngSubmit)="buscar()">
+        <input
+          name="busca"
+          type="search"
+          placeholder="Buscar pelo nome"
+          aria-label="Buscar comunidade"
+          [(ngModel)]="busca"
+        />
+        <button type="submit" class="botao secundario" aria-label="Buscar">
+          <app-icone nome="search" />
+        </button>
+      </form>
+      @if (!criando()) {
+        <button type="button" class="botao" (click)="abrirCriacao()">
+          <app-icone nome="add" /> Nova comunidade
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (criando()) {
+    <app-janela titulo="Nova comunidade" icone="add_circle" [destaque]="true">
+      <app-form-comunidade
+        textoSalvar="Criar comunidade"
+        [salvando]="salvando()"
+        [erros]="errosForm()"
+        (salvar)="criar($event)"
+        (cancelar)="criando.set(false)"
+      />
+    </app-janela>
+  }
+
+  @if (erro()) {
+    <p class="alerta" role="alert">{{ erro() }}</p>
+  }
+
+  <div class="grade">
+    @for (comunidade of comunidades(); track comunidade.id) {
+      <app-comunidade-card [comunidade]="comunidade" [link]="['/admin/comunidades', comunidade.id]">
+        <div class="acoes">
+          <a class="botao claro pequeno" [routerLink]="['/admin/comunidades', comunidade.id]">
+            <app-icone nome="tune" /> Gerenciar
+          </a>
+          <button
+            type="button"
+            class="botao claro pequeno excluir"
+            [attr.aria-label]="'Excluir ' + comunidade.nome"
+            (click)="excluindo.set(comunidade)"
+          >
+            <app-icone nome="delete" />
+          </button>
+        </div>
+      </app-comunidade-card>
+    } @empty {
+      @if (!carregando()) {
+        <p class="vazio">Nenhuma comunidade encontrada.</p>
+      }
+    }
+  </div>
+
+  @if (carregando()) {
+    <p class="vazio">Carregando...</p>
+  } @else if (temMais()) {
+    <button type="button" class="botao claro mais" (click)="carregar()">Carregar mais</button>
+  }
+
+  @if (excluindo(); as comunidade) {
+    <app-confirmacao
+      titulo="Excluir comunidade"
+      [mensagem]="
+        'Excluir ' +
+        comunidade.nome +
+        '? Todas as publicações dela e a lista de membros serão apagadas. Não dá para desfazer.'
+      "
+      (confirmar)="excluir()"
+      (cancelar)="excluindo.set(null)"
+    />
+  }
+</main>

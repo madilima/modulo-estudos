@@ -1,0 +1,357 @@
+.pagina {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 2rem;
+}
+
+.paineis {
+  display: grid;
+  grid-template-columns: 21rem minmax(0, 1fr);
+  height: calc(100vh - 13rem);
+  min-height: 28rem;
+}
+
+/* Lista de conversas */
+.lista {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 1rem;
+  background: var(--superficie-baixa);
+  border-right: 1px solid var(--borda);
+}
+
+.busca input {
+  border-radius: 999px;
+  background: var(--superficie);
+}
+
+.rolagem {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 2px 2px 0;
+}
+
+.secao {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 1.25rem 0 0.6rem;
+  font-family: var(--fonte-texto);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.secao app-icone {
+  color: var(--amarelo-forte);
+}
+
+.contatos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  /* Sem isso a coluna cresce com o texto mais longo e a rolagem corta a borda direita */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.contato {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.75rem;
+  color: var(--texto);
+  font-weight: 400;
+  text-decoration: none;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-grande);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.contato:hover {
+  text-decoration: none;
+  border-color: var(--borda-forte);
+}
+
+.contato.ativo {
+  background: var(--primaria-clara);
+  border-color: #9bb8f5;
+}
+
+.resumo {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+}
+
+.linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.resumo strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.linha small {
+  font-size: 0.75rem;
+  color: var(--primaria);
+  white-space: nowrap;
+}
+
+.previa {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.lista .vazio {
+  padding: 1rem 0;
+}
+
+/* Conversa aberta */
+.conversa {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.janela-chat {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.quem {
+  min-width: 0;
+  flex: 1;
+}
+
+.quem h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quem span {
+  font-size: 0.85rem;
+  color: var(--primaria);
+}
+
+.voltar {
+  display: none;
+  padding: 0.35rem;
+}
+
+.historico {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  background:
+    linear-gradient(rgb(17 24 39 / 0.025) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgb(17 24 39 / 0.025) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--fundo);
+}
+
+.anteriores {
+  align-self: center;
+}
+
+.dia {
+  align-self: center;
+  margin: 0.25rem 0;
+  padding: 0.25rem 1rem;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  background: var(--superficie-media);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+}
+
+.mensagem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  max-width: 75%;
+}
+
+.mensagem.minha {
+  align-self: flex-end;
+}
+
+.conteudo {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.minha .conteudo {
+  justify-items: end;
+}
+
+.autor {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.minha .autor {
+  color: var(--primaria);
+}
+
+.autor small {
+  margin-left: 0.35rem;
+  font-weight: 400;
+  color: var(--texto-fraco);
+}
+
+.bolha {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 0.3rem var(--raio-grande) var(--raio-grande) var(--raio-grande);
+  box-shadow: var(--sombra-pequena);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.minha .bolha {
+  background: var(--primaria);
+  border-color: var(--primaria);
+  color: #fff;
+  border-radius: var(--raio-grande) 0.3rem var(--raio-grande) var(--raio-grande);
+}
+
+.enviar {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--borda);
+}
+
+.enviar input {
+  min-width: 0;
+  flex: 1;
+  border-radius: 999px;
+}
+
+.aviso {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--borda);
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.janela-chat .alerta {
+  margin: 0 1.25rem 1rem;
+}
+
+.conversa > .alerta {
+  margin: 1.25rem;
+}
+
+.nada {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 4rem 1rem;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.nada app-icone {
+  font-size: 3.5rem;
+  color: var(--primaria-clara);
+}
+
+.nada p {
+  margin: 0;
+}
+
+/* Barra de status */
+.status {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 1.25rem;
+  background: var(--superficie-baixa);
+  border-top: 1px solid var(--borda);
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+
+.luz {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.3rem;
+  border-radius: 50%;
+  background: var(--verde-forte);
+}
+
+/* Celular: mostra a lista ou a conversa, uma de cada vez */
+@media (max-width: 800px) {
+  .pagina {
+    padding: 1rem 0.75rem;
+  }
+
+  .paineis {
+    grid-template-columns: minmax(0, 1fr);
+    height: calc(100vh - 12rem);
+  }
+
+  .paineis.aberta .lista,
+  .paineis:not(.aberta) .conversa {
+    display: none;
+  }
+
+  .lista {
+    border-right: 0;
+  }
+
+  .voltar {
+    display: inline-flex;
+  }
+
+  .perfil {
+    padding: 0.35rem 0.6rem;
+  }
+
+  .mensagem {
+    max-width: 92%;
+  }
+
+  .enviar-botao {
+    padding: 0.65rem 1rem;
+  }
+}

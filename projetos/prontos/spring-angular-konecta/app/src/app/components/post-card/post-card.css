@@ -1,0 +1,198 @@
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1;
+  min-width: 0;
+  padding-left: 0.25rem;
+}
+
+.autor {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--texto-fraco);
+}
+
+.autor a {
+  color: var(--texto);
+  font-weight: 700;
+}
+
+.autor .data {
+  font-size: 0.8rem;
+}
+
+.foto {
+  display: block;
+  width: 100%;
+  max-height: 30rem;
+  object-fit: cover;
+  margin-top: 1rem;
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-pequena);
+}
+
+.visibilidade {
+  width: auto;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.15rem 0.7rem;
+  background: var(--amarelo);
+  color: var(--amarelo-escuro);
+  border: 1px solid rgb(250 204 21 / 0.6);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+select.visibilidade {
+  appearance: none;
+  cursor: pointer;
+}
+
+select.visibilidade:focus {
+  background: var(--amarelo);
+}
+
+.conteudo {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+/* Linha de ações: pílulas com contador */
+.acoes {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--borda);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pilula,
+.contagem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+}
+
+.pilula {
+  cursor: pointer;
+  transition: background 0.15s, transform 0.12s;
+}
+
+.pilula:hover:not(:disabled) {
+  background: var(--superficie-baixa);
+}
+
+.pilula:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.pilula:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.pilula app-icone {
+  color: var(--secundaria-hover);
+}
+
+.contagem app-icone {
+  color: var(--primaria);
+}
+
+.curtido {
+  background: var(--rosa);
+  border-color: #ffc5c9;
+  color: var(--rosa-escuro);
+}
+
+.curtido:hover:not(:disabled) {
+  background: #ffcdd0;
+}
+
+.excluir {
+  margin-left: auto;
+}
+
+.alerta {
+  margin-top: 1rem;
+}
+
+/* Comentários */
+.comentarios {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.comentarios li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.comentarios div {
+  min-width: 0;
+  flex: 1;
+  padding: 0.55rem 0.85rem;
+  background: var(--superficie-baixa);
+  border-radius: 0.25rem var(--raio-grande) var(--raio-grande) var(--raio-grande);
+}
+
+.comentarios strong {
+  font-size: 0.85rem;
+}
+
+.comentarios small {
+  margin-left: 0.4rem;
+  color: var(--texto-fraco);
+  font-size: 0.72rem;
+}
+
+.comentarios p {
+  margin: 0.1rem 0 0;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.comentar {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.comentar input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+}

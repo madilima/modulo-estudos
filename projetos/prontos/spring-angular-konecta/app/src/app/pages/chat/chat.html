@@ -1,0 +1,197 @@
+<app-topo [navegacao]="true" />
+
+<main class="pagina">
+  <app-janela
+    class="app-chat"
+    titulo="Mensagens privadas"
+    icone="chat_bubble"
+    [destaque]="true"
+    [colada]="true"
+  >
+    <div class="paineis" [class.aberta]="amigoId() !== null">
+      <section class="lista" aria-label="Conversas">
+        <span class="com-icone busca">
+          <app-icone nome="search" />
+          <input
+            type="search"
+            placeholder="Buscar pessoas..."
+            aria-label="Buscar pessoas"
+            [ngModel]="busca()"
+            (ngModelChange)="buscar($event)"
+          />
+        </span>
+
+        <div class="rolagem">
+          <h2 class="secao">
+            <app-icone nome="star" [preenchido]="true" /> Conversas ({{
+              conversasFiltradas().length
+            }})
+          </h2>
+          <ul class="contatos">
+            @for (conversa of conversasFiltradas(); track conversa.amigo.id) {
+              <li>
+                <a
+                  class="contato"
+                  routerLinkActive="ativo"
+                  [routerLink]="['/chat', conversa.amigo.id]"
+                >
+                  <app-avatar [usuario]="conversa.amigo" tamanho="2.75rem" />
+                  <span class="resumo">
+                    <span class="linha">
+                      <strong>{{ conversa.amigo.nomeCompleto }}</strong>
+                      <small>{{ conversa.ultimaMensagem.dataEnvio | date: 'dd/MM' }}</small>
+                    </span>
+                    <span class="previa">
+                      @if (enviadaPorMim(conversa.ultimaMensagem)) {
+                        Você:
+                      }
+                      {{ conversa.ultimaMensagem.conteudo }}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            } @empty {
+              <li class="vazio">Nenhuma conversa ainda.</li>
+            }
+          </ul>
+
+          @if (amigosSemConversa().length > 0) {
+            <h2 class="secao"><app-icone nome="group" /> Amigos</h2>
+            <ul class="contatos">
+              @for (amigo of amigosSemConversa(); track amigo.id) {
+                <li>
+                  <a class="contato" routerLinkActive="ativo" [routerLink]="['/chat', amigo.id]">
+                    <app-avatar [usuario]="amigo" tamanho="2.75rem" />
+                    <span class="resumo">
+                      <strong>{{ amigo.nomeCompleto }}</strong>
+                      <span class="previa">Começar conversa</span>
+                    </span>
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+
+          @if (outrasPessoas().length > 0) {
+            <h2 class="secao"><app-icone nome="person_search" /> Outras pessoas</h2>
+            <ul class="contatos">
+              @for (pessoa of outrasPessoas(); track pessoa.id) {
+                <li>
+                  <a class="contato" routerLinkActive="ativo" [routerLink]="['/chat', pessoa.id]">
+                    <app-avatar [usuario]="pessoa" tamanho="2.75rem" />
+                    <span class="resumo">
+                      <strong>{{ pessoa.nomeCompleto }}</strong>
+                      <span class="previa">Começar conversa</span>
+                    </span>
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      </section>
+
+      <section class="conversa" aria-label="Conversa">
+        @if (amigo(); as pessoa) {
+          <div class="janela-chat">
+            <div class="cabecalho">
+              <a
+                class="botao claro pequeno voltar"
+                routerLink="/chat"
+                aria-label="Voltar para as conversas"
+              >
+                <app-icone nome="arrow_back" />
+              </a>
+              <app-avatar [usuario]="pessoa" tamanho="3.25rem" />
+              <div class="quem">
+                <h1>{{ pessoa.nomeCompleto }}</h1>
+                @if (pessoa.apelido) {
+                  <span>&#64;{{ pessoa.apelido }}</span>
+                }
+              </div>
+              <a class="botao claro pequeno perfil" [routerLink]="['/perfil', pessoa.id]">
+                <app-icone nome="person" /> Ver perfil
+              </a>
+            </div>
+
+            <div class="historico" #historico>
+              @if (temAnteriores()) {
+                <button
+                  type="button"
+                  class="botao claro pequeno anteriores"
+                  [disabled]="carregando()"
+                  (click)="carregarAnteriores()"
+                >
+                  Ver mensagens anteriores
+                </button>
+              }
+
+              @for (mensagem of mensagens(); track mensagem.id; let i = $index) {
+                @if (mudouODia(i)) {
+                  <p class="dia">{{ mensagem.dataEnvio | date: 'dd/MM/yyyy' }}</p>
+                }
+                <div class="mensagem" [class.minha]="enviadaPorMim(mensagem)">
+                  @if (!enviadaPorMim(mensagem)) {
+                    <app-avatar [usuario]="mensagem.remetente" tamanho="2.25rem" />
+                  }
+                  <div class="conteudo">
+                    <span class="autor">
+                      {{ enviadaPorMim(mensagem) ? 'Você' : nomeDeExibicao(mensagem.remetente) }}
+                      <small>{{ mensagem.dataEnvio | date: 'HH:mm' }}</small>
+                    </span>
+                    <p class="bolha">{{ mensagem.conteudo }}</p>
+                  </div>
+                </div>
+              } @empty {
+                @if (!carregando()) {
+                  <p class="vazio">Nenhuma mensagem ainda. Que tal dizer oi?</p>
+                }
+              }
+            </div>
+
+            @if (pessoa.id !== meuId()) {
+              <form class="enviar" ngNativeValidate (ngSubmit)="enviar()">
+                <input
+                  name="texto"
+                  maxlength="1000"
+                  required
+                  autocomplete="off"
+                  aria-label="Mensagem"
+                  [placeholder]="'Escreva para ' + nomeDeExibicao(pessoa) + '...'"
+                  [(ngModel)]="texto"
+                />
+                <button
+                  type="submit"
+                  class="botao enviar-botao"
+                  [disabled]="enviando() || !texto.trim()"
+                >
+                  Enviar <app-icone nome="send" />
+                </button>
+              </form>
+            } @else {
+              <p class="aviso">Você não pode enviar mensagens para si mesmo.</p>
+            }
+
+            @if (erro()) {
+              <p class="alerta" role="alert">{{ erro() }}</p>
+            }
+          </div>
+        } @else if (erro()) {
+          <p class="alerta" role="alert">{{ erro() }}</p>
+        } @else if (amigoId() === null) {
+          <div class="nada">
+            <app-icone nome="forum" />
+            <p>Escolha uma conversa ou busque alguém para começar.</p>
+          </div>
+        }
+      </section>
+    </div>
+
+    <footer status class="status">
+      <span><i class="luz"></i> Conectado</span>
+      <span
+        >{{ conversas().length }} {{ conversas().length === 1 ? 'conversa' : 'conversas' }}</span
+      >
+    </footer>
+  </app-janela>
+</main>

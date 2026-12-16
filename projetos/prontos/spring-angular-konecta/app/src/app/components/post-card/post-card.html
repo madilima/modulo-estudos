@@ -1,0 +1,129 @@
+<app-janela>
+  <div barra class="topo">
+    <app-avatar [usuario]="post().autor" tamanho="1.9rem" />
+    <span class="autor">
+      <a [routerLink]="['/perfil', post().autor.id]">{{ nomeDeExibicao(post().autor) }}</a>
+      <span class="data">· {{ post().dataPostagem | date: 'dd/MM/yyyy HH:mm' }}</span>
+      @if (post().comunidade; as comunidade) {
+        · em <a [routerLink]="['/comunidades', comunidade.id]">{{ comunidade.nome }}</a>
+      }
+    </span>
+
+    @if (post().comunidade) {
+      <span class="visibilidade">#comunidade</span>
+    } @else if (souAutor()) {
+      <select
+        class="visibilidade"
+        aria-label="Visibilidade do post"
+        [ngModel]="post().visibilidade"
+        [disabled]="carregando()"
+        (ngModelChange)="alterarVisibilidade($event)"
+      >
+        <option value="PUBLICO">#público</option>
+        <option value="PRIVADO">#privado</option>
+      </select>
+    } @else {
+      @if (post().visibilidade === 'PUBLICO') {
+        <span class="visibilidade">#público</span>
+      } @else {
+        <span class="visibilidade">#privado</span>
+      }
+    }
+  </div>
+
+  <p class="conteudo">{{ post().conteudo }}</p>
+
+  @if (post().imagem; as imagem) {
+    <img class="foto" [src]="imagem" alt="" loading="lazy" />
+  }
+
+  @if (post().tags.length) {
+    <div class="tags">
+      @for (tag of post().tags; track tag) {
+        <app-tag [nome]="tag" />
+      }
+    </div>
+  }
+
+  <div class="acoes">
+    <button
+      type="button"
+      class="pilula"
+      [class.curtido]="post().curtidoPorMim"
+      [attr.aria-pressed]="post().curtidoPorMim"
+      [attr.aria-label]="post().curtidoPorMim ? 'Descurtir' : 'Curtir'"
+      [disabled]="carregando()"
+      (click)="curtir()"
+    >
+      <app-icone nome="favorite" [preenchido]="post().curtidoPorMim" />
+      {{ post().totalCurtidas }}
+    </button>
+    <span
+      class="contagem"
+      [title]="
+        post().comentarios.length +
+        (post().comentarios.length === 1 ? ' comentário' : ' comentários')
+      "
+    >
+      <app-icone nome="chat_bubble" />
+      {{ post().comentarios.length }}
+    </span>
+
+    @if (souAutor()) {
+      <button
+        type="button"
+        class="pilula excluir"
+        [disabled]="carregando()"
+        (click)="confirmandoExclusao.set(true)"
+      >
+        <app-icone nome="delete" /> Excluir
+      </button>
+    }
+
+    @if (confirmandoExclusao()) {
+      <app-confirmacao
+        titulo="Excluir post"
+        mensagem="Tem certeza? O post, as curtidas e os comentários serão apagados e não dá para desfazer."
+        (confirmar)="excluir()"
+        (cancelar)="confirmandoExclusao.set(false)"
+      />
+    }
+  </div>
+
+  @if (erro()) {
+    <p class="alerta" role="alert">{{ erro() }}</p>
+  }
+
+  @if (post().comentarios.length) {
+    <ul class="comentarios">
+      @for (comentario of post().comentarios; track comentario.id) {
+        <li>
+          <app-avatar [usuario]="comentario.autor" tamanho="1.9rem" />
+          <div>
+            <strong>{{ nomeDeExibicao(comentario.autor) }}</strong>
+            <small>{{ comentario.dataComentario | date: 'dd/MM/yyyy HH:mm' }}</small>
+            <p>{{ comentario.conteudo }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+
+  <form class="comentar" ngNativeValidate (ngSubmit)="comentar()">
+    <input
+      name="comentario"
+      placeholder="Escreva um comentário..."
+      aria-label="Comentário"
+      maxlength="1000"
+      [(ngModel)]="comentario"
+      required
+    />
+    <button
+      type="submit"
+      class="botao secundario pequeno"
+      [disabled]="carregando() || !comentario.trim()"
+    >
+      Comentar
+    </button>
+  </form>
+</app-janela>

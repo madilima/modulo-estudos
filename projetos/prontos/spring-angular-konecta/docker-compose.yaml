@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: konecta-postgres
+    environment:
+      POSTGRES_DB: konecta
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: docker
+      TZ: America/Sao_Paulo
+    ports:
+      - "5432:5432"
+    volumes:
+      - konecta-data:/var/lib/postgresql/data
+
+volumes:
+  konecta-data:

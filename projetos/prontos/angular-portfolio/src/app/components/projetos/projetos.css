@@ -1,0 +1,146 @@
+/* Grade de 2 colunas; o primeiro projeto ocupa a linha inteira, com foto e texto lado a lado */
+.projetos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.projeto {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  background-color: var(--cor-elevada);
+  transition: border-color 0.15s;
+}
+
+.projeto:hover {
+  border-color: var(--cor-borda-forte);
+}
+
+.projeto:first-child {
+  grid-column: 1 / -1;
+  flex-direction: row;
+}
+
+.projeto:first-child .foto {
+  flex: 1.3;
+  aspect-ratio: auto;
+  min-height: 320px;
+  border-right: 1px solid var(--cor-borda);
+  border-bottom: none;
+}
+
+.projeto:first-child .corpo {
+  flex: 1;
+  justify-content: center;
+}
+
+/* Se sobrar um projeto sozinho na última linha, ele também ocupa a largura toda */
+.projeto:last-child:nth-child(even) {
+  grid-column: 1 / -1;
+}
+
+.foto {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--cor-borda);
+  background-color: var(--cor-fundo);
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 24px 24px;
+}
+
+.corpo h3 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.descricao {
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--cor-texto-suave);
+}
+
+/* Tecnologias com ícone e nome, para leitura rápida */
+.tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tecnologias li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background-color: var(--cor-fundo);
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--cor-texto);
+}
+
+.tecnologias img {
+  width: 16px;
+  height: 16px;
+}
+
+/* Links empurrados para o fim do card, alinhando os botões entre cards da mesma linha */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.links .botao {
+  height: 38px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.links img {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 960px) {
+  .projeto:first-child {
+    flex-direction: column;
+  }
+
+  .projeto:first-child .foto {
+    flex: none;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--cor-borda);
+  }
+}
+
+@media (max-width: 767px) {
+  .projetos {
+    grid-template-columns: 1fr;
+  }
+
+  .corpo {
+    padding: 18px 16px 20px;
+  }
+}

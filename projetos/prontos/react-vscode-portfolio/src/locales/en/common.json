@@ -1,0 +1,25 @@
+{
+  "explorer": {
+    "title": "Explorer",
+    "openEditors": "Open editors",
+    "folders": {
+      "about": "About",
+      "projects": "Projects"
+    }
+  },
+  "footer": {
+    "github": "GitHub"
+  },
+  "profile": {
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "instagram": "Instagram",
+    "resume": "Resume"
+  },
+  "language": {
+    "portuguese": "Portuguese",
+    "english": "English"
+  }
+}

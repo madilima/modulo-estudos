@@ -1,0 +1,62 @@
+<app-topo />
+
+<main class="centro">
+  <div class="mesa">
+    <app-janela class="janela" titulo="Entrar" icone="wifi_tethering" [destaque]="true">
+      <header class="cabecalho">
+        <h1 class="titulo-pagina">Bem-vindo de volta!</h1>
+        <p class="subtitulo">Entre na sua conta para acessar o Konecta.</p>
+      </header>
+
+      <form ngNativeValidate (ngSubmit)="entrar()">
+        @if (erro()) {
+          <p class="alerta" role="alert">{{ erro() }}</p>
+        }
+
+        <app-campo rotulo="E-mail">
+          <span class="com-icone">
+            <app-icone nome="alternate_email" />
+            <input
+              type="email"
+              name="email"
+              autocomplete="email"
+              placeholder="voce@konecta.com.br"
+              [(ngModel)]="dados.email"
+              required
+            />
+          </span>
+        </app-campo>
+
+        <app-campo rotulo="Senha">
+          <span class="com-icone">
+            <app-icone nome="lock" />
+            <input
+              type="password"
+              name="senha"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              [(ngModel)]="dados.senha"
+              required
+            />
+          </span>
+        </app-campo>
+
+        <button type="submit" class="botao entrar" [disabled]="enviando()">
+          {{ enviando() ? 'Entrando...' : 'Entrar' }}
+          <app-icone nome="arrow_forward" />
+        </button>
+      </form>
+
+      <hr class="divisor" />
+
+      <p class="subtitulo rodape">
+        Ainda não tem conta? <a routerLink="/cadastro">Cadastre-se aqui</a>
+      </p>
+
+      <footer status class="status">
+        <span><i class="luz"></i> Pronto para entrar</span>
+        <span>UTF-8 · 100%</span>
+      </footer>
+    </app-janela>
+  </div>
+</main>

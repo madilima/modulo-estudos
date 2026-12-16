@@ -1,0 +1,46 @@
+<section id="experiencia" class="secao" aria-labelledby="experiencia-titulo">
+  <div class="secao-topo">
+    <p class="secao-rotulo">{{ idioma.tr(textos.rotulo) }}</p>
+    @if (idioma.atual() === 'pt') {
+      <h2 id="experiencia-titulo" class="secao-titulo">Onde já <span class="destaque">trabalhei</span>.</h2>
+      <p class="secao-bio">
+        Dos dados ao front-end e ao full stack: cada função me aproximou do <strong>back-end</strong>, onde quero crescer
+        agora.
+      </p>
+    } @else {
+      <h2 id="experiencia-titulo" class="secao-titulo">Where I’ve <span class="destaque">worked</span>.</h2>
+      <p class="secao-bio">
+        From data to front-end to full stack: each role brought me closer to the <strong>back end</strong>, where I want to
+        grow next.
+      </p>
+    }
+  </div>
+
+  <ol class="empregos">
+    @for (item of experiencias; track item.empresa) {
+      <li class="emprego">
+        <header class="emprego-topo">
+          <div>
+            <h3>{{ idioma.tr(item.cargo) }}</h3>
+            <p class="empresa">{{ item.empresa }} <span>· {{ idioma.tr(item.area) }}</span></p>
+          </div>
+          @if (item.periodo) {
+            <p class="periodo" [class.atual]="item.atual">{{ idioma.tr(item.periodo) }}</p>
+          }
+        </header>
+
+        <ul class="atividades">
+          @for (atividade of item.atividades; track atividade.en) {
+            <li>{{ idioma.tr(atividade) }}</li>
+          }
+        </ul>
+
+        <ul class="chips" [attr.aria-label]="idioma.tr(textos.ferramentas) + item.empresa">
+          @for (tecnologia of item.tecnologias; track tecnologia) {
+            <li>{{ tecnologia }}</li>
+          }
+        </ul>
+      </li>
+    }
+  </ol>
+</section>

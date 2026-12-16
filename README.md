@@ -60,7 +60,9 @@ modulo-estudos/
 │
 ├── projetos/
 │   ├── prontos/              projetos completos (Angular, React, Next.js, Go, COBOL,
-│   │                         portfólio, UniMatrícula, TCC The Cresims)
+│   │                         Spring Boot + Angular, portfólios, UniMatrícula,
+│   │                         TCC The Cresims); cada um com README e, quando
+│   │                         há, um ESTUDO.md (guia de estudo do projeto)
 │   └── exemplos/             projetos de exercício (Java OO, JavaScript, mini-apps,
 │                             páginas HTML/CSS, To-Do em Flask)
 │
@@ -83,6 +85,7 @@ modulo-estudos/
 | `java/fundamentos/`, `java/orientacao-a-objetos/` | Java & Orientação a Objetos |
 | `front-end/*`, `back-end/*` | uma trilha por linguagem |
 | `projetos/prontos/<tecnologia>-*` | na seção "Projetos" da trilha da tecnologia |
+| `projetos/prontos/spring-angular-*` | Spring Boot + Angular (Konecta, Lê+, Meu Caixa, Kardex) |
 | `jogos/`, `animacoes/`, `projetos/exemplos/javascript-mini-apps/` | Playground (rodam dentro do site) |
 
 Um `.md` ou `.ipynb` novo entra no site sozinho: basta ele estar numa dessas

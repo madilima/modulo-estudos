@@ -1,0 +1,82 @@
+<section id="sobre" class="secao sobre" aria-labelledby="sobre-titulo">
+  <!-- Coluna da esquerda: apresentação e ações -->
+  <div class="apresentacao">
+    <p class="secao-rotulo">{{ idioma.tr(textos.rotulo) }}</p>
+
+    <!-- Textos com destaques (strong) ficam escritos nas duas versões aqui no template -->
+    @if (idioma.atual() === 'pt') {
+      <h1 id="sobre-titulo" class="titulo-principal">Oi, eu sou a <span class="destaque">Maria Pereira</span>.</h1>
+
+      <p class="secao-bio">
+        Estagiária de Desenvolvimento Full Stack e estudante de Análise e
+        Desenvolvimento de Sistemas na <strong>Unisinos</strong>. Desenvolvo aplicações web com
+        <strong>Java, Spring Boot e SQL</strong> no back-end e <strong>Angular</strong> no front-end, e é no lado do
+        servidor que quero crescer: regras de negócio, APIs e dados.
+      </p>
+    } @else {
+      <h1 id="sobre-titulo" class="titulo-principal">Hi, I’m <span class="destaque">Maria Pereira</span>.</h1>
+
+      <p class="secao-bio">
+        Full Stack Development Intern and Systems Analysis and Development student at
+        <strong>Unisinos</strong>. I build web applications with <strong>Java, Spring Boot and SQL</strong> on the back end
+        and <strong>Angular</strong> on the front end, and the server side is where I want to grow: business rules, APIs and
+        data.
+      </p>
+    }
+
+    <div class="acoes">
+      <a class="botao botao-principal" href="#projetos">
+        {{ idioma.tr(textos.verProjetos) }}
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a>
+
+      <!-- Os PDFs ficam em public/assets/curriculo; para atualizar, basta substituir o arquivo com o mesmo nome -->
+      <a class="botao botao-secundario" href="assets/curriculo/Maria_Pereira_EN.pdf" download hreflang="en" [attr.aria-label]="idioma.tr(textos.cvIngles)">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        CV (EN)
+      </a>
+      <a class="botao botao-secundario" href="assets/curriculo/Maria_Pereira_PT.pdf" download hreflang="pt-BR" [attr.aria-label]="idioma.tr(textos.cvPortugues)">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        CV (PT-BR)
+      </a>
+    </div>
+
+    <ul class="links-rapidos" [attr.aria-label]="idioma.tr(textos.perfis)">
+      <li><a href="https://www.linkedin.com/in/madi-pereira" target="_blank" rel="noopener noreferrer"><img src="assets/icones/linkedin.svg" alt="" />LinkedIn</a></li>
+      <li><a href="https://github.com/madilima" target="_blank" rel="noopener noreferrer"><img src="assets/icones/github.svg" alt="" />GitHub</a></li>
+      <li class="local">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" /><circle cx="8" cy="6.5" r="1.6" stroke="currentColor" stroke-width="1.4" /></svg>
+        {{ idioma.tr(textos.local) }}
+      </li>
+    </ul>
+  </div>
+
+  <!-- Coluna da direita: áreas em que atuo, com o back-end primeiro -->
+  <ul class="trilhas" [attr.aria-label]="idioma.tr(textos.areas)">
+    <li class="trilha trilha-principal">
+      <header>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><ellipse cx="10" cy="5" rx="6" ry="2.5" stroke="currentColor" stroke-width="1.6" /><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5M4 10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5" stroke="currentColor" stroke-width="1.6" /></svg>
+        <h2>Back-end</h2>
+        <span class="foco">{{ idioma.tr(textos.foco) }}</span>
+      </header>
+      <p>{{ idioma.tr(textos.backEndTexto) }}</p>
+      <ul class="chips" [attr.aria-label]="idioma.tr(textos.backEndFerramentas)"><li>Java</li><li>Spring Boot</li><li>SQL</li><li>PostgreSQL</li><li>MySQL</li><li>{{ idioma.atual() === 'pt' ? 'POO' : 'OOP' }}</li></ul>
+    </li>
+    <li class="trilha">
+      <header>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <h2>Front-end</h2>
+      </header>
+      <p>{{ idioma.tr(textos.frontEndTexto) }}</p>
+      <ul class="chips" [attr.aria-label]="idioma.tr(textos.frontEndFerramentas)"><li>Angular</li><li>TypeScript</li><li>JavaScript</li><li>HTML/CSS</li></ul>
+    </li>
+    <li class="trilha">
+      <header>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16V10M10 16V4M16 16v-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+        <h2>{{ idioma.tr(textos.dados) }}</h2>
+      </header>
+      <p>{{ idioma.tr(textos.dadosTexto) }}</p>
+      <ul class="chips" [attr.aria-label]="idioma.tr(textos.dadosFerramentas)"><li>SQL</li><li>Power BI</li><li>Excel</li></ul>
+    </li>
+  </ul>
+</section>

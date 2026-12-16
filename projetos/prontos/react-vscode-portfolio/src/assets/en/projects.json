@@ -1,0 +1,60 @@
+[
+  {
+    "name": "GESTAO DE VAGAS BACKEND",
+    "description": "API for job management, allowing you to create, update, list, and delete job vacancies.",
+    "technologies": ["Java", "Spring"],
+    "source": "https://github.com/madilima/gestao_vagas"
+  },
+  {
+    "name": "SUPPORT TICKET",
+    "description": "API for managing technical support tickets, allowing you to create a support request ticket, update ticket information, list tickets (filtering by status), and update a ticket's status to closed.",
+    "technologies": ["JavaScript", "Node.js", "Express"],
+    "source": "https://github.com/madilima/support-ticket"
+  },
+  {
+    "name": "HAIRDAY",
+    "description": "This project was developed to be a scheduling simulator, using JavaScript techniques.",
+    "technologies": ["JavaScript", "HTML", "CSS"],
+    "source": "https://github.com/madilima/hairday",
+    "url": "http://dayforhair.madu.dev"
+  },
+  {
+    "name": "CONVERT",
+    "description": "This project involved developing a website capable of converting foreign currencies to the Brazilian Real (BRL) value.",
+    "technologies": ["JavaScript", "HTML", "CSS"],
+    "source": "https://convert.madu.dev",
+    "url": "https://convert.madu.dev"
+  },
+  {
+    "name": "ROCKETLOG BACKEND",
+    "description": "A delivery API with seller and customer profiles. It can manage order shipments, track statuses such as processing, shipped, and delivered, and log delivery movements",
+    "technologies": ["TypeScript", "Node.js", "Express"],
+    "source": "https://github.com/madilima/rocketlog"
+  },
+  {
+    "name": "REFUND SYSTEM BACKEND",
+    "description": "The user can submit requests with supporting documents, and make requests and receiving responses.",
+    "technologies": ["TypeScript", "Node.js", "Express"],
+    "source": "https://github.com/madilima/refund-system-backend"
+  },
+  {
+    "name": "REFUND SYSTEM FRONTEND",
+    "description": "Web application for requesting refunds. The application contains: Authentication pages, where the user can log in or create an account; Capable of making requests and receiving responses.",
+    "technologies": ["TypeScript", "ReactJS", "Tailwind CSS"],
+    "source": "https://refundsystem.madu.dev",
+    "url": "https://refundsystem.madu.dev"
+  },
+  {
+    "name": "SENHOR DOS ANEIS",
+    "description": "This project is a Java object-oriented battle simulator inspired by The Lord of the Rings. The system models characters, races, classes, and combat rules to simulate battles between the Fellowship of the Ring and the forces of Sauron.",
+    "technologies": ["Java", "Object-Oriented Programming"],
+    "source": "https://github.com/madilima/senhor-dos-aneis"
+  },
+  {
+    "name": "VSCODE PORTFOLIO",
+    "description": "Personal portfolio inspired by vscode asthetics, showcasing projects and skills with a unique design.",
+    "technologies": ["TypeScript", "ReactJS", "Tailwind CSS"],
+    "source": "https://github.com/madilima/vscode-portfolio",
+    "url": "https://madu.dev"
+  }
+]

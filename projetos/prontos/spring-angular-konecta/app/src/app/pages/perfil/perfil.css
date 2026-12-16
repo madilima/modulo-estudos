@@ -1,0 +1,305 @@
+.layout {
+  display: grid;
+  grid-template-columns: 19rem minmax(0, 1fr);
+  gap: 1.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  align-items: start;
+}
+
+.layout > .alerta,
+.hero {
+  grid-column: 1 / -1;
+}
+
+.lateral,
+.conteudo {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.lateral {
+  position: sticky;
+  top: 6rem;
+}
+
+/* Janela de destaque com nome e descrição */
+.hero {
+  background:
+    radial-gradient(ellipse 50% 90% at 100% 0%, rgb(255 218 219 / 0.4), transparent 70%),
+    radial-gradient(ellipse 40% 80% at 0% 100%, rgb(216 226 255 / 0.4), transparent 70%),
+    var(--superficie);
+}
+
+.contagem {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--texto-fraco);
+  white-space: nowrap;
+}
+
+.hero-corpo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 0.25rem 0.5rem;
+}
+
+.hero-texto {
+  flex: 1;
+  min-width: min(100%, 18rem);
+}
+
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.selo.azul {
+  background: var(--primaria-clara);
+  color: var(--primaria-escura);
+}
+
+.selo.rosa {
+  background: var(--secundaria);
+  color: #fff;
+}
+
+.selo.cinza {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  color: var(--texto-suave);
+}
+
+.luz {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--verde-forte);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.02em;
+}
+
+.arroba {
+  font-family: var(--fonte-mono);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--primaria);
+  vertical-align: middle;
+}
+
+.descricao {
+  display: flex;
+  gap: 0.4rem;
+  max-width: 40rem;
+  margin: 0.6rem 0 0;
+  color: var(--texto-suave);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.descricao app-icone {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--secundaria-hover);
+}
+
+.descricao.vazia {
+  font-style: italic;
+  color: var(--texto-fraco);
+}
+
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.hero .alerta {
+  margin-top: 1rem;
+}
+
+/* Janela "Perfil": foto em polaroid */
+.perfil {
+  display: grid;
+  justify-items: center;
+  padding-top: 0.5rem;
+}
+
+.moldura {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 0.5rem;
+  padding: 0.6rem 0.6rem 0.9rem;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 0.4rem;
+  box-shadow: var(--sombra-destaque);
+  transform: rotate(-2deg);
+}
+
+/* Fita adesiva */
+.moldura::before {
+  content: '';
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  width: 4.5rem;
+  height: 1.3rem;
+  transform: translateX(-50%) rotate(3deg);
+  background: rgb(255 224 131 / 0.8);
+}
+
+figcaption {
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.edicao {
+  display: grid;
+  gap: 1rem;
+}
+
+.botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* Lista estilo Finder */
+.contatos {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.contatos li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.contatos li:nth-child(even) {
+  background: var(--superficie-baixa);
+}
+
+.contatos app-icone {
+  color: var(--primaria);
+}
+
+/* Diário */
+.diario {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.mais {
+  justify-self: center;
+}
+
+.diario-vazio {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+/* Galeria */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 1.75rem 1.25rem;
+  padding: 0.75rem 0.25rem 0.25rem;
+}
+
+/* Amigos */
+.amigos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.amigo {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 0.5rem;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-grande);
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.amigo span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--primaria);
+}
+
+.amigo:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: var(--sombra);
+}
+
+.galeria .vazio,
+.amigos .vazio {
+  grid-column: 1 / -1;
+}
+
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lateral {
+    position: static;
+  }
+}
