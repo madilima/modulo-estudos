@@ -35,6 +35,12 @@
                 "output": "repo/projetos/exemplos/javascript-mini-apps"
               },
               {
+                "glob": "**/*.{html,css,js}",
+                "input": "front-end/javascript/navegador/projeto-lista-de-leitura",
+                "output": "repo/front-end/javascript/navegador/projeto-lista-de-leitura",
+                "ignore": ["**/*.test.js"]
+              },
+              {
                 "glob": "**/*",
                 "input": "projetos/exemplos/html-css-atividades",
                 "output": "repo/projetos/exemplos/html-css-atividades"

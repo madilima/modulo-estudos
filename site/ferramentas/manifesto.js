@@ -64,7 +64,7 @@ const topicos = [
     subtitulo: "Páginas construídas do zero",
     descricao:
       "Estrutura semântica, formulários, imagens e layout com Flexbox, praticados em páginas completas: de uma ficha de filme a um site institucional de três páginas e ao meu portfólio.",
-    destaques: ["Semântica", "Flexbox", "Formulários", "Box model", "Responsivo"],
+    destaques: ["Semântica", "Flexbox", "Grid", "Formulários", "Responsivo", "Acessibilidade", "Animações"],
     projetos: [
       {
         nome: "Flexbox Miau",
@@ -155,7 +155,7 @@ const topicos = [
     subtitulo: "Cinco projetos testados",
     descricao:
       "Funções, arrays, objetos, classes, módulos e consumo de API, sempre com testes. Cada projeto isola um assunto novo e reaproveita o anterior.",
-    destaques: ["Arrays", "Programação funcional", "Classes", "Módulos", "Jest", "API"],
+    destaques: ["Arrays", "Programação funcional", "Classes", "Módulos", "DOM e eventos", "fetch", "Jest"],
     projetos: [
       {
         nome: "Calculadora",
@@ -193,6 +193,13 @@ const topicos = [
         caminho: "projetos/exemplos/javascript-mini-apps/",
         tecnologias: ["JavaScript", "DOM"],
         demo: "calculadora",
+      },
+      {
+        nome: "Lista de leitura",
+        descricao: "Livros com status, filtros e busca sem acento, salvos no localStorage, com sugestões da Open Library ao digitar.",
+        caminho: "front-end/javascript/navegador/projeto-lista-de-leitura/",
+        tecnologias: ["JavaScript", "DOM", "fetch", "localStorage"],
+        demo: "lista-de-leitura",
       },
     ],
     trechos: [
@@ -246,6 +253,15 @@ const topicos = [
         linhas: [15, 48],
         contem: "return resultado;",
       },
+      {
+        titulo: "Lista de leitura: delegação de eventos",
+        nota: "Um ouvinte na lista atende todos os botões, inclusive os criados depois; closest() acha o item clicado.",
+        linguagem: "javascript",
+        arquivo: "front-end/javascript/navegador/projeto-lista-de-leitura/js/app.js",
+        linhas: [77, 96],
+        contem: 'evento.target.closest(\'[data-acao="remover"]\')',
+        destaque: true,
+      },
     ],
   },
 
@@ -256,9 +272,15 @@ const topicos = [
     area: "frontend",
     subtitulo: "JavaScript com contrato",
     descricao:
-      "Tipos, interfaces, generics e utilitários aplicados em exercícios sobre o acervo de uma biblioteca virtual: filtrar, transformar e agregar dados sem perder a tipagem pelo caminho.",
-    destaques: ["Tipos e interfaces", "Generics", "Utility types", "Enums", "Indexed access"],
+      "Onze capítulos do tsconfig aos tipos avançados: interfaces, unions e narrowing, generics, classes, utility types e como validar dados que chegam de fora. Fecha com um gerenciador de tarefas de linha de comando com testes.",
+    destaques: ["Narrowing", "Unions discriminadas", "Generics", "Utility types", "Validação de dados", "node:test"],
     projetos: [
+      {
+        nome: "Gerenciador de tarefas (CLI)",
+        descricao: "Tarefas com prioridade e prazo gravadas em JSON: regras puras, validação na fronteira, parseArgs e 9 testes com node:test.",
+        caminho: "front-end/typescript/projeto-tarefas/",
+        tecnologias: ["TypeScript", "Node.js", "node:test"],
+      },
       {
         nome: "Biblioteca virtual",
         descricao: "Exercícios de transformação de dados tipados com filter, map e reduce: livros, leitores e autores.",
@@ -275,6 +297,23 @@ const topicos = [
         linhas: [18, 30],
         contem: "export const exercicio01",
         destaque: true,
+      },
+      {
+        titulo: "Union discriminada com checagem de exaustividade",
+        nota: "O campo tipo diz qual variante é; o never no default faz uma variante nova esquecida virar erro de compilação.",
+        linguagem: "typescript",
+        arquivo: "front-end/typescript/exemplos/ex04-unions-narrowing.ts",
+        linhas: [9, 28],
+        contem: "const impossivel: never = pagamento;",
+        destaque: true,
+      },
+      {
+        titulo: "Gerenciador de tarefas: filtrar e ordenar",
+        nota: "switch sobre uma union de literais e uma ordenação em cadeia com ||: pendentes, prioridade, prazo e id.",
+        linguagem: "typescript",
+        arquivo: "front-end/typescript/projeto-tarefas/src/tarefas.ts",
+        linhas: [55, 77],
+        contem: 'case "atrasadas":',
       },
     ],
     exemplos: [
@@ -703,8 +742,8 @@ const topicos = [
     area: "backend",
     subtitulo: "SQL, joins e uma investigação",
     descricao:
-      "Modelagem, consultas e relacionamentos em SQL, terminando em uma tarefa final que usa consultas para descobrir quem roubou uma carga de vinho.",
-    destaques: ["SELECT", "JOIN", "GROUP BY", "Subqueries", "Transações"],
+      "Modelagem, consultas e relacionamentos em SQL, uma tarefa final que usa consultas para descobrir quem roubou uma carga de vinho e um módulo intermediário com CTEs, window functions, índices e SQL seguro dentro de um programa.",
+    destaques: ["JOIN", "GROUP BY", "CTE", "Window functions", "Índices e EXPLAIN", "Transações"],
     projetos: [
       {
         nome: "Tarefa final: o roubo do vinho",
@@ -736,6 +775,23 @@ const topicos = [
         arquivo: "back-end/banco-de-dados/funcao-grupo.md",
         bloco: 4,
       },
+      {
+        titulo: "Top 1 de cada grupo",
+        nota: "ROW_NUMBER com PARTITION BY numera dentro de cada categoria; a subquery em volta filtra a posição 1.",
+        linguagem: "sql",
+        arquivo: "back-end/banco-de-dados/intermediario/02-window-functions.md",
+        bloco: 4,
+        contem: "PARTITION BY categoria ORDER BY SUM(valor) DESC",
+        destaque: true,
+      },
+      {
+        titulo: "CTE recursiva: o organograma",
+        nota: "Parte de quem não tem chefe e, a cada rodada, acrescenta quem responde a alguém já encontrado.",
+        linguagem: "sql",
+        arquivo: "back-end/banco-de-dados/intermediario/01-case-coalesce-e-cte.md",
+        bloco: 9,
+        contem: "WITH RECURSIVE hierarquia",
+      },
     ],
   },
 
@@ -746,8 +802,8 @@ const topicos = [
     area: "backend",
     subtitulo: "A linguagem, do print às classes",
     descricao:
-      "Python como linguagem de programação: variáveis, condicionais, laços, estruturas de dados, funções, módulos, tratamento de erros, arquivos e classes. Os notebooks aparecem com código e saída.",
-    destaques: ["Listas e dicionários", "Funções", "List comprehension", "Exceções", "Classes"],
+      "Python como linguagem de programação: variáveis, condicionais, laços, estruturas de dados, funções, módulos, tratamento de erros, arquivos e classes. Depois, do script ao projeto: ambiente virtual, tipos, dataclasses, geradores, decoradores e testes com pytest.",
+    destaques: ["Listas e dicionários", "Funções", "Classes", "Dataclasses", "Geradores e decoradores", "pytest"],
     projetos: [
       {
         nome: "Miau.py (jogo)",
@@ -768,6 +824,12 @@ const topicos = [
         caminho: "projetos/exemplos/python-flask-todo-list/app.py",
         tecnologias: ["Python", "Flask"],
       },
+      {
+        nome: "Controle de gastos (CLI)",
+        descricao: "Gastos em CSV com resumo do mês por categoria: pacote em src/, dataclass imutável, Decimal, argparse, mypy --strict e 15 testes com pytest.",
+        caminho: "python/do-script-ao-projeto/projeto-gastos/",
+        tecnologias: ["Python", "pytest", "uv"],
+      },
     ],
     trechos: [
       {
@@ -777,6 +839,15 @@ const topicos = [
         arquivo: "projetos/exemplos/python-flask-todo-list/app.py",
         linhas: [27, 51],
         contem: "def adicionar_tarefa",
+      },
+      {
+        titulo: "Controle de gastos: validar o que vem como texto",
+        nota: "Um @classmethod converte e valida cada campo, e transforma o erro técnico numa mensagem para quem usa.",
+        linguagem: "python",
+        arquivo: "python/do-script-ao-projeto/projeto-gastos/src/gastos/modelo.py",
+        linhas: [36, 52],
+        contem: "def de_textos",
+        destaque: true,
       },
     ],
   },
@@ -1548,6 +1619,15 @@ const demos = [
     descricao: "Calculadora com teclado na tela, DEL e RESET.",
     caminho: "projetos/exemplos/javascript-mini-apps/calculadora/index.html",
     tecnologias: ["JavaScript", "DOM"],
+  },
+  {
+    id: "lista-de-leitura",
+    titulo: "Lista de leitura",
+    categoria: "mini-app",
+    descricao: "Organize livros por status, com busca sem acento e sugestões da Open Library. Tudo fica salvo no navegador.",
+    caminho: "front-end/javascript/navegador/projeto-lista-de-leitura/index.html",
+    tecnologias: ["JavaScript", "DOM", "fetch", "localStorage"],
+    leitura: "front-end/javascript/navegador/projeto-lista-de-leitura/README.md",
   },
   {
     id: "relogio-cronometro",

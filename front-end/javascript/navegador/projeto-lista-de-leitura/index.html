@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lista de leitura</title>
+    <link rel="stylesheet" href="estilo.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <header class="topo">
+      <h1>Lista de leitura</h1>
+      <p class="resumo" id="resumo" aria-live="polite"></p>
+    </header>
+
+    <main class="conteudo">
+      <section class="cartao" aria-labelledby="titulo-novo">
+        <h2 id="titulo-novo">Adicionar livro</h2>
+        <form id="formulario" novalidate>
+          <label>
+            Título
+            <input name="titulo" required minlength="2" autocomplete="off" list="sugestoes" />
+            <datalist id="sugestoes"></datalist>
+          </label>
+          <label>
+            Autora ou autor
+            <input name="autor" required />
+          </label>
+          <div class="linha">
+            <label>
+              Páginas
+              <input name="paginas" type="number" min="1" max="5000" inputmode="numeric" />
+            </label>
+            <label>
+              Status
+              <select name="status">
+                <option value="quero-ler">Quero ler</option>
+                <option value="lendo">Lendo</option>
+                <option value="lido">Lido</option>
+              </select>
+            </label>
+          </div>
+          <p class="erro" id="erro-formulario" role="alert"></p>
+          <button type="submit">Adicionar</button>
+        </form>
+        <p class="dica">Digite um título e espere um instante: as sugestões vêm da Open Library.</p>
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-lista">
+        <div class="cabecalho-lista">
+          <h2 id="titulo-lista">Meus livros</h2>
+          <div class="filtros" role="group" aria-label="Filtrar por status">
+            <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+            <button type="button" data-filtro="quero-ler" aria-pressed="false">Quero ler</button>
+            <button type="button" data-filtro="lendo" aria-pressed="false">Lendo</button>
+            <button type="button" data-filtro="lido" aria-pressed="false">Lidos</button>
+          </div>
+        </div>
+        <input id="busca" type="search" placeholder="Buscar na lista…" aria-label="Buscar na lista" />
+        <ul class="livros" id="livros"></ul>
+        <p class="vazio" id="vazio" hidden>Nenhum livro por aqui.</p>
+      </section>
+    </main>
+
+    <template id="modelo-livro">
+      <li class="livro">
+        <div>
+          <strong class="livro__titulo"></strong>
+          <span class="livro__autor"></span>
+          <span class="livro__paginas"></span>
+        </div>
+        <div class="livro__acoes">
+          <select class="livro__status" aria-label="Status do livro">
+            <option value="quero-ler">Quero ler</option>
+            <option value="lendo">Lendo</option>
+            <option value="lido">Lido</option>
+          </select>
+          <button type="button" class="livro__remover" data-acao="remover">Remover</button>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>

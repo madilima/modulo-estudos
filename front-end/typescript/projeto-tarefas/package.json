@@ -1,0 +1,17 @@
+{
+  "name": "tarefas-ts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Gerenciador de tarefas de linha de comando em TypeScript, sem dependências de execução.",
+  "bin": { "tarefas": "dist/src/cli.js" },
+  "scripts": {
+    "build": "tsc -p .",
+    "tarefas": "npm run build --silent && node dist/src/cli.js",
+    "test": "tsc -p . && node --test \"dist/test/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^6.0.0"
+  }
+}

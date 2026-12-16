@@ -146,9 +146,11 @@
    "destaques": [
     "Semântica",
     "Flexbox",
+    "Grid",
     "Formulários",
-    "Box model",
-    "Responsivo"
+    "Responsivo",
+    "Acessibilidade",
+    "Animações"
    ],
    "projetos": [
     {
@@ -269,20 +271,50 @@
      "apelido": "front-end-html-css-curso-html-aula7",
      "caminho": "front-end/html-css/curso-html/aula7.md",
      "formato": "markdown",
-     "titulo": "Aula 07 - Formulários",
-     "resumo": "Estrutura do Formulário",
-     "palavras": 191,
-     "minutos": 1,
+     "titulo": "HTML - Aula 07 - Formulários",
+     "resumo": "Formulários são o jeito de o usuário mandar dados: login, cadastro, busca, contato, checkout. Nesta aula vamos ver:",
+     "palavras": 1011,
+     "minutos": 5,
      "grupo": "Aulas"
     },
     {
      "apelido": "front-end-html-css-curso-html-aula8",
      "caminho": "front-end/html-css/curso-html/aula8.md",
      "formato": "markdown",
-     "titulo": "Aula 08 - Técnica Container, Pseudo-classes e Pseudo-elementos",
-     "resumo": "Técnica Container",
-     "palavras": 270,
-     "minutos": 1,
+     "titulo": "HTML - Aula 08 - Técnica Container, Pseudo-classes e Pseudo-elementos",
+     "resumo": "Nesta aula vamos organizar a largura do conteúdo e dar vida aos elementos com estados e enfeites feitos só com CSS:",
+     "palavras": 808,
+     "minutos": 4,
+     "grupo": "Aulas"
+    },
+    {
+     "apelido": "front-end-html-css-curso-html-aula9-grid",
+     "caminho": "front-end/html-css/curso-html/aula9-grid.md",
+     "formato": "markdown",
+     "titulo": "HTML - Aula 09 - CSS Grid na prática",
+     "resumo": "O Flexbox (aula 4) organiza itens em uma direção: uma linha ou uma coluna. O Grid organiza em duas direções ao mesmo tempo: linhas e colunas. Nesta aula:",
+     "palavras": 801,
+     "minutos": 4,
+     "grupo": "Aulas"
+    },
+    {
+     "apelido": "front-end-html-css-curso-html-aula10-variaveis-transicoes-animacoes",
+     "caminho": "front-end/html-css/curso-html/aula10-variaveis-transicoes-animacoes.md",
+     "formato": "markdown",
+     "titulo": "HTML - Aula 10 - Variáveis CSS, transições e animações",
+     "resumo": "Nesta aula vamos deixar o CSS mais fácil de manter e as páginas mais vivas:",
+     "palavras": 941,
+     "minutos": 5,
+     "grupo": "Aulas"
+    },
+    {
+     "apelido": "front-end-html-css-curso-html-aula11-projeto-final",
+     "caminho": "front-end/html-css/curso-html/aula11-projeto-final.md",
+     "formato": "markdown",
+     "titulo": "HTML - Aula 11 - Do zero ao ar: acessibilidade, SEO e publicação",
+     "resumo": "Esta aula fecha o módulo juntando tudo numa página completa e mostrando o que falta para ela estar pronta de verdade:",
+     "palavras": 1233,
+     "minutos": 6,
      "grupo": "Aulas"
     },
     {
@@ -376,7 +408,7 @@
      "grupo": "Trilha fullstack"
     }
    ],
-   "minutos": 61,
+   "minutos": 83,
    "totalTrechos": 5
   },
   {
@@ -391,8 +423,9 @@
     "Programação funcional",
     "Classes",
     "Módulos",
-    "Jest",
-    "API"
+    "DOM e eventos",
+    "fetch",
+    "Jest"
    ],
    "projetos": [
     {
@@ -462,6 +495,20 @@
      "demo": "calculadora",
      "leitura": null,
      "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/javascript-mini-apps"
+    },
+    {
+     "nome": "Lista de leitura",
+     "descricao": "Livros com status, filtros e busca sem acento, salvos no localStorage, com sugestões da Open Library ao digitar.",
+     "caminho": "front-end/javascript/navegador/projeto-lista-de-leitura/",
+     "tecnologias": [
+      "JavaScript",
+      "DOM",
+      "fetch",
+      "localStorage"
+     ],
+     "demo": "lista-de-leitura",
+     "leitura": "front-end-javascript-navegador-projeto-lista-de-leitura-readme",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/front-end/javascript/navegador/projeto-lista-de-leitura"
     }
    ],
    "numero": "03",
@@ -547,6 +594,56 @@
      "grupo": "Resumos"
     },
     {
+     "apelido": "front-end-javascript-navegador-projeto-lista-de-leitura-readme",
+     "caminho": "front-end/javascript/navegador/projeto-lista-de-leitura/README.md",
+     "formato": "markdown",
+     "titulo": "Projeto: Lista de leitura",
+     "resumo": "Uma página para organizar livros (quero ler, lendo, lido), feita com HTML, CSS e JavaScript puro. Junta os três capítulos do módulo de JavaScript no navegador:",
+     "palavras": 561,
+     "minutos": 3,
+     "grupo": "No navegador"
+    },
+    {
+     "apelido": "front-end-javascript-navegador-readme",
+     "caminho": "front-end/javascript/navegador/README.md",
+     "formato": "markdown",
+     "titulo": "JavaScript no navegador",
+     "resumo": "As aulas e o resumo de JavaScript ensinam a linguagem (variáveis, funções, arrays, objetos, promises), quase sempre rodando no Node. Este módulo ensina a parte que falta para co…",
+     "palavras": 347,
+     "minutos": 2,
+     "grupo": "No navegador"
+    },
+    {
+     "apelido": "front-end-javascript-navegador-01-dom",
+     "caminho": "front-end/javascript/navegador/01-dom.md",
+     "formato": "markdown",
+     "titulo": "1. DOM: a página como objetos",
+     "resumo": "Cada tag vira um elemento (HTMLHeadingElement, HTMLUListElement…) com propriedades e métodos. O texto dentro das tags vira nó de texto.",
+     "palavras": 803,
+     "minutos": 4,
+     "grupo": "No navegador"
+    },
+    {
+     "apelido": "front-end-javascript-navegador-02-eventos-e-formularios",
+     "caminho": "front-end/javascript/navegador/02-eventos-e-formularios.md",
+     "formato": "markdown",
+     "titulo": "2. Eventos e formulários",
+     "resumo": "❌ Evite onclick=\"...\" no HTML e botao.onclick = ...: misturam código com marcação e só permitem um ouvinte por evento.",
+     "palavras": 852,
+     "minutos": 4,
+     "grupo": "No navegador"
+    },
+    {
+     "apelido": "front-end-javascript-navegador-03-armazenamento-fetch-e-modulos",
+     "caminho": "front-end/javascript/navegador/03-armazenamento-fetch-e-modulos.md",
+     "formato": "markdown",
+     "titulo": "3. Armazenamento, fetch e módulos",
+     "resumo": "⚠️ fetch só rejeita em falha de rede. Um 404 ou 500 chega como resposta \"normal\", com resposta.ok === false. Sempre confira ok (ou status).",
+     "palavras": 968,
+     "minutos": 5,
+     "grupo": "No navegador"
+    },
+    {
      "apelido": "front-end-javascript-desafios",
      "caminho": "front-end/javascript/desafios.md",
      "formato": "markdown",
@@ -617,8 +714,8 @@
      "grupo": "Projetos"
     }
    ],
-   "minutos": 167,
-   "totalTrechos": 6
+   "minutos": 185,
+   "totalTrechos": 7
   },
   {
    "id": "typescript",
@@ -626,15 +723,28 @@
    "sigla": "TS",
    "area": "frontend",
    "subtitulo": "JavaScript com contrato",
-   "descricao": "Tipos, interfaces, generics e utilitários aplicados em exercícios sobre o acervo de uma biblioteca virtual: filtrar, transformar e agregar dados sem perder a tipagem pelo caminho.",
+   "descricao": "Onze capítulos do tsconfig aos tipos avançados: interfaces, unions e narrowing, generics, classes, utility types e como validar dados que chegam de fora. Fecha com um gerenciador de tarefas de linha de comando com testes.",
    "destaques": [
-    "Tipos e interfaces",
+    "Narrowing",
+    "Unions discriminadas",
     "Generics",
     "Utility types",
-    "Enums",
-    "Indexed access"
+    "Validação de dados",
+    "node:test"
    ],
    "projetos": [
+    {
+     "nome": "Gerenciador de tarefas (CLI)",
+     "descricao": "Tarefas com prioridade e prazo gravadas em JSON: regras puras, validação na fronteira, parseArgs e 9 testes com node:test.",
+     "caminho": "front-end/typescript/projeto-tarefas/",
+     "tecnologias": [
+      "TypeScript",
+      "Node.js",
+      "node:test"
+     ],
+     "leitura": "front-end-typescript-projeto-tarefas-readme",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/front-end/typescript/projeto-tarefas"
+    },
     {
      "nome": "Biblioteca virtual",
      "descricao": "Exercícios de transformação de dados tipados com filter, map e reduce: livros, leitores e autores.",
@@ -649,6 +759,126 @@
    "numero": "04",
    "materiais": [
     {
+     "apelido": "front-end-typescript-readme",
+     "caminho": "front-end/typescript/README.md",
+     "formato": "markdown",
+     "titulo": "TypeScript: do básico ao intermediário",
+     "resumo": "Material de estudo de TypeScript com teoria, exemplos que compilam e rodam, as mensagens de erro do compilador traduzidas e um mini projeto de linha de comando com testes: um ge…",
+     "palavras": 529,
+     "minutos": 3,
+     "grupo": "Visão geral"
+    },
+    {
+     "apelido": "front-end-typescript-01-o-que-e-typescript",
+     "caminho": "front-end/typescript/01-o-que-e-typescript.md",
+     "formato": "markdown",
+     "titulo": "1. O que é TypeScript",
+     "resumo": "Em JavaScript, dobrar(\"21\") roda e devolve 42 (o * converte o texto), mas \"21\" + 1 daria \"211\". Esse tipo de surpresa só aparece rodando, às vezes em produção. O TypeScript apon…",
+     "palavras": 710,
+     "minutos": 4,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "front-end-typescript-02-ambiente-e-tsconfig",
+     "caminho": "front-end/typescript/02-ambiente-e-tsconfig.md",
+     "formato": "markdown",
+     "titulo": "2. Ambiente, tsc e tsconfig.json",
+     "resumo": "💡 Instale por projeto, não global (npm i -g): cada projeto fixa a sua versão no package.json, e quem clonar o repositório usa a mesma.",
+     "palavras": 713,
+     "minutos": 4,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "front-end-typescript-03-tipos-basicos",
+     "caminho": "front-end/typescript/03-tipos-basicos.md",
+     "formato": "markdown",
+     "titulo": "3. Tipos básicos",
+     "resumo": "Exemplo do capítulo: exemplos/ex01-tipos-basicos.ts.",
+     "palavras": 814,
+     "minutos": 4,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "front-end-typescript-04-funcoes",
+     "caminho": "front-end/typescript/04-funcoes.md",
+     "formato": "markdown",
+     "titulo": "4. Funções",
+     "resumo": "Exemplo do capítulo: exemplos/ex02-funcoes.ts.",
+     "palavras": 722,
+     "minutos": 4,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "front-end-typescript-05-objetos-interfaces-e-types",
+     "caminho": "front-end/typescript/05-objetos-interfaces-e-types.md",
+     "formato": "markdown",
+     "titulo": "5. Objetos: interface e type",
+     "resumo": "Exemplo do capítulo: exemplos/ex03-objetos.ts.",
+     "palavras": 653,
+     "minutos": 3,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "front-end-typescript-06-unions-e-narrowing",
+     "caminho": "front-end/typescript/06-unions-e-narrowing.md",
+     "formato": "markdown",
+     "titulo": "6. Unions e narrowing",
+     "resumo": "Exemplo do capítulo: exemplos/ex04-unions-narrowing.ts.",
+     "palavras": 737,
+     "minutos": 4,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "front-end-typescript-07-generics",
+     "caminho": "front-end/typescript/07-generics.md",
+     "formato": "markdown",
+     "titulo": "7. Generics",
+     "resumo": "Exemplo do capítulo: exemplos/ex05-generics.ts.",
+     "palavras": 698,
+     "minutos": 3,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "front-end-typescript-08-classes-enums-e-modulos",
+     "caminho": "front-end/typescript/08-classes-enums-e-modulos.md",
+     "formato": "markdown",
+     "titulo": "8. Classes, enums e módulos",
+     "resumo": "Exemplo do capítulo: exemplos/ex06-classes.ts.",
+     "palavras": 897,
+     "minutos": 4,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "front-end-typescript-09-tipos-avancados",
+     "caminho": "front-end/typescript/09-tipos-avancados.md",
+     "formato": "markdown",
+     "titulo": "9. Tipos avançados",
+     "resumo": "Exemplo do capítulo: exemplos/ex07-tipos-avancados.ts.",
+     "palavras": 861,
+     "minutos": 4,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "front-end-typescript-10-typescript-na-pratica",
+     "caminho": "front-end/typescript/10-typescript-na-pratica.md",
+     "formato": "markdown",
+     "titulo": "10. TypeScript na prática",
+     "resumo": "Exemplo do capítulo: exemplos/ex08-dados-de-fora.ts. Projeto: projeto-tarefas/.",
+     "palavras": 997,
+     "minutos": 5,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "front-end-typescript-11-coisas-uteis-e-entrevista",
+     "caminho": "front-end/typescript/11-coisas-uteis-e-entrevista.md",
+     "formato": "markdown",
+     "titulo": "11. Coisas úteis, glossário e entrevista",
+     "resumo": "O número do erro (TS2322) ajuda a buscar na internet.",
+     "palavras": 1352,
+     "minutos": 7,
+     "grupo": "Capítulos"
+    },
+    {
      "apelido": "front-end-typescript-typescript-resumo",
      "caminho": "front-end/typescript/typescript-resumo.md",
      "formato": "markdown",
@@ -657,10 +887,20 @@
      "palavras": 945,
      "minutos": 5,
      "grupo": "Resumos"
+    },
+    {
+     "apelido": "front-end-typescript-projeto-tarefas-readme",
+     "caminho": "front-end/typescript/projeto-tarefas/README.md",
+     "formato": "markdown",
+     "titulo": "Mini projeto: gerenciador de tarefas (CLI) em TypeScript",
+     "resumo": "Um programa de linha de comando para anotar tarefas com prioridade e prazo, grava tudo num tarefas.json. Junta o que a trilha de TypeScript ensina: unions de literais, interface…",
+     "palavras": 595,
+     "minutos": 3,
+     "grupo": "Projetos"
     }
    ],
-   "minutos": 5,
-   "totalTrechos": 2
+   "minutos": 57,
+   "totalTrechos": 4
   },
   {
    "id": "react",
@@ -2360,12 +2600,13 @@
    "sigla": "SQL",
    "area": "backend",
    "subtitulo": "SQL, joins e uma investigação",
-   "descricao": "Modelagem, consultas e relacionamentos em SQL, terminando em uma tarefa final que usa consultas para descobrir quem roubou uma carga de vinho.",
+   "descricao": "Modelagem, consultas e relacionamentos em SQL, uma tarefa final que usa consultas para descobrir quem roubou uma carga de vinho e um módulo intermediário com CTEs, window functions, índices e SQL seguro dentro de um programa.",
    "destaques": [
-    "SELECT",
     "JOIN",
     "GROUP BY",
-    "Subqueries",
+    "CTE",
+    "Window functions",
+    "Índices e EXPLAIN",
     "Transações"
    ],
    "projetos": [
@@ -2512,6 +2753,56 @@
      "palavras": 425,
      "minutos": 2,
      "grupo": "Resumos"
+    },
+    {
+     "apelido": "back-end-banco-de-dados-intermediario-readme",
+     "caminho": "back-end/banco-de-dados/intermediario/README.md",
+     "formato": "markdown",
+     "titulo": "SQL intermediário",
+     "resumo": "O resumo de banco de dados e as aulas cobrem o básico: criar tabelas, constraints, SELECT, WHERE, GROUP BY, JOIN, subqueries, views, transações e índices. Este módulo vai além,…",
+     "palavras": 356,
+     "minutos": 2,
+     "grupo": "Intermediário"
+    },
+    {
+     "apelido": "back-end-banco-de-dados-intermediario-01-case-coalesce-e-cte",
+     "caminho": "back-end/banco-de-dados/intermediario/01-case-coalesce-e-cte.md",
+     "formato": "markdown",
+     "titulo": "1. CASE, COALESCE e CTEs",
+     "resumo": "Base: loja.sql e a view venda do README.",
+     "palavras": 1170,
+     "minutos": 6,
+     "grupo": "Intermediário"
+    },
+    {
+     "apelido": "back-end-banco-de-dados-intermediario-02-window-functions",
+     "caminho": "back-end/banco-de-dados/intermediario/02-window-functions.md",
+     "formato": "markdown",
+     "titulo": "2. Window functions",
+     "resumo": "A sintaxe é sempre funcao() OVER (PARTITION BY ... ORDER BY ...).",
+     "palavras": 1296,
+     "minutos": 6,
+     "grupo": "Intermediário"
+    },
+    {
+     "apelido": "back-end-banco-de-dados-intermediario-03-integridade-transacoes-e-indices",
+     "caminho": "back-end/banco-de-dados/intermediario/03-integridade-transacoes-e-indices.md",
+     "formato": "markdown",
+     "titulo": "3. Integridade, transações e índices na prática",
+     "resumo": "Base: loja.sql. O resumo tem a sintaxe básica de cada constraint.",
+     "palavras": 1450,
+     "minutos": 7,
+     "grupo": "Intermediário"
+    },
+    {
+     "apelido": "back-end-banco-de-dados-intermediario-04-sql-na-aplicacao",
+     "caminho": "back-end/banco-de-dados/intermediario/04-sql-na-aplicacao.md",
+     "formato": "markdown",
+     "titulo": "4. SQL dentro de um programa",
+     "resumo": "Exemplo do capítulo: sql_na_aplicacao.py. Ele usa o sqlite3, que vem com o Python, para rodar em qualquer máquina sem servidor:",
+     "palavras": 1147,
+     "minutos": 6,
+     "grupo": "Intermediário"
     },
     {
      "apelido": "back-end-banco-de-dados-tarefa-final-investigacao-explicada",
@@ -2694,8 +2985,8 @@
      "grupo": "Exercícios"
     }
    ],
-   "minutos": 89,
-   "totalTrechos": 3
+   "minutos": 116,
+   "totalTrechos": 5
   },
   {
    "id": "python",
@@ -2703,13 +2994,14 @@
    "sigla": "PY",
    "area": "backend",
    "subtitulo": "A linguagem, do print às classes",
-   "descricao": "Python como linguagem de programação: variáveis, condicionais, laços, estruturas de dados, funções, módulos, tratamento de erros, arquivos e classes. Os notebooks aparecem com código e saída.",
+   "descricao": "Python como linguagem de programação: variáveis, condicionais, laços, estruturas de dados, funções, módulos, tratamento de erros, arquivos e classes. Depois, do script ao projeto: ambiente virtual, tipos, dataclasses, geradores, decoradores e testes com pytest.",
    "destaques": [
     "Listas e dicionários",
     "Funções",
-    "List comprehension",
-    "Exceções",
-    "Classes"
+    "Classes",
+    "Dataclasses",
+    "Geradores e decoradores",
+    "pytest"
    ],
    "projetos": [
     {
@@ -2744,6 +3036,18 @@
      ],
      "leitura": null,
      "github": "https://github.com/madilima/modulo-estudos/blob/main/projetos/exemplos/python-flask-todo-list/app.py"
+    },
+    {
+     "nome": "Controle de gastos (CLI)",
+     "descricao": "Gastos em CSV com resumo do mês por categoria: pacote em src/, dataclass imutável, Decimal, argparse, mypy --strict e 15 testes com pytest.",
+     "caminho": "python/do-script-ao-projeto/projeto-gastos/",
+     "tecnologias": [
+      "Python",
+      "pytest",
+      "uv"
+     ],
+     "leitura": "python-do-script-ao-projeto-projeto-gastos-readme",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/python/do-script-ao-projeto/projeto-gastos"
     }
    ],
    "numero": "12",
@@ -2777,6 +3081,176 @@
      "palavras": 507,
      "minutos": 3,
      "grupo": "Resumos"
+    },
+    {
+     "apelido": "python-fundamentos-comentarios-em-python",
+     "caminho": "python/fundamentos/Comentários em Python.ipynb",
+     "formato": "notebook",
+     "titulo": "Comentários em Python",
+     "resumo": "",
+     "palavras": 75,
+     "minutos": 1,
+     "grupo": "Fundamentos"
+    },
+    {
+     "apelido": "python-fundamentos-entrada-de-dados-em-python",
+     "caminho": "python/fundamentos/Entrada de Dados em Python.ipynb",
+     "formato": "notebook",
+     "titulo": "Entrada de Dados em Python",
+     "resumo": "",
+     "palavras": 173,
+     "minutos": 1,
+     "grupo": "Fundamentos"
+    },
+    {
+     "apelido": "python-fundamentos-exercicios",
+     "caminho": "python/fundamentos/exercicios.ipynb",
+     "formato": "notebook",
+     "titulo": "📚 Pack de Exercícios - Python Fundamentos",
+     "resumo": "Bem-vindo ao pack de exercícios! Complete cada exercício nas células de código fornecidas.",
+     "palavras": 2259,
+     "minutos": 11,
+     "grupo": "Fundamentos"
+    },
+    {
+     "apelido": "python-fundamentos-formatacao-de-strings",
+     "caminho": "python/fundamentos/Formatação de Strings.ipynb",
+     "formato": "notebook",
+     "titulo": "Formatação de Strings",
+     "resumo": "As f-strings são uma maneira de inserir variáveis e expressões diretamente dentro de uma string, de forma fácil e legível.",
+     "palavras": 278,
+     "minutos": 1,
+     "grupo": "Fundamentos"
+    },
+    {
+     "apelido": "python-fundamentos-gabarito",
+     "caminho": "python/fundamentos/gabarito.ipynb",
+     "formato": "notebook",
+     "titulo": "✅ Gabarito - Pack de Exercícios Python Fundamentos",
+     "resumo": "Este notebook contém as soluções comentadas de todos os exercícios.",
+     "palavras": 4434,
+     "minutos": 22,
+     "grupo": "Fundamentos"
+    },
+    {
+     "apelido": "python-fundamentos-if-elif-else",
+     "caminho": "python/fundamentos/If elif else.ipynb",
+     "formato": "notebook",
+     "titulo": "If elif else",
+     "resumo": "As estruturas condicionais são utilizadas para que o programa tome uma decisão com base em uma condição, que pode ser verdadeira ou falsa. Caso a condição seja verdadeira, ele r…",
+     "palavras": 258,
+     "minutos": 1,
+     "grupo": "Fundamentos"
+    },
+    {
+     "apelido": "python-fundamentos-laco-de-repeticao-for",
+     "caminho": "python/fundamentos/Laço de Repetição FOR.ipynb",
+     "formato": "notebook",
+     "titulo": "Laço de Repetição FOR",
+     "resumo": "O for é uma estrutura de repetição usada para percorrer uma sequência de dados como listas, strings, intervalos numéricos, entre outros.",
+     "palavras": 253,
+     "minutos": 1,
+     "grupo": "Fundamentos"
+    },
+    {
+     "apelido": "python-fundamentos-laco-de-repeticao-while",
+     "caminho": "python/fundamentos/Laço de Repetição While.ipynb",
+     "formato": "notebook",
+     "titulo": "Laço de Repetição While",
+     "resumo": "O laço de repetição while é uma estrutura de repetição que continua executando um bloco de código enquanto a condição definida for verdadeira.",
+     "palavras": 237,
+     "minutos": 1,
+     "grupo": "Fundamentos"
+    },
+    {
+     "apelido": "python-fundamentos-operadores-aritmeticos",
+     "caminho": "python/fundamentos/Operadores Aritméticos.ipynb",
+     "formato": "notebook",
+     "titulo": "Operadores Aritméticos",
+     "resumo": "Os operadores aritméticos são utilizados para realizar cálculos matemáticos entre números (Que podem estar dentro de variáveis)",
+     "palavras": 199,
+     "minutos": 1,
+     "grupo": "Fundamentos"
+    },
+    {
+     "apelido": "python-fundamentos-operadores-atribuicao",
+     "caminho": "python/fundamentos/Operadores Atribuição.ipynb",
+     "formato": "notebook",
+     "titulo": "Operadores de Atribuição",
+     "resumo": "Os operadores de atribuição são usados para armazenar valores em variáveis, e também para atualizar esses valores com base em operações matemáticas ou lógicas.",
+     "palavras": 218,
+     "minutos": 1,
+     "grupo": "Fundamentos"
+    },
+    {
+     "apelido": "python-fundamentos-operadores-logicos",
+     "caminho": "python/fundamentos/Operadores Lógicos.ipynb",
+     "formato": "notebook",
+     "titulo": "Operadores Lógicos",
+     "resumo": "Os operadores lógicos são usados para conectar duas ou mais expressões booleanas, ou seja, expressões que retornam True ou False.",
+     "palavras": 150,
+     "minutos": 1,
+     "grupo": "Fundamentos"
+    },
+    {
+     "apelido": "python-fundamentos-operadores-relacionais",
+     "caminho": "python/fundamentos/Operadores Relacionais.ipynb",
+     "formato": "notebook",
+     "titulo": "Operadores Relacionais",
+     "resumo": "Os Operadores relacionais servem para comparar valores. O resultado de uma comparação sempre será um valor booleano: True (verdadeiro) ou False (falso).",
+     "palavras": 141,
+     "minutos": 1,
+     "grupo": "Fundamentos"
+    },
+    {
+     "apelido": "python-fundamentos-percorrendo-e-fatiando-strings",
+     "caminho": "python/fundamentos/Percorrendo e Fatiando Strings.ipynb",
+     "formato": "notebook",
+     "titulo": "Percorrendo e Fatiando Strings",
+     "resumo": "",
+     "palavras": 115,
+     "minutos": 1,
+     "grupo": "Fundamentos"
+    },
+    {
+     "apelido": "python-fundamentos-saida-de-dados-em-python",
+     "caminho": "python/fundamentos/Saída de Dados em Python.ipynb",
+     "formato": "notebook",
+     "titulo": "Saída de Dados em Python",
+     "resumo": "",
+     "palavras": 172,
+     "minutos": 1,
+     "grupo": "Fundamentos"
+    },
+    {
+     "apelido": "python-fundamentos-strings",
+     "caminho": "python/fundamentos/Strings.ipynb",
+     "formato": "notebook",
+     "titulo": "STRINGS",
+     "resumo": "Uma string é uma variável do tipo texto. Ela possui diversos métodos em Python. O tipo de dados de uma string em Python é o str. Vamos conhecer os principais métodos de string.",
+     "palavras": 530,
+     "minutos": 3,
+     "grupo": "Fundamentos"
+    },
+    {
+     "apelido": "python-fundamentos-variaveis-e-tipos-de-dados",
+     "caminho": "python/fundamentos/Variáveis e Tipos de Dados.ipynb",
+     "formato": "notebook",
+     "titulo": "Variáveis e Tipos de Dados",
+     "resumo": "",
+     "palavras": 130,
+     "minutos": 1,
+     "grupo": "Fundamentos"
+    },
+    {
+     "apelido": "python-fundamentos-while-true-break-e-continue",
+     "caminho": "python/fundamentos/While True, Break e Continue.ipynb",
+     "formato": "notebook",
+     "titulo": "While True, Break e Continue",
+     "resumo": "",
+     "palavras": 196,
+     "minutos": 1,
+     "grupo": "Fundamentos"
     },
     {
      "apelido": "python-estrutura-de-dados-dicionarios-aninhados",
@@ -3029,176 +3503,6 @@
      "grupo": "Funções e módulos"
     },
     {
-     "apelido": "python-fundamentos-comentarios-em-python",
-     "caminho": "python/fundamentos/Comentários em Python.ipynb",
-     "formato": "notebook",
-     "titulo": "Comentários em Python",
-     "resumo": "",
-     "palavras": 75,
-     "minutos": 1,
-     "grupo": "Fundamentos"
-    },
-    {
-     "apelido": "python-fundamentos-entrada-de-dados-em-python",
-     "caminho": "python/fundamentos/Entrada de Dados em Python.ipynb",
-     "formato": "notebook",
-     "titulo": "Entrada de Dados em Python",
-     "resumo": "",
-     "palavras": 173,
-     "minutos": 1,
-     "grupo": "Fundamentos"
-    },
-    {
-     "apelido": "python-fundamentos-exercicios",
-     "caminho": "python/fundamentos/exercicios.ipynb",
-     "formato": "notebook",
-     "titulo": "📚 Pack de Exercícios - Python Fundamentos",
-     "resumo": "Bem-vindo ao pack de exercícios! Complete cada exercício nas células de código fornecidas.",
-     "palavras": 2259,
-     "minutos": 11,
-     "grupo": "Fundamentos"
-    },
-    {
-     "apelido": "python-fundamentos-formatacao-de-strings",
-     "caminho": "python/fundamentos/Formatação de Strings.ipynb",
-     "formato": "notebook",
-     "titulo": "Formatação de Strings",
-     "resumo": "As f-strings são uma maneira de inserir variáveis e expressões diretamente dentro de uma string, de forma fácil e legível.",
-     "palavras": 278,
-     "minutos": 1,
-     "grupo": "Fundamentos"
-    },
-    {
-     "apelido": "python-fundamentos-gabarito",
-     "caminho": "python/fundamentos/gabarito.ipynb",
-     "formato": "notebook",
-     "titulo": "✅ Gabarito - Pack de Exercícios Python Fundamentos",
-     "resumo": "Este notebook contém as soluções comentadas de todos os exercícios.",
-     "palavras": 4434,
-     "minutos": 22,
-     "grupo": "Fundamentos"
-    },
-    {
-     "apelido": "python-fundamentos-if-elif-else",
-     "caminho": "python/fundamentos/If elif else.ipynb",
-     "formato": "notebook",
-     "titulo": "If elif else",
-     "resumo": "As estruturas condicionais são utilizadas para que o programa tome uma decisão com base em uma condição, que pode ser verdadeira ou falsa. Caso a condição seja verdadeira, ele r…",
-     "palavras": 258,
-     "minutos": 1,
-     "grupo": "Fundamentos"
-    },
-    {
-     "apelido": "python-fundamentos-laco-de-repeticao-for",
-     "caminho": "python/fundamentos/Laço de Repetição FOR.ipynb",
-     "formato": "notebook",
-     "titulo": "Laço de Repetição FOR",
-     "resumo": "O for é uma estrutura de repetição usada para percorrer uma sequência de dados como listas, strings, intervalos numéricos, entre outros.",
-     "palavras": 253,
-     "minutos": 1,
-     "grupo": "Fundamentos"
-    },
-    {
-     "apelido": "python-fundamentos-laco-de-repeticao-while",
-     "caminho": "python/fundamentos/Laço de Repetição While.ipynb",
-     "formato": "notebook",
-     "titulo": "Laço de Repetição While",
-     "resumo": "O laço de repetição while é uma estrutura de repetição que continua executando um bloco de código enquanto a condição definida for verdadeira.",
-     "palavras": 237,
-     "minutos": 1,
-     "grupo": "Fundamentos"
-    },
-    {
-     "apelido": "python-fundamentos-operadores-aritmeticos",
-     "caminho": "python/fundamentos/Operadores Aritméticos.ipynb",
-     "formato": "notebook",
-     "titulo": "Operadores Aritméticos",
-     "resumo": "Os operadores aritméticos são utilizados para realizar cálculos matemáticos entre números (Que podem estar dentro de variáveis)",
-     "palavras": 199,
-     "minutos": 1,
-     "grupo": "Fundamentos"
-    },
-    {
-     "apelido": "python-fundamentos-operadores-atribuicao",
-     "caminho": "python/fundamentos/Operadores Atribuição.ipynb",
-     "formato": "notebook",
-     "titulo": "Operadores de Atribuição",
-     "resumo": "Os operadores de atribuição são usados para armazenar valores em variáveis, e também para atualizar esses valores com base em operações matemáticas ou lógicas.",
-     "palavras": 218,
-     "minutos": 1,
-     "grupo": "Fundamentos"
-    },
-    {
-     "apelido": "python-fundamentos-operadores-logicos",
-     "caminho": "python/fundamentos/Operadores Lógicos.ipynb",
-     "formato": "notebook",
-     "titulo": "Operadores Lógicos",
-     "resumo": "Os operadores lógicos são usados para conectar duas ou mais expressões booleanas, ou seja, expressões que retornam True ou False.",
-     "palavras": 150,
-     "minutos": 1,
-     "grupo": "Fundamentos"
-    },
-    {
-     "apelido": "python-fundamentos-operadores-relacionais",
-     "caminho": "python/fundamentos/Operadores Relacionais.ipynb",
-     "formato": "notebook",
-     "titulo": "Operadores Relacionais",
-     "resumo": "Os Operadores relacionais servem para comparar valores. O resultado de uma comparação sempre será um valor booleano: True (verdadeiro) ou False (falso).",
-     "palavras": 141,
-     "minutos": 1,
-     "grupo": "Fundamentos"
-    },
-    {
-     "apelido": "python-fundamentos-percorrendo-e-fatiando-strings",
-     "caminho": "python/fundamentos/Percorrendo e Fatiando Strings.ipynb",
-     "formato": "notebook",
-     "titulo": "Percorrendo e Fatiando Strings",
-     "resumo": "",
-     "palavras": 115,
-     "minutos": 1,
-     "grupo": "Fundamentos"
-    },
-    {
-     "apelido": "python-fundamentos-saida-de-dados-em-python",
-     "caminho": "python/fundamentos/Saída de Dados em Python.ipynb",
-     "formato": "notebook",
-     "titulo": "Saída de Dados em Python",
-     "resumo": "",
-     "palavras": 172,
-     "minutos": 1,
-     "grupo": "Fundamentos"
-    },
-    {
-     "apelido": "python-fundamentos-strings",
-     "caminho": "python/fundamentos/Strings.ipynb",
-     "formato": "notebook",
-     "titulo": "STRINGS",
-     "resumo": "Uma string é uma variável do tipo texto. Ela possui diversos métodos em Python. O tipo de dados de uma string em Python é o str. Vamos conhecer os principais métodos de string.",
-     "palavras": 530,
-     "minutos": 3,
-     "grupo": "Fundamentos"
-    },
-    {
-     "apelido": "python-fundamentos-variaveis-e-tipos-de-dados",
-     "caminho": "python/fundamentos/Variáveis e Tipos de Dados.ipynb",
-     "formato": "notebook",
-     "titulo": "Variáveis e Tipos de Dados",
-     "resumo": "",
-     "palavras": 130,
-     "minutos": 1,
-     "grupo": "Fundamentos"
-    },
-    {
-     "apelido": "python-fundamentos-while-true-break-e-continue",
-     "caminho": "python/fundamentos/While True, Break e Continue.ipynb",
-     "formato": "notebook",
-     "titulo": "While True, Break e Continue",
-     "resumo": "",
-     "palavras": 196,
-     "minutos": 1,
-     "grupo": "Fundamentos"
-    },
-    {
      "apelido": "python-intermediario-01-conversao-de-tipos",
      "caminho": "python/intermediario/01_Conversao_de_tipos.ipynb",
      "formato": "notebook",
@@ -3329,6 +3633,96 @@
      "grupo": "Intermediário"
     },
     {
+     "apelido": "python-do-script-ao-projeto-projeto-gastos-pytest-cache-readme",
+     "caminho": "python/do-script-ao-projeto/projeto-gastos/.pytest_cache/README.md",
+     "formato": "markdown",
+     "titulo": "pytest cache directory",
+     "resumo": "This directory contains data from the pytest's cache plugin,",
+     "palavras": 40,
+     "minutos": 1,
+     "grupo": "Do script ao projeto"
+    },
+    {
+     "apelido": "python-do-script-ao-projeto-projeto-gastos-venv-lib-python3-12-site-packages-mypy-typeshed-stdlib-typeshed-readme",
+     "caminho": "python/do-script-ao-projeto/projeto-gastos/.venv/lib/python3.12/site-packages/mypy/typeshed/stdlib/_typeshed/README.md",
+     "formato": "markdown",
+     "titulo": "Utility types for typeshed",
+     "resumo": "This package and its submodules contain various common types used by",
+     "palavras": 169,
+     "minutos": 1,
+     "grupo": "Do script ao projeto"
+    },
+    {
+     "apelido": "python-do-script-ao-projeto-projeto-gastos-readme",
+     "caminho": "python/do-script-ao-projeto/projeto-gastos/README.md",
+     "formato": "markdown",
+     "titulo": "Projeto: controle de gastos (CLI)",
+     "resumo": "Um programa de linha de comando para registrar gastos e ver o resumo do mês, gravando num CSV. Junta o módulo Do script ao projeto: pacote em src/, pyproject.toml, dataclass imu…",
+     "palavras": 700,
+     "minutos": 4,
+     "grupo": "Do script ao projeto"
+    },
+    {
+     "apelido": "python-do-script-ao-projeto-readme",
+     "caminho": "python/do-script-ao-projeto/README.md",
+     "formato": "markdown",
+     "titulo": "Python: do script ao projeto",
+     "resumo": "Os cadernos de fundamentos, estruturas de dados, funções e módulos e intermediário ensinam a linguagem, um assunto por vez, no Colab. Este módulo ensina o que falta para sair do…",
+     "palavras": 278,
+     "minutos": 1,
+     "grupo": "Do script ao projeto"
+    },
+    {
+     "apelido": "python-do-script-ao-projeto-01-ambiente-e-estrutura",
+     "caminho": "python/do-script-ao-projeto/01-ambiente-e-estrutura.md",
+     "formato": "markdown",
+     "titulo": "1. Ambiente virtual, dependências e estrutura",
+     "resumo": "Sem ele, toda biblioteca vai para o Python global da máquina. Aí:",
+     "palavras": 783,
+     "minutos": 4,
+     "grupo": "Do script ao projeto"
+    },
+    {
+     "apelido": "python-do-script-ao-projeto-02-tipos-e-dataclasses",
+     "caminho": "python/do-script-ao-projeto/02-tipos-e-dataclasses.md",
+     "formato": "markdown",
+     "titulo": "2. Type hints, dataclasses e enums",
+     "resumo": "Exemplo do capítulo: exemplos/ex02_tipos_e_dataclasses.py.",
+     "palavras": 840,
+     "minutos": 4,
+     "grupo": "Do script ao projeto"
+    },
+    {
+     "apelido": "python-do-script-ao-projeto-03-poo-na-pratica",
+     "caminho": "python/do-script-ao-projeto/03-poo-na-pratica.md",
+     "formato": "markdown",
+     "titulo": "3. POO na prática",
+     "resumo": "Exemplo do capítulo: exemplos/ex03_poo.py. O caderno Classes e objetos tem o básico (__init__, self, atributos e métodos).",
+     "palavras": 1017,
+     "minutos": 5,
+     "grupo": "Do script ao projeto"
+    },
+    {
+     "apelido": "python-do-script-ao-projeto-04-geradores-decoradores-contexto",
+     "caminho": "python/do-script-ao-projeto/04-geradores-decoradores-contexto.md",
+     "formato": "markdown",
+     "titulo": "4. Geradores, decoradores e gerenciadores de contexto",
+     "resumo": "Exemplo do capítulo: exemplos/ex04_iteradores_geradores_decoradores.py.",
+     "palavras": 936,
+     "minutos": 5,
+     "grupo": "Do script ao projeto"
+    },
+    {
+     "apelido": "python-do-script-ao-projeto-05-testes-com-pytest",
+     "caminho": "python/do-script-ao-projeto/05-testes-com-pytest.md",
+     "formato": "markdown",
+     "titulo": "5. Testes com pytest",
+     "resumo": "Os exemplos deste capítulo são os testes reais do projeto de gastos.",
+     "palavras": 843,
+     "minutos": 4,
+     "grupo": "Do script ao projeto"
+    },
+    {
      "apelido": "jogos-miau-py-readme",
      "caminho": "jogos/miau-py/README.md",
      "formato": "markdown",
@@ -3359,8 +3753,8 @@
      "grupo": "Desafios"
     }
    ],
-   "minutos": 235,
-   "totalTrechos": 1
+   "minutos": 264,
+   "totalTrechos": 2
   },
   {
    "id": "python-dados",
@@ -5231,6 +5625,19 @@
    "executavel": false
   },
   {
+   "id": "javascript--lista-de-leitura-delegacao-de-eventos",
+   "topico": "javascript",
+   "titulo": "Lista de leitura: delegação de eventos",
+   "nota": "Um ouvinte na lista atende todos os botões, inclusive os criados depois; closest() acha o item clicado.",
+   "linguagem": "javascript",
+   "arquivo": "front-end/javascript/navegador/projeto-lista-de-leitura/js/app.js",
+   "referencia": "linhas 77–96",
+   "tipo": "trecho",
+   "destaque": true,
+   "linhas": 19,
+   "executavel": false
+  },
+  {
    "id": "typescript--filtrar-e-mapear-sem-perder-o-tipo",
    "topico": "typescript",
    "titulo": "Filtrar e mapear sem perder o tipo",
@@ -5241,6 +5648,32 @@
    "tipo": "trecho",
    "destaque": true,
    "linhas": 13,
+   "executavel": false
+  },
+  {
+   "id": "typescript--union-discriminada-com-checagem-de-exaustividade",
+   "topico": "typescript",
+   "titulo": "Union discriminada com checagem de exaustividade",
+   "nota": "O campo tipo diz qual variante é; o never no default faz uma variante nova esquecida virar erro de compilação.",
+   "linguagem": "typescript",
+   "arquivo": "front-end/typescript/exemplos/ex04-unions-narrowing.ts",
+   "referencia": "linhas 9–28",
+   "tipo": "trecho",
+   "destaque": true,
+   "linhas": 20,
+   "executavel": false
+  },
+  {
+   "id": "typescript--gerenciador-de-tarefas-filtrar-e-ordenar",
+   "topico": "typescript",
+   "titulo": "Gerenciador de tarefas: filtrar e ordenar",
+   "nota": "switch sobre uma union de literais e uma ordenação em cadeia com ||: pendentes, prioridade, prazo e id.",
+   "linguagem": "typescript",
+   "arquivo": "front-end/typescript/projeto-tarefas/src/tarefas.ts",
+   "referencia": "linhas 55–77",
+   "tipo": "trecho",
+   "destaque": false,
+   "linhas": 23,
    "executavel": false
   },
   {
@@ -6375,6 +6808,32 @@
    "executavel": false
   },
   {
+   "id": "banco-de-dados--top-1-de-cada-grupo",
+   "topico": "banco-de-dados",
+   "titulo": "Top 1 de cada grupo",
+   "nota": "ROW_NUMBER com PARTITION BY numera dentro de cada categoria; a subquery em volta filtra a posição 1.",
+   "linguagem": "sql",
+   "arquivo": "back-end/banco-de-dados/intermediario/02-window-functions.md",
+   "referencia": "bloco 5",
+   "tipo": "trecho",
+   "destaque": true,
+   "linhas": 6,
+   "executavel": false
+  },
+  {
+   "id": "banco-de-dados--cte-recursiva-o-organograma",
+   "topico": "banco-de-dados",
+   "titulo": "CTE recursiva: o organograma",
+   "nota": "Parte de quem não tem chefe e, a cada rodada, acrescenta quem responde a alguém já encontrado.",
+   "linguagem": "sql",
+   "arquivo": "back-end/banco-de-dados/intermediario/01-case-coalesce-e-cte.md",
+   "referencia": "bloco 10",
+   "tipo": "trecho",
+   "destaque": false,
+   "linhas": 12,
+   "executavel": false
+  },
+  {
    "id": "python--to-do-list-em-flask",
    "topico": "python",
    "titulo": "To-Do List em Flask",
@@ -6385,6 +6844,19 @@
    "tipo": "trecho",
    "destaque": false,
    "linhas": 25,
+   "executavel": false
+  },
+  {
+   "id": "python--controle-de-gastos-validar-o-que-vem-como-texto",
+   "topico": "python",
+   "titulo": "Controle de gastos: validar o que vem como texto",
+   "nota": "Um @classmethod converte e valida cada campo, e transforma o erro técnico numa mensagem para quem usa.",
+   "linguagem": "python",
+   "arquivo": "python/do-script-ao-projeto/projeto-gastos/src/gastos/modelo.py",
+   "referencia": "linhas 36–52",
+   "tipo": "trecho",
+   "destaque": true,
+   "linhas": 17,
    "executavel": false
   },
   {
@@ -6893,7 +7365,9 @@
   "html-css--botoes-base-primario-e-secundario": ".botao {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 8px;\n  width: 302px;\n  height: 48px;\n  border: 1px solid var(--cor-secundaria);\n  border-radius: 4px;\n  font-weight: 500;\n  text-decoration: none;\n}\n\n.botao img {\n  width: 24px;\n  height: 24px;\n}\n\n.botao-primario {\n  border-color: var(--cor-secundaria-dark);\n  background-color: var(--cor-secundaria-dark);\n  color: var(--cor-branco);\n}\n\n.botao-primario:hover {\n  border-color: var(--cor-secundaria);\n  background-color: var(--cor-secundaria);\n}\n\n.botao-secundario {\n  background-color: var(--cor-branco);\n  color: var(--cor-secundaria);\n}\n\n.botao-secundario:hover {\n  background-color: var(--cor-cinza-claro);\n}",
   "javascript--super-array-push-e-pop-na-mao": "export default class SuperArray {\n  constructor(itens = []) {\n    this.itens = itens;\n  }\n\n  /**\n   * Adiciona um item novo ao final do SuperArray.\n   * @param {*} item Item a ser adicionado no array.\n   * @returns {void}\n   */\n  push(item) {\n    this.itens[this.itens.length] = item;\n  }\n\n  /**\n   * Remove e devolve o último item do SuperArray.\n   * @returns {*} O item removido, ou undefined se o array estiver vazio.\n   */\n  pop() {\n    if (this.itens.length === 0) {\n      return undefined;\n    }\n\n    const ultimo = this.itens[this.itens.length - 1];\n    this.itens.length = this.itens.length - 1;\n\n    return ultimo;\n  }",
   "javascript--films-array-funcional-puro": "/**\n * Filtra as series com ano de estreia maior ou igual ao ano informado\n * e retorna apenas os titulos.\n *\n * @param {Array<Object>} series listagem de series\n * @param {number} ano ano minimo de estreia\n * @returns {Array<string>} titulos das series filtradas\n */\nexport function filtrarPorAnoDeEstreia(series, ano) {\n  return series\n    .filter((serie) => serie.anoEstreia >= ano)\n    .map((serie) => serie.titulo);\n}\n\n/**\n * Verifica se algum ator informado participa do elenco de alguma serie.\n *\n * @param {Array<Object>} series listagem de series\n * @param {string} ator nome do ator procurado\n * @returns {boolean} true quando o ator esta em algum elenco\n */\nexport function possuiAtorNoElenco(series, ator) {\n  const procurado = normalizarNome(ator);\n\n  return series.some((serie) =>\n    serie.elenco.some((nome) => normalizarNome(nome) === procurado)\n  );\n}",
+  "javascript--lista-de-leitura-delegacao-de-eventos": "// --- delegação de eventos: um ouvinte na lista atende todos os itens, até os que ainda não existem\nlista.addEventListener(\"click\", (evento) => {\n  const botao = evento.target.closest('[data-acao=\"remover\"]');\n  if (!botao) return;\n  const id = botao.closest(\".livro\").dataset.id;\n  const livro = estado.livros.find((outro) => outro.id === id);\n  if (livro && confirm(`Remover \"${livro.titulo}\"?`)) {\n    atualizar(() => (estado.livros = estado.livros.filter((outro) => outro.id !== id)));\n  }\n});\n\nlista.addEventListener(\"change\", (evento) => {\n  if (!evento.target.matches(\".livro__status\")) return;\n  const id = evento.target.closest(\".livro\").dataset.id;\n  atualizar(() => {\n    const livro = estado.livros.find((outro) => outro.id === id);\n    if (livro) livro.status = evento.target.value;\n  });\n});",
   "typescript--filtrar-e-mapear-sem-perder-o-tipo": "const MEDIA_AVALIACOES_MINIMA = 4;\n\nexport const exercicio01 = (\n  livros: Livro[],\n  anoLimite: Livro[\"anoPublicacao\"],\n): Livro[\"titulo\"][] =>\n  livros\n    .filter(\n      (livro) =>\n        livro.anoPublicacao < anoLimite &&\n        calculaMedia(livro.avaliacoes) >= MEDIA_AVALIACOES_MINIMA,\n    )\n    .map((livro) => livro.titulo);",
+  "typescript--union-discriminada-com-checagem-de-exaustividade": "type Pagamento =\n  | { tipo: \"pix\"; chave: string }\n  | { tipo: \"cartao\"; numeroFinal: string; parcelas: number }\n  | { tipo: \"boleto\"; vencimento: string };\n\nfunction descreverPagamento(pagamento: Pagamento): string {\n  switch (pagamento.tipo) {\n    case \"pix\":\n      return `Pix para ${pagamento.chave}`;\n    case \"cartao\":\n      return `Cartão final ${pagamento.numeroFinal} em ${pagamento.parcelas}x`;\n    case \"boleto\":\n      return `Boleto com vencimento em ${pagamento.vencimento}`;\n    default: {\n      // Se alguém criar uma variante nova e esquecer de tratar, isto não compila.\n      const impossivel: never = pagamento;\n      return impossivel;\n    }\n  }\n}",
   "react--uselocalstorage-um-usestate-que-se-salva": "// Hook personalizado: um useState que se salva no localStorage\nimport { useEffect, useState } from 'react'\n\nexport function useLocalStorage<T>(chave: string, valorInicial: T) {\n  // Inicialização \"preguiçosa\": a função só roda na PRIMEIRA renderização\n  const [valor, setValor] = useState<T>(() => {\n    try {\n      const salvo = localStorage.getItem(chave)\n      return salvo !== null ? (JSON.parse(salvo) as T) : valorInicial\n    } catch {\n      return valorInicial // JSON inválido ou localStorage bloqueado\n    }\n  })\n\n  // Sincroniza com o \"mundo externo\" sempre que o valor mudar\n  useEffect(() => {\n    try {\n      localStorage.setItem(chave, JSON.stringify(valor))\n    } catch {\n      // armazenamento cheio ou bloqueado (ex.: aba anônima): ignora\n    }\n  }, [chave, valor])\n\n  return [valor, setValor] as const\n}",
   "nextjs--server-action-validada-com-zod": "\"use server\";\n// Tudo o que este arquivo exporta vira um Server Action: uma função que roda\n// no servidor, mas que o formulário do navegador consegue chamar.\nimport { updateTag } from \"next/cache\";\nimport { z } from \"zod\";\nimport { salvarRecado } from \"@/lib/recados\";\n\n// O navegador pode mandar QUALQUER coisa: valide sempre no servidor\nconst esquema = z.object({\n  nome: z.string().trim().min(2, \"Escreva pelo menos 2 letras\").max(40, \"Máximo de 40 letras\"),\n  mensagem: z.string().trim().min(3, \"Mensagem muito curta\").max(280, \"Máximo de 280 caracteres\"),\n});\n\nexport type EstadoRecado = {\n  ok: boolean;\n  erros?: { nome?: string[]; mensagem?: string[] };\n  valores?: { nome: string; mensagem: string };\n};\n\nexport async function enviarRecado(_anterior: EstadoRecado, formData: FormData): Promise<EstadoRecado> {\n  const valores = {\n    nome: String(formData.get(\"nome\") ?? \"\"),\n    mensagem: String(formData.get(\"mensagem\") ?? \"\"),\n  };\n\n  const resultado = esquema.safeParse(valores);\n  if (!resultado.success) {\n    // Erro esperado: devolvemos como VALOR (não lançamos exceção)\n    return { ok: false, erros: z.flattenError(resultado.error).fieldErrors, valores };\n  }\n\n  await salvarRecado(resultado.data);\n  updateTag(\"recados\"); // expira o cache: a lista aparece atualizada na hora\n  return { ok: true };\n}",
   "angular--carrinho-um-store-com-signals": "@Service()\nexport class Carrinho {\n  // O signal \"de verdade\" é privado: só o serviço altera\n  private readonly _itens = signal<ItemCarrinho[]>([]);\n\n  // Para fora, só leitura\n  readonly itens = this._itens.asReadonly();\n  readonly quantidade = computed(() => this._itens().reduce((soma, i) => soma + i.quantidade, 0));\n  readonly total = computed(() =>\n    this._itens().reduce((soma, i) => soma + i.preco * i.quantidade, 0),\n  );\n\n  adicionar(produto: Omit<ItemCarrinho, 'quantidade'>) {\n    this._itens.update((itens) => {\n      const existente = itens.find((i) => i.id === produto.id);\n      if (existente) {\n        return itens.map((i) => (i.id === produto.id ? { ...i, quantidade: i.quantidade + 1 } : i));\n      }\n      return [...itens, { ...produto, quantidade: 1 }];\n    });\n  }\n\n  remover(id: number) {\n    this._itens.update((itens) => itens.filter((i) => i.id !== id));\n  }\n\n  esvaziar() {\n    this._itens.set([]);\n  }\n}",
@@ -6901,6 +7375,8 @@
   "go--validar-cpf-o-padrao-valor-error": "// somenteDigitos remove pontos, traço e espaços.\n// Devolve erro se encontrar letras ou outros símbolos.\nfunc somenteDigitos(cpf string) (string, error) {\n\tvar sb strings.Builder\n\tfor _, r := range cpf {\n\t\tswitch {\n\t\tcase r >= '0' && r <= '9':\n\t\t\tsb.WriteRune(r)\n\t\tcase strings.ContainsRune(separadoresAceitos, r):\n\t\t\t// ignora\n\t\tdefault:\n\t\t\treturn \"\", fmt.Errorf(\"%w: %q\", ErrCaractereLixo, r)\n\t\t}\n\t}\n\treturn sb.String(), nil\n}\n\n// digitoVerificador calcula um dígito a partir dos primeiros n dígitos.\n// Pesos: n+1, n, ..., 2. Resto < 2 vira 0; senão, 11 - resto.\nfunc digitoVerificador(digitos []int) int {\n\tsoma := 0\n\tpeso := len(digitos) + 1\n\tfor _, d := range digitos {\n\t\tsoma += d * peso\n\t\tpeso--\n\t}\n\tresto := soma % 11\n\tif resto < 2 {\n\t\treturn 0\n\t}\n\treturn 11 - resto\n}",
   "cobol--tabela-price-em-um-compute": " PROCEDURE DIVISION.\n 0000-PRINCIPAL.\n     PERFORM 1000-CALCULAR-PARCELA\n     PERFORM 2000-MOSTRAR-CABECALHO\n     MOVE WS-VALOR-FINANCIADO TO WS-SALDO-DEVEDOR\n     PERFORM 3000-CALCULAR-MES\n         VARYING WS-N FROM 1 BY 1\n         UNTIL WS-N > WS-QTD-PARCELAS\n     PERFORM 4000-MOSTRAR-TOTAIS\n     STOP RUN.\n\n*----------------------------------------------------------------\n* PMT = PV * I / (1 - (1 + I) ** -N)\n*----------------------------------------------------------------\n 1000-CALCULAR-PARCELA.\n     COMPUTE WS-PARCELA ROUNDED =\n         WS-VALOR-FINANCIADO * WS-TAXA-MENSAL\n         / (1 - (1 + WS-TAXA-MENSAL) ** (- WS-QTD-PARCELAS)).",
   "banco-de-dados--quem-mais-comprou-vinho": "SELECT\n  pessoa_id,\n  nome_pessoa,\n  tipo_pessoa,                       -- F = pessoa física, J = pessoa jurídica (empresa)\n  COUNT(*)         AS qtd_compras,\n  SUM(qtde)        AS total_garrafas,\n  SUM(valor_item)  AS total_gasto\nFROM investigacao_compra\nWHERE data_compra >= DATE '2024-11-18' - INTERVAL '6 months'   -- 6 meses antes do crime\nGROUP BY pessoa_id, nome_pessoa, tipo_pessoa\nHAVING COUNT(*) > 1                                            -- mais de 1 compra\nORDER BY total_gasto DESC;",
+  "banco-de-dados--top-1-de-cada-grupo": "SELECT categoria, produto, vendido FROM (\n  SELECT categoria, produto, SUM(valor) AS vendido,\n         ROW_NUMBER() OVER (PARTITION BY categoria ORDER BY SUM(valor) DESC) AS posicao\n  FROM venda GROUP BY categoria, produto\n) ranking\nWHERE posicao = 1;",
+  "python--controle-de-gastos-validar-o-que-vem-como-texto": "@classmethod\ndef de_textos(cls, data: str, descricao: str, valor: str, categoria: str) -> Gasto:\n    \"\"\"Monta um Gasto a partir de texto (do terminal ou do CSV), validando cada campo.\"\"\"\n    try:\n        dia = date.fromisoformat(data)\n    except ValueError:\n        raise ErroDeGasto(f\"data inválida: {data!r} (use AAAA-MM-DD)\") from None\n    try:\n        quantia = Decimal(valor.replace(\",\", \".\"))\n    except InvalidOperation:\n        raise ErroDeGasto(f\"valor inválido: {valor!r}\") from None\n    try:\n        tipo = Categoria(categoria.strip().lower())\n    except ValueError:\n        opcoes = \", \".join(c.value for c in Categoria)\n        raise ErroDeGasto(f\"categoria inválida: {categoria!r} (opções: {opcoes})\") from None\n    return cls(dia, descricao.strip(), quantia.quantize(Decimal(\"0.01\")), tipo)",
   "python-dados--pandas-na-pratica": "df = pd.DataFrame({\n    \"produto\": [\"Mouse\", \"Teclado\", \"Monitor\", \"Cabo\"],\n    \"preco\":   [45.0, 120.0, 890.0, 15.0],\n    \"estoque\": [30, 12, 5, 100],\n    \"setor\":   [\"Perif\", \"Perif\", \"Tela\", \"Acess\"]\n})\nprint(df)\n#    produto  preco  estoque  setor\n# 0    Mouse   45.0       30  Perif\n# 1  Teclado  120.0       12  Perif\n# 2  Monitor  890.0        5   Tela\n# 3     Cabo   15.0      100  Acess",
   "r--filtrando-os-pares-de-um-vetor": "numeros <- 1:10   # o \":\" cria a sequência 1, 2, 3, ..., 10\nnumeros\n\n# %% é o operador de RESTO da divisão.\n# Um número é par quando o resto da divisão por 2 é zero.\nnumeros %% 2 == 0   # mostra TRUE/FALSE para cada posição\n\n# Usando esse TRUE/FALSE entre colchetes, ficam só os TRUE\npares <- numeros[numeros %% 2 == 0]\nprint(pares)  # 2 4 6 8 10",
   "r--do-dado-bruto-a-resposta-com-dplyr": "# qual produto mais rendeu em cada loja, e quanto ele representa da receita da loja?\nvendas |>\n  drop_na(quantidade) |>\n  mutate(receita = quantidade * preco_unitario) |>\n  summarise(receita = sum(receita), .by = c(loja, produto)) |>\n  mutate(participacao = round(receita / sum(receita) * 100, 1), .by = loja) |>\n  slice_max(receita, n = 1, by = loja) |>\n  arrange(desc(receita))",
@@ -6923,7 +7399,7 @@
    "topicos": [
     "javascript"
    ],
-   "total": 7,
+   "total": 8,
    "amostra": "javascript--super-array-push-e-pop-na-mao"
   },
   {
@@ -6946,7 +7422,7 @@
     "angular",
     "spring-angular"
    ],
-   "total": 47,
+   "total": 49,
    "amostra": "typescript--filtrar-e-mapear-sem-perder-o-tipo"
   },
   {
@@ -7062,8 +7538,8 @@
     "python-dados",
     "analytics"
    ],
-   "total": 5,
-   "amostra": "python-dados--pandas-na-pratica"
+   "total": 6,
+   "amostra": "python--controle-de-gastos-validar-o-que-vem-como-texto"
   },
   {
    "id": "r",
@@ -7101,7 +7577,7 @@
     "banco-de-dados",
     "sql-dados"
    ],
-   "total": 4,
+   "total": 6,
    "amostra": "banco-de-dados--quem-mais-comprou-vinho"
   }
  ],
@@ -7423,6 +7899,22 @@
    "leitura": null,
    "url": "repo/projetos/exemplos/javascript-mini-apps/calculadora/index.html",
    "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/javascript-mini-apps/calculadora"
+  },
+  {
+   "id": "lista-de-leitura",
+   "titulo": "Lista de leitura",
+   "categoria": "mini-app",
+   "descricao": "Organize livros por status, com busca sem acento e sugestões da Open Library. Tudo fica salvo no navegador.",
+   "caminho": "front-end/javascript/navegador/projeto-lista-de-leitura/index.html",
+   "tecnologias": [
+    "JavaScript",
+    "DOM",
+    "fetch",
+    "localStorage"
+   ],
+   "leitura": "front-end-javascript-navegador-projeto-lista-de-leitura-readme",
+   "url": "repo/front-end/javascript/navegador/projeto-lista-de-leitura/index.html",
+   "github": "https://github.com/madilima/modulo-estudos/tree/main/front-end/javascript/navegador/projeto-lista-de-leitura"
   },
   {
    "id": "relogio-cronometro",

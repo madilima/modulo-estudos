@@ -1,0 +1,23 @@
+[project]
+name = "gastos"
+version = "1.0.0"
+description = "Controle de gastos pessoais pela linha de comando, gravando em CSV."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+gastos = "gastos.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "mypy>=1.10"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+files = ["src"]

@@ -24,6 +24,12 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "5505", "-d", "animacoes"],
       "port": 5505
+    },
+    {
+      "name": "lista-de-leitura",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "5507", "--bind", "127.0.0.1", "-d", "front-end/javascript/navegador/projeto-lista-de-leitura"],
+      "port": 5507
     }
   ]
 }
