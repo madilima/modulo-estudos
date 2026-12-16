@@ -1110,20 +1110,14 @@ const topicos = [
 
   {
     id: "projetos",
-    titulo: "Projetos & TCC",
-    sigla: "TCC",
+    titulo: "Projetos & portfólios",
+    sigla: "PRJ",
     area: "extras",
     subtitulo: "Onde tudo se junta",
     descricao:
-      "Os projetos maiores: The Cresims, um jogo de console em Node.js inspirado em The Sims; o UniMatrícula, sistema de matrícula em React; e os portfólios que nasceram deste caderno.",
-    destaques: ["Node.js", "Jest", "React", "Express", "Planejamento"],
+      "Os projetos maiores: o UniMatrícula, sistema de matrícula em React, e os portfólios que nasceram deste caderno.",
+    destaques: ["React", "Express", "TypeScript", "Canvas", "Planejamento"],
     projetos: [
-      {
-        nome: "The Cresims (TCC)",
-        descricao: "Jogo de console: crie personagens, administre energia, higiene, carreira e relacionamentos.",
-        caminho: "projetos/prontos/the-cresims-tcc/cresim/",
-        tecnologias: ["Node.js", "Jest"],
-      },
       {
         nome: "UniMatrícula",
         descricao: "Sistema universitário de matrícula e atendimento, com visão de secretaria e de aluno.",
@@ -1210,7 +1204,6 @@ const regras = [
   ["projetos/prontos/spring-angular-meu-caixa/", "spring-angular", "Meu Caixa", 11],
   ["projetos/prontos/spring-angular-kardex/", "spring-angular", "Kardex", 12],
   ["projetos/prontos/spring-angular-konecta/", "spring-angular", "Konecta", 13],
-  ["projetos/prontos/the-cresims-tcc/", "projetos", "The Cresims (TCC)"],
   ["projetos/prontos/portfolio/", "projetos", "Caderno & portfólio"],
   ["projetos/prontos/unimatricula/", "projetos", "UniMatrícula"],
   ["idiomas/espanhol/", "espanhol"],
@@ -1656,7 +1649,7 @@ const categoriasDeDemo = [
 ];
 
 // ---------------------------------------------------------------------------
-// Projetos publicados fora deste repositório (aparecem na trilha "Projetos & TCC")
+// Projetos publicados fora deste repositório (aparecem na trilha "Projetos & portfólios")
 // ---------------------------------------------------------------------------
 
 const publicados = [

@@ -650,48 +650,6 @@ const topicos = [
     projetos: [],
     trechos: [],
   },
-  {
-    id: "tcc",
-    numero: "10",
-    titulo: "TCC — The Cresims",
-    subtitulo: "Um jogo de vida no terminal",
-    descricao:
-      "O trabalho de conclusão: The Cresims, um jogo interativo de console em Node.js inspirado em The Sims. Cada personagem tem vida útil, energia, habilidades, carreira e relacionamentos que evoluem com a passagem do tempo — e tudo é jogado por menus no terminal.",
-    destaques: ["Node.js", "node:test", "Passagem de tempo", "Menus no terminal", "CI"],
-    pastas: ["tcc/"],
-    projetos: [
-      {
-        nome: "Relacionamentos do Cresim",
-        descricao:
-          "Requisito 05: interações entre personagens que somam ou tiram pontos e mudam o nível do relacionamento — de inimizade a amor.",
-        caminho: "tcc/cresim/relacionamentoCresim.js",
-        tecnologias: ["JavaScript", "Node.js"],
-      },
-      {
-        nome: "Energia do Cresim",
-        descricao:
-          "Requisito 02: dormir e tirar soneca recuperam energia em blocos de tempo, com bônus por bloco extra e desconto na vida do personagem.",
-        caminho: "tcc/cresim/Energiacresim.js",
-        tecnologias: ["JavaScript", "Node.js"],
-      },
-    ],
-    trechos: [
-      {
-        arquivo: "tcc/cresim/relacionamentoCresim.js",
-        linhas: [34, 48],
-        titulo: "O nível do relacionamento sai dos pontos",
-        nota: "Toda interação soma ou subtrai pontos; a faixa em que o total cai define o que o personagem pode fazer em seguida.",
-        linguagem: "js",
-      },
-      {
-        arquivo: "tcc/cresim/Energiacresim.js",
-        linhas: [12, 22],
-        titulo: "As constantes que regem o sono",
-        nota: "Energia máxima, duração do bloco de sono e o bônus por bloco extra — as regras do requisito em cinco números.",
-        linguagem: "js",
-      },
-    ],
-  },
 ];
 
 // Projetos publicados fora da pasta formacao, com o que está no ar.

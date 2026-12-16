@@ -60,8 +60,8 @@ modulo-estudos/
 │
 ├── projetos/
 │   ├── prontos/              projetos completos (Angular, React, Next.js, Go, COBOL,
-│   │                         Spring Boot + Angular, portfólios, UniMatrícula,
-│   │                         TCC The Cresims); cada um com README e, quando
+│   │                         Spring Boot + Angular, portfólios e UniMatrícula);
+│   │                         cada um com README e, quando
 │   │                         há, um ESTUDO.md (guia de estudo do projeto)
 │   └── exemplos/             projetos de exercício (Java OO, JavaScript, mini-apps,
 │                             páginas HTML/CSS, To-Do em Flask)

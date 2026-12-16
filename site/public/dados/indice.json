@@ -4846,30 +4846,19 @@
   },
   {
    "id": "projetos",
-   "titulo": "Projetos & TCC",
-   "sigla": "TCC",
+   "titulo": "Projetos & portfólios",
+   "sigla": "PRJ",
    "area": "extras",
    "subtitulo": "Onde tudo se junta",
-   "descricao": "Os projetos maiores: The Cresims, um jogo de console em Node.js inspirado em The Sims; o UniMatrícula, sistema de matrícula em React; e os portfólios que nasceram deste caderno.",
+   "descricao": "Os projetos maiores: o UniMatrícula, sistema de matrícula em React, e os portfólios que nasceram deste caderno.",
    "destaques": [
-    "Node.js",
-    "Jest",
     "React",
     "Express",
+    "TypeScript",
+    "Canvas",
     "Planejamento"
    ],
    "projetos": [
-    {
-     "nome": "The Cresims (TCC)",
-     "descricao": "Jogo de console: crie personagens, administre energia, higiene, carreira e relacionamentos.",
-     "caminho": "projetos/prontos/the-cresims-tcc/cresim/",
-     "tecnologias": [
-      "Node.js",
-      "Jest"
-     ],
-     "leitura": null,
-     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/prontos/the-cresims-tcc/cresim"
-    },
     {
      "nome": "UniMatrícula",
      "descricao": "Sistema universitário de matrícula e atendimento, com visão de secretaria e de aluno.",
@@ -4921,36 +4910,6 @@
      "grupo": "Caderno & portfólio"
     },
     {
-     "apelido": "projetos-prontos-the-cresims-tcc-explicacao-relacionamentocresim",
-     "caminho": "projetos/prontos/the-cresims-tcc/explicacao-relacionamentoCresim.md",
-     "formato": "markdown",
-     "titulo": "Explicação do relacionamentoCresim.js",
-     "resumo": "Documentação de cada parte do arquivo que implementa o Requisito 05 - Relacionamentos.",
-     "palavras": 1130,
-     "minutos": 6,
-     "grupo": "The Cresims (TCC)"
-    },
-    {
-     "apelido": "projetos-prontos-the-cresims-tcc-tcc-entrega",
-     "caminho": "projetos/prontos/the-cresims-tcc/tcc-entrega.md",
-     "formato": "markdown",
-     "titulo": "TCC - Requisitos de Entrega",
-     "resumo": "Regras de entrega e testes obrigatórios do projeto The Cresims.",
-     "palavras": 560,
-     "minutos": 3,
-     "grupo": "The Cresims (TCC)"
-    },
-    {
-     "apelido": "projetos-prontos-the-cresims-tcc-tcc-escopo",
-     "caminho": "projetos/prontos/the-cresims-tcc/tcc-escopo.md",
-     "formato": "markdown",
-     "titulo": "TCC - Explicação do Escopo",
-     "resumo": "The Cresims é um jogo interativo de console feito em Node.js, inspirado em The Sims, mas totalmente adaptado para rodar no terminal.",
-     "palavras": 1879,
-     "minutos": 9,
-     "grupo": "The Cresims (TCC)"
-    },
-    {
      "apelido": "projetos-prontos-unimatricula-readme",
      "caminho": "projetos/prontos/unimatricula/README.md",
      "formato": "markdown",
@@ -4981,7 +4940,7 @@
      "grupo": "UniMatrícula"
     }
    ],
-   "minutos": 45,
+   "minutos": 27,
    "totalTrechos": 0
   },
   {
