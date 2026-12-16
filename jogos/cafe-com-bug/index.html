@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Café com Bug</title>
+<meta name="description" content="Jogo de Java: adivinhe a saída dos programas e encontre os bugs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <h1 class="logo">
+    <svg class="logo-xicara" viewBox="0 0 48 40" aria-hidden="true">
+      <path class="vapor" d="M15 2c-3 4 3 6 0 10M24 1c-3 4 3 6 0 10M33 2c-3 4 3 6 0 10"/>
+      <path class="xicara" d="M5 16h32v8a14 14 0 0 1-14 14h-4A14 14 0 0 1 5 24Z"/>
+      <path class="alca" d="M37 19h3a5 5 0 0 1 0 10h-4"/>
+      <circle class="bug" cx="21" cy="26" r="4"/>
+      <path class="bug-pernas" d="M15 23l3 1.5M15 29l3-1.5M27 23l-3 1.5M27 29l-3-1.5M19 21.5l-1-2.5M23 21.5l1-2.5"/>
+    </svg>
+    <span>Café com <em>Bug</em></span>
+  </h1>
+
+  <div class="progresso" aria-label="Progresso">
+    <svg class="medidor" viewBox="0 0 36 36" aria-hidden="true">
+      <defs><clipPath id="dentro"><path d="M6 10h24v10a10 10 0 0 1-10 10h-4A10 10 0 0 1 6 20Z"/></clipPath></defs>
+      <rect id="cafe-medidor" class="cafe" x="0" y="30" width="36" height="0" clip-path="url(#dentro)"/>
+      <path class="contorno" d="M6 10h24v10a10 10 0 0 1-10 10h-4A10 10 0 0 1 6 20Z"/>
+      <path class="contorno" d="M30 13h2a4 4 0 0 1 0 8h-2.5"/>
+    </svg>
+    <span><strong id="resolvidos">0</strong> de <span id="total">20</span></span>
+  </div>
+
+  <nav class="niveis" aria-label="Desafios">
+    <button type="button" id="anterior" class="seta" aria-label="Desafio anterior">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.5 1.5 3 6l5.5 4.5z"/></svg>
+    </button>
+    <button type="button" id="nivel-atual" class="nivel-atual" aria-haspopup="true" aria-expanded="false" aria-controls="menu-niveis">
+      Desafio <span id="numero">1</span>
+      <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 3.5 6 9l4.5-5.5z"/></svg>
+    </button>
+    <button type="button" id="seguinte" class="seta" aria-label="Próximo desafio">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1.5 9 6l-5.5 4.5z"/></svg>
+    </button>
+  </nav>
+  <div id="menu-niveis" class="menu" hidden>
+    <p class="menu-titulo">Cardápio de desafios</p>
+    <ol id="lista-niveis" class="lista-niveis"></ol>
+    <button type="button" id="apagar" class="apagar">Apagar progresso</button>
+  </div>
+</header>
+
+<main class="mesa">
+  <article class="cartao">
+    <p class="etiquetas">
+      <span id="modo" class="modo"></span>
+      <span id="conceito" class="conceito"></span>
+    </p>
+    <h2 id="titulo" class="titulo"></h2>
+    <p id="pedido" class="pedido"></p>
+
+    <figure class="codigo">
+      <figcaption>Main.java</figcaption>
+      <ol id="linhas" class="linhas"></ol>
+    </figure>
+
+    <div id="sintoma" class="sintoma" hidden></div>
+
+    <section id="etapa-opcoes" class="etapa" aria-labelledby="pergunta">
+      <h3 id="pergunta" class="pergunta"></h3>
+      <div id="opcoes" class="opcoes"></div>
+    </section>
+
+    <p id="aviso" class="aviso" aria-live="polite"></p>
+
+    <section id="explicacao" class="explicacao" hidden>
+      <h3>Por quê?</h3>
+      <div id="texto-explicacao"></div>
+      <details id="correcao" class="correcao" hidden>
+        <summary>Ver o código corrigido</summary>
+        <pre id="codigo-corrigido"></pre>
+      </details>
+      <button type="button" id="proximo" class="botao">Próximo desafio</button>
+    </section>
+  </article>
+</main>
+
+<footer class="rodape">
+  Todos os programas foram compilados e executados no Java 17 antes de entrar no jogo. O progresso fica salvo neste navegador.
+</footer>
+
+<div id="vitoria" class="vitoria" hidden>
+  <div class="vitoria-caixa" role="dialog" aria-labelledby="vitoria-titulo">
+    <h2 id="vitoria-titulo">Xícara cheia!</h2>
+    <p>Você resolveu os 20 desafios: divisão de inteiros, String, <code>==</code> × <code>equals</code>, estouro de <code>int</code>, <code>BigDecimal</code>, polimorfismo, sobrecarga, classes abstratas, exceções e coleções.</p>
+    <p id="vitoria-primeira"></p>
+    <button type="button" id="fechar-vitoria" class="botao">Continuar</button>
+  </div>
+</div>
+
+<p id="anuncio" class="so-leitor" aria-live="polite"></p>
+
+<script src="desafios.js"></script>
+<script src="jogo.js"></script>
+</body>
+</html>

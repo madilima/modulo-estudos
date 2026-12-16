@@ -66,7 +66,8 @@ modulo-estudos/
 │   └── exemplos/             projetos de exercício (Java OO, JavaScript, mini-apps,
 │                             páginas HTML/CSS, To-Do em Flask)
 │
-├── jogos/                    os jogos do site: Flexbox Miau, Adivinhe o número,
+├── jogos/                    os jogos do site: Flexbox Miau (CSS), Miau.py (Python),
+│                             Café com Bug (Java), Adivinhe o número,
 │                             Terras Intermédias
 ├── animacoes/                as animações em CSS/canvas do playground
 ├── idiomas/espanhol/

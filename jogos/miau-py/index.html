@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miau.py</title>
+<meta name="description" content="Jogo para aprender Python escrevendo código de verdade: leve o gato até os peixes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Sniglet:wght@800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main class="jogo">
+  <section class="painel" aria-label="Instruções e código">
+    <header class="topo">
+      <h1 class="logo">
+        <svg class="logo-gato" viewBox="0 0 40 36" aria-hidden="true">
+          <path d="M4 15 6 1l9.5 7.2Q20 6.8 24.5 8.2L34 1l2 14q3 5.5 0 11-6 9-16 9T4 26q-3-5.5 0-11Z"/>
+          <ellipse class="olho-logo" cx="13.5" cy="20" rx="2.2" ry="2.8"/>
+          <ellipse class="olho-logo" cx="26.5" cy="20" rx="2.2" ry="2.8"/>
+        </svg>
+        <span>Miau<em>.py</em></span>
+      </h1>
+      <nav class="niveis" aria-label="Fases">
+        <button type="button" id="anterior" class="seta" aria-label="Fase anterior">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.5 1.5 3 6l5.5 4.5z"/></svg>
+        </button>
+        <button type="button" id="nivel-atual" class="nivel-atual" aria-haspopup="true" aria-expanded="false" aria-controls="menu-niveis">
+          Fase <span id="numero">1</span> de <span id="total">13</span>
+          <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 3.5 6 9l4.5-5.5z"/></svg>
+        </button>
+        <button type="button" id="seguinte" class="seta" aria-label="Próxima fase">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1.5 9 6l-5.5 4.5z"/></svg>
+        </button>
+      </nav>
+      <div id="menu-niveis" class="menu" hidden>
+        <p class="menu-titulo">Escolha uma fase</p>
+        <ol id="lista-niveis" class="lista-niveis"></ol>
+        <button type="button" id="apagar" class="apagar">Apagar progresso</button>
+      </div>
+    </header>
+
+    <div class="conteudo">
+      <p class="conceito" id="conceito"></p>
+      <h2 class="titulo-fase" id="titulo-fase"></h2>
+      <div id="texto" class="texto"></div>
+
+      <ul id="requisitos" class="requisitos" aria-label="Regras desta fase"></ul>
+
+      <details class="ajuda">
+        <summary>O que o gato sabe fazer</summary>
+        <dl>
+          <dt><code>andar(passos)</code></dt><dd>anda para a frente (sem número, 1 passo)</dd>
+          <dt><code>virar_direita()</code> · <code>virar_esquerda()</code></dt><dd>gira sem sair do lugar</dd>
+          <dt><code>pegar()</code></dt><dd>pega o peixe da casa atual</dd>
+          <dt><code>tem_peixe()</code></dt><dd><code>True</code> se há peixe na casa atual</dd>
+          <dt><code>parede_a_frente()</code></dt><dd><code>True</code> se a próxima casa é parede</dd>
+          <dt><code>miar(texto)</code></dt><dd>o gato fala; <code>print()</code> escreve no console</dd>
+        </dl>
+      </details>
+
+      <div class="editor" id="editor">
+        <div id="numeros" class="numeros" aria-hidden="true"></div>
+        <textarea id="codigo" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Seu código Python" aria-describedby="atalhos"></textarea>
+      </div>
+      <p id="atalhos" class="atalhos">Ctrl + Enter roda · Tab recua 4 espaços</p>
+
+      <div class="botoes">
+        <button type="button" id="rodar" class="botao principal" disabled>Carregando o Python…</button>
+        <button type="button" id="recomecar" class="botao">Recomeçar código</button>
+        <button type="button" id="solucao" class="botao" hidden>Ver uma solução</button>
+        <button type="button" id="proximo" class="botao destaque" hidden>Próxima fase</button>
+      </div>
+
+      <div id="resultado" class="resultado" aria-live="polite"></div>
+
+      <div class="console-caixa">
+        <p class="console-titulo">Console</p>
+        <pre id="console" class="console"></pre>
+      </div>
+    </div>
+
+    <footer class="rodape">
+      Python de verdade rodando no navegador com o <a href="https://pyodide.org" target="_blank" rel="noopener">Pyodide</a>. Na primeira vez ele baixa cerca de 10 MB; depois fica guardado. O progresso fica salvo neste navegador.
+    </footer>
+  </section>
+
+  <section class="cena" aria-label="Tabuleiro">
+    <div class="cena-topo">
+      <div id="abas-mapas" class="abas" role="tablist" aria-label="Mapas desta fase"></div>
+      <label class="velocidade">
+        <input type="checkbox" id="rapido"> Rápido
+      </label>
+    </div>
+    <div id="palco" class="palco">
+      <div id="tabuleiro" class="tabuleiro" aria-hidden="true"></div>
+    </div>
+    <p id="legenda" class="legenda"></p>
+  </section>
+</main>
+
+<div id="vitoria" class="vitoria" hidden>
+  <div class="vitoria-caixa" role="dialog" aria-labelledby="vitoria-titulo">
+    <h2 id="vitoria-titulo">O gato está de barriga cheia!</h2>
+    <p>Você passou pelas 13 fases usando funções, <code>for</code>, <code>def</code>, parâmetros, <code>import</code>, <code>while</code>, <code>if</code>, f-strings, listas, strings e dicionários.</p>
+    <p>Todos esses assuntos estão na trilha de Python do Caderno Tech.</p>
+    <button type="button" id="fechar-vitoria" class="botao principal">Continuar</button>
+  </div>
+</div>
+
+<p id="anuncio" class="so-leitor" aria-live="polite"></p>
+
+<script src="niveis.js"></script>
+<script src="jogo.js"></script>
+</body>
+</html>

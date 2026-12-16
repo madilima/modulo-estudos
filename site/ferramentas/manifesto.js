@@ -510,6 +510,13 @@ const topicos = [
     destaques: ["Abstração", "Encapsulamento", "Herança", "Polimorfismo", "Streams", "JUnit"],
     projetos: [
       {
+        nome: "Café com Bug (jogo)",
+        descricao: "20 desafios: adivinhe a saída e cace bugs de compilação, de execução e de lógica, com explicação e código corrigido.",
+        caminho: "jogos/cafe-com-bug/",
+        tecnologias: ["Java"],
+        demo: "cafe-com-bug",
+      },
+      {
         nome: "1º projeto: Calculadora",
         descricao: "Primeiro contato com classes, métodos e testes automatizados.",
         caminho: "projetos/exemplos/java-oo/primeiro_projeto/",
@@ -742,6 +749,13 @@ const topicos = [
       "Python como linguagem de programação: variáveis, condicionais, laços, estruturas de dados, funções, módulos, tratamento de erros, arquivos e classes. Os notebooks aparecem com código e saída.",
     destaques: ["Listas e dicionários", "Funções", "List comprehension", "Exceções", "Classes"],
     projetos: [
+      {
+        nome: "Miau.py (jogo)",
+        descricao: "13 fases em que o seu código Python leva o gato até os peixes: for, def, import, while, if, listas e dicionários.",
+        caminho: "jogos/miau-py/",
+        tecnologias: ["Python", "Pyodide"],
+        demo: "miau-py",
+      },
       {
         nome: "To-Do List (terminal)",
         descricao: "Lista de tarefas em Python puro: adicionar, concluir, salvar e carregar de JSON.",
@@ -1171,6 +1185,8 @@ const regras = [
   ["front-end/html-css/trilha-fullstack/", "html-css", "Trilha fullstack"],
   ["projetos/exemplos/html-css-atividades/", "html-css", "Atividades"],
   ["jogos/flexbox-miau/", "html-css", "Flexbox Miau"],
+  ["jogos/miau-py/", "python", "Miau.py (jogo)"],
+  ["jogos/cafe-com-bug/", "java", "Café com Bug (jogo)"],
   ["front-end/javascript/", "javascript"],
   ["projetos/exemplos/javascript/", "javascript", "Projetos"],
   ["front-end/typescript/", "typescript"],
@@ -1366,6 +1382,40 @@ const demos = [
     ],
     leitura: "jogos/flexbox-miau/README.md",
     progresso: { chave: "flexbox-miau:v1", total: 25 },
+  },
+  {
+    id: "miau-py",
+    titulo: "Miau.py",
+    categoria: "jogo",
+    descricao:
+      "Escreva Python de verdade para levar o gato até os peixes. São 13 fases, de chamar funções a um labirinto, passando por for, def, import, while, if, listas, strings e dicionários.",
+    caminho: "jogos/miau-py/index.html",
+    tecnologias: ["Python", "Pyodide", "JavaScript"],
+    comoUsar: [
+      "Na primeira vez o Python demora alguns segundos para carregar (cerca de 10 MB, depois fica em cache).",
+      "Escreva o código no editor e aperte Rodar ou Ctrl + Enter: o gato faz exatamente o que o código manda.",
+      "Algumas fases têm vários mapas e regras (usar for, não usar if...): o código precisa funcionar em todos.",
+      "Depois de 3 tentativas aparece o botão Ver uma solução; o progresso fica salvo no navegador.",
+    ],
+    leitura: "jogos/miau-py/README.md",
+    progresso: { chave: "miau-py:v1", total: 13 },
+  },
+  {
+    id: "cafe-com-bug",
+    titulo: "Café com Bug",
+    categoria: "jogo",
+    descricao:
+      "20 desafios de Java: adivinhe o que o programa imprime e cace bugs de compilação, de execução e de lógica. Todos os programas foram compilados e executados no Java 17.",
+    caminho: "jogos/cafe-com-bug/index.html",
+    tecnologias: ["Java", "JavaScript"],
+    comoUsar: [
+      "Qual é a saída?: escolha exatamente o que o programa imprime.",
+      "Caça ao bug: clique na linha do problema e depois escolha o motivo.",
+      "Clicar na linha onde o erro aparece, mas que não é a causa, dá uma dica.",
+      "Cada resposta traz a explicação; o progresso fica salvo no navegador.",
+    ],
+    leitura: "jogos/cafe-com-bug/README.md",
+    progresso: { chave: "cafe-com-bug:v1", total: 20 },
   },
   {
     id: "adivinhe-o-numero",

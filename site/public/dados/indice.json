@@ -1361,6 +1361,17 @@
    ],
    "projetos": [
     {
+     "nome": "Café com Bug (jogo)",
+     "descricao": "20 desafios: adivinhe a saída e cace bugs de compilação, de execução e de lógica, com explicação e código corrigido.",
+     "caminho": "jogos/cafe-com-bug/",
+     "tecnologias": [
+      "Java"
+     ],
+     "demo": "cafe-com-bug",
+     "leitura": "jogos-cafe-com-bug-readme",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/cafe-com-bug"
+    },
+    {
      "nome": "1º projeto: Calculadora",
      "descricao": "Primeiro contato com classes, métodos e testes automatizados.",
      "caminho": "projetos/exemplos/java-oo/primeiro_projeto/",
@@ -1836,6 +1847,16 @@
      "grupo": "Resumos"
     },
     {
+     "apelido": "jogos-cafe-com-bug-readme",
+     "caminho": "jogos/cafe-com-bug/README.md",
+     "formato": "markdown",
+     "titulo": "Café com Bug",
+     "resumo": "Jogo de Java com 20 desafios de dois tipos:",
+     "palavras": 683,
+     "minutos": 3,
+     "grupo": "Café com Bug (jogo)"
+    },
+    {
      "apelido": "projetos-exemplos-java-oo-nono-projeto-nono-projeto",
      "caminho": "projetos/exemplos/java-oo/nono_projeto/nono-projeto.md",
      "formato": "markdown",
@@ -1926,7 +1947,7 @@
      "grupo": "Projetos"
     }
    ],
-   "minutos": 287,
+   "minutos": 290,
    "totalTrechos": 12
   },
   {
@@ -2692,6 +2713,18 @@
    ],
    "projetos": [
     {
+     "nome": "Miau.py (jogo)",
+     "descricao": "13 fases em que o seu código Python leva o gato até os peixes: for, def, import, while, if, listas e dicionários.",
+     "caminho": "jogos/miau-py/",
+     "tecnologias": [
+      "Python",
+      "Pyodide"
+     ],
+     "demo": "miau-py",
+     "leitura": "jogos-miau-py-readme",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/miau-py"
+    },
+    {
      "nome": "To-Do List (terminal)",
      "descricao": "Lista de tarefas em Python puro: adicionar, concluir, salvar e carregar de JSON.",
      "caminho": "python/todo-list-python.py",
@@ -3296,6 +3329,16 @@
      "grupo": "Intermediário"
     },
     {
+     "apelido": "jogos-miau-py-readme",
+     "caminho": "jogos/miau-py/README.md",
+     "formato": "markdown",
+     "titulo": "Miau.py",
+     "resumo": "Jogo para aprender Python escrevendo código de verdade: em cada fase, o seu programa leva o gato até os peixes. São 13 fases que seguem a trilha de Python do Caderno Tech.",
+     "palavras": 614,
+     "minutos": 3,
+     "grupo": "Miau.py (jogo)"
+    },
+    {
      "apelido": "python-desafios-lista-de-compras-lista-compras-gabarito",
      "caminho": "python/desafios/lista-de-compras/lista_compras_gabarito.ipynb",
      "formato": "notebook",
@@ -3316,7 +3359,7 @@
      "grupo": "Desafios"
     }
    ],
-   "minutos": 231,
+   "minutos": 234,
    "totalTrechos": 1
   },
   {
@@ -7145,6 +7188,55 @@
    "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/flexbox-miau"
   },
   {
+   "id": "miau-py",
+   "titulo": "Miau.py",
+   "categoria": "jogo",
+   "descricao": "Escreva Python de verdade para levar o gato até os peixes. São 13 fases, de chamar funções a um labirinto, passando por for, def, import, while, if, listas, strings e dicionários.",
+   "caminho": "jogos/miau-py/index.html",
+   "tecnologias": [
+    "Python",
+    "Pyodide",
+    "JavaScript"
+   ],
+   "comoUsar": [
+    "Na primeira vez o Python demora alguns segundos para carregar (cerca de 10 MB, depois fica em cache).",
+    "Escreva o código no editor e aperte Rodar ou Ctrl + Enter: o gato faz exatamente o que o código manda.",
+    "Algumas fases têm vários mapas e regras (usar for, não usar if...): o código precisa funcionar em todos.",
+    "Depois de 3 tentativas aparece o botão Ver uma solução; o progresso fica salvo no navegador."
+   ],
+   "leitura": "jogos-miau-py-readme",
+   "progresso": {
+    "chave": "miau-py:v1",
+    "total": 13
+   },
+   "url": "repo/jogos/miau-py/index.html",
+   "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/miau-py"
+  },
+  {
+   "id": "cafe-com-bug",
+   "titulo": "Café com Bug",
+   "categoria": "jogo",
+   "descricao": "20 desafios de Java: adivinhe o que o programa imprime e cace bugs de compilação, de execução e de lógica. Todos os programas foram compilados e executados no Java 17.",
+   "caminho": "jogos/cafe-com-bug/index.html",
+   "tecnologias": [
+    "Java",
+    "JavaScript"
+   ],
+   "comoUsar": [
+    "Qual é a saída?: escolha exatamente o que o programa imprime.",
+    "Caça ao bug: clique na linha do problema e depois escolha o motivo.",
+    "Clicar na linha onde o erro aparece, mas que não é a causa, dá uma dica.",
+    "Cada resposta traz a explicação; o progresso fica salvo no navegador."
+   ],
+   "leitura": "jogos-cafe-com-bug-readme",
+   "progresso": {
+    "chave": "cafe-com-bug:v1",
+    "total": 20
+   },
+   "url": "repo/jogos/cafe-com-bug/index.html",
+   "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/cafe-com-bug"
+  },
+  {
    "id": "adivinhe-o-numero",
    "titulo": "Guessing Game",
    "categoria": "jogo",
@@ -8347,6 +8439,84 @@
    "topico": "react"
   },
   {
+   "pergunta": "O que x guarda depois de x = intervalo(1, 10)?",
+   "opcoes": [
+    "A lista de 1 a 10",
+    "O número 10",
+    "None, porque a função imprime mas não tem return",
+    "O texto impresso"
+   ],
+   "correta": 2,
+   "explicacao": "toda função sem return devolve None.",
+   "leitura": "python-funcoes-e-modulos-funcoes-faca-voce-mesmo",
+   "topico": "python"
+  },
+  {
+   "pergunta": "Na chamada intervalo(fim=4), qual valor inic recebe?",
+   "opcoes": [
+    "0",
+    "1, o valor padrão",
+    "4",
+    "Dá erro, porque faltou inic"
+   ],
+   "correta": 1,
+   "explicacao": "parâmetros com valor padrão podem ser omitidos, e o argumento nomeado fim=4 pula o primeiro.",
+   "leitura": "python-funcoes-e-modulos-funcoes-faca-voce-mesmo",
+   "topico": "python"
+  },
+  {
+   "pergunta": "Depois de from statistics import mean, o que acontece com statistics.median(z)?",
+   "opcoes": [
+    "Funciona normalmente",
+    "Devolve None",
+    "Dá NameError, porque só o nome mean foi importado",
+    "Importa o módulo automaticamente"
+   ],
+   "correta": 2,
+   "explicacao": "o from ... import traz só os nomes listados; o nome do módulo não fica disponível.",
+   "leitura": "python-funcoes-e-modulos-tipos-de-importacao",
+   "topico": "python"
+  },
+  {
+   "pergunta": "Qual import segue a convenção da comunidade para o pandas?",
+   "opcoes": [
+    "import pandas as pa",
+    "import pandas as pd",
+    "from pandas import *",
+    "import pd"
+   ],
+   "correta": 1,
+   "explicacao": "pd é a abreviação que toda documentação e tutorial usa.",
+   "leitura": "python-funcoes-e-modulos-tipos-de-importacao",
+   "topico": "python"
+  },
+  {
+   "pergunta": "Por que evitar from numpy import *?",
+   "opcoes": [
+    "Porque é mais lento",
+    "Porque não funciona em notebooks",
+    "Porque traz nomes como sum e max que substituem os do Python sem aviso",
+    "Porque importa só metade das funções"
+   ],
+   "correta": 2,
+   "explicacao": "o import com * pode sobrescrever nomes em silêncio e esconde a origem de cada função.",
+   "leitura": "python-funcoes-e-modulos-tipos-de-importacao",
+   "topico": "python"
+  },
+  {
+   "pergunta": "Você criou um arquivo statistics.py na pasta do projeto. O que acontece com import statistics?",
+   "opcoes": [
+    "Nada muda",
+    "O Python importa o seu arquivo no lugar do módulo da biblioteca padrão",
+    "O Python junta os dois",
+    "Dá erro de sintaxe"
+   ],
+   "correta": 1,
+   "explicacao": "a pasta do script vem primeiro no sys.path, então o seu arquivo esconde o verdadeiro.",
+   "leitura": "python-funcoes-e-modulos-tipos-de-importacao",
+   "topico": "python"
+  },
+  {
    "pergunta": "Em que camada fica a regra \"livro RARO não pode ser renovado\"?",
    "opcoes": [
     "No controller",
@@ -8501,84 +8671,6 @@
    "explicacao": "ele faz o JOIN com autor e comunidade na mesma consulta.",
    "leitura": "projetos-prontos-spring-angular-konecta-estudo",
    "topico": "spring-angular"
-  },
-  {
-   "pergunta": "O que x guarda depois de x = intervalo(1, 10)?",
-   "opcoes": [
-    "A lista de 1 a 10",
-    "O número 10",
-    "None, porque a função imprime mas não tem return",
-    "O texto impresso"
-   ],
-   "correta": 2,
-   "explicacao": "toda função sem return devolve None.",
-   "leitura": "python-funcoes-e-modulos-funcoes-faca-voce-mesmo",
-   "topico": "python"
-  },
-  {
-   "pergunta": "Na chamada intervalo(fim=4), qual valor inic recebe?",
-   "opcoes": [
-    "0",
-    "1, o valor padrão",
-    "4",
-    "Dá erro, porque faltou inic"
-   ],
-   "correta": 1,
-   "explicacao": "parâmetros com valor padrão podem ser omitidos, e o argumento nomeado fim=4 pula o primeiro.",
-   "leitura": "python-funcoes-e-modulos-funcoes-faca-voce-mesmo",
-   "topico": "python"
-  },
-  {
-   "pergunta": "Depois de from statistics import mean, o que acontece com statistics.median(z)?",
-   "opcoes": [
-    "Funciona normalmente",
-    "Devolve None",
-    "Dá NameError, porque só o nome mean foi importado",
-    "Importa o módulo automaticamente"
-   ],
-   "correta": 2,
-   "explicacao": "o from ... import traz só os nomes listados; o nome do módulo não fica disponível.",
-   "leitura": "python-funcoes-e-modulos-tipos-de-importacao",
-   "topico": "python"
-  },
-  {
-   "pergunta": "Qual import segue a convenção da comunidade para o pandas?",
-   "opcoes": [
-    "import pandas as pa",
-    "import pandas as pd",
-    "from pandas import *",
-    "import pd"
-   ],
-   "correta": 1,
-   "explicacao": "pd é a abreviação que toda documentação e tutorial usa.",
-   "leitura": "python-funcoes-e-modulos-tipos-de-importacao",
-   "topico": "python"
-  },
-  {
-   "pergunta": "Por que evitar from numpy import *?",
-   "opcoes": [
-    "Porque é mais lento",
-    "Porque não funciona em notebooks",
-    "Porque traz nomes como sum e max que substituem os do Python sem aviso",
-    "Porque importa só metade das funções"
-   ],
-   "correta": 2,
-   "explicacao": "o import com * pode sobrescrever nomes em silêncio e esconde a origem de cada função.",
-   "leitura": "python-funcoes-e-modulos-tipos-de-importacao",
-   "topico": "python"
-  },
-  {
-   "pergunta": "Você criou um arquivo statistics.py na pasta do projeto. O que acontece com import statistics?",
-   "opcoes": [
-    "Nada muda",
-    "O Python importa o seu arquivo no lugar do módulo da biblioteca padrão",
-    "O Python junta os dois",
-    "Dá erro de sintaxe"
-   ],
-   "correta": 1,
-   "explicacao": "a pasta do script vem primeiro no sys.path, então o seu arquivo esconde o verdadeiro.",
-   "leitura": "python-funcoes-e-modulos-tipos-de-importacao",
-   "topico": "python"
   }
  ]
 }

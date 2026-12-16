@@ -14,6 +14,12 @@
       "port": 4300
     },
     {
+      "name": "jogos",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "5506", "--bind", "127.0.0.1", "-d", "jogos"],
+      "port": 5506
+    },
+    {
       "name": "animacoes",
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "5505", "-d", "animacoes"],
