@@ -1,0 +1,198 @@
+<app-topo [navegacao]="true" />
+
+<main class="pagina">
+  <a class="voltar" routerLink="/admin"><app-icone nome="arrow_back" /> Todas as comunidades</a>
+
+  @if (erro()) {
+    <p class="alerta" role="alert">{{ erro() }}</p>
+  }
+  @if (aviso()) {
+    <p class="aviso" role="status"><app-icone nome="check_circle" /> {{ aviso() }}</p>
+  }
+
+  @if (comunidade(); as c) {
+    @if (editando()) {
+      <app-janela titulo="Editar comunidade" icone="edit" cor="amarelo">
+        <app-form-comunidade
+          [inicial]="dadosDoForm(c)"
+          [salvando]="salvando()"
+          [erros]="errosForm()"
+          (salvar)="salvar($event)"
+          (cancelar)="editando.set(false)"
+        />
+      </app-janela>
+    } @else {
+      <app-cabecalho-comunidade
+        [nome]="c.nome"
+        [descricao]="c.descricao"
+        [imagem]="c.imagem"
+        [capa]="c.capa"
+        [totalMembros]="c.totalMembros"
+      >
+        <button type="button" class="botao secundario pequeno" (click)="abrirEdicao()">
+          <app-icone nome="edit" /> Editar nome, foto e capa
+        </button>
+        <button
+          type="button"
+          class="botao claro pequeno excluir"
+          (click)="confirmando.set({ tipo: 'comunidade' })"
+        >
+          <app-icone nome="delete" /> Excluir comunidade
+        </button>
+      </app-cabecalho-comunidade>
+    }
+
+    <div class="layout">
+      <app-janela titulo="Publicações" icone="article">
+        <span barra>{{ totalPosts() }}</span>
+
+        <ul class="posts">
+          @for (post of posts(); track post.id) {
+            <li class="post">
+              <app-avatar [usuario]="post.autor" tamanho="2.5rem" />
+              <div class="post-texto">
+                <div class="post-topo">
+                  <strong>{{ post.autor.nomeCompleto }}</strong>
+                  <small>{{ post.dataPostagem | date: 'dd/MM/yyyy HH:mm' }}</small>
+                </div>
+                <p>{{ post.conteudo }}</p>
+                @if (post.imagem; as imagem) {
+                  <img class="post-foto" [src]="imagem" alt="" loading="lazy" />
+                }
+                <div class="post-numeros">
+                  <span><app-icone nome="favorite" /> {{ post.totalCurtidas }}</span>
+                  <span><app-icone nome="chat_bubble" /> {{ post.comentarios.length }}</span>
+                  @for (tag of post.tags; track tag) {
+                    <span>#{{ tag }}</span>
+                  }
+                </div>
+              </div>
+              <button
+                type="button"
+                class="botao claro pequeno excluir"
+                [attr.aria-label]="'Excluir publicação de ' + post.autor.nomeCompleto"
+                title="Excluir publicação"
+                (click)="confirmando.set({ tipo: 'post', post: post })"
+              >
+                <app-icone nome="delete" />
+              </button>
+            </li>
+          } @empty {
+            @if (!carregandoPosts()) {
+              <p class="vazio">Nenhuma publicação nesta comunidade.</p>
+            }
+          }
+        </ul>
+
+        @if (carregandoPosts()) {
+          <p class="vazio">Carregando...</p>
+        } @else if (temMaisPosts()) {
+          <button type="button" class="botao claro pequeno mais" (click)="carregarPosts()">
+            Carregar mais
+          </button>
+        }
+      </app-janela>
+
+      <div class="lateral">
+        <app-janela titulo="Adicionar membro" icone="person_add" cor="verde">
+          <form class="busca-usuario" role="search" (ngSubmit)="buscarUsuarios()">
+            <input
+              name="buscaUsuario"
+              type="search"
+              placeholder="Nome ou e-mail"
+              aria-label="Buscar usuário para adicionar"
+              [(ngModel)]="buscaUsuario"
+            />
+            <button type="submit" class="botao secundario pequeno" aria-label="Buscar usuário">
+              <app-icone nome="search" />
+            </button>
+          </form>
+
+          @if (resultados(); as lista) {
+            <ul class="pessoas">
+              @for (usuario of lista; track usuario.id) {
+                <li>
+                  <app-avatar [usuario]="usuario" tamanho="2rem" />
+                  <span class="nome">
+                    {{ usuario.nomeCompleto }}
+                    <small>{{ usuario.email }}</small>
+                  </span>
+                  <button
+                    type="button"
+                    class="botao pequeno"
+                    [attr.aria-label]="'Adicionar ' + usuario.nomeCompleto"
+                    [disabled]="adicionandoId() === usuario.id"
+                    (click)="adicionar(usuario)"
+                  >
+                    <app-icone nome="add" />
+                  </button>
+                </li>
+              } @empty {
+                <p class="vazio">Nenhum usuário encontrado.</p>
+              }
+            </ul>
+          }
+        </app-janela>
+
+        <app-janela titulo="Membros" icone="group" cor="lavanda">
+          <span barra>{{ c.totalMembros }}</span>
+
+          <ul class="pessoas">
+            @for (membro of membros(); track membro.id) {
+              <li>
+                <app-avatar [usuario]="membro" tamanho="2rem" />
+                <span class="nome">{{ nomeDeExibicao(membro) }}</span>
+                <button
+                  type="button"
+                  class="botao claro pequeno excluir"
+                  [attr.aria-label]="'Remover ' + membro.nomeCompleto"
+                  title="Remover da comunidade"
+                  (click)="confirmando.set({ tipo: 'membro', membro: membro })"
+                >
+                  <app-icone nome="person_remove" />
+                </button>
+              </li>
+            } @empty {
+              <p class="vazio">Nenhum membro ainda.</p>
+            }
+          </ul>
+
+          @if (totalPaginasMembros() > 1) {
+            <nav class="paginacao" aria-label="Páginas de membros">
+              <button
+                type="button"
+                class="botao claro pequeno"
+                aria-label="Página anterior"
+                [disabled]="paginaMembros() === 0"
+                (click)="carregarMembros(paginaMembros() - 1)"
+              >
+                <app-icone nome="chevron_left" />
+              </button>
+              <span>{{ paginaMembros() + 1 }} de {{ totalPaginasMembros() }}</span>
+              <button
+                type="button"
+                class="botao claro pequeno"
+                aria-label="Próxima página"
+                [disabled]="paginaMembros() + 1 >= totalPaginasMembros()"
+                (click)="carregarMembros(paginaMembros() + 1)"
+              >
+                <app-icone nome="chevron_right" />
+              </button>
+            </nav>
+          }
+        </app-janela>
+      </div>
+    </div>
+  }
+
+  @if (confirmando(); as c) {
+    <app-confirmacao
+      [titulo]="tituloConfirmacao(c)"
+      [mensagem]="mensagemConfirmacao(c)"
+      [textoConfirmar]="c.tipo === 'membro' ? 'Remover' : 'Excluir'"
+      [iconeConfirmar]="c.tipo === 'membro' ? 'person_remove' : 'delete'"
+      (confirmar)="confirmar()"
+      (cancelar)="confirmando.set(null)"
+    />
+  }
+</main>

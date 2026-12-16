@@ -1,0 +1,242 @@
+<app-topo [navegacao]="true" />
+
+<main class="layout">
+  @if (erro()) {
+    <p class="alerta" role="alert">{{ erro() }}</p>
+  }
+
+  @if (perfil(); as p) {
+    <app-janela class="hero" [destaque]="true">
+      <span barra class="contagem"
+        >{{ totalPosts() }} {{ totalPosts() === 1 ? 'post' : 'posts' }} · {{ totalAmigos() }}
+        {{ totalAmigos() === 1 ? 'amigo' : 'amigos' }}</span
+      >
+
+      <div class="hero-corpo">
+        <div class="hero-texto">
+          <div class="selos">
+            @if (ehMeuPerfil()) {
+              <span class="selo azul"><app-icone nome="auto_awesome" /> Meu diário</span>
+            } @else if (p.amigo) {
+              <span class="selo rosa"
+                ><app-icone nome="favorite" [preenchido]="true" /> Vocês são amigos</span
+              >
+            }
+            <span class="selo cinza"><i class="luz"></i> {{ idade() }} anos</span>
+          </div>
+
+          <h1>
+            {{ p.nomeCompleto }}
+            @if (p.apelido) {
+              <span class="arroba">(&#64;{{ p.apelido }})</span>
+            }
+          </h1>
+
+          @if (p.descricao) {
+            <p class="descricao"><app-icone nome="auto_awesome" /> “{{ p.descricao }}”</p>
+          } @else if (ehMeuPerfil()) {
+            <p class="descricao vazia">Você ainda não escreveu uma descrição.</p>
+          }
+        </div>
+
+        <div class="hero-acoes">
+          @if (ehMeuPerfil()) {
+            @if (!editando()) {
+              <button type="button" class="botao" (click)="editar()">
+                <app-icone nome="edit" /> Editar perfil
+              </button>
+            }
+          } @else {
+            <a class="botao" [routerLink]="['/chat', p.id]"
+              ><app-icone nome="chat" /> Mandar mensagem</a
+            >
+            @if (!p.amigo) {
+              <button
+                type="button"
+                class="botao claro"
+                [disabled]="solicitacaoEnviada()"
+                (click)="adicionarAmigo()"
+              >
+                <app-icone nome="person_add" />
+                {{ solicitacaoEnviada() ? 'Solicitação enviada' : 'Adicionar aos amigos' }}
+              </button>
+            }
+          }
+        </div>
+      </div>
+
+      @if (erroAmizade()) {
+        <p class="alerta" role="alert">{{ erroAmizade() }}</p>
+      }
+    </app-janela>
+
+    <aside class="lateral">
+      <app-janela titulo="Perfil" icone="photo_camera" cor="rosa">
+        @if (editando()) {
+          <form class="edicao" ngNativeValidate (ngSubmit)="salvar()">
+            @if (errosEdicao()['geral']) {
+              <p class="alerta" role="alert">{{ errosEdicao()['geral'] }}</p>
+            }
+
+            <app-campo
+              rotulo="Nome completo"
+              [obrigatorio]="true"
+              [erro]="errosEdicao()['nomeCompleto']"
+            >
+              <input
+                name="nomeCompleto"
+                maxlength="255"
+                required
+                [(ngModel)]="edicao.nomeCompleto"
+              />
+            </app-campo>
+
+            <app-campo rotulo="Apelido (@)" [erro]="errosEdicao()['apelido']">
+              <input name="apelido" maxlength="50" [(ngModel)]="edicao.apelido" />
+            </app-campo>
+
+            <div class="campo" [class.invalido]="!!errosEdicao()['imagemPerfil']">
+              <span class="rotulo">Foto de perfil</span>
+              <app-foto-perfil [(foto)]="edicao.imagemPerfil" (erro)="mostrarErroDaFoto($event)" />
+              @if (errosEdicao()['imagemPerfil']) {
+                <small class="erro">{{ errosEdicao()['imagemPerfil'] }}</small>
+              }
+            </div>
+
+            <app-campo rotulo="Descrição" [erro]="errosEdicao()['descricao']">
+              <textarea
+                name="descricao"
+                rows="4"
+                maxlength="500"
+                placeholder="Conte um pouco sobre você"
+                [(ngModel)]="edicao.descricao"
+              ></textarea>
+            </app-campo>
+
+            <div class="botoes">
+              <button type="button" class="botao claro" (click)="editando.set(false)">
+                Cancelar
+              </button>
+              <button type="submit" class="botao" [disabled]="salvando()">
+                {{ salvando() ? 'Salvando...' : 'Salvar' }}
+              </button>
+            </div>
+          </form>
+        } @else {
+          <div class="perfil">
+            <figure class="moldura">
+              <app-avatar [usuario]="p" tamanho="12rem" [quadrado]="true" />
+              <figcaption>{{ p.apelido ? '@' + p.apelido : p.nomeCompleto }}</figcaption>
+            </figure>
+          </div>
+
+          <ul class="contatos">
+            <li>
+              <app-icone nome="mail" />
+              <a [href]="'mailto:' + p.email">{{ p.email }}</a>
+            </li>
+            <li>
+              <app-icone nome="group" />
+              {{ totalAmigos() }} {{ totalAmigos() === 1 ? 'amigo' : 'amigos' }}
+            </li>
+            <li>
+              <app-icone nome="photo_library" />
+              {{ totalFotos() }} {{ totalFotos() === 1 ? 'foto' : 'fotos' }}
+            </li>
+          </ul>
+        }
+      </app-janela>
+    </aside>
+
+    <section class="conteudo">
+      <app-janela titulo="Espaço dos amigos" icone="group" cor="lavanda">
+        <span barra>{{ totalAmigos() }}</span>
+
+        <div class="amigos">
+          @for (amigo of amigos(); track amigo.id) {
+            <a class="amigo" [routerLink]="['/perfil', amigo.id]">
+              <app-avatar [usuario]="amigo" tamanho="4.5rem" />
+              <span>{{ nomeDeExibicao(amigo) }}</span>
+            </a>
+          } @empty {
+            <p class="vazio">Nenhum amigo por aqui ainda.</p>
+          }
+        </div>
+
+        @if (totalPaginasAmigos() > 1) {
+          <nav class="paginacao" aria-label="Páginas de amigos">
+            <button
+              type="button"
+              class="botao claro pequeno"
+              [disabled]="paginaAmigos() === 0"
+              (click)="carregarAmigos(paginaAmigos() - 1)"
+            >
+              <app-icone nome="chevron_left" /> Anterior
+            </button>
+            <span>{{ paginaAmigos() + 1 }} de {{ totalPaginasAmigos() }}</span>
+            <button
+              type="button"
+              class="botao claro pequeno"
+              [disabled]="paginaAmigos() + 1 >= totalPaginasAmigos()"
+              (click)="carregarAmigos(paginaAmigos() + 1)"
+            >
+              Próxima <app-icone nome="chevron_right" />
+            </button>
+          </nav>
+        }
+      </app-janela>
+
+      <app-janela titulo="Diário" icone="menu_book" cor="primaria">
+        <span barra
+          >{{ totalPosts() }} {{ totalPosts() === 1 ? 'publicação' : 'publicações' }}</span
+        >
+
+        <div class="diario">
+          @for (post of posts(); track post.id) {
+            <app-post-card
+              [post]="post"
+              [usuarioId]="meuId()"
+              (alterado)="atualizarPost($event)"
+              (excluido)="removerPost($event)"
+            />
+          } @empty {
+            @if (!carregandoPosts()) {
+              <div class="diario-vazio">
+                <p class="vazio">Nenhuma publicação no diário ainda.</p>
+                @if (ehMeuPerfil()) {
+                  <a class="botao" routerLink="/"
+                    ><app-icone nome="edit_note" /> Criar publicação</a
+                  >
+                }
+              </div>
+            }
+          }
+
+          @if (carregandoPosts()) {
+            <p class="vazio">Carregando...</p>
+          } @else if (temMaisPosts()) {
+            <button type="button" class="botao claro mais" (click)="carregarPosts()">
+              Ver publicações anteriores
+            </button>
+          }
+        </div>
+      </app-janela>
+
+      <app-janela titulo="Álbum de fotos" icone="photo_library" cor="amarelo">
+        <span barra>{{ totalFotos() }} {{ totalFotos() === 1 ? 'foto' : 'fotos' }}</span>
+
+        <div class="galeria">
+          @for (foto of fotos(); track foto.id) {
+            <app-polaroid
+              [imagem]="foto.imagem!"
+              [legenda]="foto.conteudo"
+              [detalhe]="foto.dataPostagem | date: 'dd/MM/yyyy'"
+            />
+          } @empty {
+            <p class="vazio">Nenhuma foto publicada.</p>
+          }
+        </div>
+      </app-janela>
+    </section>
+  }
+</main>

@@ -1,0 +1,220 @@
+<app-topo [navegacao]="true" />
+
+<main class="layout">
+  <aside class="lateral">
+    @if (usuario(); as eu) {
+      <app-janela titulo="Perfil">
+        <div class="perfil">
+          <div class="moldura">
+            <app-avatar [usuario]="eu" tamanho="6.5rem" [quadrado]="true" />
+            <i class="luz" aria-hidden="true"></i>
+          </div>
+          <h1>
+            <a routerLink="/perfil">{{ eu.nomeCompleto }}</a>
+          </h1>
+          @if (eu.apelido) {
+            <span class="chip">&#64;{{ eu.apelido }}</span>
+          }
+          <dl>
+            <div>
+              <dt><app-icone nome="mail" /> E-mail</dt>
+              <dd>{{ eu.email }}</dd>
+            </div>
+            <div>
+              <dt><app-icone nome="cake" /> Nascimento</dt>
+              <dd>{{ eu.dataNascimento | date: 'dd/MM/yyyy' }}</dd>
+            </div>
+          </dl>
+          <nav class="atalhos" aria-label="Atalhos">
+            <a routerLink="/perfil"
+              ><app-icone nome="photo_library" /> Meu diário
+              <app-icone class="seta" nome="arrow_forward"
+            /></a>
+            <a routerLink="/comunidades"
+              ><app-icone nome="groups" /> Comunidades <app-icone class="seta" nome="arrow_forward"
+            /></a>
+            <a routerLink="/chat"
+              ><app-icone nome="forum" /> Mensagens <app-icone class="seta" nome="arrow_forward"
+            /></a>
+          </nav>
+        </div>
+      </app-janela>
+    }
+
+    <app-janela titulo="Solicitações" icone="group_add" cor="lavanda">
+      @if (solicitacoes().length) {
+        <span barra class="contador">{{ solicitacoes().length }}</span>
+      }
+      @for (solicitacao of solicitacoes(); track solicitacao.id) {
+        <div class="solicitacao">
+          <app-avatar [usuario]="solicitacao.solicitante" />
+          <div>
+            <strong>{{ solicitacao.solicitante.nomeCompleto }}</strong>
+            <small>{{ solicitacao.dataSolicitacao | date: 'dd/MM/yyyy HH:mm' }}</small>
+          </div>
+          <div class="acoes-solicitacao">
+            <button
+              type="button"
+              class="botao pequeno"
+              [title]="'Aceitar ' + solicitacao.solicitante.nomeCompleto"
+              [attr.aria-label]="'Aceitar solicitação de ' + solicitacao.solicitante.nomeCompleto"
+              [disabled]="respondendo()"
+              (click)="aceitar(solicitacao)"
+            >
+              <app-icone nome="check" />
+            </button>
+            <button
+              type="button"
+              class="botao claro pequeno"
+              [title]="'Recusar ' + solicitacao.solicitante.nomeCompleto"
+              [attr.aria-label]="'Recusar solicitação de ' + solicitacao.solicitante.nomeCompleto"
+              [disabled]="respondendo()"
+              (click)="recusar(solicitacao)"
+            >
+              <app-icone nome="close" />
+            </button>
+          </div>
+        </div>
+      } @empty {
+        <p class="vazio">Nenhuma solicitação pendente.</p>
+      }
+      @if (erroSolicitacao()) {
+        <p class="alerta" role="alert">{{ erroSolicitacao() }}</p>
+      }
+    </app-janela>
+
+    <app-janela titulo="Tags em alta" icone="local_fire_department" cor="rosa">
+      <div class="tags-em-alta">
+        @for (item of tagsEmAlta(); track item.tag) {
+          <app-tag
+            [nome]="item.tag"
+            [title]="item.total + (item.total === 1 ? ' post' : ' posts')"
+          />
+        } @empty {
+          <p class="vazio">Nenhuma tag ainda. Use #tags nos seus posts!</p>
+        }
+      </div>
+    </app-janela>
+  </aside>
+
+  <section class="feed">
+    <app-janela titulo="Novo post" icone="edit_note" [destaque]="true">
+      <form class="novo-post" ngNativeValidate (ngSubmit)="publicar()">
+        <textarea
+          name="conteudo"
+          rows="3"
+          maxlength="2000"
+          placeholder="No que você está pensando hoje?"
+          aria-label="Conteúdo do post"
+          [(ngModel)]="novoPost.conteudo"
+          required
+        ></textarea>
+
+        <span class="com-icone">
+          <app-icone nome="tag" />
+          <input
+            name="tags"
+            maxlength="200"
+            placeholder="tags separadas por espaço (opcional, até 5)"
+            aria-label="Tags do post"
+            [(ngModel)]="novoPost.tags"
+          />
+        </span>
+
+        @if (novoPost.imagem) {
+          <div class="previa">
+            <img [src]="novoPost.imagem" alt="Foto anexada" />
+            <button
+              type="button"
+              class="botao claro pequeno"
+              aria-label="Remover foto"
+              (click)="novoPost.imagem = null"
+            >
+              <app-icone nome="close" />
+            </button>
+          </div>
+        }
+
+        @if (erroPost()) {
+          <p class="alerta" role="alert">{{ erroPost() }}</p>
+        }
+
+        <div class="rodape-post">
+          <div class="opcoes">
+            <app-anexar-foto [(foto)]="novoPost.imagem" (erro)="erroPost.set($event)" />
+            <button
+              type="button"
+              class="botao claro pequeno visibilidade"
+              (click)="trocarVisibilidade()"
+            >
+              @if (novoPost.visibilidade === 'PUBLICO') {
+                <app-icone nome="public" /> Público
+              } @else {
+                <app-icone nome="lock" /> Privado
+              }
+            </button>
+          </div>
+          <button
+            type="submit"
+            class="botao"
+            [disabled]="publicando() || !novoPost.conteudo.trim()"
+          >
+            {{ publicando() ? 'Publicando...' : 'Publicar' }}
+          </button>
+        </div>
+      </form>
+    </app-janela>
+
+    @if (tag()) {
+      <div class="filtro">
+        <span
+          >Posts com <strong>#{{ tag() }}</strong></span
+        >
+        <button type="button" class="botao claro pequeno" (click)="verTodosOsPosts()">
+          <app-icone nome="close" /> Ver todos
+        </button>
+      </div>
+    }
+
+    @if (usuario(); as eu) {
+      @for (post of posts(); track post.id) {
+        <app-post-card
+          [post]="post"
+          [usuarioId]="eu.id"
+          (alterado)="atualizarPost($event)"
+          (excluido)="removerPost($event)"
+        />
+      } @empty {
+        @if (!carregandoFeed() && !erroFeed()) {
+          @if (tag()) {
+            <p class="vazio">Nenhum post com essa tag no seu feed.</p>
+          } @else {
+            <p class="vazio">Nenhum post ainda. Que tal publicar o primeiro?</p>
+          }
+        }
+      }
+    }
+
+    @if (erroFeed()) {
+      <p class="alerta" role="alert">{{ erroFeed() }}</p>
+    }
+
+    @if (carregandoFeed()) {
+      <p class="vazio">Carregando...</p>
+    } @else if (erroFeed()) {
+      <button type="button" class="botao claro mais" (click)="carregarPosts()">
+        Tentar novamente
+      </button>
+    } @else if (temMaisPosts()) {
+      <button type="button" class="botao claro mais" (click)="carregarPosts()">
+        Carregar mais
+      </button>
+    }
+  </section>
+
+  <aside class="direita">
+    @if (usuario(); as eu) {
+      <app-mensagens [usuarioId]="eu.id" />
+    }
+  </aside>
+</main>

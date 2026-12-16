@@ -1,0 +1,30 @@
+### Sistema ###
+.DS_Store
+Thumbs.db
+*.log
+.env
+
+### IDEs ###
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+### API (Spring Boot / Maven) ###
+api/target/
+api/HELP.md
+api/.mvn/wrapper/maven-wrapper.jar
+
+### APP (Angular) ###
+app/node_modules/
+app/dist/
+app/.angular/
+app/coverage/
+
+# Chave privada RSA do JWT
+api/src/main/resources/authz.key

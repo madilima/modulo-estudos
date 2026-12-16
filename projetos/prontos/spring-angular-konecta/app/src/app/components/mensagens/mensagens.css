@@ -1,0 +1,129 @@
+.abrir-chat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--primaria);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 4px 0;
+  /* A lista rola dentro do card, para o card caber inteiro na tela */
+  max-height: calc(100vh - 24rem);
+  min-height: 8rem;
+  overflow-y: auto;
+  display: grid;
+  /* Sem isso a coluna cresce com o texto mais longo e a rolagem corta a borda direita */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.lista li:not(.vazio) {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.65rem 0.75rem;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+}
+
+.lista li.minha {
+  background: var(--superficie-baixa);
+}
+
+.corpo {
+  min-width: 0;
+  flex: 1;
+}
+
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.cabecalho a {
+  color: var(--texto);
+  font-weight: 700;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cabecalho a:hover {
+  text-decoration: underline;
+}
+
+.cabecalho small {
+  color: var(--texto-fraco);
+  white-space: nowrap;
+}
+
+.corpo p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.responder {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primaria);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mais {
+  display: flex;
+  margin: 0.75rem auto 0;
+}
+
+.nova {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borda);
+}
+
+.nova select {
+  font-size: 0.85rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+}
+
+.linha .botao {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  flex: none;
+}
+
+.linha {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.linha input {
+  min-width: 0;
+  flex: 1;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+}
+
+.alerta {
+  margin: 0;
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Símbolo do Lê+ (B1, "Livro aberto"); acompanha o tema claro/escuro do navegador. -->
+  <style>
+    g { fill: #101010; stroke: #101010; }
+    @media (prefers-color-scheme: dark) { g { fill: #fffbf4; stroke: #fffbf4; } }
+  </style>
+  <g stroke-width="7" stroke-linejoin="round">
+    <path d="M92 62V166L24 148V40Z"/>
+    <path d="M108 62L176 40V148L108 166Z" opacity=".38"/>
+    <path d="M134 150L152 144V184L143 175L134 186Z"/>
+  </g>
+</svg>

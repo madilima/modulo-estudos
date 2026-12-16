@@ -1,0 +1,92 @@
+<section id="educacao" class="secao" aria-labelledby="educacao-titulo">
+  <div class="secao-topo">
+    <p class="secao-rotulo">{{ idioma.tr(textos.rotulo) }}</p>
+    @if (idioma.atual() === 'pt') {
+      <h2 id="educacao-titulo" class="secao-titulo">Sempre <span class="destaque">aprendendo</span>.</h2>
+      <p class="secao-bio">
+        Graduação em andamento na <strong>Unisinos</strong>, o programa de formação <strong>CWI Crescer</strong> e cursos
+        que me levam cada vez mais para o back-end: Java, SQL e bancos de dados.
+      </p>
+    } @else {
+      <h2 id="educacao-titulo" class="secao-titulo">Always <span class="destaque">learning</span>.</h2>
+      <p class="secao-bio">
+        A degree in progress at <strong>Unisinos</strong>, the <strong>CWI Crescer</strong> training program and courses
+        that keep pushing me toward the back end: Java, SQL and databases.
+      </p>
+    }
+  </div>
+
+  <ul class="formacoes">
+    @for (item of formacoes; track item.instituicao) {
+      <li class="formacao">
+        <header>
+          <p class="tipo">{{ idioma.tr(item.tipo) }}</p>
+          <p class="status" [class.andamento]="item.emAndamento">
+            {{ idioma.tr(item.emAndamento ? textos.emAndamento : textos.concluido) }}
+          </p>
+        </header>
+
+        <h3>{{ idioma.tr(item.titulo) }}</h3>
+        <p class="instituicao">{{ item.instituicao }}</p>
+        @if (item.detalhe) {
+          <p class="detalhe">{{ idioma.tr(item.detalhe) }}</p>
+        }
+        @if (item.descricao) {
+          <p class="descricao">{{ idioma.tr(item.descricao) }}</p>
+        }
+        @if (item.niveis?.length) {
+          <dl class="niveis" [attr.aria-label]="idioma.tr(textos.niveis)">
+            @for (n of item.niveis; track n.idioma.en) {
+              <div class="nivel">
+                <dt>{{ idioma.tr(n.idioma) }}</dt>
+                <dd>{{ idioma.tr(n.nivel) }}</dd>
+              </div>
+            }
+          </dl>
+        }
+      </li>
+    }
+  </ul>
+
+  <h3 class="subsecao-titulo">{{ idioma.tr(textos.cursosTecnicos) }}</h3>
+
+  <div class="grupos">
+    @for (grupo of grupos; track grupo.icone) {
+      <article class="grupo">
+        <header>
+          @if (grupo.icone === 'banco') {
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><ellipse cx="10" cy="5" rx="6" ry="2.5" stroke="currentColor" stroke-width="1.6" /><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5M4 10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5" stroke="currentColor" stroke-width="1.6" /></svg>
+          } @else if (grupo.icone === 'codigo') {
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          } @else {
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16V10M10 16V4M16 16v-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+          }
+          <h4>{{ idioma.tr(grupo.nome) }}</h4>
+        </header>
+
+        <ul class="cursos">
+          @for (curso of grupo.cursos; track curso.titulo.en) {
+            <li class="curso">
+              <div class="curso-topo">
+                <div>
+                  <p class="curso-titulo">{{ idioma.tr(curso.titulo) }}</p>
+                  <p class="curso-escola">{{ curso.escola }}</p>
+                </div>
+                @if (curso.emAndamento) {
+                  <span class="status andamento">{{ idioma.tr(textos.emAndamento) }}</span>
+                }
+              </div>
+              @if (curso.topicos?.length) {
+                <ul class="chips" [attr.aria-label]="idioma.tr(textos.topicos) + idioma.tr(curso.titulo)">
+                  @for (topico of curso.topicos; track topico) {
+                    <li>{{ topico }}</li>
+                  }
+                </ul>
+              }
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>

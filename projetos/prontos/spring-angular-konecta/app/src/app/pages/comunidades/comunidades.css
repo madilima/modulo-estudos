@@ -1,0 +1,47 @@
+.pagina {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.cabecalho {
+  margin-bottom: 1.25rem;
+}
+
+.busca {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.busca .com-icone {
+  flex: 1;
+  min-width: 0;
+}
+
+.busca input {
+  border-radius: 999px;
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+
+.grade > .vazio {
+  grid-column: 1 / -1;
+}
+
+.mais {
+  justify-self: center;
+}
+
+@media (max-width: 560px) {
+  .busca .botao {
+    padding: 0.65rem 1rem;
+  }
+}

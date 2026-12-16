@@ -1,0 +1,137 @@
+<app-topo />
+
+<main class="centro">
+  <div class="mesa">
+    <app-janela
+      class="janela"
+      titulo="Criar conta"
+      icone="person_add"
+      [destaque]="true"
+    >
+      @if (usuarioCriado(); as usuario) {
+        <div class="sucesso" role="status">
+          <h1 class="titulo-pagina">Conta criada!</h1>
+          <p class="subtitulo">
+            Bem-vindo(a), <strong>{{ usuario.apelido || usuario.nomeCompleto }}</strong>. Seu
+            cadastro com o e-mail <strong>{{ usuario.email }}</strong> foi realizado com sucesso.
+          </p>
+          <a class="botao" routerLink="/login">Entrar <app-icone nome="arrow_forward" /></a>
+        </div>
+      } @else {
+        <header>
+          <h1 class="titulo-pagina">Crie sua conta no Konecta!</h1>
+          <p class="subtitulo">Preencha os campos abaixo para montar seu perfil.</p>
+        </header>
+
+        <hr class="divisor" />
+
+        <form ngNativeValidate (ngSubmit)="cadastrar()">
+          @if (erroGeral()) {
+            <p class="alerta" role="alert">{{ erroGeral() }}</p>
+          }
+
+          <div class="linha">
+            <app-campo rotulo="Nome completo" [obrigatorio]="true" [erro]="erros()['nomeCompleto']">
+              <input
+                autocomplete="name"
+                name="nomeCompleto"
+                placeholder="Ex.: Ana Souza"
+                [(ngModel)]="usuario.nomeCompleto"
+                maxlength="255"
+                required
+                (input)="limparErro('nomeCompleto')"
+              />
+            </app-campo>
+
+            <app-campo rotulo="Apelido (@)" [erro]="erros()['apelido']">
+              <input
+                autocomplete="nickname"
+                name="apelido"
+                placeholder="anasouza"
+                [(ngModel)]="usuario.apelido"
+                maxlength="50"
+                (input)="limparErro('apelido')"
+              />
+            </app-campo>
+          </div>
+
+          <app-campo rotulo="E-mail" [obrigatorio]="true" [erro]="erros()['email']">
+            <input
+              type="email"
+              autocomplete="email"
+              name="email"
+              placeholder="voce@konecta.com.br"
+              [(ngModel)]="usuario.email"
+              maxlength="255"
+              required
+              (input)="limparErro('email')"
+            />
+          </app-campo>
+
+          <div class="linha">
+            <app-campo rotulo="Senha" [obrigatorio]="true" [erro]="erros()['senha']">
+              <input
+                type="password"
+                autocomplete="new-password"
+                name="senha"
+                placeholder="••••••••"
+                [(ngModel)]="usuario.senha"
+                maxlength="72"
+                required
+                (input)="limparErro('senha')"
+              />
+            </app-campo>
+
+            <app-campo
+              rotulo="Data de nascimento"
+              [obrigatorio]="true"
+              [erro]="erros()['dataNascimento']"
+            >
+              <input
+                type="date"
+                autocomplete="bday"
+                name="dataNascimento"
+                [(ngModel)]="usuario.dataNascimento"
+                required
+                (input)="limparErro('dataNascimento')"
+              />
+            </app-campo>
+          </div>
+
+          <div class="campo" [class.invalido]="!!erros()['imagemPerfil']">
+            <span class="rotulo">Foto de perfil</span>
+            <app-foto-perfil
+              [(foto)]="usuario.imagemPerfil"
+              (fotoChange)="limparErro('imagemPerfil')"
+              (erro)="mostrarErroDaFoto($event)"
+            />
+            @if (erros()['imagemPerfil']) {
+              <small class="erro">{{ erros()['imagemPerfil'] }}</small>
+            }
+          </div>
+
+          <button type="submit" class="botao criar" [disabled]="enviando()">
+            <app-icone nome="person_add" />
+            {{ enviando() ? 'Cadastrando...' : 'Criar minha conta' }}
+          </button>
+        </form>
+
+        <hr class="divisor" />
+
+        <div class="rodape">
+          <span class="subtitulo">Já tem uma conta?</span>
+          <a class="botao claro pequeno" routerLink="/login"
+            >Faça login <app-icone nome="arrow_forward"
+          /></a>
+        </div>
+      }
+
+      <footer status class="status">
+        <span
+          ><i class="luz"></i> {{ usuarioCriado() ? 'Conta criada' : 'Pronto para cadastro' }}</span
+        >
+        <span>Konecta OS</span>
+      </footer>
+    </app-janela>
+  </div>
+</main>

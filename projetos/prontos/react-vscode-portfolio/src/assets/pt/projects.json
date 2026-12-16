@@ -1,0 +1,60 @@
+[
+  {
+    "name": "GESTAO DE VAGAS BACKEND",
+    "description": "API para gestao de vagas, permitindo criar, atualizar, listar e remover vagas de emprego.",
+    "technologies": ["Java", "Spring"],
+    "source": "https://github.com/madilima/gestao_vagas"
+  },
+  {
+    "name": "SUPPORT TICKET",
+    "description": "API para gerenciamento de tickets de suporte tecnico, permitindo criar solicitacoes, atualizar informacoes, listar tickets com filtro por status e encerrar chamados.",
+    "technologies": ["JavaScript", "Node.js", "Express"],
+    "source": "https://github.com/madilima/support-ticket"
+  },
+  {
+    "name": "HAIRDAY",
+    "description": "Projeto desenvolvido como simulador de agendamento utilizando tecnicas com JavaScript.",
+    "technologies": ["JavaScript", "HTML", "CSS"],
+    "source": "https://github.com/madilima/hairday",
+    "url": "http://dayforhair.madu.dev"
+  },
+  {
+    "name": "CONVERT",
+    "description": "Projeto de um site capaz de converter moedas estrangeiras para Real brasileiro (BRL).",
+    "technologies": ["JavaScript", "HTML", "CSS"],
+    "source": "https://convert.madu.dev",
+    "url": "https://convert.madu.dev"
+  },
+  {
+    "name": "ROCKETLOG BACKEND",
+    "description": "API de entregas com perfis de vendedor e cliente, gerenciamento de envios e rastreio de status como processando, enviado e entregue.",
+    "technologies": ["TypeScript", "Node.js", "Express"],
+    "source": "https://github.com/madilima/rocketlog"
+  },
+  {
+    "name": "REFUND SYSTEM BACKEND",
+    "description": "Backend para solicitacoes de reembolso com envio de comprovantes e retorno das respostas.",
+    "technologies": ["TypeScript", "Node.js", "Express"],
+    "source": "https://github.com/madilima/refund-system-backend"
+  },
+  {
+    "name": "REFUND SYSTEM FRONTEND",
+    "description": "Aplicacao web para solicitar reembolsos, com autenticacao, criacao de pedidos e acompanhamento de respostas.",
+    "technologies": ["TypeScript", "ReactJS", "Tailwind CSS"],
+    "source": "https://refundsystem.madu.dev",
+    "url": "https://refundsystem.madu.dev"
+  },
+  {
+    "name": "SENHOR DOS ANEIS",
+    "description": "Simulador de batalhas orientado a objetos em Java, inspirado em O Senhor dos Aneis, com personagens, racas, classes e regras de combate.",
+    "technologies": ["Java", "Object-Oriented Programming"],
+    "source": "https://github.com/madilima/senhor-dos-aneis"
+  },
+  {
+    "name": "VSCODE PORTFOLIO",
+    "description": "Portifolio pessoal inspirado na estetica do vscode, apresentando projetos e habilidades com um design unico.",
+    "technologies": ["TypeScript", "ReactJS", "Tailwind CSS"],
+    "source": "https://github.com/madilima/vscode-portfolio",
+    "url": "https://madu.dev"
+  }
+]

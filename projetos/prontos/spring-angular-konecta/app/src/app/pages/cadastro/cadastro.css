@@ -1,0 +1,72 @@
+.mesa {
+  width: 100%;
+  max-width: 46rem;
+}
+
+.janela {
+  width: 100%;
+}
+
+.janela ::ng-deep > .corpo {
+  padding: 2rem 2.5rem;
+}
+
+form,
+.sucesso {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.sucesso {
+  justify-items: start;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.criar {
+  margin-top: 0.5rem;
+  border-radius: var(--raio-grande);
+  padding: 0.9rem;
+  font-size: 1rem;
+}
+
+.rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background: var(--superficie-baixa);
+  border-top: 1px solid var(--borda);
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+
+.luz {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.3rem;
+  border-radius: 50%;
+  background: var(--verde-forte);
+}
+
+@media (max-width: 560px) {
+  .linha {
+    grid-template-columns: 1fr;
+  }
+
+  .janela ::ng-deep > .corpo {
+    padding: 1.25rem;
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "university": [
+    {
+      "name": "UNISINOS",
+      "course": "Análise e Desenvolvimento de Sistemas",
+      "conclusion": "previsão de conclusão em julho de 2027"
+    },
+    {
+      "name": "UNISINOS",
+      "course": "Administração",
+      "conclusion": "concluído"
+    }
+  ],
+
+  "courses": {
+    "certifications": [
+      {
+        "name": "Desenvolvedor Full Stack",
+        "institution": "Rocketseat",
+        "technologies": ["ReactJS", "ExpressJS", "Typescript", "Prisma"]
+      },
+      {
+        "name": "Desenvolvedor React",
+        "institution": "Rocketseat",
+        "technologies": ["ReactJS", "Redux"]
+      },
+      {
+        "name": "Administrador de Banco de Dados",
+        "institution": "Udemy",
+        "technologies": ["SQL", "MySQL"]
+      },
+      {
+        "name": "Desenvolvedor Java",
+        "institution": "Rocketseat",
+        "technologies": ["Java", "Spring"]
+      }
+    ],
+
+    "language": [
+      {
+        "name": "Inglês",
+        "proficiency": "C2",
+        "institution": "Eagle Language School"
+      },
+      {
+        "name": "Espanhol",
+        "proficiency": "B1",
+        "institution": "Eagle Language School"
+      }
+    ],
+
+    "current_courses": [
+      {
+        "name": "Desenvolvedor Angular",
+        "institution": "Rocketseat",
+        "technologies": ["Angular", "RxJS"]
+      },
+      {
+        "name": "Desenvolvedor C#",
+        "institution": "Rocketseat",
+        "technologies": ["C#", "ASP.NET"]
+      },
+      {
+        "name": "Análise de Dados",
+        "institution": "Rocketseat",
+        "technologies": ["Python", "SQL"]
+      }
+    ]
+  }
+}

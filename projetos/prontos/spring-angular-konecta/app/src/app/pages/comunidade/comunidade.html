@@ -1,0 +1,182 @@
+<app-topo [navegacao]="true" />
+
+<main class="pagina">
+  <a class="voltar" routerLink="/comunidades"
+    ><app-icone nome="arrow_back" /> Todas as comunidades</a
+  >
+
+  @if (erro()) {
+    <p class="alerta" role="alert">{{ erro() }}</p>
+  }
+
+  @if (comunidade(); as c) {
+    <app-cabecalho-comunidade
+      [nome]="c.nome"
+      [descricao]="c.descricao"
+      [imagem]="c.imagem"
+      [capa]="c.capa"
+      [totalMembros]="c.totalMembros"
+    >
+      @if (c.membro) {
+        <span class="chip participando"><app-icone nome="check" /> Você participa</span>
+        <button
+          type="button"
+          class="botao claro pequeno"
+          [disabled]="salvandoMembro()"
+          (click)="confirmandoSaida.set(true)"
+        >
+          <app-icone nome="logout" /> Sair
+        </button>
+      } @else {
+        <button type="button" class="botao" [disabled]="salvandoMembro()" (click)="entrar()">
+          <app-icone nome="group_add" /> Entrar na comunidade
+        </button>
+      }
+    </app-cabecalho-comunidade>
+
+    @if (confirmandoSaida()) {
+      <app-confirmacao
+        titulo="Sair da comunidade"
+        [mensagem]="'Você vai sair de ' + c.nome + '. Suas publicações lá continuam.'"
+        textoConfirmar="Sair"
+        iconeConfirmar="logout"
+        (confirmar)="sair()"
+        (cancelar)="confirmandoSaida.set(false)"
+      />
+    }
+
+    <div class="layout">
+      <section class="posts">
+        @if (c.membro) {
+          <app-janela titulo="Novo post" icone="edit_note" [destaque]="true">
+            <form class="novo-post" ngNativeValidate (ngSubmit)="publicar()">
+              <textarea
+                name="conteudo"
+                rows="3"
+                maxlength="2000"
+                [placeholder]="'Escreva algo para ' + c.nome"
+                aria-label="Conteúdo do post"
+                [(ngModel)]="novoPost.conteudo"
+                required
+              ></textarea>
+
+              <span class="com-icone">
+                <app-icone nome="tag" />
+                <input
+                  name="tags"
+                  maxlength="200"
+                  placeholder="tags separadas por espaço (opcional, até 5)"
+                  aria-label="Tags do post"
+                  [(ngModel)]="novoPost.tags"
+                />
+              </span>
+
+              @if (novoPost.imagem) {
+                <div class="previa">
+                  <img [src]="novoPost.imagem" alt="Foto anexada" />
+                  <button
+                    type="button"
+                    class="botao claro pequeno"
+                    aria-label="Remover foto"
+                    (click)="novoPost.imagem = null"
+                  >
+                    <app-icone nome="close" />
+                  </button>
+                </div>
+              }
+
+              @if (erroPost()) {
+                <p class="alerta" role="alert">{{ erroPost() }}</p>
+              }
+
+              <div class="rodape-post">
+                <app-anexar-foto [(foto)]="novoPost.imagem" (erro)="erroPost.set($event)" />
+                <button
+                  type="submit"
+                  class="botao"
+                  [disabled]="publicando() || !novoPost.conteudo.trim()"
+                >
+                  {{ publicando() ? 'Publicando...' : 'Publicar' }}
+                </button>
+              </div>
+            </form>
+          </app-janela>
+        } @else {
+          <p class="aviso">
+            <app-icone nome="info" /> Entre na comunidade para publicar. Curtir e comentar já é
+            liberado.
+          </p>
+        }
+
+        @for (post of posts(); track post.id) {
+          <app-post-card
+            [post]="post"
+            [usuarioId]="meuId()"
+            (alterado)="atualizarPost($event)"
+            (excluido)="removerPost($event)"
+          />
+        } @empty {
+          @if (!carregandoPosts()) {
+            <p class="vazio">Nenhuma publicação ainda. Que tal começar a conversa?</p>
+          }
+        }
+
+        @if (carregandoPosts()) {
+          <p class="vazio">Carregando...</p>
+        } @else if (temMaisPosts()) {
+          <button type="button" class="botao claro mais" (click)="carregarPosts()">
+            Carregar mais
+          </button>
+        }
+      </section>
+
+      <aside class="lateral">
+        <app-janela titulo="Membros" icone="group" cor="lavanda">
+          <span barra>{{ c.totalMembros }}</span>
+
+          <div class="membros">
+            @for (membro of membros(); track membro.id) {
+              @if (membro.id === meuId()) {
+                <a class="membro" routerLink="/perfil">
+                  <app-avatar [usuario]="membro" tamanho="3.5rem" />
+                  <span>Você</span>
+                </a>
+              } @else {
+                <a class="membro" [routerLink]="['/perfil', membro.id]">
+                  <app-avatar [usuario]="membro" tamanho="3.5rem" />
+                  <span>{{ nomeDeExibicao(membro) }}</span>
+                </a>
+              }
+            } @empty {
+              <p class="vazio">Ninguém por aqui ainda.</p>
+            }
+          </div>
+
+          @if (totalPaginasMembros() > 1) {
+            <nav class="paginacao" aria-label="Páginas de membros">
+              <button
+                type="button"
+                class="botao claro pequeno"
+                aria-label="Página anterior"
+                [disabled]="paginaMembros() === 0"
+                (click)="carregarMembros(paginaMembros() - 1)"
+              >
+                <app-icone nome="chevron_left" />
+              </button>
+              <span>{{ paginaMembros() + 1 }} de {{ totalPaginasMembros() }}</span>
+              <button
+                type="button"
+                class="botao claro pequeno"
+                aria-label="Próxima página"
+                [disabled]="paginaMembros() + 1 >= totalPaginasMembros()"
+                (click)="carregarMembros(paginaMembros() + 1)"
+              >
+                <app-icone nome="chevron_right" />
+              </button>
+            </nav>
+          }
+        </app-janela>
+      </aside>
+    </div>
+  }
+</main>

@@ -118,6 +118,10 @@ de `repo/`, e o site aponta para lá.
 
 - **Novo texto de estudo**: crie o `.md` na pasta da trilha e rode `npm run dados`.
 - **Nova trilha**: acrescente um objeto em `topicos` e uma linha em `regras`.
+  Um quarto item opcional na regra fixa a posição do grupo na trilha
+  (`["projetos/prontos/x/", "trilha", "Grupo", 10]`).
+- **Guia de um projeto**: um `ESTUDO.md` na pasta do projeto vira o texto que o
+  cartão do projeto abre (sem ele, abre o `README.md`) e o primeiro do grupo.
 - **Novo trecho de código**: acrescente um item em `trechos` da trilha.
 - **Nova demo no playground**: acrescente um item em `demos` apontando para o
   `.html` dela (e, se a pasta for nova, um item em `assets` no `angular.json`).

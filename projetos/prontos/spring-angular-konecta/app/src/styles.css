@@ -1,0 +1,348 @@
+/*
+ * Konecta — tema "Diário Pixelado": janelas de sistema anos 2000 (semáforos, barras foscas),
+ * sombras suaves, azul de seleção, rosa-coral afetivo e amarelo de destaque.
+ */
+:root {
+  color-scheme: light;
+
+  /* Superfícies */
+  --fundo: #f8f9fb;
+  --superficie: #ffffff;
+  --superficie-baixa: #f3f4f6;
+  --superficie-media: #edeef0;
+  --campo-fundo: #f3f4f6;
+  --borda: #e1e2e4;
+  --borda-forte: #c2c6d6;
+
+  /* Texto */
+  --texto: #191c1e;
+  --texto-suave: #424754;
+  --texto-fraco: #727785;
+  /* Mantida por compatibilidade: tinta escura para detalhes */
+  --tinta: #191c1e;
+
+  /* Azul (ações, links, estado ativo) */
+  --primaria: #0058be;
+  --primaria-hover: #2170e4;
+  --primaria-clara: #d8e2ff;
+  --primaria-escura: #004395;
+
+  /* Rosa-coral (curtidas, afeto, perigo leve) */
+  --secundaria: #b60e3d;
+  --secundaria-hover: #da3054;
+  --rosa: #ffdadb;
+  --rosa-escuro: #91002d;
+
+  /* Amarelo (destaques) */
+  --amarelo: #ffe083;
+  --amarelo-forte: #facc15;
+  --amarelo-escuro: #574500;
+
+  /* Verde (online, sucesso) */
+  --verde: #dcf5e3;
+  --verde-forte: #28c840;
+  --verde-escuro: #11612a;
+
+  /* Lavanda (fundo de avatar sem foto) */
+  --lavanda: #e4e6ff;
+
+
+  --erro: #93000a;
+  --erro-fundo: #ffdad6;
+  --sucesso: var(--verde-escuro);
+
+  --raio: 0.5rem;
+  --raio-grande: 1rem;
+  --raio-enorme: 1.5rem;
+  --sombra: 0 8px 24px rgb(17 24 39 / 0.08);
+  --sombra-destaque: 0 16px 40px rgb(17 24 39 / 0.14);
+  --sombra-pequena: 0 2px 6px rgb(17 24 39 / 0.08);
+  --anel-foco: 0 0 0 3px rgb(59 130 246 / 0.35);
+
+  --fonte-titulo: 'Bricolage Grotesque', system-ui, sans-serif;
+  --fonte-texto: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --fonte-mono: 'Space Mono', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+/* Papel de parede: degradês pastel + grade quadriculada bem leve */
+body {
+  min-height: 100dvh;
+  font-family: var(--fonte-texto);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--texto);
+  background-color: var(--fundo);
+  background-image:
+    radial-gradient(ellipse 60% 50% at 0% 0%, rgb(216 226 255 / 0.55), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 0%, rgb(255 218 219 / 0.45), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgb(255 224 131 / 0.3), transparent 70%),
+    linear-gradient(rgb(17 24 39 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(17 24 39 / 0.035) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    32px 32px,
+    32px 32px;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+a {
+  color: var(--primaria);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+::selection {
+  background: var(--primaria-clara);
+}
+
+/* Layout de página centralizada (login, cadastro) */
+.centro {
+  min-height: calc(100dvh - 7rem);
+  display: grid;
+  place-items: center;
+  padding: 3rem 1rem;
+}
+
+.titulo-pagina {
+  margin: 0 0 0.35rem;
+  font-size: 2.25rem;
+}
+
+.subtitulo {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.divisor {
+  border: 0;
+  border-top: 1px solid var(--borda);
+  margin: 1.5rem 0;
+}
+
+/* Campos de formulário (usados pelo componente app-campo e soltos) */
+.campo {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.campo label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.rotulo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.obrigatorio {
+  color: var(--secundaria);
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--campo-fundo);
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-grande);
+  padding: 0.7rem 0.95rem;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background 0.15s;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--texto-fraco);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Campo com ícone à esquerda: <span class="com-icone"><app-icone nome="..." /><input /></span> */
+.com-icone {
+  position: relative;
+  display: block;
+}
+
+.com-icone > app-icone {
+  position: absolute;
+  top: 50%;
+  left: 0.95rem;
+  transform: translateY(-50%);
+  font-size: 1.25rem;
+  color: var(--texto-fraco);
+  pointer-events: none;
+}
+
+.com-icone > input {
+  padding-left: 2.85rem;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  background: var(--superficie);
+  border-color: #3b82f6;
+  box-shadow: var(--anel-foco);
+}
+
+.campo.invalido input,
+.campo.invalido textarea {
+  border-color: var(--secundaria-hover);
+}
+
+.campo .erro {
+  color: var(--erro);
+  font-size: 0.8rem;
+}
+
+.alerta {
+  margin: 0;
+  padding: 0.65rem 1rem;
+  border: 1px solid #ffb4ab;
+  border-radius: var(--raio-grande);
+  background: var(--erro-fundo);
+  color: var(--erro);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: var(--fonte-texto);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  background: var(--primaria);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.botao:hover:not(:disabled) {
+  background: var(--primaria-hover);
+  text-decoration: none;
+}
+
+.botao:focus-visible {
+  outline: none;
+  box-shadow: var(--anel-foco);
+}
+
+.botao:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+/* Tonal azul */
+.botao.secundario {
+  background: var(--primaria-clara);
+  color: var(--primaria-escura);
+}
+
+.botao.secundario:hover:not(:disabled) {
+  background: #c6d5ff;
+}
+
+/* Estilo "barra de ferramentas do Finder" */
+.botao.claro {
+  background: var(--superficie);
+  color: var(--texto);
+  border-color: var(--borda);
+}
+
+.botao.claro:hover:not(:disabled) {
+  background: var(--superficie-baixa);
+}
+
+.botao.claro app-icone {
+  color: var(--primaria);
+}
+
+.botao.pequeno {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Chips / badges flutuantes */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid rgb(250 204 21 / 0.6);
+  border-radius: 999px;
+  background: var(--amarelo);
+  color: var(--amarelo-escuro);
+}
+
+.vazio {
+  margin: 0;
+  color: var(--texto-fraco);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Rolagem fininha */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--borda-forte) transparent;
+}
+
+@media (max-width: 640px) {
+  .titulo-pagina {
+    font-size: 1.75rem;
+  }
+}

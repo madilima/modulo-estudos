@@ -1,0 +1,54 @@
+.mesa {
+  width: 100%;
+  max-width: 34rem;
+}
+
+.janela {
+  width: 100%;
+}
+
+.cabecalho {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  margin: 0.75rem 0 1.75rem;
+}
+
+form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.entrar {
+  margin-top: 0.5rem;
+  border-radius: var(--raio-grande);
+  padding: 0.85rem;
+  font-size: 1rem;
+}
+
+.rodape {
+  text-align: center;
+}
+
+.rodape a {
+  color: var(--secundaria);
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background: var(--superficie-baixa);
+  border-top: 1px solid var(--borda);
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+
+.luz {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.3rem;
+  border-radius: 50%;
+  background: var(--verde-forte);
+}

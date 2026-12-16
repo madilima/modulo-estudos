@@ -1,0 +1,65 @@
+<app-topo [navegacao]="true" />
+
+<main class="pagina">
+  <app-janela
+    class="spotlight"
+    titulo="Explorar comunidades"
+    icone="travel_explore"
+    [destaque]="true"
+  >
+    <div class="cabecalho">
+      <div>
+        <h1 class="titulo-pagina">Comunidades</h1>
+        <p class="subtitulo">Encontre gente com os mesmos interesses, entre e publique.</p>
+      </div>
+    </div>
+
+    <form class="busca" role="search" (ngSubmit)="buscar()">
+      <span class="com-icone">
+        <app-icone nome="search" />
+        <input
+          name="busca"
+          type="search"
+          placeholder="Buscar comunidade pelo nome..."
+          aria-label="Buscar comunidade"
+          [(ngModel)]="busca"
+        />
+      </span>
+      <button type="submit" class="botao"><app-icone nome="person_search" /> Procurar</button>
+    </form>
+  </app-janela>
+
+  @if (erro()) {
+    <p class="alerta" role="alert">{{ erro() }}</p>
+  }
+
+  <div class="grade">
+    @for (comunidade of comunidades(); track comunidade.id) {
+      <app-comunidade-card [comunidade]="comunidade" [link]="['/comunidades', comunidade.id]">
+        <button
+          type="button"
+          class="botao pequeno"
+          [class.claro]="comunidade.membro"
+          [disabled]="salvandoId() === comunidade.id"
+          (click)="entrarOuSair(comunidade)"
+        >
+          @if (comunidade.membro) {
+            <app-icone nome="logout" /> Sair
+          } @else {
+            <app-icone nome="group_add" /> Entrar
+          }
+        </button>
+      </app-comunidade-card>
+    } @empty {
+      @if (!carregando()) {
+        <p class="vazio">Nenhuma comunidade encontrada.</p>
+      }
+    }
+  </div>
+
+  @if (carregando()) {
+    <p class="vazio">Carregando...</p>
+  } @else if (temMais()) {
+    <button type="button" class="botao claro mais" (click)="carregar()">Carregar mais</button>
+  }
+</main>

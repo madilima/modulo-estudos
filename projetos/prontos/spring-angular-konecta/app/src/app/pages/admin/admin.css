@@ -1,0 +1,79 @@
+/* Estilos comuns das páginas do admin */
+.pagina {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.ferramentas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.busca {
+  display: flex;
+  gap: 0.5rem;
+  width: min(22rem, 100%);
+}
+
+.busca input {
+  border-radius: 999px;
+  background: var(--superficie);
+}
+
+.busca .botao {
+  flex: none;
+  width: 2.9rem;
+  padding: 0;
+}
+
+.mais {
+  justify-self: center;
+}
+
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.excluir app-icone {
+  color: var(--secundaria);
+}
+
+.voltar {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.9rem 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.voltar:hover {
+  text-decoration: none;
+  background: var(--superficie-baixa);
+}
+
+.voltar app-icone {
+  color: var(--primaria);
+}

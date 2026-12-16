@@ -1,0 +1,115 @@
+<app-topo [navegacao]="true" />
+
+<main class="pagina">
+  <header class="cabecalho">
+    <div>
+      <h1 class="titulo-pagina">Usuários</h1>
+      <p class="subtitulo">
+        {{ total() }} {{ total() === 1 ? 'usuário' : 'usuários' }} · ligue e desligue o que cada
+        pessoa pode fazer
+      </p>
+    </div>
+
+    <form class="busca" role="search" (ngSubmit)="carregar(0)">
+      <input
+        name="busca"
+        type="search"
+        placeholder="Nome ou e-mail"
+        aria-label="Buscar usuário"
+        [(ngModel)]="busca"
+      />
+      <button type="submit" class="botao secundario" aria-label="Buscar">
+        <app-icone nome="search" />
+      </button>
+    </form>
+  </header>
+
+  @if (erro()) {
+    <p class="alerta" role="alert">{{ erro() }}</p>
+  }
+
+  <app-janela titulo="Usuários" icone="manage_accounts" [colada]="true">
+    <span barra>{{ total() }} {{ total() === 1 ? 'registro' : 'registros' }}</span>
+    <ul class="usuarios">
+      @for (usuario of usuarios(); track usuario.id) {
+        <li class="usuario">
+          <app-avatar [usuario]="usuario" tamanho="3rem" />
+
+          <div class="dados">
+            <strong>{{ usuario.nomeCompleto }}</strong>
+            <small>{{ usuario.email }}</small>
+          </div>
+
+          <div
+            class="permissoes"
+            role="group"
+            [attr.aria-label]="'Permissões de ' + usuario.nomeCompleto"
+          >
+            @for (permissao of permissoes; track permissao.campo) {
+              <button
+                type="button"
+                class="permissao"
+                [class.ligada]="usuario[permissao.campo]"
+                [attr.aria-pressed]="usuario[permissao.campo]"
+                [disabled]="salvandoId() === usuario.id"
+                (click)="alternar(usuario, permissao.campo)"
+              >
+                <app-icone [nome]="usuario[permissao.campo] ? 'toggle_on' : 'toggle_off'" />
+                {{ permissao.rotulo }}
+              </button>
+            }
+          </div>
+
+          <button
+            type="button"
+            class="botao claro pequeno excluir"
+            [attr.aria-label]="'Excluir ' + usuario.nomeCompleto"
+            title="Excluir usuário"
+            (click)="excluindo.set(usuario)"
+          >
+            <app-icone nome="delete" />
+          </button>
+        </li>
+      } @empty {
+        @if (!carregando()) {
+          <p class="vazio">Nenhum usuário encontrado.</p>
+        }
+      }
+    </ul>
+  </app-janela>
+
+  @if (totalPaginas() > 1) {
+    <nav class="paginacao" aria-label="Páginas de usuários">
+      <button
+        type="button"
+        class="botao claro pequeno"
+        [disabled]="pagina() === 0 || carregando()"
+        (click)="carregar(pagina() - 1)"
+      >
+        <app-icone nome="chevron_left" /> Anterior
+      </button>
+      <span>{{ pagina() + 1 }} de {{ totalPaginas() }}</span>
+      <button
+        type="button"
+        class="botao claro pequeno"
+        [disabled]="pagina() + 1 >= totalPaginas() || carregando()"
+        (click)="carregar(pagina() + 1)"
+      >
+        Próxima <app-icone nome="chevron_right" />
+      </button>
+    </nav>
+  }
+
+  @if (excluindo(); as usuario) {
+    <app-confirmacao
+      titulo="Excluir usuário"
+      [mensagem]="
+        'Excluir a conta de ' +
+        usuario.nomeCompleto +
+        '? Posts, curtidas, comentários, amizades e participações em comunidades serão apagados. Não dá para desfazer.'
+      "
+      (confirmar)="excluir()"
+      (cancelar)="excluindo.set(null)"
+    />
+  }
+</main>

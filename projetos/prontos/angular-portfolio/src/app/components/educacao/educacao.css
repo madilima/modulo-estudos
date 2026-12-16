@@ -1,0 +1,192 @@
+/* ---------- Formação: três cards lado a lado ---------- */
+
+.formacoes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.formacao {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  background-color: var(--cor-elevada);
+}
+
+.formacao header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tipo {
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--cor-texto-suave);
+}
+
+.status {
+  padding: 2px 8px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  font-family: var(--fonte-mono);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--cor-texto-suave);
+}
+
+.status.andamento {
+  border-color: var(--cor-borda-forte);
+  color: var(--cor-destaque);
+}
+
+.formacao h3 {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.instituicao {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--cor-destaque);
+}
+
+.detalhe {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--cor-texto-suave);
+}
+
+.formacao .descricao {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--cor-texto-suave);
+}
+
+/* Níveis de idioma: uma linha por idioma, com separador fino */
+.niveis {
+  display: flex;
+  flex-direction: column;
+  margin-top: 14px;
+}
+
+.nivel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.nivel dt {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.nivel dd {
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: right;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Cursos técnicos ---------- */
+
+.grupos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.grupo {
+  padding: 22px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  background-color: var(--cor-elevada);
+}
+
+.grupo header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.grupo svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--cor-destaque);
+}
+
+.grupo h4 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.cursos {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Separador entre cursos: uma linha fina que organiza a lista */
+.curso {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.curso:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.curso-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.curso-titulo {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.curso-escola {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--cor-texto-suave);
+}
+
+@media (max-width: 960px) {
+  .formacoes,
+  .grupos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .formacao,
+  .grupo {
+    padding: 18px 16px;
+  }
+}

@@ -1,0 +1,193 @@
+/* Reserva no topo da página a altura da barra, que fica fixa por cima do conteúdo */
+:host {
+  --altura-menu: 64px;
+  display: block;
+  height: var(--altura-menu);
+}
+
+/* Barra fixa de ponta a ponta, com fundo sólido */
+.cabecalho {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 10;
+  height: var(--altura-menu);
+  border-bottom: 1px solid var(--cor-borda);
+  background-color: var(--cor-fundo);
+}
+
+/* Conteúdo da barra alinhado à mesma coluna das seções */
+.barra {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 100%;
+  max-width: calc(var(--largura-conteudo) + 2 * var(--margem-lateral));
+  margin: 0 auto;
+  padding: 0 var(--margem-lateral);
+}
+
+.marca {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--cor-texto);
+  text-decoration: none;
+}
+
+.marca span {
+  color: var(--cor-destaque);
+}
+
+.navegacao ul {
+  display: flex;
+  gap: 4px;
+}
+
+.navegacao-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--cor-texto-suave);
+  text-decoration: none;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+
+.navegacao-item:hover {
+  color: var(--cor-texto);
+}
+
+/* Seção que está na tela */
+.navegacao-item.ativo {
+  background-color: var(--cor-elevada);
+  color: var(--cor-destaque);
+}
+
+/* Links à direita, logo antes do switch de idioma */
+.navegacao {
+  margin-left: auto;
+}
+
+.acoes {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- Switch de idioma (EN | PT) ---------- */
+
+.idiomas {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 10px;
+}
+
+/* Fundo da opção escolhida; desliza para a direita quando o idioma é PT */
+.idiomas-marcador {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 7px;
+  background-color: var(--cor-destaque);
+  transition: transform 0.2s ease;
+}
+
+.idiomas.pt .idiomas-marcador {
+  transform: translateX(100%);
+}
+
+.idiomas button {
+  position: relative;
+  min-width: 38px;
+  height: 30px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.idiomas button:hover {
+  color: var(--cor-texto);
+}
+
+.idiomas button.ativo {
+  color: var(--cor-fundo);
+}
+
+.botao-menu {
+  display: none;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 10px;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.botao-menu img {
+  width: 18px;
+  height: 18px;
+}
+
+/* Celular: só o nome e o botão; os links abrem numa lista embaixo da barra */
+@media (max-width: 767px) {
+  .botao-menu {
+    display: grid;
+  }
+
+  .navegacao {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    padding: 8px var(--margem-lateral) 16px;
+    border-bottom: 1px solid var(--cor-borda);
+    background-color: var(--cor-fundo);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.15s,
+      visibility 0.15s;
+  }
+
+  .aberto .navegacao {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .navegacao ul {
+    flex-direction: column;
+  }
+
+  .navegacao-item {
+    display: flex;
+    padding: 12px 14px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+}

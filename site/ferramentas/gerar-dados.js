@@ -387,7 +387,7 @@ function montarExemplos(topico) {
 // ---------------------------------------------------------------------------
 
 // Arquivos que abrem a lista do grupo, por serem a porta de entrada do assunto.
-const PRIMEIROS = ["README.md", "resumo.md", "introducao.md", "OO.md", "aula0.md"];
+const PRIMEIROS = ["ESTUDO.md", "README.md", "resumo.md", "introducao.md", "OO.md", "aula0.md"];
 
 // Os gráficos que o notebook guarda em base64 são gravados como .png de
 // verdade em public/dados/conteudo/imagens/. Embutir o base64 no texto inflaria cada
@@ -679,17 +679,46 @@ function grupoDe(caminho, regra) {
   return "Resumos";
 }
 
+// Uma regra do manifesto pode fixar a posição do seu grupo com um quarto item
+// (ex.: os projetos de uma trilha na ordem em que devem ser estudados).
+const PESO_DA_REGRA = manifesto.regras.reduce((pesos, [, , grupo, peso]) => {
+  if (grupo && peso !== undefined) pesos[grupo] = peso;
+  return pesos;
+}, {});
+
 function compararLeituras(a, b) {
-  const pesoGrupo = (leitura) =>
-    PESO_DO_GRUPO[leitura.grupo] === undefined ? 50 : PESO_DO_GRUPO[leitura.grupo];
+  const pesoGrupo = (leitura) => {
+    if (PESO_DA_REGRA[leitura.grupo] !== undefined) return PESO_DA_REGRA[leitura.grupo];
+    return PESO_DO_GRUPO[leitura.grupo] === undefined ? 50 : PESO_DO_GRUPO[leitura.grupo];
+  };
   const pesoArquivo = (leitura) => (PRIMEIROS.indexOf(path.basename(leitura.caminho)) === -1 ? 1 : 0);
 
-  return (
-    pesoGrupo(a) - pesoGrupo(b) ||
-    ordemNatural(a.grupo, b.grupo) ||
-    pesoArquivo(a) - pesoArquivo(b) ||
-    ordemNatural(a.caminho, b.caminho)
-  );
+  const porGrupo = pesoGrupo(a) - pesoGrupo(b) || ordemNatural(a.grupo, b.grupo);
+  if (porGrupo) return porGrupo;
+
+  // Textos de projetos prontos ficam juntos, projeto por projeto: primeiro o
+  // guia (ESTUDO.md), depois o README do projeto, os das subpastas e o resto.
+  const projetoA = projetoPronto(a.caminho);
+  const projetoB = projetoPronto(b.caminho);
+  if (projetoA && projetoB) {
+    return (
+      ordemNatural(projetoA, projetoB) ||
+      pesoNoProjeto(a.caminho) - pesoNoProjeto(b.caminho) ||
+      ordemNatural(a.caminho, b.caminho)
+    );
+  }
+
+  return pesoArquivo(a) - pesoArquivo(b) || ordemNatural(a.caminho, b.caminho);
+}
+
+function projetoPronto(caminho) {
+  const achado = caminho.match(/^projetos\/prontos\/[^/]+\//);
+  return achado ? achado[0] : null;
+}
+
+function pesoNoProjeto(caminho) {
+  const indice = PRIMEIROS.indexOf(path.basename(caminho));
+  return indice === -1 ? 1000 : indice * 10 + caminho.split("/").length;
 }
 
 /** Lê todos os textos do repositório e distribui entre as trilhas. */
@@ -946,13 +975,18 @@ function gerar() {
     }
   });
 
-  /** Acha o texto que explica um projeto (o README ou o .md que mora na pasta). */
+  /**
+   * Acha o texto que explica um projeto: o guia de estudo (ESTUDO.md), se
+   * houver; senão o README; senão o primeiro .md que mora na pasta.
+   */
   function leituraDoProjeto(caminho) {
     if (apelidoPorCaminho[caminho]) return apelidoPorCaminho[caminho];
     if (!ehPasta(caminho)) return null;
 
     const pasta = caminho.replace(/\/$/, "");
-    if (apelidoPorCaminho[pasta + "/README.md"]) return apelidoPorCaminho[pasta + "/README.md"];
+    for (const nome of ["ESTUDO.md", "README.md"]) {
+      if (apelidoPorCaminho[pasta + "/" + nome]) return apelidoPorCaminho[pasta + "/" + nome];
+    }
 
     const direto = Object.keys(apelidoPorCaminho)
       .filter((arquivo) => path.posix.dirname(arquivo) === pasta)

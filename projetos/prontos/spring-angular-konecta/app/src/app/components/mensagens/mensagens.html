@@ -1,0 +1,71 @@
+<app-janela titulo="Mensagens" icone="forum" cor="rosa">
+  <a barra class="abrir-chat" routerLink="/chat" title="Abrir chat" aria-label="Abrir chat"
+    ><app-icone nome="open_in_new"
+  /></a>
+
+  <ul class="lista">
+    @for (mensagem of mensagens(); track mensagem.id) {
+      <li [class.minha]="enviadaPorMim(mensagem)">
+        <app-avatar [usuario]="outraPessoa(mensagem)" tamanho="2.25rem" />
+        <div class="corpo">
+          <div class="cabecalho">
+            <a [routerLink]="['/perfil', outraPessoa(mensagem).id]">
+              @if (enviadaPorMim(mensagem)) {
+                Você →
+              }
+              {{ nomeDeExibicao(outraPessoa(mensagem)) }}
+            </a>
+            <small>{{ mensagem.dataEnvio | date: 'dd/MM' }}</small>
+          </div>
+          <p>{{ mensagem.conteudo }}</p>
+          @if (!enviadaPorMim(mensagem)) {
+            <button type="button" class="responder" (click)="responder(mensagem, campo)">
+              <app-icone nome="reply" /> Responder
+            </button>
+          }
+        </div>
+      </li>
+    } @empty {
+      <li class="vazio">Nenhuma mensagem ainda.</li>
+    }
+  </ul>
+
+  @if (temMais()) {
+    <button type="button" class="botao claro pequeno mais" (click)="carregarMensagens()">
+      Ver mais antigas
+    </button>
+  }
+
+  <form class="nova" ngNativeValidate (ngSubmit)="enviar()">
+    <select name="destinatario" aria-label="Enviar para" required [(ngModel)]="destinatarioId">
+      <option [ngValue]="null" disabled>Enviar para...</option>
+      @for (pessoa of destinatarios(); track pessoa.id) {
+        <option [ngValue]="pessoa.id">{{ nomeDeExibicao(pessoa) }}</option>
+      }
+    </select>
+
+    <div class="linha">
+      <input
+        #campo
+        name="texto"
+        maxlength="1000"
+        placeholder="Escreva uma mensagem..."
+        aria-label="Mensagem"
+        required
+        [(ngModel)]="texto"
+      />
+      <button
+        type="submit"
+        class="botao pequeno"
+        aria-label="Enviar mensagem"
+        [disabled]="enviando() || !destinatarioId || !texto.trim()"
+      >
+        <app-icone nome="send" />
+      </button>
+    </div>
+
+    @if (erro()) {
+      <p class="alerta" role="alert">{{ erro() }}</p>
+    }
+  </form>
+</app-janela>

@@ -1,0 +1,63 @@
+<header class="cabecalho" [class.aberto]="menuAberto()">
+  <!-- A barra ocupa a largura toda; o conteúdo dela fica alinhado à coluna das seções -->
+  <div class="barra">
+    <a class="marca" href="#sobre" (click)="fecharMenu()">Maria Pereira<span>.</span></a>
+
+    <nav id="menu-links" class="navegacao" [attr.aria-label]="idioma.tr(textos.navegacao)">
+      <ul>
+        @for (link of links; track link.id) {
+          <li>
+            <a
+              class="navegacao-item"
+              [class.ativo]="secaoAtiva() === link.id"
+              [href]="'#' + link.id"
+              [attr.aria-current]="secaoAtiva() === link.id ? 'location' : null"
+              (click)="fecharMenu()"
+            >
+              {{ idioma.tr(link.nome) }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="acoes">
+      <!-- Switch de idioma: o fundo claro desliza para a opção escolhida -->
+      <div class="idiomas" [class.pt]="idioma.atual() === 'pt'" role="group" [attr.aria-label]="idioma.tr(textos.idioma)">
+        <span class="idiomas-marcador" aria-hidden="true"></span>
+        <button
+          type="button"
+          lang="en"
+          [class.ativo]="idioma.atual() === 'en'"
+          [attr.aria-pressed]="idioma.atual() === 'en'"
+          aria-label="English"
+          (click)="idioma.definir('en')"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          lang="pt-BR"
+          [class.ativo]="idioma.atual() === 'pt'"
+          [attr.aria-pressed]="idioma.atual() === 'pt'"
+          aria-label="Português"
+          (click)="idioma.definir('pt')"
+        >
+          PT
+        </button>
+      </div>
+
+      <!-- Só aparece no celular, onde os links viram uma lista que abre e fecha -->
+      <button
+        class="botao-menu"
+        type="button"
+        aria-controls="menu-links"
+        [attr.aria-expanded]="menuAberto()"
+        [attr.aria-label]="idioma.tr(menuAberto() ? textos.fechar : textos.abrir)"
+        (click)="alternarMenu()"
+      >
+        <img [src]="menuAberto() ? 'assets/icones/fechar.svg' : 'assets/icones/menu.svg'" alt="" />
+      </button>
+    </div>
+  </div>
+</header>

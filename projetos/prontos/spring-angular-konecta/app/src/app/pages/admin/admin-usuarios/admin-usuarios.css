@@ -1,0 +1,90 @@
+.usuarios {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.usuarios > .vazio {
+  padding: 1.5rem;
+}
+
+.usuario {
+  display: grid;
+  grid-template-columns: auto minmax(10rem, 1fr) auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+}
+
+/* Linhas alternadas, como a visualização em lista do Finder */
+.usuario:nth-child(even) {
+  background: var(--superficie-baixa);
+}
+
+.dados {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dados small {
+  font-size: 0.78rem;
+  color: var(--texto-fraco);
+}
+
+.permissoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.permissao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.7rem 0.15rem 0.45rem;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto-fraco);
+  cursor: pointer;
+}
+
+.permissao app-icone {
+  font-size: 1.4rem;
+}
+
+.permissao.ligada {
+  background: var(--primaria-clara);
+  border-color: #b9cdfb;
+  color: var(--primaria-escura);
+}
+
+.permissao.ligada app-icone {
+  color: var(--primaria);
+}
+
+.permissao:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.permissao:focus-visible {
+  outline: none;
+  box-shadow: var(--anel-foco);
+}
+
+@media (max-width: 860px) {
+  .usuario {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .permissoes {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

@@ -1,0 +1,145 @@
+/* Duas colunas: apresentação à esquerda, áreas de atuação à direita */
+.sobre {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+  padding: 56px 48px;
+}
+
+.titulo-principal {
+  margin-bottom: 16px;
+  font-size: clamp(36px, 4.6vw, 52px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.destaque {
+  white-space: nowrap;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* Perfis e localização, em texto pequeno abaixo dos botões */
+.links-rapidos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--cor-texto-suave);
+}
+
+.links-rapidos a,
+.links-rapidos .local {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.links-rapidos a {
+  text-decoration: none;
+  color: var(--cor-texto);
+}
+
+.links-rapidos a:hover {
+  color: var(--cor-destaque);
+}
+
+.links-rapidos img,
+.links-rapidos svg {
+  width: 16px;
+  height: 16px;
+  color: var(--cor-destaque);
+}
+
+/* ---------- Áreas de atuação ---------- */
+
+.trilhas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.trilha {
+  padding: 20px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  background-color: var(--cor-elevada);
+}
+
+/* Back-end ocupa a linha inteira e tem a borda mais forte */
+.trilha-principal {
+  grid-column: 1 / -1;
+  border-color: var(--cor-borda-forte);
+}
+
+.trilha header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.trilha svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--cor-destaque);
+}
+
+.trilha h2 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.foco {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background-color: rgba(120, 211, 193, 0.12);
+  font-family: var(--fonte-mono);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--cor-destaque);
+}
+
+.trilha p {
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--cor-texto-suave);
+}
+
+/* Tablet: uma coluna só, com as áreas embaixo da apresentação */
+@media (max-width: 960px) {
+  .sobre {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sobre {
+    padding: 28px 20px;
+  }
+
+  .trilhas {
+    grid-template-columns: 1fr;
+  }
+
+  .acoes .botao {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-15",
+ "geradoEm": "2026-12-16",
  "perfil": {
   "nome": "Maria Pereira",
   "nomeCompleto": "Maria Eduarda Lima Pereira",
@@ -713,6 +713,30 @@
      ],
      "leitura": "projetos-prontos-react-loja-readme",
      "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/prontos/react-loja"
+    },
+    {
+     "nome": "Favorite Things",
+     "descricao": "Página dos meus filmes, séries, jogos e livros favoritos, com styled-components, rotas por hash, tema claro/escuro e um gato em pixel art.",
+     "caminho": "projetos/prontos/react-favorite-things/",
+     "tecnologias": [
+      "React 19",
+      "styled-components",
+      "Vite"
+     ],
+     "leitura": "projetos-prontos-react-favorite-things-estudo",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/prontos/react-favorite-things"
+    },
+    {
+     "nome": "VSCode Portfolio",
+     "descricao": "Portfólio com a cara do VS Code: explorador, abas, realce com Shiki e troca de idioma.",
+     "caminho": "projetos/prontos/react-vscode-portfolio/",
+     "tecnologias": [
+      "React",
+      "TypeScript",
+      "Tailwind"
+     ],
+     "leitura": "projetos-prontos-react-vscode-portfolio-estudo",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/prontos/react-vscode-portfolio"
     }
    ],
    "numero": "05",
@@ -838,6 +862,26 @@
      "grupo": "Projetos"
     },
     {
+     "apelido": "projetos-prontos-react-favorite-things-estudo",
+     "caminho": "projetos/prontos/react-favorite-things/ESTUDO.md",
+     "formato": "markdown",
+     "titulo": "Favorite Things: guia de estudo",
+     "resumo": "Uma página com os meus filmes, animações, séries, jogos e livros favoritos. Parece simples, e é justamente por isso que é um bom projeto para estudar: sem biblioteca de rotas, s…",
+     "palavras": 1235,
+     "minutos": 6,
+     "grupo": "Projetos"
+    },
+    {
+     "apelido": "projetos-prontos-react-favorite-things-readme",
+     "caminho": "projetos/prontos/react-favorite-things/README.md",
+     "formato": "markdown",
+     "titulo": "Favorite Things",
+     "resumo": "Página com os meus filmes, animações, séries, jogos e livros favoritos, feita com React 19, styled-components e Vite.",
+     "palavras": 207,
+     "minutos": 1,
+     "grupo": "Projetos"
+    },
+    {
      "apelido": "projetos-prontos-react-loja-readme",
      "caminho": "projetos/prontos/react-loja/README.md",
      "formato": "markdown",
@@ -846,10 +890,30 @@
      "palavras": 830,
      "minutos": 4,
      "grupo": "Projetos"
+    },
+    {
+     "apelido": "projetos-prontos-react-vscode-portfolio-estudo",
+     "caminho": "projetos/prontos/react-vscode-portfolio/ESTUDO.md",
+     "formato": "markdown",
+     "titulo": "VSCode Portfolio: guia de estudo",
+     "resumo": "Meu portfólio com a cara do editor VS Code: uma barra lateral, um explorador de arquivos, abas e, no lugar do código, os \"arquivos\" me.md, contacts.json, projects.json e educati…",
+     "palavras": 1086,
+     "minutos": 5,
+     "grupo": "Projetos"
+    },
+    {
+     "apelido": "projetos-prontos-react-vscode-portfolio-readme",
+     "caminho": "projetos/prontos/react-vscode-portfolio/README.md",
+     "formato": "markdown",
+     "titulo": "VSCode Portfolio",
+     "resumo": "Portfólio pessoal com a interface inspirada no VS Code: barra lateral, explorador de arquivos, abas e os meus dados mostrados como arquivos (me.md, contacts.json, projects.json,…",
+     "palavras": 142,
+     "minutos": 1,
+     "grupo": "Projetos"
     }
    ],
-   "minutos": 72,
-   "totalTrechos": 17
+   "minutos": 85,
+   "totalTrechos": 18
   },
   {
    "id": "nextjs",
@@ -1080,6 +1144,18 @@
      ],
      "leitura": "projetos-prontos-angular-helpdesk-readme",
      "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/prontos/angular-helpdesk"
+    },
+    {
+     "nome": "Portfólio em Angular",
+     "descricao": "Meu portfólio: signals, serviço de idioma, IntersectionObserver no menu e um dragão em canvas.",
+     "caminho": "projetos/prontos/angular-portfolio/",
+     "tecnologias": [
+      "Angular",
+      "Signals",
+      "Vitest"
+     ],
+     "leitura": "projetos-prontos-angular-portfolio-estudo",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/prontos/angular-portfolio"
     }
    ],
    "numero": "07",
@@ -1243,10 +1319,30 @@
      "palavras": 1127,
      "minutos": 6,
      "grupo": "Projetos"
+    },
+    {
+     "apelido": "projetos-prontos-angular-portfolio-estudo",
+     "caminho": "projetos/prontos/angular-portfolio/ESTUDO.md",
+     "formato": "markdown",
+     "titulo": "Portfólio em Angular: guia de estudo",
+     "resumo": "O meu portfólio atual, no ar em madu.dev: apresentação, experiência, projetos, formação e contato, em português e inglês, com um dragão de ossos desenhado em canvas voando atrás…",
+     "palavras": 1470,
+     "minutos": 7,
+     "grupo": "Projetos"
+    },
+    {
+     "apelido": "projetos-prontos-angular-portfolio-readme",
+     "caminho": "projetos/prontos/angular-portfolio/README.md",
+     "formato": "markdown",
+     "titulo": "Portfólio em Angular",
+     "resumo": "O meu portfólio, no ar em madu.dev: apresentação, experiência, projetos, formação e contato, em português e inglês, com um dragão de ossos desenhado em canvas voando atrás do mo…",
+     "palavras": 203,
+     "minutos": 1,
+     "grupo": "Projetos"
     }
    ],
-   "minutos": 123,
-   "totalTrechos": 16
+   "minutos": 131,
+   "totalTrechos": 17
   },
   {
    "id": "java",
@@ -2840,6 +2936,16 @@
      "grupo": "Funções e módulos"
     },
     {
+     "apelido": "python-funcoes-e-modulos-funcoes-faca-voce-mesmo",
+     "caminho": "python/funcoes-e-modulos/funcoes-faca-voce-mesmo.md",
+     "formato": "markdown",
+     "titulo": "Funções na prática: Faça você mesmo",
+     "resumo": "Revisão rápida das quatro formas de função vistas em aula e três exercícios para fixar, com gabarito comentado.",
+     "palavras": 897,
+     "minutos": 4,
+     "grupo": "Funções e módulos"
+    },
+    {
      "apelido": "python-funcoes-e-modulos-gabarito",
      "caminho": "python/funcoes-e-modulos/gabarito.ipynb",
      "formato": "notebook",
@@ -2877,6 +2983,16 @@
      "resumo": "Módulos em Python são arquivos que contêm definições e implementações de funções, classes ou variáveis, que podem ser reutilizados em outros programas.",
      "palavras": 193,
      "minutos": 1,
+     "grupo": "Funções e módulos"
+    },
+    {
+     "apelido": "python-funcoes-e-modulos-tipos-de-importacao",
+     "caminho": "python/funcoes-e-modulos/tipos-de-importacao.md",
+     "formato": "markdown",
+     "titulo": "Tipos de importação em Python",
+     "resumo": "Um módulo é um arquivo .py com funções, classes e variáveis. Um pacote é uma pasta de módulos (como numpy ou pandas). Importar é trazer esse código para o seu programa, e o Pyth…",
+     "palavras": 1232,
+     "minutos": 6,
      "grupo": "Funções e módulos"
     },
     {
@@ -3200,7 +3316,7 @@
      "grupo": "Desafios"
     }
    ],
-   "minutos": 221,
+   "minutos": 231,
    "totalTrechos": 1
   },
   {
@@ -3435,6 +3551,16 @@
      "resumo": "NumPy oferece diversas funções para combinar e dividir arrays, o que é fundamental para manipular conjuntos de dados maiores ou reestruturá-los para análises específicas.",
      "palavras": 1172,
      "minutos": 6,
+     "grupo": "NumPy"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-numpy-criando-arrays",
+     "caminho": "ciencia-de-dados/python-para-dados/numpy/criando-arrays.md",
+     "formato": "markdown",
+     "titulo": "NumPy na prática: criando arrays",
+     "resumo": "Anotações da aula de criação de arrays: tipos (dtype), conversão (astype), matrizes, arrays prontos (zeros, empty), números aleatórios, unique e acesso a elementos. Todas as saí…",
+     "palavras": 1398,
+     "minutos": 7,
      "grupo": "NumPy"
     },
     {
@@ -3698,6 +3824,16 @@
      "grupo": "pandas"
     },
     {
+     "apelido": "ciencia-de-dados-python-para-dados-pandas-primeiros-passos",
+     "caminho": "ciencia-de-dados/python-para-dados/pandas/primeiros-passos.md",
+     "formato": "markdown",
+     "titulo": "Pandas na prática: primeiros passos",
+     "resumo": "Continuação da aula de NumPy. O pandas é construído em cima do NumPy: cada coluna de uma tabela do pandas guarda os dados num array NumPy, e acrescenta o que faltava para trabal…",
+     "palavras": 1103,
+     "minutos": 6,
+     "grupo": "pandas"
+    },
+    {
      "apelido": "ciencia-de-dados-python-para-dados-pandas-series",
      "caminho": "ciencia-de-dados/python-para-dados/pandas/Series.ipynb",
      "formato": "notebook",
@@ -3948,7 +4084,7 @@
      "grupo": "Desafios"
     }
    ],
-   "minutos": 463,
+   "minutos": 476,
    "totalTrechos": 4
   },
   {
@@ -4481,6 +4617,191 @@
    "totalTrechos": 20
   },
   {
+   "id": "spring-angular",
+   "titulo": "Spring Boot + Angular",
+   "sigla": "SB",
+   "area": "backend",
+   "subtitulo": "Quatro sistemas full stack",
+   "descricao": "APIs REST em Spring Boot com front em Angular: uma rede social com JWT, uma biblioteca, um banco digital e um controle de estoque, com regras de negócio no domínio e testes.",
+   "destaques": [
+    "Spring Boot",
+    "JPA",
+    "Spring Security",
+    "Flyway",
+    "Angular",
+    "JUnit + Mockito"
+   ],
+   "projetos": [
+    {
+     "nome": "Lê+ (biblioteca)",
+     "descricao": "Livros, usuários, empréstimos, renovações e multas, com as regras dentro das entidades.",
+     "caminho": "projetos/prontos/spring-angular-biblioteca-lemais/",
+     "tecnologias": [
+      "Spring Boot",
+      "PostgreSQL",
+      "Flyway",
+      "Angular"
+     ],
+     "leitura": "projetos-prontos-spring-angular-biblioteca-lemais-estudo",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/prontos/spring-angular-biblioteca-lemais"
+    },
+    {
+     "nome": "Meu Caixa",
+     "descricao": "Banco digital: contas com herança e polimorfismo, Pix, investimentos com IR e gráficos de gastos.",
+     "caminho": "projetos/prontos/spring-angular-meu-caixa/",
+     "tecnologias": [
+      "Spring Boot",
+      "PostgreSQL",
+      "POO",
+      "Angular"
+     ],
+     "leitura": "projetos-prontos-spring-angular-meu-caixa-estudo",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/prontos/spring-angular-meu-caixa"
+    },
+    {
+     "nome": "Kardex",
+     "descricao": "Estoque com lotes e validade (FEFO/FIFO), histórico imutável, alertas agendados e relatórios em CSV e PDF.",
+     "caminho": "projetos/prontos/spring-angular-kardex/",
+     "tecnologias": [
+      "Spring Boot",
+      "MySQL",
+      "Spring Security",
+      "Angular"
+     ],
+     "leitura": "projetos-prontos-spring-angular-kardex-estudo",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/prontos/spring-angular-kardex"
+    },
+    {
+     "nome": "Konecta",
+     "descricao": "Rede social com feed, amizades, chat, comunidades e painel de admin; login com JWT assinado por RSA.",
+     "caminho": "projetos/prontos/spring-angular-konecta/",
+     "tecnologias": [
+      "Spring Boot",
+      "PostgreSQL",
+      "JWT",
+      "Angular"
+     ],
+     "leitura": "projetos-prontos-spring-angular-konecta-estudo",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/prontos/spring-angular-konecta"
+    }
+   ],
+   "numero": "19",
+   "materiais": [
+    {
+     "apelido": "projetos-prontos-spring-angular-biblioteca-lemais-estudo",
+     "caminho": "projetos/prontos/spring-angular-biblioteca-lemais/ESTUDO.md",
+     "formato": "markdown",
+     "titulo": "Lê+: guia de estudo",
+     "resumo": "O Lê+ controla uma biblioteca: livros, leitores, empréstimos, renovações, devoluções e multas. É o projeto ideal para entender onde colocar as regras de negócio. Quase todo sist…",
+     "palavras": 1263,
+     "minutos": 6,
+     "grupo": "Lê+"
+    },
+    {
+     "apelido": "projetos-prontos-spring-angular-biblioteca-lemais-readme",
+     "caminho": "projetos/prontos/spring-angular-biblioteca-lemais/README.md",
+     "formato": "markdown",
+     "titulo": "Lê+",
+     "resumo": "Sistema de gerenciamento de biblioteca: cadastre livros e usuários, controle empréstimos, renovações, devoluções e multas por atraso.",
+     "palavras": 1737,
+     "minutos": 9,
+     "grupo": "Lê+"
+    },
+    {
+     "apelido": "projetos-prontos-spring-angular-meu-caixa-estudo",
+     "caminho": "projetos/prontos/spring-angular-meu-caixa/ESTUDO.md",
+     "formato": "markdown",
+     "titulo": "Meu Caixa: guia de estudo",
+     "resumo": "O Meu Caixa é um banco digital: contas corrente e poupança, depósitos, saques, Pix, transferências, investimentos com Imposto de Renda e gráficos de gastos. Ele foi feito para m…",
+     "palavras": 1481,
+     "minutos": 7,
+     "grupo": "Meu Caixa"
+    },
+    {
+     "apelido": "projetos-prontos-spring-angular-meu-caixa-readme",
+     "caminho": "projetos/prontos/spring-angular-meu-caixa/README.md",
+     "formato": "markdown",
+     "titulo": "Meu Caixa",
+     "resumo": "Banco digital com controle financeiro: abra contas corrente e poupança, faça depósitos, saques, pagamentos, Pix e transferências, invista com cálculo de rendimento e Imposto de…",
+     "palavras": 2923,
+     "minutos": 15,
+     "grupo": "Meu Caixa"
+    },
+    {
+     "apelido": "projetos-prontos-spring-angular-kardex-estudo",
+     "caminho": "projetos/prontos/spring-angular-kardex/ESTUDO.md",
+     "formato": "markdown",
+     "titulo": "Kardex: guia de estudo",
+     "resumo": "O Kardex controla o estoque de uma loja: produtos, lotes com validade, entradas, saídas, perdas, ajustes de inventário, alertas diários e relatórios. O nome vem da ficha kardex,…",
+     "palavras": 1427,
+     "minutos": 7,
+     "grupo": "Kardex"
+    },
+    {
+     "apelido": "projetos-prontos-spring-angular-kardex-readme",
+     "caminho": "projetos/prontos/spring-angular-kardex/README.md",
+     "formato": "markdown",
+     "titulo": "Kardex",
+     "resumo": "Sistema de gerenciamento de estoque: cadastro de produtos com SKU, entrada por lotes com validade, saída automática pelo FEFO/FIFO, histórico imutável de movimentações, alertas…",
+     "palavras": 4170,
+     "minutos": 21,
+     "grupo": "Kardex"
+    },
+    {
+     "apelido": "projetos-prontos-spring-angular-konecta-estudo",
+     "caminho": "projetos/prontos/spring-angular-konecta/ESTUDO.md",
+     "formato": "markdown",
+     "titulo": "Konecta: guia de estudo",
+     "resumo": "O Konecta é uma rede social completa: cadastro, login, feed, curtidas, comentários, amizades, chat, comunidades e um painel de administração. O README descreve o que o sistema f…",
+     "palavras": 1597,
+     "minutos": 8,
+     "grupo": "Konecta"
+    },
+    {
+     "apelido": "projetos-prontos-spring-angular-konecta-readme",
+     "caminho": "projetos/prontos/spring-angular-konecta/README.md",
+     "formato": "markdown",
+     "titulo": "Konecta",
+     "resumo": "Rede social feita com Spring Boot (pasta api) e Angular (pasta app), seguindo a mesma estrutura dos projetos feitos em aula (controller → service → repository, mapper com método…",
+     "palavras": 2767,
+     "minutos": 14,
+     "grupo": "Konecta"
+    },
+    {
+     "apelido": "projetos-prontos-spring-angular-konecta-api-readme",
+     "caminho": "projetos/prontos/spring-angular-konecta/api/README.md",
+     "formato": "markdown",
+     "titulo": "Konecta — API",
+     "resumo": "API REST do Konecta feita com Spring Boot.",
+     "palavras": 334,
+     "minutos": 2,
+     "grupo": "Konecta"
+    },
+    {
+     "apelido": "projetos-prontos-spring-angular-konecta-app-readme",
+     "caminho": "projetos/prontos/spring-angular-konecta/app/README.md",
+     "formato": "markdown",
+     "titulo": "Konecta — App",
+     "resumo": "Front-end do Konecta feito com Angular 22.",
+     "palavras": 200,
+     "minutos": 1,
+     "grupo": "Konecta"
+    },
+    {
+     "apelido": "projetos-prontos-spring-angular-konecta-data-modelo",
+     "caminho": "projetos/prontos/spring-angular-konecta/data/modelo.md",
+     "formato": "markdown",
+     "titulo": "Konecta — Modelo de Dados",
+     "resumo": "Banco: PostgreSQL 17. Scripts nesta pasta, executados nesta ordem:",
+     "palavras": 509,
+     "minutos": 3,
+     "grupo": "Konecta"
+    }
+   ],
+   "minutos": 93,
+   "totalTrechos": 7
+  },
+  {
    "id": "projetos",
    "titulo": "Projetos & TCC",
    "sigla": "TCC",
@@ -4544,7 +4865,7 @@
      "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/terras-intermedias"
     }
    ],
-   "numero": "19",
+   "numero": "20",
    "materiais": [
     {
      "apelido": "projetos-prontos-portfolio-readme",
@@ -4636,7 +4957,7 @@
     "Gustar"
    ],
    "projetos": [],
-   "numero": "20",
+   "numero": "21",
    "materiais": [
     {
      "apelido": "idiomas-espanhol-readme",
@@ -4931,6 +5252,19 @@
    "tipo": "arquivo",
    "rodar": "",
    "linhas": 146,
+   "executavel": false
+  },
+  {
+   "id": "react--um-roteador-por-hash-com-usesyncexternalstore",
+   "topico": "react",
+   "titulo": "Um roteador por hash com useSyncExternalStore",
+   "nota": "Favorite Things: a rota mora no navegador, e o hook liga o React ao evento hashchange.",
+   "linguagem": "javascript",
+   "arquivo": "projetos/prontos/react-favorite-things/src/router.js",
+   "referencia": "arquivo completo",
+   "tipo": "trecho",
+   "destaque": false,
+   "linhas": 28,
    "executavel": false
   },
   {
@@ -5282,6 +5616,19 @@
    "tipo": "arquivo",
    "rodar": "",
    "linhas": 21,
+   "executavel": false
+  },
+  {
+   "id": "angular--servico-de-idioma-com-signal-e-effect",
+   "topico": "angular",
+   "titulo": "Serviço de idioma com signal e effect",
+   "nota": "Portfólio em Angular: tr() lê o signal, e o effect mantém lang, título e descrição em dia.",
+   "linguagem": "typescript",
+   "arquivo": "projetos/prontos/angular-portfolio/src/app/i18n/idioma.ts",
+   "referencia": "linhas 27–55",
+   "tipo": "trecho",
+   "destaque": false,
+   "linhas": 29,
    "executavel": false
   },
   {
@@ -6446,6 +6793,97 @@
    "tipo": "trecho",
    "linhas": 25,
    "executavel": false
+  },
+  {
+   "id": "spring-angular--fefo-fifo-em-um-comparator",
+   "topico": "spring-angular",
+   "titulo": "FEFO/FIFO em um Comparator",
+   "nota": "A ordem de saída dos lotes do Kardex: validade mais próxima primeiro, sem validade por último, empate pela data de entrada.",
+   "linguagem": "java",
+   "arquivo": "projetos/prontos/spring-angular-kardex/back/src/main/java/br/com/kardex/domain/Lote.java",
+   "referencia": "linhas 38–41",
+   "tipo": "trecho",
+   "destaque": true,
+   "linhas": 4,
+   "executavel": false
+  },
+  {
+   "id": "spring-angular--baixa-gulosa-em-varios-lotes",
+   "topico": "spring-angular",
+   "titulo": "Baixa gulosa em vários lotes",
+   "nota": "A saída percorre os lotes na ordem FEFO e tira de cada um o máximo possível até zerar o que falta.",
+   "linguagem": "java",
+   "arquivo": "projetos/prontos/spring-angular-kardex/back/src/main/java/br/com/kardex/domain/Produto.java",
+   "referencia": "linhas 150–183",
+   "tipo": "trecho",
+   "destaque": false,
+   "linhas": 34,
+   "executavel": false
+  },
+  {
+   "id": "spring-angular--devolucao-que-pode-gerar-multa",
+   "topico": "spring-angular",
+   "titulo": "Devolução que pode gerar multa",
+   "nota": "Modelo rico do Lê+: a entidade fecha o empréstimo, libera o livro e devolve um Optional com a multa.",
+   "linguagem": "java",
+   "arquivo": "projetos/prontos/spring-angular-biblioteca-lemais/back/src/main/java/br/com/lemais/domain/Emprestimo.java",
+   "referencia": "linhas 129–142",
+   "tipo": "trecho",
+   "destaque": false,
+   "linhas": 14,
+   "executavel": false
+  },
+  {
+   "id": "spring-angular--travar-duas-contas-sem-deadlock",
+   "topico": "spring-angular",
+   "titulo": "Travar duas contas sem deadlock",
+   "nota": "Meu Caixa: SELECT ... FOR UPDATE sempre do menor id para o maior.",
+   "linguagem": "java",
+   "arquivo": "projetos/prontos/spring-angular-meu-caixa/back/src/main/java/br/com/meucaixa/service/CarregadorDeContas.java",
+   "referencia": "linhas 32–42",
+   "tipo": "trecho",
+   "destaque": false,
+   "linhas": 11,
+   "executavel": false
+  },
+  {
+   "id": "spring-angular--enum-como-estrategia-ir-regressivo",
+   "topico": "spring-angular",
+   "titulo": "Enum como estratégia: IR regressivo",
+   "nota": "Cada constante implementa o método abstrato do seu jeito.",
+   "linguagem": "java",
+   "arquivo": "projetos/prontos/spring-angular-meu-caixa/back/src/main/java/br/com/meucaixa/domain/RegimeTributario.java",
+   "referencia": "linhas 13–39",
+   "tipo": "trecho",
+   "destaque": false,
+   "linhas": 27,
+   "executavel": false
+  },
+  {
+   "id": "spring-angular--gerando-um-jwt-no-login",
+   "topico": "spring-angular",
+   "titulo": "Gerando um JWT no login",
+   "nota": "Konecta: o id do usuário vai no sub e o papel no scope; o token vale 10 minutos.",
+   "linguagem": "java",
+   "arquivo": "projetos/prontos/spring-angular-konecta/api/src/main/java/br/com/konecta/service/auth/LoginService.java",
+   "referencia": "linhas 39–48",
+   "tipo": "trecho",
+   "destaque": false,
+   "linhas": 10,
+   "executavel": false
+  },
+  {
+   "id": "spring-angular--interceptor-que-envia-o-token",
+   "topico": "spring-angular",
+   "titulo": "Interceptor que envia o token",
+   "nota": "Konecta no Angular: o Bearer em toda chamada e volta ao login quando a API responde 401.",
+   "linguagem": "typescript",
+   "arquivo": "projetos/prontos/spring-angular-konecta/app/src/app/auth/auth.interceptor.ts",
+   "referencia": "linhas 15–37",
+   "tipo": "trecho",
+   "destaque": false,
+   "linhas": 23,
+   "executavel": false
   }
  ],
  "vitrine": {
@@ -6463,7 +6901,8 @@
   "banco-de-dados--quem-mais-comprou-vinho": "SELECT\n  pessoa_id,\n  nome_pessoa,\n  tipo_pessoa,                       -- F = pessoa física, J = pessoa jurídica (empresa)\n  COUNT(*)         AS qtd_compras,\n  SUM(qtde)        AS total_garrafas,\n  SUM(valor_item)  AS total_gasto\nFROM investigacao_compra\nWHERE data_compra >= DATE '2024-11-18' - INTERVAL '6 months'   -- 6 meses antes do crime\nGROUP BY pessoa_id, nome_pessoa, tipo_pessoa\nHAVING COUNT(*) > 1                                            -- mais de 1 compra\nORDER BY total_gasto DESC;",
   "python-dados--pandas-na-pratica": "df = pd.DataFrame({\n    \"produto\": [\"Mouse\", \"Teclado\", \"Monitor\", \"Cabo\"],\n    \"preco\":   [45.0, 120.0, 890.0, 15.0],\n    \"estoque\": [30, 12, 5, 100],\n    \"setor\":   [\"Perif\", \"Perif\", \"Tela\", \"Acess\"]\n})\nprint(df)\n#    produto  preco  estoque  setor\n# 0    Mouse   45.0       30  Perif\n# 1  Teclado  120.0       12  Perif\n# 2  Monitor  890.0        5   Tela\n# 3     Cabo   15.0      100  Acess",
   "r--filtrando-os-pares-de-um-vetor": "numeros <- 1:10   # o \":\" cria a sequência 1, 2, 3, ..., 10\nnumeros\n\n# %% é o operador de RESTO da divisão.\n# Um número é par quando o resto da divisão por 2 é zero.\nnumeros %% 2 == 0   # mostra TRUE/FALSE para cada posição\n\n# Usando esse TRUE/FALSE entre colchetes, ficam só os TRUE\npares <- numeros[numeros %% 2 == 0]\nprint(pares)  # 2 4 6 8 10",
-  "r--do-dado-bruto-a-resposta-com-dplyr": "# qual produto mais rendeu em cada loja, e quanto ele representa da receita da loja?\nvendas |>\n  drop_na(quantidade) |>\n  mutate(receita = quantidade * preco_unitario) |>\n  summarise(receita = sum(receita), .by = c(loja, produto)) |>\n  mutate(participacao = round(receita / sum(receita) * 100, 1), .by = loja) |>\n  slice_max(receita, n = 1, by = loja) |>\n  arrange(desc(receita))"
+  "r--do-dado-bruto-a-resposta-com-dplyr": "# qual produto mais rendeu em cada loja, e quanto ele representa da receita da loja?\nvendas |>\n  drop_na(quantidade) |>\n  mutate(receita = quantidade * preco_unitario) |>\n  summarise(receita = sum(receita), .by = c(loja, produto)) |>\n  mutate(participacao = round(receita / sum(receita) * 100, 1), .by = loja) |>\n  slice_max(receita, n = 1, by = loja) |>\n  arrange(desc(receita))",
+  "spring-angular--fefo-fifo-em-um-comparator": "public static final Comparator<Lote> ORDEM_DE_SAIDA = Comparator\n        .comparing(Lote::getValidade, Comparator.nullsLast(Comparator.naturalOrder()))\n        .thenComparing(Lote::getDataEntrada)\n        .thenComparing(Lote::getCodigo);"
  },
  "linguagens": [
   {
@@ -6482,7 +6921,7 @@
    "topicos": [
     "javascript"
    ],
-   "total": 6,
+   "total": 7,
    "amostra": "javascript--super-array-push-e-pop-na-mao"
   },
   {
@@ -6502,9 +6941,10 @@
     "typescript",
     "react",
     "nextjs",
-    "angular"
+    "angular",
+    "spring-angular"
    ],
-   "total": 45,
+   "total": 47,
    "amostra": "typescript--filtrar-e-mapear-sem-perder-o-tipo"
   },
   {
@@ -6559,9 +6999,10 @@
    ],
    "topicos": [
     "java",
-    "algoritmos"
+    "algoritmos",
+    "spring-angular"
    ],
-   "total": 31,
+   "total": 37,
    "amostra": "java--pokemon-a-classe-base-da-arena"
   },
   {
@@ -7503,6 +7944,97 @@
    "topico": "python-dados"
   },
   {
+   "pergunta": "Qual é o resultado de np.array([3.6, -5.1]).astype(int)?",
+   "opcoes": [
+    "[4 -5]",
+    "[3 -5]",
+    "[4 -6]",
+    "[3 -6]"
+   ],
+   "correta": 1,
+   "explicacao": "astype trunca em direção ao zero: corta a parte decimal sem arredondar.",
+   "leitura": "ciencia-de-dados-python-para-dados-numpy-criando-arrays",
+   "topico": "python-dados"
+  },
+  {
+   "pergunta": "O que np.empty((2, 2)) devolve?",
+   "opcoes": [
+    "Um array sem nenhum elemento",
+    "Uma matriz 2x2 de zeros",
+    "Uma matriz 2x2 com valores não inicializados (o que estava na memória)",
+    "None"
+   ],
+   "correta": 2,
+   "explicacao": "empty só reserva a memória; os valores são imprevisíveis.",
+   "leitura": "ciencia-de-dados-python-para-dados-numpy-criando-arrays",
+   "topico": "python-dados"
+  },
+  {
+   "pergunta": "Para que serve a semente em np.random.default_rng(1)?",
+   "opcoes": [
+    "Deixar os números maiores",
+    "Sortear só inteiros",
+    "Fazer o sorteio repetir os mesmos números em toda execução",
+    "Limitar os números entre 0 e 1"
+   ],
+   "correta": 2,
+   "explicacao": "mesma semente, mesma sequência: a análise fica reproduzível.",
+   "leitura": "ciencia-de-dados-python-para-dados-numpy-criando-arrays",
+   "topico": "python-dados"
+  },
+  {
+   "pergunta": "Em k = np.array([[17, 22, 43], [27, 25, 14], [15, 24, 32]]), o que é k[:, 2]?",
+   "opcoes": [
+    "[15 24 32]",
+    "[43 14 32]",
+    "[22 25 24]",
+    "32"
+   ],
+   "correta": 1,
+   "explicacao": ": pega todas as linhas, e 2 a terceira coluna.",
+   "leitura": "ciencia-de-dados-python-para-dados-numpy-criando-arrays",
+   "topico": "python-dados"
+  },
+  {
+   "pergunta": "O que vendas[\"produto\"] devolve?",
+   "opcoes": [
+    "Uma Series",
+    "Um DataFrame",
+    "Uma lista",
+    "Um array NumPy"
+   ],
+   "correta": 0,
+   "explicacao": "uma coluna é uma Series; com colchete duplo (vendas[[\"produto\"]]), viria um DataFrame.",
+   "leitura": "ciencia-de-dados-python-para-dados-pandas-primeiros-passos",
+   "topico": "python-dados"
+  },
+  {
+   "pergunta": "Qual é a diferença entre np.unique e o unique do pandas?",
+   "opcoes": [
+    "Nenhuma",
+    "O np.unique ordena o resultado; o do pandas mantém a ordem de aparição",
+    "O do pandas conta as repetições",
+    "O np.unique só funciona com números"
+   ],
+   "correta": 1,
+   "explicacao": "para contar as repetições no pandas, use value_counts.",
+   "leitura": "ciencia-de-dados-python-para-dados-pandas-primeiros-passos",
+   "topico": "python-dados"
+  },
+  {
+   "pergunta": "Por que notas.idxmax() devolve Bruno e não 1?",
+   "opcoes": [
+    "Porque Bruno vem primeiro em ordem alfabética",
+    "Porque devolve o rótulo do índice onde está o maior valor",
+    "Porque converte o número em texto",
+    "Porque max não funciona em Series"
+   ],
+   "correta": 1,
+   "explicacao": "o índice da Series são os nomes; idxmax devolve o rótulo, max devolve o valor.",
+   "leitura": "ciencia-de-dados-python-para-dados-pandas-primeiros-passos",
+   "topico": "python-dados"
+  },
+  {
    "pergunta": "Por que o EDA é considerado uma etapa essencial na análise de dados?",
    "opcoes": [
     "Porque serve apenas para aplicar filtros e remover duplicatas.",
@@ -7696,6 +8228,357 @@
    "explicacao": "A sintaxe correta é SELECT * FROM produtos WHERE preco > 100;: seleciona todas as colunas, define a tabela produtos e filtra os registros com preço maior que 100. A opção 2 inverte a estrutura de forma inválida; a opção 3 retorna apenas a coluna preço e usa = em vez de >; a opção 4 usa GET, que não é um comando SQL válido.",
    "leitura": "ciencia-de-dados-sql-para-dados-quiz-eda-sql",
    "topico": "sql-dados"
+  },
+  {
+   "pergunta": "Por que trocar o idioma atualiza todos os textos sem nenhum subscribe?",
+   "opcoes": [
+    "Porque o Angular recarrega a página",
+    "Porque tr lê o signal atual, e o Angular sabe quem depende dele",
+    "Porque o localStorage avisa o Angular",
+    "Porque o effect reescreve o HTML"
+   ],
+   "correta": 1,
+   "explicacao": "ler um signal dentro do template cria a dependência; mudar o signal atualiza o que depende dele.",
+   "leitura": "projetos-prontos-angular-portfolio-estudo",
+   "topico": "angular"
+  },
+  {
+   "pergunta": "Para que serve o DestroyRef.onDestroy no menu e no dragão?",
+   "opcoes": [
+    "Para apagar o localStorage",
+    "Para desligar o observador e a animação quando o componente some, sem vazar memória",
+    "Para mostrar uma mensagem de despedida",
+    "Para recarregar o componente"
+   ],
+   "correta": 1,
+   "explicacao": "recursos criados fora do Angular (observadores, laços de animação) precisam ser liberados à mão.",
+   "leitura": "projetos-prontos-angular-portfolio-estudo",
+   "topico": "angular"
+  },
+  {
+   "pergunta": "Qual a diferença entre : Record e satisfies Record?",
+   "opcoes": [
+    "Nenhuma",
+    "satisfies só funciona em testes",
+    "satisfies confere o tipo e mantém as chaves exatas do objeto",
+    "satisfies deixa o objeto mutável"
+   ],
+   "correta": 2,
+   "explicacao": "com a anotação de tipo, as chaves viram string qualquer; com satisfies, textos.rotlo vira erro.",
+   "leitura": "projetos-prontos-angular-portfolio-estudo",
+   "topico": "angular"
+  },
+  {
+   "pergunta": "Para que serve o $ em $round?",
+   "opcoes": [
+    "Indica que a prop é obrigatória",
+    "Impede que a prop seja repassada para o elemento HTML",
+    "Transforma a prop em variável CSS",
+    "Liga a prop ao tema"
+   ],
+   "correta": 1,
+   "explicacao": "é uma prop transitória do styled-components: só o estilo enxerga, o  não recebe.",
+   "leitura": "projetos-prontos-react-favorite-things-estudo",
+   "topico": "react"
+  },
+  {
+   "pergunta": "Por que as rotas por hash funcionam em qualquer hospedagem estática?",
+   "opcoes": [
+    "Porque o hash é criptografado",
+    "Porque o servidor nunca recebe o que vem depois do #",
+    "Porque o React Router está instalado",
+    "Porque o Vite gera uma página por rota"
+   ],
+   "correta": 1,
+   "explicacao": "o servidor sempre entrega o mesmo index.html, e o JavaScript decide o que mostrar.",
+   "leitura": "projetos-prontos-react-favorite-things-estudo",
+   "topico": "react"
+  },
+  {
+   "pergunta": "O que acontece quando a key de um elemento muda?",
+   "opcoes": [
+    "Nada",
+    "O React só atualiza as props",
+    "O React descarta o elemento e cria um novo",
+    "O elemento fica invisível"
+   ],
+   "correta": 2,
+   "explicacao": "é assim que os cartões da nova página animam de novo ao trocar de rota.",
+   "leitura": "projetos-prontos-react-favorite-things-estudo",
+   "topico": "react"
+  },
+  {
+   "pergunta": "Qual é a vantagem de ler a store com um seletor?",
+   "opcoes": [
+    "O estado fica salvo no navegador",
+    "O componente só renderiza de novo quando o valor selecionado muda",
+    "Não precisa de TypeScript",
+    "O estado vira imutável sozinho"
+   ],
+   "correta": 1,
+   "explicacao": "componentes que leem partes diferentes da store não atrapalham uns aos outros.",
+   "leitura": "projetos-prontos-react-vscode-portfolio-estudo",
+   "topico": "react"
+  },
+  {
+   "pergunta": "O que faz o ?raw num import do Vite?",
+   "opcoes": [
+    "Minifica o arquivo",
+    "Converte o JSON em objeto",
+    "Importa o conteúdo do arquivo como texto",
+    "Importa só em desenvolvimento"
+   ],
+   "correta": 2,
+   "explicacao": "o editor precisa mostrar o arquivo exatamente como ele foi escrito.",
+   "leitura": "projetos-prontos-react-vscode-portfolio-estudo",
+   "topico": "react"
+  },
+  {
+   "pergunta": "Por que o realce do Shiki fica dentro de um useEffect?",
+   "opcoes": [
+    "Porque o Shiki só funciona no servidor",
+    "Porque carregar o realçador é assíncrono e o resultado chega depois da renderização",
+    "Para o código rodar uma vez só",
+    "Porque o dangerouslySetInnerHTML exige"
+   ],
+   "correta": 1,
+   "explicacao": "o efeito espera o realçador e guarda o HTML pronto num estado.",
+   "leitura": "projetos-prontos-react-vscode-portfolio-estudo",
+   "topico": "react"
+  },
+  {
+   "pergunta": "Em que camada fica a regra \"livro RARO não pode ser renovado\"?",
+   "opcoes": [
+    "No controller",
+    "No repository",
+    "Na entidade (Emprestimo.renovar com os dados de CategoriaLivro)",
+    "No front"
+   ],
+   "correta": 2,
+   "explicacao": "o service só busca e grava; quem sabe se pode renovar é o próprio empréstimo.",
+   "leitura": "projetos-prontos-spring-angular-biblioteca-lemais-estudo",
+   "topico": "spring-angular"
+  },
+  {
+   "pergunta": "Por que os métodos do domínio recebem hoje como parâmetro?",
+   "opcoes": [
+    "Porque LocalDate.now() não existe no Java 17",
+    "Para as regras poderem ser testadas com qualquer data, sem depender do relógio",
+    "Para economizar memória",
+    "Porque o banco exige"
+   ],
+   "correta": 1,
+   "explicacao": "com a data de fora, o teste fixa um dia e o resultado é sempre o mesmo.",
+   "leitura": "projetos-prontos-spring-angular-biblioteca-lemais-estudo",
+   "topico": "spring-angular"
+  },
+  {
+   "pergunta": "Qual status a API devolve quando um leitor com multa pendente tenta pegar um livro?",
+   "opcoes": [
+    "400",
+    "404",
+    "409",
+    "422"
+   ],
+   "correta": 3,
+   "explicacao": "a requisição está bem formada; é a regra de negócio que não permite.",
+   "leitura": "projetos-prontos-spring-angular-biblioteca-lemais-estudo",
+   "topico": "spring-angular"
+  },
+  {
+   "pergunta": "Por que Conta é uma classe abstrata?",
+   "opcoes": [
+    "Para o Hibernate conseguir salvar",
+    "Porque não existe conta genérica: só corrente ou poupança",
+    "Para deixar o código mais rápido",
+    "Porque classes abstratas não precisam de construtor"
+   ],
+   "correta": 1,
+   "explicacao": "abstract impede criar uma Conta direta e obriga as filhas a definir o que é delas, como getTipo().",
+   "leitura": "projetos-prontos-spring-angular-meu-caixa-estudo",
+   "topico": "spring-angular"
+  },
+  {
+   "pergunta": "Como a poupança recusa pagamentos sem nenhum instanceof?",
+   "opcoes": [
+    "Com um if no service",
+    "Com uma coluna no banco",
+    "Sobrescrevendo o gancho validarPagamento() para lançar a exceção",
+    "Com uma anotação do Spring"
+   ],
+   "correta": 2,
+   "explicacao": "é polimorfismo: pagar chama validarPagamento(), e cada tipo de conta responde do seu jeito.",
+   "leitura": "projetos-prontos-spring-angular-meu-caixa-estudo",
+   "topico": "spring-angular"
+  },
+  {
+   "pergunta": "O que evita o deadlock numa transferência entre duas contas?",
+   "opcoes": [
+    "Usar double em vez de BigDecimal",
+    "Não usar transação",
+    "Travar as contas sempre na mesma ordem, do menor id para o maior",
+    "Usar @Version"
+   ],
+   "correta": 2,
+   "explicacao": "se todas as operações travam na mesma ordem, uma sempre espera a outra, e ninguém fica preso segurando uma conta e esperando a outra.",
+   "leitura": "projetos-prontos-spring-angular-meu-caixa-estudo",
+   "topico": "spring-angular"
+  },
+  {
+   "pergunta": "O que significa FEFO?",
+   "opcoes": [
+    "O primeiro que entra é o primeiro que sai",
+    "O que vence primeiro sai primeiro",
+    "O último que entra é o primeiro que sai",
+    "O lote mais barato sai primeiro"
+   ],
+   "correta": 1,
+   "explicacao": "First Expired, First Out. O FIFO entra só como critério de desempate.",
+   "leitura": "projetos-prontos-spring-angular-kardex-estudo",
+   "topico": "spring-angular"
+  },
+  {
+   "pergunta": "Como se corrige uma movimentação registrada com a quantidade errada?",
+   "opcoes": [
+    "Editando a movimentação no banco",
+    "Apagando e registrando de novo",
+    "Registrando uma nova movimentação de ajuste",
+    "Mudando o estoque do produto direto"
+   ],
+   "correta": 2,
+   "explicacao": "o histórico é imutável em três camadas; o passado nunca é editado.",
+   "leitura": "projetos-prontos-spring-angular-kardex-estudo",
+   "topico": "spring-angular"
+  },
+  {
+   "pergunta": "Como o VerificadorDeAlertas recebe o notificador de e-mail?",
+   "opcoes": [
+    "Criando um new EmailNotificador()",
+    "O Spring injeta numa List todos os beans que implementam a interface",
+    "Lendo o nome da classe no application.yaml",
+    "Por herança"
+   ],
+   "correta": 1,
+   "explicacao": "o verificador conhece só a interface; quais implementações existem é decisão da configuração.",
+   "leitura": "projetos-prontos-spring-angular-kardex-estudo",
+   "topico": "spring-angular"
+  },
+  {
+   "pergunta": "O que a API responde quando o token está vencido?",
+   "opcoes": [
+    "403 Forbidden",
+    "401 Unauthorized",
+    "404 Not Found",
+    "500 Internal Server Error"
+   ],
+   "correta": 1,
+   "explicacao": "401 quer dizer \"não sei quem você é\". O 403 é para quem está identificado mas não tem permissão.",
+   "leitura": "projetos-prontos-spring-angular-konecta-estudo",
+   "topico": "spring-angular"
+  },
+  {
+   "pergunta": "Por que o id do usuário logado é lido do token e não do corpo da requisição?",
+   "opcoes": [
+    "Porque o token é mais rápido de ler",
+    "Porque o JSON não aceita números",
+    "Para ninguém conseguir agir em nome de outra pessoa trocando um campo",
+    "Porque o Angular não consegue mandar o id"
+   ],
+   "correta": 2,
+   "explicacao": "o token é assinado pela API; o corpo da requisição qualquer um escreve como quiser.",
+   "leitura": "projetos-prontos-spring-angular-konecta-estudo",
+   "topico": "spring-angular"
+  },
+  {
+   "pergunta": "O que o @EntityGraph evita na consulta do feed?",
+   "opcoes": [
+    "Posts duplicados",
+    "O problema N+1: uma consulta extra para o autor de cada post",
+    "Que posts privados apareçam",
+    "Que a paginação funcione"
+   ],
+   "correta": 1,
+   "explicacao": "ele faz o JOIN com autor e comunidade na mesma consulta.",
+   "leitura": "projetos-prontos-spring-angular-konecta-estudo",
+   "topico": "spring-angular"
+  },
+  {
+   "pergunta": "O que x guarda depois de x = intervalo(1, 10)?",
+   "opcoes": [
+    "A lista de 1 a 10",
+    "O número 10",
+    "None, porque a função imprime mas não tem return",
+    "O texto impresso"
+   ],
+   "correta": 2,
+   "explicacao": "toda função sem return devolve None.",
+   "leitura": "python-funcoes-e-modulos-funcoes-faca-voce-mesmo",
+   "topico": "python"
+  },
+  {
+   "pergunta": "Na chamada intervalo(fim=4), qual valor inic recebe?",
+   "opcoes": [
+    "0",
+    "1, o valor padrão",
+    "4",
+    "Dá erro, porque faltou inic"
+   ],
+   "correta": 1,
+   "explicacao": "parâmetros com valor padrão podem ser omitidos, e o argumento nomeado fim=4 pula o primeiro.",
+   "leitura": "python-funcoes-e-modulos-funcoes-faca-voce-mesmo",
+   "topico": "python"
+  },
+  {
+   "pergunta": "Depois de from statistics import mean, o que acontece com statistics.median(z)?",
+   "opcoes": [
+    "Funciona normalmente",
+    "Devolve None",
+    "Dá NameError, porque só o nome mean foi importado",
+    "Importa o módulo automaticamente"
+   ],
+   "correta": 2,
+   "explicacao": "o from ... import traz só os nomes listados; o nome do módulo não fica disponível.",
+   "leitura": "python-funcoes-e-modulos-tipos-de-importacao",
+   "topico": "python"
+  },
+  {
+   "pergunta": "Qual import segue a convenção da comunidade para o pandas?",
+   "opcoes": [
+    "import pandas as pa",
+    "import pandas as pd",
+    "from pandas import *",
+    "import pd"
+   ],
+   "correta": 1,
+   "explicacao": "pd é a abreviação que toda documentação e tutorial usa.",
+   "leitura": "python-funcoes-e-modulos-tipos-de-importacao",
+   "topico": "python"
+  },
+  {
+   "pergunta": "Por que evitar from numpy import *?",
+   "opcoes": [
+    "Porque é mais lento",
+    "Porque não funciona em notebooks",
+    "Porque traz nomes como sum e max que substituem os do Python sem aviso",
+    "Porque importa só metade das funções"
+   ],
+   "correta": 2,
+   "explicacao": "o import com * pode sobrescrever nomes em silêncio e esconde a origem de cada função.",
+   "leitura": "python-funcoes-e-modulos-tipos-de-importacao",
+   "topico": "python"
+  },
+  {
+   "pergunta": "Você criou um arquivo statistics.py na pasta do projeto. O que acontece com import statistics?",
+   "opcoes": [
+    "Nada muda",
+    "O Python importa o seu arquivo no lugar do módulo da biblioteca padrão",
+    "O Python junta os dois",
+    "Dá erro de sintaxe"
+   ],
+   "correta": 1,
+   "explicacao": "a pasta do script vem primeiro no sys.path, então o seu arquivo esconde o verdadeiro.",
+   "leitura": "python-funcoes-e-modulos-tipos-de-importacao",
+   "topico": "python"
   }
  ]
 }

@@ -1,0 +1,34 @@
+:host {
+  display: block;
+}
+
+/* Coluna central com largura máxima, acima do dragão (z-index 0).
+   Os cards são opacos; o espaço entre eles e as laterais deixam o dragão aparecer ao passar. */
+.conteudo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  max-width: calc(var(--largura-conteudo) + 2 * var(--margem-lateral));
+  margin: 0 auto;
+  padding: 32px var(--margem-lateral) 0;
+}
+
+.rodape {
+  position: relative;
+  z-index: 1;
+  max-width: calc(var(--largura-conteudo) + 2 * var(--margem-lateral));
+  margin: 0 auto;
+  padding: 32px var(--margem-lateral) 40px;
+  font-size: 14px;
+  color: var(--cor-texto-suave);
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .conteudo {
+    gap: 32px;
+    padding-top: 20px;
+  }
+}

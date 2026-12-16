@@ -1,0 +1,52 @@
+<section id="projetos" class="secao" aria-labelledby="projetos-titulo">
+  <div class="secao-topo">
+    <p class="secao-rotulo">{{ idioma.tr(textos.rotulo) }}</p>
+    @if (idioma.atual() === 'pt') {
+      <h2 id="projetos-titulo" class="secao-titulo">O que eu já <span class="destaque">construí</span>.</h2>
+      <p class="secao-bio">
+        Projetos pessoais em que coloco em prática o que estudo, de sistemas full stack com back-end em
+        <strong>Java, Spring Boot, PostgreSQL e MySQL</strong> a aplicações front-end com Angular e React.
+      </p>
+    } @else {
+      <h2 id="projetos-titulo" class="secao-titulo">Things I’ve <span class="destaque">built</span>.</h2>
+      <p class="secao-bio">
+        Personal projects where I put what I study into practice, from full stack systems with a
+        <strong>Java, Spring Boot, PostgreSQL and MySQL</strong> back end to front-end apps with Angular and React.
+      </p>
+    }
+  </div>
+
+  <ul class="projetos">
+    @for (projeto of projetos; track projeto.titulo) {
+      <li class="projeto">
+        <div class="foto">
+          <img [src]="projeto.imagem" [alt]="idioma.tr(projeto.imagemAlt)" [style.object-position]="projeto.foco" loading="lazy" />
+        </div>
+
+        <div class="corpo">
+          <h3>{{ projeto.titulo }}</h3>
+          <p class="descricao">{{ idioma.tr(projeto.descricao) }}</p>
+
+          <ul class="tecnologias" [attr.aria-label]="idioma.tr(textos.tecnologias) + projeto.titulo">
+            @for (tecnologia of projeto.tecnologias; track tecnologia.nome) {
+              <li><img [src]="tecnologia.icone" alt="" />{{ tecnologia.nome }}</li>
+            }
+          </ul>
+
+          <div class="links">
+            <a class="botao botao-secundario" [href]="projeto.repositorio" target="_blank" rel="noopener noreferrer" [attr.aria-label]="projeto.titulo + idioma.tr(textos.codigoAria)">
+              <img src="assets/icones/github.svg" alt="" />
+              {{ idioma.tr(textos.codigo) }}
+            </a>
+            @if (projeto.site) {
+              <a class="botao botao-secundario" [href]="projeto.site" target="_blank" rel="noopener noreferrer" [attr.aria-label]="projeto.titulo + idioma.tr(textos.siteAria)">
+                {{ idioma.tr(textos.site) }}
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+            }
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+</section>
