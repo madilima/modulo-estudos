@@ -167,6 +167,29 @@ andar()</pre>
     solucao: 'for passo in range(8):\n    andar()\n    if tem_peixe():\n        pegar()\n',
   },
   {
+    id: 'peixe-a-vista',
+    titulo: 'Peixe à vista?',
+    conceito: 'Operadores lógicos (and, or, not)',
+    texto: `
+      <p>Agora nem todo corredor tem peixe. O gato anda até achar um peixe <strong>ou</strong> até chegar na parede, e então avisa: <code>Achei!</code> se pegou um peixe, <code>Nada aqui</code> se não havia nenhum.</p>
+      <p>Para juntar condições:</p>
+      <ul>
+        <li><code>a and b</code>: verdadeiro se <strong>as duas</strong> forem verdadeiras</li>
+        <li><code>a or b</code>: verdadeiro se <strong>pelo menos uma</strong> for</li>
+        <li><code>not a</code>: inverte</li>
+      </ul>
+      <p>"Continue enquanto não tem peixe <em>e</em> não tem parede" é o mesmo que "continue enquanto não for verdade que tem peixe <em>ou</em> parede". As duas formas valem.</p>`,
+    inicial: 'while not tem_peixe():\n    andar()\n',
+    mapas: [
+      { linhas: ['G...P..'], fala: 'Achei!' },
+      { linhas: ['G.....'], fala: 'Nada aqui' },
+      { linhas: ['G.....P'], fala: 'Achei!' },
+    ],
+    requisitos: [{ tipo: 'usa', no: 'logico', texto: 'Usar and ou or' }],
+    solucao:
+      'while not tem_peixe() and not parede_a_frente():\n    andar()\n\nif tem_peixe():\n    pegar()\n    miar("Achei!")\nelse:\n    miar("Nada aqui")\n',
+  },
+  {
     id: 'contando-peixes',
     titulo: 'Contando peixes',
     conceito: 'Variáveis e f-strings',
@@ -186,6 +209,32 @@ total = total + 1   # ou total += 1</pre>
     requisitos: [{ tipo: 'usa', no: 'fstring', texto: 'Usar uma f-string' }],
     solucao:
       'total = 0\n\nfor passo in range(8):\n    andar()\n    if tem_peixe():\n        pegar()\n        total += 1\n\nmiar(f"Peguei {total} peixes")\n',
+  },
+  {
+    id: 'o-gato-confuso',
+    titulo: 'O gato confuso',
+    conceito: 'Escopo de variáveis (conserte o código)',
+    texto: `
+      <p>Esta fase é diferente: o código já está escrito, mas <strong>tem um bug</strong>. Rode e leia o erro.</p>
+      <p>Uma variável criada <strong>fora</strong> de uma função pode ser lida lá dentro, mas, se a função tentar <strong>mudar</strong> o valor (<code>total += 1</code>), o Python entende que é uma variável nova, só da função, que ainda não tem valor: <code>UnboundLocalError</code>.</p>
+      <p>Existe o comando <code>global</code>, mas o jeito limpo é a função <strong>devolver</strong> quanto pescou e quem chamou fazer a soma:</p>
+      <pre>def ponto():
+    return 1
+
+placar = 0
+placar += ponto()</pre>`,
+    inicial:
+      'total = 0\n\ndef pescar():\n    if tem_peixe():\n        pegar()\n        total += 1\n\nfor passo in range(8):\n    andar()\n    pescar()\n\nmiar(f"Peguei {total} peixes")\n',
+    mapas: [
+      { linhas: ['GP.P.P..P'], fala: 'Peguei 4 peixes' },
+      { linhas: ['G.....PP.'], fala: 'Peguei 2 peixes' },
+    ],
+    requisitos: [
+      { tipo: 'usa', no: 'return', texto: 'Devolver o valor com return' },
+      { tipo: 'nao_usa', no: 'global', texto: 'Não usar global' },
+    ],
+    solucao:
+      'total = 0\n\ndef pescar():\n    if tem_peixe():\n        pegar()\n        return 1\n    return 0\n\nfor passo in range(8):\n    andar()\n    total += pescar()\n\nmiar(f"Peguei {total} peixes")\n',
   },
   {
     id: 'ida-e-volta',
@@ -253,6 +302,24 @@ for nome, idade in zip(nomes, idades):
       'for n, curva in zip(passos, curvas):\n    andar(n)\n    pegar()\n    if curva == "D":\n        virar_direita()\n    else:\n        virar_esquerda()\n',
   },
   {
+    id: 'tapete-cheio',
+    titulo: 'O tapete cheio',
+    conceito: 'Laços aninhados',
+    texto: `
+      <p>O tapete inteiro está coberto de peixes: 3 fileiras de 5 casas. O gato percorre em zigue-zague: vai pela primeira fileira, desce, volta pela segunda, desce, vai pela terceira.</p>
+      <p>Um laço pode ficar <strong>dentro</strong> de outro. O de dentro roda inteiro a cada volta do de fora:</p>
+      <pre>for linha in range(2):
+    for coluna in range(3):
+        print(linha, coluna)
+# 0 0, 0 1, 0 2, 1 0, 1 1, 1 2</pre>
+      <p>Para descer, ora o gato vira à direita, ora à esquerda: o resto da divisão (<code>linha % 2</code>) diz se a fileira é par ou ímpar.</p>`,
+    inicial: 'for linha in range(3):\n    pass\n',
+    mapas: [{ linhas: ['GPPPP', 'PPPPP', 'PPPPP'] }],
+    requisitos: [{ tipo: 'laco_aninhado', texto: 'Um laço dentro de outro' }],
+    solucao:
+      'for linha in range(3):\n    for passo in range(4):\n        andar()\n        pegar()\n    if linha < 2:\n        if linha % 2 == 0:\n            virar_direita()\n            andar()\n            pegar()\n            virar_direita()\n        else:\n            virar_esquerda()\n            andar()\n            pegar()\n            virar_esquerda()\n',
+  },
+  {
     id: 'o-bilhete',
     titulo: 'O bilhete',
     conceito: 'Strings',
@@ -276,6 +343,31 @@ for nome, idade in zip(nomes, idades):
     ],
     solucao:
       'for letra in instrucoes:\n    if letra == "A":\n        andar()\n    elif letra == "D":\n        virar_direita()\n    elif letra == "E":\n        virar_esquerda()\n    elif letra == "P":\n        pegar()\n',
+  },
+  {
+    id: 'caminho-de-volta',
+    titulo: 'O caminho de volta',
+    conceito: 'Listas como pilha (append e pop)',
+    texto: `
+      <p>O bilhete <code>instrucoes</code> leva até o peixe (<code>A</code> andar, <code>D</code> direita, <code>E</code> esquerda). Depois de pegá-lo, o gato precisa voltar para a caminha <strong>pelo mesmo caminho</strong>.</p>
+      <p>A volta é o caminho ao contrário: o último movimento é desfeito primeiro. Para isso, guarde cada movimento numa lista e tire do fim, como uma pilha de pratos:</p>
+      <pre>pilha = []
+pilha.append("a")
+pilha.append("b")
+print(pilha.pop())   # b (o último que entrou)
+print(pilha.pop())   # a</pre>
+      <p>Depois de dar meia-volta, cada <code>A</code> continua sendo andar, mas as curvas se invertem: o que era direita vira esquerda.</p>`,
+    inicial: 'caminho = []\n\nfor letra in instrucoes:\n    pass\n',
+    mapas: [
+      { linhas: ['G..#', '##.#', '##.P'], variaveis: { instrucoes: 'AADAAEA' }, final: [0, 0] },
+      { linhas: ['####', '#..P', '#.##', 'G.##'], variaveis: { instrucoes: 'AEAADAA' }, final: [0, 3] },
+    ],
+    requisitos: [
+      { tipo: 'metodo', nome: 'append', texto: 'Usar append' },
+      { tipo: 'metodo', nome: 'pop', texto: 'Usar pop' },
+    ],
+    solucao:
+      'caminho = []\n\nfor letra in instrucoes:\n    if letra == "A":\n        andar()\n    elif letra == "D":\n        virar_direita()\n    else:\n        virar_esquerda()\n    caminho.append(letra)\n\npegar()\nvirar_direita()\nvirar_direita()\n\nwhile caminho:\n    letra = caminho.pop()\n    if letra == "A":\n        andar()\n    elif letra == "D":\n        virar_esquerda()\n    else:\n        virar_direita()\n',
   },
   {
     id: 'sem-if-nenhum',
@@ -326,6 +418,38 @@ acao()          # chama</pre>`,
     ],
     solucao:
       'posicoes = [i for i, casa in enumerate(corredor) if casa == "P"]\n\nonde = 0\nfor posicao in posicoes:\n    andar(posicao - onde)\n    pegar()\n    onde = posicao\n',
+  },
+  {
+    id: 'o-cardapio',
+    titulo: 'O cardápio',
+    conceito: 'Tuplas, sorted e lambda',
+    texto: `
+      <p>A variável <code>peixes</code> é uma lista de <strong>tuplas</strong>: o nome do peixe e a casa onde ele está. A lista está fora de ordem! O gato pega do mais perto para o mais longe e, a cada peixe, mia o nome dele.</p>
+      <pre>peixes = [("salmão", 6), ("sardinha", 2), ("atum", 4)]   # exemplo</pre>
+      <p>Uma tupla é como uma lista que não muda, e dá para desempacotar: <code>nome, casa = ("atum", 4)</code>.</p>
+      <p>O <code>sorted</code> devolve uma lista ordenada, e o <code>key</code> diz <strong>pelo quê</strong> ordenar. Uma <code>lambda</code> é uma função pequena, de uma linha só:</p>
+      <pre>notas = [("Ana", 9), ("Bia", 7)]
+sorted(notas, key=lambda item: item[1])
+# [("Bia", 7), ("Ana", 9)]</pre>`,
+    inicial: 'print(peixes)\n',
+    mapas: [
+      {
+        linhas: ['G.P.P.P'],
+        variaveis: { peixes: [['salmão', 6], ['sardinha', 2], ['atum', 4]] },
+        fala: 'salmão',
+      },
+      {
+        linhas: ['GP..P...P'],
+        variaveis: { peixes: [['tilápia', 8], ['pacu', 1], ['dourado', 4]] },
+        fala: 'tilápia',
+      },
+    ],
+    requisitos: [
+      { tipo: 'chama', nome: 'sorted', texto: 'Usar sorted' },
+      { tipo: 'usa', no: 'lambda', texto: 'Usar uma lambda' },
+    ],
+    solucao:
+      'onde = 0\nfor nome, casa in sorted(peixes, key=lambda peixe: peixe[1]):\n    andar(casa - onde)\n    pegar()\n    miar(nome)\n    onde = casa\n',
   },
   {
     id: 'sem-medo-de-bater',

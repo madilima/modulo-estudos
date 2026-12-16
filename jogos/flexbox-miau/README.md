@@ -1,6 +1,6 @@
 # Flexbox Miau
 
-Jogo para treinar CSS flexbox, inspirado no [Flexbox Froggy](https://flexboxfroggy.com/). Em cada nível você escreve CSS para levar cada gato até o novelo de lã da mesma cor. São 25 níveis, do `justify-content` até um desafio final que junta tudo.
+Jogo para treinar CSS flexbox, inspirado no [Flexbox Froggy](https://flexboxfroggy.com/). Em cada nível você escreve CSS para levar cada gato até o novelo de lã da mesma cor. São 33 níveis, do `justify-content` até um desafio final que junta tudo.
 
 ## Como jogar
 
@@ -14,8 +14,8 @@ Depois acesse http://localhost:5502. A configuração `flexbox-miau` do `.claude
 
 - Clique no nome de uma propriedade nas instruções para ver os valores que ela aceita.
 - Quando todos os gatos chegam aos novelos, eles pulam e o botão **Próximo** acende. Apertar Enter também avança.
-- O menu "Nível X de 25" mostra os níveis resolvidos e permite pular para qualquer um.
-- O progresso e as respostas ficam salvos no `localStorage` do navegador.
+- O menu "Nível X de 33" mostra os níveis resolvidos e permite pular para qualquer um.
+- O progresso e as respostas ficam salvos no `localStorage` do navegador. Os níveis 25 a 32 entraram depois, antes do desafio final; um progresso salvo antes disso é convertido sozinho (o desafio final, que era o 25, passa a ser o 33).
 
 ## Arquivos
 
@@ -23,7 +23,7 @@ Depois acesse http://localhost:5502. A configuração `flexbox-miau` do `.claude
 | --- | --- |
 | `index.html` | Estrutura da página: painel de instruções, editor e o tapete |
 | `estilo.css` | Visual do jogo, desenhos dos gatos e dos novelos, animações e versão de celular |
-| `niveis.js` | Os 25 níveis e a lista de valores de cada propriedade |
+| `niveis.js` | Os 33 níveis e a lista de valores de cada propriedade |
 | `jogo.js` | Lógica: lê o CSS digitado, aplica nos gatos e confere se cada um chegou ao novelo |
 
 ## Como funciona por dentro
@@ -89,6 +89,14 @@ Muitos níveis aceitam mais de uma resposta. Estas são as respostas usadas para
 | 22 | `align-content: flex-end;` |
 | 23 | `align-content: center;` |
 | 24 | `gap: 40px;` |
-| 25 | `flex-flow: row-reverse wrap-reverse;` `justify-content: center;` `align-content: space-between;` |
+| 25 | `justify-content: space-evenly;` |
+| 26 | `justify-content: flex-end;` `align-items: flex-end;` |
+| 27 | `.cinza { align-self: center; }` |
+| 28 | `.preto { order: -1; }` |
+| 29 | `flex-wrap: wrap-reverse;` |
+| 30 | `row-gap: 10px;` `column-gap: 40px;` |
+| 31 | `justify-content: center;` `align-content: space-evenly;` |
+| 32 | `flex-flow: column wrap;` `justify-content: center;` `align-content: space-between;` |
+| 33 | `flex-flow: row-reverse wrap-reverse;` `justify-content: center;` `align-content: space-between;` |
 
 </details>

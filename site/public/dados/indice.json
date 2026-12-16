@@ -153,7 +153,7 @@
    "projetos": [
     {
      "nome": "Flexbox Miau",
-     "descricao": "Jogo de 25 níveis para treinar flexbox: cada gato precisa chegar ao novelo da mesma cor.",
+     "descricao": "Jogo de 33 níveis para treinar flexbox: cada gato precisa chegar ao novelo da mesma cor.",
      "caminho": "jogos/flexbox-miau/",
      "tecnologias": [
       "HTML",
@@ -340,9 +340,9 @@
      "caminho": "jogos/flexbox-miau/README.md",
      "formato": "markdown",
      "titulo": "Flexbox Miau",
-     "resumo": "Jogo para treinar CSS flexbox, inspirado no Flexbox Froggy. Em cada nível você escreve CSS para levar cada gato até o novelo de lã da mesma cor. São 25 níveis, do justify-conten…",
-     "palavras": 682,
-     "minutos": 3,
+     "resumo": "Jogo para treinar CSS flexbox, inspirado no Flexbox Froggy. Em cada nível você escreve CSS para levar cada gato até o novelo de lã da mesma cor. São 33 níveis, do justify-conten…",
+     "palavras": 778,
+     "minutos": 4,
      "grupo": "Flexbox Miau"
     },
     {
@@ -376,7 +376,7 @@
      "grupo": "Trilha fullstack"
     }
    ],
-   "minutos": 60,
+   "minutos": 61,
    "totalTrechos": 5
   },
   {
@@ -1362,7 +1362,7 @@
    "projetos": [
     {
      "nome": "Café com Bug (jogo)",
-     "descricao": "20 desafios: adivinhe a saída e cace bugs de compilação, de execução e de lógica, com explicação e código corrigido.",
+     "descricao": "30 desafios: adivinhe a saída e cace bugs de compilação, de execução e de lógica, com explicação e código corrigido.",
      "caminho": "jogos/cafe-com-bug/",
      "tecnologias": [
       "Java"
@@ -1851,9 +1851,9 @@
      "caminho": "jogos/cafe-com-bug/README.md",
      "formato": "markdown",
      "titulo": "Café com Bug",
-     "resumo": "Jogo de Java com 20 desafios de dois tipos:",
-     "palavras": 683,
-     "minutos": 3,
+     "resumo": "Jogo de Java com 30 desafios de dois tipos:",
+     "palavras": 830,
+     "minutos": 4,
      "grupo": "Café com Bug (jogo)"
     },
     {
@@ -1947,7 +1947,7 @@
      "grupo": "Projetos"
     }
    ],
-   "minutos": 290,
+   "minutos": 291,
    "totalTrechos": 12
   },
   {
@@ -2714,7 +2714,7 @@
    "projetos": [
     {
      "nome": "Miau.py (jogo)",
-     "descricao": "19 fases em que o seu código Python leva o gato até os peixes: for, def, import, while, if, return, listas, dicionários, try/except, classes e recursão.",
+     "descricao": "24 fases em que o seu código Python leva o gato até os peixes: for, def, import, while, if, return, listas, dicionários, try/except, classes e recursão.",
      "caminho": "jogos/miau-py/",
      "tecnologias": [
       "Python",
@@ -3333,8 +3333,8 @@
      "caminho": "jogos/miau-py/README.md",
      "formato": "markdown",
      "titulo": "Miau.py",
-     "resumo": "Jogo para aprender Python escrevendo código de verdade: em cada fase, o seu programa leva o gato até os peixes. São 19 fases que seguem a trilha de Python do Caderno Tech.",
-     "palavras": 789,
+     "resumo": "Jogo para aprender Python escrevendo código de verdade: em cada fase, o seu programa leva o gato até os peixes. São 24 fases que seguem a trilha de Python do Caderno Tech.",
+     "palavras": 864,
      "minutos": 4,
      "grupo": "Miau.py (jogo)"
     },
@@ -5252,7 +5252,7 @@
    "nota": "Mede onde o gato estava, aplica o CSS novo e anima só a diferença com element.animate().",
    "linguagem": "javascript",
    "arquivo": "jogos/flexbox-miau/jogo.js",
-   "referencia": "linhas 257–270",
+   "referencia": "linhas 268–281",
    "tipo": "trecho",
    "destaque": false,
    "linhas": 14,
@@ -7166,7 +7166,7 @@
    "titulo": "Flexbox Miau",
    "categoria": "jogo",
    "destaque": true,
-   "descricao": "Escreva CSS para levar cada gato até o novelo de lã da mesma cor. São 25 níveis, do justify-content a um desafio final que junta tudo.",
+   "descricao": "Escreva CSS para levar cada gato até o novelo de lã da mesma cor. São 33 níveis, do justify-content a um desafio final que junta tudo.",
    "caminho": "jogos/flexbox-miau/index.html",
    "tecnologias": [
     "HTML",
@@ -7177,12 +7177,12 @@
     "Digite as propriedades de flexbox no editor: os gatos se movem a cada tecla.",
     "Clique no nome de uma propriedade nas instruções para ver os valores que ela aceita.",
     "Quando todos chegam aos novelos, aperte Enter ou o botão Próximo.",
-    "O menu “Nível X de 25” permite pular de nível; o progresso fica salvo no navegador."
+    "O menu “Nível X de 33” permite pular de nível; o progresso fica salvo no navegador."
    ],
    "leitura": "jogos-flexbox-miau-readme",
    "progresso": {
     "chave": "flexbox-miau:v1",
-    "total": 25
+    "total": 33
    },
    "url": "repo/jogos/flexbox-miau/index.html",
    "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/flexbox-miau"
@@ -7191,7 +7191,7 @@
    "id": "miau-py",
    "titulo": "Miau.py",
    "categoria": "jogo",
-   "descricao": "Escreva Python de verdade para levar o gato até os peixes. São 19 fases, de chamar funções a um labirinto, passando por for, def, import, while, if, return, listas, zip, dicionários, comprehensions, try/except, classes e recursão.",
+   "descricao": "Escreva Python de verdade para levar o gato até os peixes. São 24 fases, de chamar funções a um labirinto, passando por for, def, import, while, if, return, listas, zip, pilhas, dicionários, comprehensions, lambda, try/except, classes e recursão.",
    "caminho": "jogos/miau-py/index.html",
    "tecnologias": [
     "Python",
@@ -7207,7 +7207,7 @@
    "leitura": "jogos-miau-py-readme",
    "progresso": {
     "chave": "miau-py:v1",
-    "total": 19
+    "total": 24
    },
    "url": "repo/jogos/miau-py/index.html",
    "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/miau-py"
@@ -7216,7 +7216,7 @@
    "id": "cafe-com-bug",
    "titulo": "Café com Bug",
    "categoria": "jogo",
-   "descricao": "20 desafios de Java: adivinhe o que o programa imprime e cace bugs de compilação, de execução e de lógica. Todos os programas foram compilados e executados no Java 17.",
+   "descricao": "30 desafios de Java: adivinhe o que o programa imprime e cace bugs de compilação, de execução e de lógica. Todos os programas foram compilados e executados no Java 17.",
    "caminho": "jogos/cafe-com-bug/index.html",
    "tecnologias": [
     "Java",
@@ -7231,7 +7231,7 @@
    "leitura": "jogos-cafe-com-bug-readme",
    "progresso": {
     "chave": "cafe-com-bug:v1",
-    "total": 20
+    "total": 30
    },
    "url": "repo/jogos/cafe-com-bug/index.html",
    "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/cafe-com-bug"

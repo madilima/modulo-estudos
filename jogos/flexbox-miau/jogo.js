@@ -64,8 +64,15 @@
   let timerAvisos = 0;
   let timerApagar = 0;
 
+  // versao 2: níveis novos entraram antes do desafio final, que era o 25º.
   function novoEstado() {
-    return { nivel: 0, resolvidos: [], respostas: {}, vitoria: false };
+    return { versao: 2, nivel: 0, resolvidos: [], respostas: {}, vitoria: false };
+  }
+
+  /** Converte um índice salvo no formato antigo (o desafio final era o índice 24). */
+  function indiceAtual(n, salvo) {
+    const antigo = salvo.versao !== 2;
+    return antigo && Number(n) === 24 ? NIVEIS.length - 1 : Number(n);
   }
 
   // ---------- desenhos ----------
@@ -139,13 +146,17 @@
   function restaurar(salvo) {
     if (!salvo) return;
     const total = NIVEIS.length;
-    if (Number.isInteger(salvo.nivel) && salvo.nivel >= 0 && salvo.nivel < total) estado.nivel = salvo.nivel;
+    if (Number.isInteger(salvo.nivel) && salvo.nivel >= 0 && salvo.nivel < total) {
+      estado.nivel = indiceAtual(salvo.nivel, salvo);
+    }
     if (Array.isArray(salvo.resolvidos)) {
-      estado.resolvidos = salvo.resolvidos.filter((n) => Number.isInteger(n) && n >= 0 && n < total);
+      estado.resolvidos = salvo.resolvidos
+        .filter((n) => Number.isInteger(n) && n >= 0 && n < total)
+        .map((n) => indiceAtual(n, salvo));
     }
     if (salvo.respostas && typeof salvo.respostas === 'object') {
       for (const [nivel, texto] of Object.entries(salvo.respostas)) {
-        if (typeof texto === 'string') estado.respostas[nivel] = texto;
+        if (typeof texto === 'string') estado.respostas[indiceAtual(nivel, salvo)] = texto;
       }
     }
     estado.vitoria = salvo.vitoria === true;

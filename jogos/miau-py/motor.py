@@ -193,6 +193,14 @@ def explicar(erro):
         if texto.startswith(("for ", "while ", "if ", "elif ", "else", "def ")) and not texto.endswith(":"):
             dica = " Faltou os dois-pontos (:) no fim da linha?"
         return "O Python não entendeu esta linha (erro de sintaxe)." + dica
+    if isinstance(erro, UnboundLocalError):
+        partes = str(erro).split("'")
+        nome = partes[1] if len(partes) > 2 else "?"
+        return (
+            "A função tenta mudar a variável '%s', que foi criada fora dela (UnboundLocalError). "
+            "Dentro de uma função, atribuir a um nome cria uma variável nova, só dela. "
+            "Prefira devolver o valor com return e somar do lado de fora." % nome
+        )
     if isinstance(erro, NameError):
         # erro.name só existe a partir do Python 3.10; a mensagem tem o nome entre aspas
         faltando = getattr(erro, "name", None)
@@ -229,7 +237,12 @@ TIPOS_DE_NO = {
     "break": ast.Break,
     "class": ast.ClassDef,
     "listcomp": ast.ListComp,
+    "logico": (ast.And, ast.Or),
+    "lambda": ast.Lambda,
+    "global": (ast.Global, ast.Nonlocal),
 }
+
+LACOS = (ast.For, ast.While)
 
 
 def linhas_de_codigo(codigo):
@@ -265,6 +278,16 @@ def conferir_requisito(requisito, arvore, codigo):
             isinstance(no, ast.Call) and isinstance(no.func, ast.Name) and no.func.id == requisito["nome"]
             for no in nos
         )
+    if tipo == "metodo":
+        return any(
+            isinstance(no, ast.Call) and isinstance(no.func, ast.Attribute) and no.func.attr == requisito["nome"]
+            for no in nos
+        )
+    if tipo == "laco_aninhado":
+        return any(
+            isinstance(laco, LACOS) and any(isinstance(dentro, LACOS) for dentro in ast.walk(laco) if dentro is not laco)
+            for laco in nos
+        )
     if tipo == "recursao":
         # uma função que chama a si mesma dentro do próprio corpo
         for funcao in nos:
@@ -291,7 +314,11 @@ def rodar_mapa(codigo_compilado, mapa, modulo_apenas):
     ambiente = {"__name__": "__main__", "__builtins__": __builtins__}
     if not modulo_apenas:
         ambiente.update(funcoes)
-    ambiente.update(mapa.get("variaveis", {}))
+    for nome, valor in mapa.get("variaveis", {}).items():
+        # o JSON não tem tuplas: uma lista de listas vira uma lista de tuplas
+        if isinstance(valor, list) and valor and all(isinstance(item, list) for item in valor):
+            valor = [tuple(item) for item in valor]
+        ambiente[nome] = valor
 
     erro = None
     saida_original = sys.stdout

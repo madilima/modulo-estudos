@@ -90,6 +90,7 @@ const PROPRIEDADES = {
       ['center', 'junta as linhas no meio'],
       ['space-between', 'espaço igual entre as linhas; a primeira e a última encostam nas bordas'],
       ['space-around', 'espaço igual em volta de cada linha'],
+      ['space-evenly', 'o mesmo espaço entre as linhas e entre elas e as bordas'],
       ['stretch', 'estica as linhas para ocupar o espaço todo (padrão)'],
     ],
   },
@@ -100,6 +101,14 @@ const PROPRIEDADES = {
       ['10px 30px', 'primeiro o espaço entre linhas, depois entre colunas'],
       ['row-gap, column-gap', 'propriedades separadas para cada direção'],
     ],
+  },
+  'row-gap': {
+    onde: 'Vai no container. Espaço entre as linhas (quando os itens quebram de linha).',
+    valores: [['10px, 2rem, 5%…', 'qualquer medida']],
+  },
+  'column-gap': {
+    onde: 'Vai no container. Espaço entre as colunas, ou seja, entre um item e o do lado.',
+    valores: [['10px, 2rem, 5%…', 'qualquer medida']],
   },
 };
 
@@ -375,6 +384,89 @@ const NIVEIS = [
       },
     ],
     solucao: 'gap: 40px;',
+  },
+  {
+    titulo: 'space-evenly',
+    instrucoes: `
+      <p>Repare nos novelos: o espaço entre eles é exatamente igual ao espaço entre os da ponta e as bordas do tapete. Com \`space-around\`, as bordas ficariam com metade.</p>
+      <p>Use o valor que distribui o espaço de forma <strong>totalmente igual</strong> em [[justify-content]].</p>`,
+    gatos: [C, P, L],
+    blocos: [{ seletor: '#tapete', fixo: ['display: flex'], editavel: true }],
+    solucao: 'justify-content: space-evenly;',
+  },
+  {
+    titulo: 'eixos trocados',
+    instrucoes: `
+      <p>Com \`flex-direction: column\`, os eixos trocam de lugar: [[justify-content]] passa a mexer na <strong>vertical</strong> e [[align-items]] na <strong>horizontal</strong>.</p>
+      <p>Leve a coluna de gatos para a direita e para baixo.</p>`,
+    gatos: [L, C, P],
+    blocos: [{ seletor: '#tapete', fixo: ['display: flex', 'flex-direction: column'], editavel: true }],
+    solucao: 'justify-content: flex-end; align-items: flex-end;',
+    linhas: 2,
+  },
+  {
+    titulo: 'align-self em coluna',
+    instrucoes: `
+      <p>Na coluna, [[align-self]] também passa a funcionar na horizontal. Só o gato cinza quer ir para o meio.</p>`,
+    gatos: [L, C, P],
+    blocos: [
+      { seletor: '#tapete', fixo: ['display: flex', 'flex-direction: column'] },
+      { seletor: '.cinza', editavel: true },
+    ],
+    solucao: 'align-self: center;',
+  },
+  {
+    titulo: 'order em grupo',
+    instrucoes: `
+      <p>Os gatos pretos querem passar todos para a frente da fila. Como a regra vale para todos os \`.preto\`, um [[order]] só resolve.</p>
+      <p>Repare: itens com o <strong>mesmo</strong> order continuam na ordem em que aparecem no HTML.</p>`,
+    gatos: [L, P, C, P, L, P],
+    blocos: [
+      { seletor: '#tapete', fixo: ['display: flex'] },
+      { seletor: '.preto', editavel: true },
+    ],
+    solucao: 'order: -1;',
+  },
+  {
+    titulo: 'wrap-reverse',
+    instrucoes: `
+      <p>Gatos demais de novo, mas agora a primeira linha fica <strong>embaixo</strong> e as próximas vão subindo.</p>
+      <p>Encontre o valor de [[flex-wrap]] que quebra as linhas de baixo para cima.</p>`,
+    gatos: [L, C, P, L, C, P, L, C, P],
+    blocos: [{ seletor: '#tapete', fixo: ['display: flex'], editavel: true }],
+    solucao: 'flex-wrap: wrap-reverse;',
+  },
+  {
+    titulo: 'row-gap e column-gap',
+    instrucoes: `
+      <p>O [[gap]] com um valor só dá o mesmo espaço nas duas direções. Para medidas diferentes, use [[row-gap]] (entre as linhas) e [[column-gap]] (entre um gato e o do lado).</p>
+      <p>Os gatos querem \`10px\` entre as linhas e \`40px\` entre as colunas.</p>`,
+    gatos: [C, L, P, C, L, P],
+    blocos: [
+      { seletor: '#tapete', fixo: ['display: flex', 'flex-wrap: wrap', 'justify-content: center'], editavel: true },
+    ],
+    solucao: 'row-gap: 10px; column-gap: 40px;',
+    linhas: 2,
+  },
+  {
+    titulo: 'tudo no meio',
+    instrucoes: `
+      <p>Os gatos quebram em linhas e querem ficar no centro do tapete, com as linhas espalhadas por igual, inclusive em relação às bordas.</p>
+      <p>Combine [[justify-content]] (cada linha no meio) com [[align-content]] (as linhas espalhadas por igual).</p>`,
+    gatos: [P, C, L, P, C, L, P],
+    blocos: [{ seletor: '#tapete', fixo: ['display: flex', 'flex-wrap: wrap'], editavel: true }],
+    solucao: 'justify-content: center; align-content: space-evenly;',
+    linhas: 2,
+  },
+  {
+    titulo: 'colunas que quebram',
+    instrucoes: `
+      <p>Agora os gatos ficam em colunas que quebram: quando uma coluna enche, começa outra ao lado. Os gatos de cada coluna ficam no meio da altura, e as colunas encostam nas duas laterais do tapete.</p>
+      <p>Use [[flex-flow]], [[justify-content]] e [[align-content]]. Lembre: na coluna, os eixos estão trocados.</p>`,
+    gatos: [L, C, P, L, C, P, L],
+    blocos: [{ seletor: '#tapete', fixo: ['display: flex'], editavel: true }],
+    solucao: 'flex-flow: column wrap; justify-content: center; align-content: space-between;',
+    linhas: 3,
   },
   {
     titulo: 'desafio final',

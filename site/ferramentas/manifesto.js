@@ -68,7 +68,7 @@ const topicos = [
     projetos: [
       {
         nome: "Flexbox Miau",
-        descricao: "Jogo de 25 níveis para treinar flexbox: cada gato precisa chegar ao novelo da mesma cor.",
+        descricao: "Jogo de 33 níveis para treinar flexbox: cada gato precisa chegar ao novelo da mesma cor.",
         caminho: "jogos/flexbox-miau/",
         tecnologias: ["HTML", "CSS", "JavaScript"],
         demo: "flexbox-miau",
@@ -235,7 +235,7 @@ const topicos = [
         nota: "Mede onde o gato estava, aplica o CSS novo e anima só a diferença com element.animate().",
         linguagem: "javascript",
         arquivo: "jogos/flexbox-miau/jogo.js",
-        linhas: [257, 270],
+        linhas: [268, 281],
         contem: "gato.animate(",
       },
       {
@@ -511,7 +511,7 @@ const topicos = [
     projetos: [
       {
         nome: "Café com Bug (jogo)",
-        descricao: "20 desafios: adivinhe a saída e cace bugs de compilação, de execução e de lógica, com explicação e código corrigido.",
+        descricao: "30 desafios: adivinhe a saída e cace bugs de compilação, de execução e de lógica, com explicação e código corrigido.",
         caminho: "jogos/cafe-com-bug/",
         tecnologias: ["Java"],
         demo: "cafe-com-bug",
@@ -751,7 +751,7 @@ const topicos = [
     projetos: [
       {
         nome: "Miau.py (jogo)",
-        descricao: "19 fases em que o seu código Python leva o gato até os peixes: for, def, import, while, if, return, listas, dicionários, try/except, classes e recursão.",
+        descricao: "24 fases em que o seu código Python leva o gato até os peixes: for, def, import, while, if, return, listas, dicionários, try/except, classes e recursão.",
         caminho: "jogos/miau-py/",
         tecnologias: ["Python", "Pyodide"],
         demo: "miau-py",
@@ -1371,24 +1371,24 @@ const demos = [
     categoria: "jogo",
     destaque: true,
     descricao:
-      "Escreva CSS para levar cada gato até o novelo de lã da mesma cor. São 25 níveis, do justify-content a um desafio final que junta tudo.",
+      "Escreva CSS para levar cada gato até o novelo de lã da mesma cor. São 33 níveis, do justify-content a um desafio final que junta tudo.",
     caminho: "jogos/flexbox-miau/index.html",
     tecnologias: ["HTML", "CSS", "JavaScript"],
     comoUsar: [
       "Digite as propriedades de flexbox no editor: os gatos se movem a cada tecla.",
       "Clique no nome de uma propriedade nas instruções para ver os valores que ela aceita.",
       "Quando todos chegam aos novelos, aperte Enter ou o botão Próximo.",
-      "O menu “Nível X de 25” permite pular de nível; o progresso fica salvo no navegador.",
+      "O menu “Nível X de 33” permite pular de nível; o progresso fica salvo no navegador.",
     ],
     leitura: "jogos/flexbox-miau/README.md",
-    progresso: { chave: "flexbox-miau:v1", total: 25 },
+    progresso: { chave: "flexbox-miau:v1", total: 33 },
   },
   {
     id: "miau-py",
     titulo: "Miau.py",
     categoria: "jogo",
     descricao:
-      "Escreva Python de verdade para levar o gato até os peixes. São 19 fases, de chamar funções a um labirinto, passando por for, def, import, while, if, return, listas, zip, dicionários, comprehensions, try/except, classes e recursão.",
+      "Escreva Python de verdade para levar o gato até os peixes. São 24 fases, de chamar funções a um labirinto, passando por for, def, import, while, if, return, listas, zip, pilhas, dicionários, comprehensions, lambda, try/except, classes e recursão.",
     caminho: "jogos/miau-py/index.html",
     tecnologias: ["Python", "Pyodide", "JavaScript"],
     comoUsar: [
@@ -1398,14 +1398,14 @@ const demos = [
       "Depois de 3 tentativas aparece o botão Ver uma solução; o progresso fica salvo no navegador.",
     ],
     leitura: "jogos/miau-py/README.md",
-    progresso: { chave: "miau-py:v1", total: 19 },
+    progresso: { chave: "miau-py:v1", total: 24 },
   },
   {
     id: "cafe-com-bug",
     titulo: "Café com Bug",
     categoria: "jogo",
     descricao:
-      "20 desafios de Java: adivinhe o que o programa imprime e cace bugs de compilação, de execução e de lógica. Todos os programas foram compilados e executados no Java 17.",
+      "30 desafios de Java: adivinhe o que o programa imprime e cace bugs de compilação, de execução e de lógica. Todos os programas foram compilados e executados no Java 17.",
     caminho: "jogos/cafe-com-bug/index.html",
     tecnologias: ["Java", "JavaScript"],
     comoUsar: [
@@ -1415,7 +1415,7 @@ const demos = [
       "Cada resposta traz a explicação; o progresso fica salvo no navegador.",
     ],
     leitura: "jogos/cafe-com-bug/README.md",
-    progresso: { chave: "cafe-com-bug:v1", total: 20 },
+    progresso: { chave: "cafe-com-bug:v1", total: 30 },
   },
   {
     id: "adivinhe-o-numero",

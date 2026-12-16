@@ -597,6 +597,296 @@ public class Main {
     explicacao: `<p>Um <code>HashSet</code> primeiro usa o <code>hashCode()</code> para achar a "gaveta" do objeto e só depois compara com <code>equals</code>. Sem sobrescrever <code>hashCode</code>, cada objeto tem um código diferente, os dois pontos vão para gavetas diferentes, e o <code>equals</code> nem é chamado.</p>
 <p>A regra: <strong>sobrescreveu <code>equals</code>, sobrescreva <code>hashCode</code></strong> (por exemplo, <code>Objects.hash(x, y)</code>). Um <code>record Ponto(int x, int y)</code> já faz os dois sozinho.</p>`,
   },
+  {
+    tipo: 'saida',
+    titulo: 'Somando ou juntando?',
+    conceito: 'Concatenação da esquerda para a direita',
+    codigo: `public class Main {
+    public static void main(String[] args) {
+        System.out.println(1 + 2 + "3" + 4 + 5);
+        System.out.println("1" + (2 + 3));
+    }
+}`,
+    opcoes: ['12345\n15', '3345\n15', '3345\n123', '15\n15'],
+    correta: 1,
+    explicacao: `<p>O <code>+</code> é avaliado <strong>da esquerda para a direita</strong>. <code>1 + 2</code> são dois números: dá <code>3</code>. Depois, <code>3 + "3"</code> envolve uma String, então vira texto: <code>"33"</code>. A partir daí tudo é texto: <code>"334"</code>, <code>"3345"</code>.</p>
+<p>Na segunda linha, os parênteses fazem a soma acontecer antes: <code>2 + 3 = 5</code>, e só depois <code>"1" + 5</code> dá <code>"15"</code>.</p>`,
+  },
+  {
+    tipo: 'bug',
+    titulo: 'Confirmar o pedido',
+    conceito: 'Comparar texto com ==',
+    categoria: 'logica',
+    codigo: `public class Main {
+    public static void main(String[] args) {
+        String resposta = "SIM".toLowerCase();
+        if (resposta == "sim") {
+            System.out.println("Confirmado");
+        } else {
+            System.out.println("Cancelado");
+        }
+    }
+}`,
+    bug: 'resposta == "sim"',
+    obtido: 'Cancelado',
+    esperado: 'Confirmado',
+    corrigido: `public class Main {
+    public static void main(String[] args) {
+        String resposta = "SIM".toLowerCase();
+        if (resposta.equals("sim")) {
+            System.out.println("Confirmado");
+        } else {
+            System.out.println("Cancelado");
+        }
+    }
+}`,
+    motivos: [
+      'toLowerCase() não funciona com letras maiúsculas',
+      'O == compara se é o mesmo objeto, e toLowerCase() criou uma String nova',
+      'Faltam chaves no else',
+      'Strings só podem ser comparadas com compareTo',
+    ],
+    motivo: 1,
+    explicacao: `<p><code>toLowerCase()</code> devolve uma String <strong>nova</strong>. O conteúdo é "sim", mas é outro objeto, diferente do literal <code>"sim"</code>, e o <code>==</code> compara objetos.</p>
+<p>No desafio "Três cafés iguais?" o <code>==</code> deu <code>true</code> por sorte, porque os dois eram literais. Texto que vem de métodos, de arquivos ou do teclado nunca é o mesmo objeto: use sempre <code>equals</code> (ou <code>equalsIgnoreCase</code>, que dispensa até o <code>toLowerCase</code>).</p>`,
+  },
+  {
+    tipo: 'saida',
+    titulo: 'O dobro de quê?',
+    conceito: 'Passagem por valor',
+    codigo: `public class Main {
+    static void dobrar(int numero, int[] lista) {
+        numero = numero * 2;
+        lista[0] = lista[0] * 2;
+    }
+
+    public static void main(String[] args) {
+        int x = 5;
+        int[] valores = {5};
+        dobrar(x, valores);
+        System.out.println(x + " " + valores[0]);
+    }
+}`,
+    opcoes: ['10 10', '5 5', '5 10', '10 5'],
+    correta: 2,
+    explicacao: `<p>Java sempre passa <strong>uma cópia</strong> do valor. Para o <code>int</code>, a cópia é o número 5: mudar <code>numero</code> dentro do método não mexe no <code>x</code>.</p>
+<p>Para o array, a cópia é do <strong>endereço</strong> do array: <code>lista</code> e <code>valores</code> apontam para o mesmo array, então mudar <code>lista[0]</code> muda o que <code>valores</code> enxerga.</p>`,
+  },
+  {
+    tipo: 'bug',
+    titulo: 'Um PI mais preciso',
+    conceito: 'Variável final',
+    categoria: 'compilacao',
+    codigo: `public class Main {
+    public static void main(String[] args) {
+        final double PI = 3.14;
+        double raio = 2;
+        PI = 3.14159;
+        System.out.println(PI * raio * raio);
+    }
+}`,
+    bug: 'PI = 3.14159;',
+    tambem: ['final double PI = 3.14;'],
+    esperado: '12.56636',
+    corrigido: `public class Main {
+    public static void main(String[] args) {
+        final double PI = 3.14159;
+        double raio = 2;
+        System.out.println(PI * raio * raio);
+    }
+}`,
+    motivos: [
+      'Uma variável final só pode receber valor uma vez',
+      'double não aceita tantas casas decimais',
+      'O nome PI é reservado pelo Java',
+      'raio precisava ser int',
+    ],
+    motivo: 0,
+    explicacao: `<p><code>final</code> quer dizer "este valor não muda mais". Depois de <code>PI = 3.14</code>, qualquer nova atribuição é recusada: <em>cannot assign a value to final variable PI</em>.</p>
+<p>É uma proteção útil para constantes. Se o valor precisa ser outro, mude a declaração; e para o PI de verdade, o Java já tem <code>Math.PI</code>.</p>`,
+  },
+  {
+    tipo: 'bug',
+    titulo: 'Somando os preços',
+    conceito: 'NumberFormatException',
+    categoria: 'execucao',
+    codigo: `public class Main {
+    public static void main(String[] args) {
+        String[] precos = {"10", "25", "7.5"};
+        int total = 0;
+        for (String preco : precos) {
+            total += Integer.parseInt(preco);
+        }
+        System.out.println(total);
+    }
+}`,
+    bug: 'Integer.parseInt(preco)',
+    tambem: ['"7.5"', 'int total = 0;'],
+    excecao: 'NumberFormatException',
+    esperado: '42.5',
+    corrigido: `public class Main {
+    public static void main(String[] args) {
+        String[] precos = {"10", "25", "7.5"};
+        double total = 0;
+        for (String preco : precos) {
+            total += Double.parseDouble(preco);
+        }
+        System.out.println(total);
+    }
+}`,
+    motivos: [
+      'O for-each não funciona com arrays de String',
+      'Integer.parseInt só converte números inteiros, e "7.5" tem casa decimal',
+      'Falta inicializar o array',
+      'O += não funciona com o resultado de um método',
+    ],
+    motivo: 1,
+    explicacao: `<p><code>Integer.parseInt("7.5")</code> não sabe o que fazer com o ponto e lança <code>NumberFormatException</code>. Os dois primeiros preços passam; o terceiro derruba o programa.</p>
+<p>Dados de fora (arquivos, formulários) quase sempre chegam como texto, e converter é onde mais aparecem erros. Aqui a correção é usar <code>Double.parseDouble</code> com um total <code>double</code> (ou <code>BigDecimal</code>, se for dinheiro).</p>`,
+  },
+  {
+    tipo: 'saida',
+    titulo: 'Arredondando',
+    conceito: 'Cast e Math.round',
+    codigo: `public class Main {
+    public static void main(String[] args) {
+        System.out.println((int) 2.9);
+        System.out.println(Math.round(2.5));
+        System.out.println(Math.round(-2.5));
+    }
+}`,
+    opcoes: ['3\n3\n-3', '2\n3\n-3', '2\n2\n-2', '2\n3\n-2'],
+    correta: 3,
+    explicacao: `<p>O <em>cast</em> <code>(int)</code> não arredonda: ele <strong>corta</strong> a parte decimal, então <code>2.9</code> vira <code>2</code>.</p>
+<p><code>Math.round</code> arredonda para o inteiro mais próximo e, no empate (,5), vai <strong>para cima</strong>, no sentido do maior número: <code>2.5</code> vira <code>3</code>, e <code>-2.5</code> vira <code>-2</code>, porque −2 é maior que −3.</p>`,
+  },
+  {
+    tipo: 'bug',
+    titulo: 'Preços em dobro',
+    conceito: 'O for-each não altera o array',
+    categoria: 'logica',
+    codigo: `import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] precos = {10, 20, 30};
+        for (int preco : precos) {
+            preco = preco * 2;
+        }
+        System.out.println(Arrays.toString(precos));
+    }
+}`,
+    bug: 'preco = preco * 2',
+    tambem: ['for (int preco : precos)'],
+    obtido: '[10, 20, 30]',
+    esperado: '[20, 40, 60]',
+    corrigido: `import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] precos = {10, 20, 30};
+        for (int i = 0; i < precos.length; i++) {
+            precos[i] = precos[i] * 2;
+        }
+        System.out.println(Arrays.toString(precos));
+    }
+}`,
+    motivos: [
+      'Arrays.toString imprime os valores antigos',
+      'O for-each não funciona com int',
+      'preco é uma cópia de cada valor; mudar a cópia não muda o array',
+      'Faltou um return dentro do for',
+    ],
+    motivo: 2,
+    explicacao: `<p>No for-each, <code>preco</code> recebe uma <strong>cópia</strong> de cada valor do array (é a passagem por valor de novo). Dobrar a cópia não toca no array.</p>
+<p>Para alterar os elementos, é preciso o índice: <code>precos[i] = precos[i] * 2</code>. O for-each serve para <strong>ler</strong>.</p>`,
+  },
+  {
+    tipo: 'saida',
+    titulo: 'Quem fala por último?',
+    conceito: 'try / finally com return',
+    codigo: `public class Main {
+    static int teste() {
+        try {
+            return 1;
+        } finally {
+            System.out.println("finally");
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(teste());
+    }
+}`,
+    opcoes: ['1', '1\nfinally', 'finally\n1', 'finally'],
+    correta: 2,
+    explicacao: `<p>O bloco <code>finally</code> roda <strong>sempre</strong> que o <code>try</code> termina, até quando ele termina com <code>return</code>. O valor 1 fica guardado, o <code>finally</code> imprime a mensagem, e só então o método devolve o 1 para o <code>main</code>, que o imprime.</p>
+<p>Por isso o <code>finally</code> é o lugar de fechar arquivos e conexões: ele roda dê certo ou dê errado.</p>`,
+  },
+  {
+    tipo: 'bug',
+    titulo: 'Fatorial sem fim',
+    conceito: 'Recursão sem caso base',
+    categoria: 'execucao',
+    codigo: `public class Main {
+    static int fatorial(int n) {
+        return n * fatorial(n - 1);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(fatorial(5));
+    }
+}`,
+    bug: 'return n * fatorial(n - 1);',
+    excecao: 'StackOverflowError',
+    esperado: '120',
+    corrigido: `public class Main {
+    static int fatorial(int n) {
+        if (n <= 1) {
+            return 1;
+        }
+        return n * fatorial(n - 1);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(fatorial(5));
+    }
+}`,
+    motivos: [
+      'Um método static não pode chamar a si mesmo',
+      'O resultado não cabe num int',
+      'Falta o caso base: a função nunca para de chamar a si mesma',
+      'fatorial(5) deveria ser fatorial(5.0)',
+    ],
+    motivo: 2,
+    explicacao: `<p>Cada chamada de método ocupa um espaço na <strong>pilha</strong> de execução. Sem uma condição de parada, <code>fatorial</code> chama <code>fatorial(4)</code>, <code>fatorial(3)</code>... e continua no 0, no −1, no −2, até a pilha encher: <code>StackOverflowError</code>.</p>
+<p>Toda recursão precisa de um <strong>caso base</strong>, que devolve sem chamar de novo: <code>if (n &lt;= 1) return 1;</code>.</p>`,
+  },
+  {
+    tipo: 'saida',
+    titulo: 'Pontos de record',
+    conceito: 'record',
+    codigo: `record Ponto(int x, int y) {}
+
+public class Main {
+    public static void main(String[] args) {
+        Ponto a = new Ponto(1, 2);
+        Ponto b = new Ponto(1, 2);
+        System.out.println(a.equals(b));
+        System.out.println(a == b);
+        System.out.println(a);
+    }
+}`,
+    opcoes: [
+      'true\ntrue\nPonto[x=1, y=2]',
+      'false\nfalse\nPonto@1b6d3586',
+      'true\nfalse\nPonto[x=1, y=2]',
+      'true\nfalse\nPonto(1, 2)',
+    ],
+    correta: 2,
+    explicacao: `<p>Um <code>record</code> é uma classe feita para guardar dados. O Java escreve sozinho o construtor, os métodos de acesso (<code>a.x()</code>), o <code>equals</code>, o <code>hashCode</code> e o <code>toString</code>.</p>
+<p>O <code>equals</code> gerado compara os campos, então dá <code>true</code>. O <code>==</code> continua comparando objetos: são dois <code>new</code>, então <code>false</code>. E o <code>toString</code> mostra <code>Ponto[x=1, y=2]</code>. É a solução pronta para o problema do desafio "Dois pontos iguais".</p>`,
+  },
 ];
 
 if (typeof module !== 'undefined') module.exports = DESAFIOS;

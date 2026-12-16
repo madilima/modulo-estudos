@@ -1,6 +1,6 @@
 # Café com Bug
 
-Jogo de Java com 20 desafios de dois tipos:
+Jogo de Java com 30 desafios de dois tipos:
 
 - **Qual é a saída?** Leia o programa e escolha exatamente o que ele imprime.
 - **Caça ao bug.** O programa não compila, para no meio ou imprime a coisa errada. Clique na linha do problema e depois diga o motivo.
@@ -29,6 +29,16 @@ Cada resposta vem com a explicação e, nos bugs, com o código corrigido.
 | 18 | Tirando o 1 | saída | `remove(int)` × `remove(Object)` |
 | 19 | Limpando a lista | bug de execução | Remover durante o for-each |
 | 20 | Dois pontos iguais | saída | `equals` sem `hashCode` |
+| 21 | Somando ou juntando? | saída | Concatenação da esquerda para a direita |
+| 22 | Confirmar o pedido | bug de lógica | Comparar texto com `==` |
+| 23 | O dobro de quê? | saída | Passagem por valor |
+| 24 | Um PI mais preciso | bug de compilação | Variável `final` |
+| 25 | Somando os preços | bug de execução | `NumberFormatException` |
+| 26 | Arredondando | saída | Cast e `Math.round` |
+| 27 | Preços em dobro | bug de lógica | O for-each não altera o array |
+| 28 | Quem fala por último? | saída | `try` / `finally` com `return` |
+| 29 | Fatorial sem fim | bug de execução | Recursão sem caso base (`StackOverflowError`) |
+| 30 | Pontos de record | saída | `record` |
 
 Os temas conversam com a trilha de Java e Orientação a Objetos e com os projetos do caderno (o Meu Caixa usa `BigDecimal` e classe abstrata; o Lê+, enum e regras de domínio).
 
@@ -61,6 +71,6 @@ A linha do bug é marcada por um pedaço do texto dela (`bug: 'i <= notas.length
 
 | Arquivo | Papel |
 |---|---|
-| `desafios.js` | Os 20 desafios: código, alternativas, motivos, explicação e correção |
+| `desafios.js` | Os 30 desafios: código, alternativas, motivos, explicação e correção |
 | `jogo.js` | A tela, o realce de sintaxe de Java e o progresso |
 | `verificar.js` | Compila e roda todos os desafios |

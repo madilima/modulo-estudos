@@ -1,6 +1,6 @@
 # Miau.py
 
-Jogo para aprender Python escrevendo **código de verdade**: em cada fase, o seu programa leva o gato até os peixes. São 19 fases que seguem a trilha de Python do Caderno Tech.
+Jogo para aprender Python escrevendo **código de verdade**: em cada fase, o seu programa leva o gato até os peixes. São 24 fases que seguem a trilha de Python do Caderno Tech.
 
 | Fase | Conceito |
 |---|---|
@@ -12,17 +12,22 @@ Jogo para aprender Python escrevendo **código de verdade**: em cada fase, o seu
 | 6. O módulo gato | Importação (`import`, `as`, `from ... import`) |
 | 7. Até a parede | Laço `while` e sensores |
 | 8. Peixe sim, peixe não | Condicional `if` |
-| 9. Contando peixes | Variáveis e f-strings |
-| 10. Ida e volta | Funções que devolvem valor (`return`) |
-| 11. O mapa do tesouro | Listas |
-| 12. Dois bilhetes | Percorrendo duas listas com `zip` |
-| 13. O bilhete | Strings |
-| 14. Sem if nenhum | Dicionários (e funções como valores) |
-| 15. Lista de pesca | `enumerate` e list comprehension |
-| 16. Sem medo de bater | `try` / `except` e `break` |
-| 17. O pescador | Classes e objetos |
-| 18. A escada sem fim | Recursão |
-| 19. O labirinto | Desafio final: a regra da mão direita |
+| 9. Peixe à vista? | Operadores lógicos (`and`, `or`, `not`) |
+| 10. Contando peixes | Variáveis e f-strings |
+| 11. O gato confuso | Escopo de variáveis (fase de consertar código) |
+| 12. Ida e volta | Funções que devolvem valor (`return`) |
+| 13. O mapa do tesouro | Listas |
+| 14. Dois bilhetes | Percorrendo duas listas com `zip` |
+| 15. O tapete cheio | Laços aninhados |
+| 16. O bilhete | Strings |
+| 17. O caminho de volta | Listas como pilha (`append` e `pop`) |
+| 18. Sem if nenhum | Dicionários (e funções como valores) |
+| 19. Lista de pesca | `enumerate` e list comprehension |
+| 20. O cardápio | Tuplas, `sorted` e `lambda` |
+| 21. Sem medo de bater | `try` / `except` e `break` |
+| 22. O pescador | Classes e objetos |
+| 23. A escada sem fim | Recursão |
+| 24. O labirinto | Desafio final: a regra da mão direita |
 
 ## Como jogar
 
@@ -30,6 +35,7 @@ Jogo para aprender Python escrevendo **código de verdade**: em cada fase, o seu
 - O gato sabe `andar(passos)`, `virar_direita()`, `virar_esquerda()`, `pegar()` e `miar(texto)`, e tem dois sensores: `tem_peixe()` e `parede_a_frente()`.
 - Ao bater na parede, `andar()` lança a exceção `Parede`; ao pegar onde não há peixe, `pegar()` lança `SemPeixe`. As duas podem ser tratadas com `try`/`except`.
 - Em algumas fases o gato precisa terminar na **caminha**.
+- Em "O gato confuso" o código já vem pronto, com um bug para você consertar.
 - Algumas fases têm **regras** (usar um `for`, criar uma função, não usar `if`) e **vários mapas**: o mesmo código precisa funcionar em todos, então não adianta decorar o caminho.
 - Depois de 3 tentativas aparece o botão **Ver uma solução**.
 - O progresso e o código de cada fase ficam salvos no navegador (chave `miau-py:v1`), pelo **id** da fase e não pela posição: fases novas podem entrar no meio sem bagunçar o que já foi feito. Um progresso no formato antigo (por posição) é convertido sozinho.
@@ -49,7 +55,7 @@ jogo.js ── código + fase ──▶ trabalhador.js (Web Worker)
 | `motor.py` | O mundo do jogo em Python: o tabuleiro, as funções do gato, os limites e os erros em português. Também confere as regras da fase lendo a **árvore do código** com o módulo `ast` |
 | `trabalhador.js` | Carrega o Pyodide num Web Worker e roda o motor fora da página |
 | `jogo.js` | A tela: editor, animação das ações, mensagens e progresso |
-| `niveis.js` | As 19 fases: texto, código inicial, mapas, regras e uma solução |
+| `niveis.js` | As 24 fases: texto, código inicial, mapas, regras e uma solução |
 | `verificar.py` | Testa todas as fases com o mesmo motor |
 
 Algumas decisões:
