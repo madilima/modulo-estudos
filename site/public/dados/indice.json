@@ -2714,7 +2714,7 @@
    "projetos": [
     {
      "nome": "Miau.py (jogo)",
-     "descricao": "13 fases em que o seu código Python leva o gato até os peixes: for, def, import, while, if, listas e dicionários.",
+     "descricao": "19 fases em que o seu código Python leva o gato até os peixes: for, def, import, while, if, return, listas, dicionários, try/except, classes e recursão.",
      "caminho": "jogos/miau-py/",
      "tecnologias": [
       "Python",
@@ -3333,9 +3333,9 @@
      "caminho": "jogos/miau-py/README.md",
      "formato": "markdown",
      "titulo": "Miau.py",
-     "resumo": "Jogo para aprender Python escrevendo código de verdade: em cada fase, o seu programa leva o gato até os peixes. São 13 fases que seguem a trilha de Python do Caderno Tech.",
-     "palavras": 614,
-     "minutos": 3,
+     "resumo": "Jogo para aprender Python escrevendo código de verdade: em cada fase, o seu programa leva o gato até os peixes. São 19 fases que seguem a trilha de Python do Caderno Tech.",
+     "palavras": 789,
+     "minutos": 4,
      "grupo": "Miau.py (jogo)"
     },
     {
@@ -3359,7 +3359,7 @@
      "grupo": "Desafios"
     }
    ],
-   "minutos": 234,
+   "minutos": 235,
    "totalTrechos": 1
   },
   {
@@ -7191,7 +7191,7 @@
    "id": "miau-py",
    "titulo": "Miau.py",
    "categoria": "jogo",
-   "descricao": "Escreva Python de verdade para levar o gato até os peixes. São 13 fases, de chamar funções a um labirinto, passando por for, def, import, while, if, listas, strings e dicionários.",
+   "descricao": "Escreva Python de verdade para levar o gato até os peixes. São 19 fases, de chamar funções a um labirinto, passando por for, def, import, while, if, return, listas, zip, dicionários, comprehensions, try/except, classes e recursão.",
    "caminho": "jogos/miau-py/index.html",
    "tecnologias": [
     "Python",
@@ -7207,7 +7207,7 @@
    "leitura": "jogos-miau-py-readme",
    "progresso": {
     "chave": "miau-py:v1",
-    "total": 13
+    "total": 19
    },
    "url": "repo/jogos/miau-py/index.html",
    "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/miau-py"

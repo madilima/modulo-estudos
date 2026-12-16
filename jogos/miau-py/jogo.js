@@ -6,8 +6,10 @@
   animação, e o resultado vira mensagem.
 
   O progresso fica em localStorage, na chave 'miau-py:v1', no formato
-  { nivel, resolvidos: [índices], respostas: { índice: código }, tentativas }.
-  O Caderno Tech lê o tamanho de `resolvidos` para mostrar o progresso.
+  { versao: 2, atual: id, resolvidos: [ids], respostas: { id: código }, tentativas: { id: n } }.
+  As fases são guardadas pelo id (e não pela posição) para que fases novas
+  possam entrar no meio sem bagunçar o progresso. O Caderno Tech lê o tamanho
+  de `resolvidos` para mostrar o progresso.
 */
 (() => {
   'use strict';
@@ -51,8 +53,21 @@
 
   // ---------- progresso (localStorage pode falhar: aba anônima, bloqueio etc.) ----------
 
+  // A ordem das 13 primeiras fases, quando o progresso era guardado pela posição.
+  const ORDEM_ANTIGA = [
+    'primeiros-passos', 'virando-a-esquina', 'corredor-de-peixes', 'a-escada', 'volta-no-tapete',
+    'modulo-gato', 'ate-a-parede', 'peixe-sim-peixe-nao', 'contando-peixes', 'mapa-do-tesouro',
+    'o-bilhete', 'sem-if-nenhum', 'o-labirinto',
+  ];
+  const IDS = NIVEIS.map((nivel) => nivel.id);
+
+  /** `nivel` é a posição da fase aberta; o resto é guardado pelo id da fase. */
   function estadoNovo() {
     return { nivel: 0, resolvidos: [], respostas: {}, tentativas: {} };
+  }
+
+  function idAtual() {
+    return IDS[estado.nivel];
   }
 
   function carregar() {
@@ -60,12 +75,20 @@
     try {
       const salvo = JSON.parse(localStorage.getItem(CHAVE));
       if (salvo && typeof salvo === 'object') {
-        if (Number.isInteger(salvo.nivel) && salvo.nivel >= 0 && salvo.nivel < total) estado.nivel = salvo.nivel;
-        if (Array.isArray(salvo.resolvidos)) {
-          estado.resolvidos = salvo.resolvidos.filter((n) => Number.isInteger(n) && n >= 0 && n < total);
+        // formato antigo: posições no lugar dos ids
+        const paraId = salvo.versao === 2 ? (chave) => chave : (chave) => ORDEM_ANTIGA[Number(chave)];
+        const valido = (id) => IDS.includes(id);
+        const atual = salvo.versao === 2 ? salvo.atual : ORDEM_ANTIGA[salvo.nivel];
+        if (valido(atual)) estado.nivel = IDS.indexOf(atual);
+        if (Array.isArray(salvo.resolvidos)) estado.resolvidos = salvo.resolvidos.map(paraId).filter(valido);
+        for (const campo of ['respostas', 'tentativas']) {
+          if (salvo[campo] && typeof salvo[campo] === 'object') {
+            for (const [chave, valor] of Object.entries(salvo[campo])) {
+              const id = paraId(chave);
+              if (valido(id)) estado[campo][id] = valor;
+            }
+          }
         }
-        if (salvo.respostas && typeof salvo.respostas === 'object') estado.respostas = salvo.respostas;
-        if (salvo.tentativas && typeof salvo.tentativas === 'object') estado.tentativas = salvo.tentativas;
       }
     } catch {
       // sem progresso salvo: começa do zero
@@ -75,7 +98,8 @@
 
   function salvar() {
     try {
-      localStorage.setItem(CHAVE, JSON.stringify(estado));
+      const { nivel, ...resto } = estado;
+      localStorage.setItem(CHAVE, JSON.stringify({ versao: 2, atual: IDS[nivel], ...resto }));
     } catch {
       // sem localStorage o jogo continua, só não lembra o progresso
     }
@@ -164,7 +188,8 @@
 
   async function receber(resultado) {
     const indice = estado.nivel;
-    estado.tentativas[indice] = (estado.tentativas[indice] || 0) + 1;
+    const id = idAtual();
+    estado.tentativas[id] = (estado.tentativas[id] || 0) + 1;
     salvar();
 
     desenharRequisitos(resultado.requisitos);
@@ -190,7 +215,7 @@
     }
 
     if (resultado.resolvido) {
-      if (!estado.resolvidos.includes(indice)) estado.resolvidos.push(indice);
+      if (!estado.resolvidos.includes(id)) estado.resolvidos.push(id);
       salvar();
       desenharMenu();
       const ultimo = indice === total - 1;
@@ -249,8 +274,8 @@
   }
 
   function atualizarBotaoSolucao() {
-    const i = estado.nivel;
-    el.solucao.hidden = !(estado.resolvidos.includes(i) || (estado.tentativas[i] || 0) >= 3);
+    const id = idAtual();
+    el.solucao.hidden = !(estado.resolvidos.includes(id) || (estado.tentativas[id] || 0) >= 3);
   }
 
   // ---------- tabuleiro ----------
@@ -296,6 +321,14 @@
       }
     });
 
+    if (mapa.final) {
+      const cama = document.createElement('div');
+      cama.className = 'cama';
+      cama.innerHTML = SVG_CAMA;
+      cama.style.transform = mover(mapa.final[0], mapa.final[1], celula);
+      el.tabuleiro.appendChild(cama);
+    }
+
     const gato = document.createElement('div');
     gato.className = 'gato';
     gato.innerHTML = '<span class="rumo"></span>' + SVG_GATO;
@@ -311,7 +344,8 @@
           .join(' · ')
       : '';
     const fala = mapa.fala ? 'precisa miar "' + mapa.fala + '"' : '';
-    el.legenda.textContent = [variaveis, fala].filter(Boolean).join(' · ');
+    const cama = mapa.final ? 'termine na caminha' : '';
+    el.legenda.textContent = [variaveis, fala, cama].filter(Boolean).join(' · ');
   }
 
   function mover(x, y, celula) {
@@ -511,7 +545,7 @@
   }
 
   function salvarResposta() {
-    estado.respostas[estado.nivel] = el.codigo.value;
+    estado.respostas[idAtual()] = el.codigo.value;
     salvar();
   }
 
@@ -539,12 +573,12 @@
     el.texto.innerHTML = nivel.texto;
     desenharRequisitos(null);
 
-    el.codigo.value = estado.respostas[indice] ?? nivel.inicial;
+    el.codigo.value = estado.respostas[nivel.id] ?? nivel.inicial;
     atualizarNumeros(null);
     el.resultado.className = 'resultado';
     el.resultado.innerHTML = '';
     el.console.textContent = '';
-    el.proximo.hidden = !estado.resolvidos.includes(indice) || indice === total - 1;
+    el.proximo.hidden = !estado.resolvidos.includes(nivel.id) || indice === total - 1;
     atualizarBotaoSolucao();
 
     desenharAbas();
@@ -558,7 +592,7 @@
     el.lista.innerHTML = '';
     NIVEIS.forEach((nivel, i) => {
       const item = document.createElement('li');
-      if (estado.resolvidos.includes(i)) item.className = 'feito';
+      if (estado.resolvidos.includes(nivel.id)) item.className = 'feito';
       const botao = document.createElement('button');
       botao.type = 'button';
       botao.setAttribute('aria-current', String(i === estado.nivel));
@@ -653,6 +687,12 @@
     '<ellipse class="olho" cx="13.5" cy="19.5" rx="3.1" ry="3.7"/><ellipse class="olho" cx="26.5" cy="19.5" rx="3.1" ry="3.7"/>' +
     '<ellipse class="pupila" cx="13.5" cy="19.8" rx="1.1" ry="2.7"/><ellipse class="pupila" cx="26.5" cy="19.8" rx="1.1" ry="2.7"/>' +
     '<path class="focinho" d="M18 25.2h4l-2 2.3z"/></svg>';
+
+  const SVG_CAMA =
+    '<svg viewBox="0 0 40 40" aria-hidden="true">' +
+    '<ellipse cx="20" cy="22" rx="18" ry="14" fill="#7d5ba6"/>' +
+    '<ellipse cx="20" cy="22" rx="12.5" ry="9" fill="#b79ad8"/>' +
+    '<path d="M10 20q10-5 20 0" stroke="#d9c6ee" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
 
   const SVG_PEIXE =
     '<svg viewBox="0 0 40 24" aria-hidden="true">' +

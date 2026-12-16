@@ -27,7 +27,19 @@ DELTA = {"norte": (0, -1), "leste": (1, 0), "sul": (0, 1), "oeste": (-1, 0)}
 
 
 class ErroDoGato(Exception):
-    """Algo que o gato não consegue fazer (bater na parede, pegar o que não existe)."""
+    """Algo que o gato não consegue fazer. Quem joga pode capturar com try/except."""
+
+
+class Parede(ErroDoGato):
+    """O gato tentou andar para dentro de uma parede."""
+
+
+class SemPeixe(ErroDoGato):
+    """O gato tentou pegar um peixe onde não há."""
+
+
+class Cansou(BaseException):
+    """Limite de ações: herda de BaseException para um `except Exception` não engolir."""
 
 
 class Mundo:
@@ -49,6 +61,7 @@ class Mundo:
                 elif celula == "G":
                     self.x, self.y = x, y
         self.direcao = mapa.get("direcao", "leste")
+        self.final = tuple(mapa["final"]) if mapa.get("final") else None
         self.acoes = []
         self.falas = []
         self.saida = []
@@ -62,7 +75,7 @@ class Mundo:
 
     def registrar(self, acao):
         if len(self.acoes) >= LIMITE_ACOES:
-            raise ErroDoGato(
+            raise Cansou(
                 "O gato cansou: foram mais de %d ações. Deve haver um laço que nunca termina." % LIMITE_ACOES
             )
         self.acoes.append(acao)
@@ -70,7 +83,7 @@ class Mundo:
     def consultar(self):
         self.consultas += 1
         if self.consultas > LIMITE_CONSULTAS:
-            raise ErroDoGato(
+            raise Cansou(
                 "O gato ficou olhando sem sair do lugar: um laço nunca termina. "
                 "Confira se ele anda ou vira dentro do laço."
             )
@@ -87,7 +100,7 @@ class Mundo:
             nx, ny = self.x + dx, self.y + dy
             if not self.livre(nx, ny):
                 self.registrar({"t": "bater", "x": self.x, "y": self.y})
-                raise ErroDoGato("Ai! O gato bateu na parede. Confira quantos passos ele dá.")
+                raise Parede("Ai! O gato bateu na parede. Confira quantos passos ele dá.")
             self.x, self.y = nx, ny
             self.registrar({"t": "andar", "x": nx, "y": ny})
 
@@ -102,7 +115,7 @@ class Mundo:
     def pegar(self):
         if (self.x, self.y) not in self.peixes:
             self.registrar({"t": "vazio", "x": self.x, "y": self.y})
-            raise ErroDoGato("Não há peixe aqui para pegar. Use tem_peixe() para conferir antes.")
+            raise SemPeixe("Não há peixe aqui para pegar. Use tem_peixe() para conferir antes.")
         self.peixes.discard((self.x, self.y))
         self.registrar({"t": "pegar", "x": self.x, "y": self.y})
 
@@ -129,6 +142,8 @@ class Mundo:
             "tem_peixe": self.tem_peixe,
             "parede_a_frente": self.parede_a_frente,
             "miar": self.miar,
+            "Parede": Parede,
+            "SemPeixe": SemPeixe,
         }
 
 
@@ -145,7 +160,7 @@ class Saida:
             linha, self.pedaco = self.pedaco.split("\n", 1)
             self.mundo.saida.append(linha)
             if len(self.mundo.saida) > 200:
-                raise ErroDoGato("print() demais: mais de 200 linhas.")
+                raise Cansou("print() demais: mais de 200 linhas.")
         return len(texto)
 
     def flush(self):
@@ -168,7 +183,7 @@ def linha_do_erro(erro):
 
 def explicar(erro):
     nome = type(erro).__name__
-    if isinstance(erro, ErroDoGato):
+    if isinstance(erro, (ErroDoGato, Cansou)):
         return str(erro)
     if isinstance(erro, IndentationError):
         return "Recuo (indentação) errado: as linhas de dentro de um for, if, while ou def ficam 4 espaços para a direita."
@@ -209,6 +224,11 @@ TIPOS_DE_NO = {
     "dict": ast.Dict,
     "fstring": ast.JoinedStr,
     "import": (ast.Import, ast.ImportFrom),
+    "return": ast.Return,
+    "try": ast.Try,
+    "break": ast.Break,
+    "class": ast.ClassDef,
+    "listcomp": ast.ListComp,
 }
 
 
@@ -234,6 +254,25 @@ def conferir_requisito(requisito, arvore, codigo):
         return any(isinstance(no, ast.FunctionDef) and no.args.args for no in nos)
     if tipo == "usa_nome":
         return any(isinstance(no, ast.Name) and no.id == requisito["nome"] for no in nos)
+    if tipo == "nao_usa_nome":
+        return arvore is not None and not any(
+            (isinstance(no, ast.Name) and no.id == requisito["nome"])
+            or (isinstance(no, ast.Attribute) and no.attr == requisito["nome"])
+            for no in nos
+        )
+    if tipo == "chama":
+        return any(
+            isinstance(no, ast.Call) and isinstance(no.func, ast.Name) and no.func.id == requisito["nome"]
+            for no in nos
+        )
+    if tipo == "recursao":
+        # uma função que chama a si mesma dentro do próprio corpo
+        for funcao in nos:
+            if isinstance(funcao, ast.FunctionDef):
+                for no in ast.walk(funcao):
+                    if isinstance(no, ast.Call) and isinstance(no.func, ast.Name) and no.func.id == funcao.name:
+                        return True
+        return False
     raise ValueError("Requisito desconhecido: " + tipo)
 
 
@@ -259,7 +298,7 @@ def rodar_mapa(codigo_compilado, mapa, modulo_apenas):
     sys.stdout = Saida(mundo)
     try:
         exec(codigo_compilado, ambiente)
-    except Exception as e:  # o erro é de quem joga: vira mensagem, não derruba o jogo
+    except (Exception, Cansou) as e:  # o erro é de quem joga: vira mensagem, não derruba o jogo
         erro = {"mensagem": explicar(e), "linha": linha_do_erro(e)}
     finally:
         sys.stdout.flush()
@@ -269,12 +308,15 @@ def rodar_mapa(codigo_compilado, mapa, modulo_apenas):
     faltam = len(mundo.peixes)
     fala_esperada = mapa.get("fala")
     fala_ok = fala_esperada is None or (mundo.falas and mundo.falas[-1] == fala_esperada)
-    sucesso = erro is None and faltam == 0 and bool(fala_ok)
+    em_casa = mundo.final is None or (mundo.x, mundo.y) == mundo.final
+    sucesso = erro is None and faltam == 0 and bool(fala_ok) and em_casa
 
     motivo = None
     if erro is None and not sucesso:
         if faltam:
             motivo = "Ainda falta%s %d peixe%s." % ("m" if faltam > 1 else "", faltam, "s" if faltam > 1 else "")
+        elif not em_casa:
+            motivo = "O gato pegou os peixes, mas precisa terminar na caminha."
         else:
             ultima = mundo.falas[-1] if mundo.falas else None
             motivo = 'O gato precisava miar "%s" no fim%s.' % (

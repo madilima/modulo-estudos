@@ -2,6 +2,7 @@
   Miau.py — as fases.
 
   Cada fase tem:
+    id                 nome fixo da fase (o progresso salvo usa o id, não a posição)
     titulo, conceito   o que aparece no topo e no menu
     texto              a explicação (HTML)
     inicial            o código que já vem no editor
@@ -10,6 +11,7 @@
                        direcao: para onde o gato olha no começo (padrão: leste)
                        variaveis: nomes que já existem quando o código roda
                        fala: o que o gato precisa miar no fim
+                       final: [x, y] da caminha, onde o gato precisa terminar
     requisitos         regras sobre o código (conferidas pelo motor.py)
     modulo             true = as funções só existem dentro do módulo `gato`
     solucao            uma solução possível (o jogo mostra depois de 3 tentativas)
@@ -18,6 +20,7 @@
 */
 const NIVEIS = [
   {
+    id: 'primeiros-passos',
     titulo: 'Primeiros passos',
     conceito: 'Chamar funções',
     texto: `
@@ -34,6 +37,7 @@ const NIVEIS = [
     solucao: 'andar(4)\npegar()\n',
   },
   {
+    id: 'virando-a-esquina',
     titulo: 'Virando a esquina',
     conceito: 'Sequência de instruções',
     texto: `
@@ -48,6 +52,7 @@ const NIVEIS = [
     solucao: 'andar(2)\nvirar_direita()\nandar(2)\nvirar_esquerda()\nandar(2)\nvirar_esquerda()\nandar(2)\npegar()\n',
   },
   {
+    id: 'corredor-de-peixes',
     titulo: 'Corredor de peixes',
     conceito: 'Laço for',
     texto: `
@@ -65,6 +70,7 @@ const NIVEIS = [
     solucao: 'for vez in range(6):\n    andar()\n    pegar()\n',
   },
   {
+    id: 'a-escada',
     titulo: 'A escada',
     conceito: 'Criando funções (def)',
     texto: `
@@ -87,6 +93,7 @@ dar_uma_volta()</pre>
       'def subir_degrau():\n    andar()\n    virar_esquerda()\n    andar()\n    pegar()\n    virar_direita()\n\nfor degrau in range(4):\n    subir_degrau()\n',
   },
   {
+    id: 'volta-no-tapete',
     titulo: 'A volta no tapete',
     conceito: 'Funções com parâmetro',
     texto: `
@@ -108,6 +115,7 @@ miar_varias(5)</pre>
       'def lado(tamanho):\n    for passo in range(tamanho):\n        andar()\n        pegar()\n    virar_direita()\n\nlado(4)\nlado(2)\nlado(4)\nlado(1)\n',
   },
   {
+    id: 'modulo-gato',
     titulo: 'O módulo gato',
     conceito: 'Importação',
     texto: `
@@ -129,6 +137,7 @@ andar()</pre>
     solucao: 'import gato as g\n\ng.andar()\ng.pegar()\ng.andar()\ng.pegar()\ng.virar_direita()\ng.andar()\ng.pegar()\n',
   },
   {
+    id: 'ate-a-parede',
     titulo: 'Até a parede',
     conceito: 'Laço while',
     texto: `
@@ -143,6 +152,7 @@ andar()</pre>
     solucao: 'while not parede_a_frente():\n    andar()\npegar()\n',
   },
   {
+    id: 'peixe-sim-peixe-nao',
     titulo: 'Peixe sim, peixe não',
     conceito: 'Condicional if',
     texto: `
@@ -157,6 +167,7 @@ andar()</pre>
     solucao: 'for passo in range(8):\n    andar()\n    if tem_peixe():\n        pegar()\n',
   },
   {
+    id: 'contando-peixes',
     titulo: 'Contando peixes',
     conceito: 'Variáveis e f-strings',
     texto: `
@@ -177,6 +188,30 @@ total = total + 1   # ou total += 1</pre>
       'total = 0\n\nfor passo in range(8):\n    andar()\n    if tem_peixe():\n        pegar()\n        total += 1\n\nmiar(f"Peguei {total} peixes")\n',
   },
   {
+    id: 'ida-e-volta',
+    titulo: 'Ida e volta',
+    conceito: 'Funções que devolvem valor (return)',
+    texto: `
+      <p>O peixe está no fim do corredor, e depois de pegá-lo o gato precisa <strong>voltar para a caminha</strong>. Cada mapa tem um corredor de tamanho diferente.</p>
+      <p>Para voltar, o gato precisa saber quantos passos deu. Uma função pode <strong>devolver</strong> um valor com <code>return</code>, e quem chamou guarda esse valor numa variável:</p>
+      <pre>def dobro(numero):
+    return numero * 2
+
+resultado = dobro(4)   # resultado vale 8</pre>
+      <p>Para dar meia-volta, vire duas vezes para o mesmo lado.</p>`,
+    inicial:
+      'def ate_a_parede():\n    passos = 0\n    while not parede_a_frente():\n        andar()\n    return passos\n\n',
+    mapas: [
+      { linhas: ['G....P'], final: [0, 0] },
+      { linhas: ['G..P'], final: [0, 0] },
+      { linhas: ['G.......P'], final: [0, 0] },
+    ],
+    requisitos: [{ tipo: 'usa', no: 'return', texto: 'Usar return' }],
+    solucao:
+      'def ate_a_parede():\n    passos = 0\n    while not parede_a_frente():\n        andar()\n        passos += 1\n    return passos\n\nida = ate_a_parede()\npegar()\nvirar_direita()\nvirar_direita()\nandar(ida)\n',
+  },
+  {
+    id: 'mapa-do-tesouro',
     titulo: 'O mapa do tesouro',
     conceito: 'Listas',
     texto: `
@@ -198,6 +233,27 @@ total = total + 1   # ou total += 1</pre>
     solucao: 'for passos in rota:\n    andar(passos)\n    pegar()\n    virar_direita()\n',
   },
   {
+    id: 'dois-bilhetes',
+    titulo: 'Dois bilhetes',
+    conceito: 'Percorrendo duas listas com zip',
+    texto: `
+      <p>Agora são duas listas que andam juntas: <code>passos</code> diz quanto andar até cada peixe, e <code>curvas</code> diz para que lado virar depois de pegá-lo (<code>"D"</code> direita, <code>"E"</code> esquerda).</p>
+      <p>O <code>zip</code> junta as listas par a par, e o <code>for</code> recebe os dois valores de uma vez:</p>
+      <pre>nomes = ["Ana", "Bia"]
+idades = [20, 31]
+for nome, idade in zip(nomes, idades):
+    print(nome, idade)</pre>`,
+    inicial: 'print(passos)\nprint(curvas)\n',
+    mapas: [
+      { linhas: ['G.P##', '##.##', '##P.P'], variaveis: { passos: [2, 2, 2], curvas: ['D', 'E', 'D'] } },
+      { linhas: ['####', '####', 'P..P', 'G..P'], variaveis: { passos: [3, 1, 3], curvas: ['E', 'E', 'D'] } },
+    ],
+    requisitos: [{ tipo: 'chama', nome: 'zip', texto: 'Usar zip' }],
+    solucao:
+      'for n, curva in zip(passos, curvas):\n    andar(n)\n    pegar()\n    if curva == "D":\n        virar_direita()\n    else:\n        virar_esquerda()\n',
+  },
+  {
+    id: 'o-bilhete',
     titulo: 'O bilhete',
     conceito: 'Strings',
     texto: `
@@ -222,6 +278,7 @@ total = total + 1   # ou total += 1</pre>
       'for letra in instrucoes:\n    if letra == "A":\n        andar()\n    elif letra == "D":\n        virar_direita()\n    elif letra == "E":\n        virar_esquerda()\n    elif letra == "P":\n        pegar()\n',
   },
   {
+    id: 'sem-if-nenhum',
     titulo: 'Sem if nenhum',
     conceito: 'Dicionários',
     texto: `
@@ -245,6 +302,111 @@ acao()          # chama</pre>`,
       'comandos = {\n    "A": andar,\n    "D": virar_direita,\n    "E": virar_esquerda,\n    "P": pegar,\n}\n\nfor letra in instrucoes:\n    comandos[letra]()\n',
   },
   {
+    id: 'lista-de-pesca',
+    titulo: 'Lista de pesca',
+    conceito: 'enumerate e list comprehension',
+    texto: `
+      <p>O sensor <code>tem_peixe()</code> quebrou! Mas a variável <code>corredor</code> tem o desenho do corredor: <code>"G..P.P"</code> quer dizer que há peixes nas posições 3 e 5.</p>
+      <p>O <code>enumerate</code> devolve a posição junto com cada item:</p>
+      <pre>for i, letra in enumerate("GP."):
+    print(i, letra)   # 0 G, 1 P, 2 .</pre>
+      <p>E uma <strong>list comprehension</strong> monta uma lista numa linha só, com filtro:</p>
+      <pre>pares = [n for n in range(10) if n % 2 == 0]
+# [0, 2, 4, 6, 8]</pre>
+      <p>Monte a lista das posições dos peixes e ande de um para o outro.</p>`,
+    inicial: 'print(corredor)\nprint(list(enumerate(corredor)))\n',
+    mapas: [
+      { linhas: ['G..P.P...P'], variaveis: { corredor: 'G..P.P...P' } },
+      { linhas: ['GP..P'], variaveis: { corredor: 'GP..P' } },
+    ],
+    requisitos: [
+      { tipo: 'usa', no: 'listcomp', texto: 'Usar uma list comprehension' },
+      { tipo: 'chama', nome: 'enumerate', texto: 'Usar enumerate' },
+      { tipo: 'nao_usa_nome', nome: 'tem_peixe', texto: 'Não usar tem_peixe()' },
+    ],
+    solucao:
+      'posicoes = [i for i, casa in enumerate(corredor) if casa == "P"]\n\nonde = 0\nfor posicao in posicoes:\n    andar(posicao - onde)\n    pegar()\n    onde = posicao\n',
+  },
+  {
+    id: 'sem-medo-de-bater',
+    titulo: 'Sem medo de bater',
+    conceito: 'try / except e break',
+    texto: `
+      <p>Desta vez o sensor <code>parede_a_frente()</code> está desligado. O gato vai ter que andar até <strong>bater</strong> na parede, sem deixar o programa quebrar.</p>
+      <p>Quando o gato bate, <code>andar()</code> lança a exceção <code>Parede</code>. O <code>try</code> tenta um bloco, e o <code>except</code> trata o erro em vez de parar o programa:</p>
+      <pre>try:
+    numero = int("abc")
+except ValueError:
+    print("Isso não é um número")</pre>
+      <p>E o <code>break</code> sai de um laço na hora, mesmo de um <code>while True</code>.</p>`,
+    inicial: 'while True:\n    andar()\n',
+    mapas: [{ linhas: ['G...P'] }, { linhas: ['G......P'] }, { linhas: ['GP'] }],
+    requisitos: [
+      { tipo: 'usa', no: 'try', texto: 'Usar try / except' },
+      { tipo: 'usa', no: 'break', texto: 'Usar break' },
+      { tipo: 'nao_usa_nome', nome: 'parede_a_frente', texto: 'Não usar parede_a_frente()' },
+    ],
+    solucao: 'while True:\n    try:\n        andar()\n    except Parede:\n        break\npegar()\n',
+  },
+  {
+    id: 'o-pescador',
+    titulo: 'O pescador',
+    conceito: 'Classes e objetos',
+    texto: `
+      <p>Corredor de 8 casas com peixes espalhados, e no fim o gato diz quantos pegou (<code>Peguei 3 peixes</code>), como na fase das f-strings. Agora, com uma <strong>classe</strong>.</p>
+      <p>Uma classe é um molde: junta dados (<strong>atributos</strong>) e o que se faz com eles (<strong>métodos</strong>). Cada objeto criado com ela tem os próprios dados, acessados por <code>self</code>:</p>
+      <pre>class Contador:
+    def __init__(self):
+        self.valor = 0
+
+    def somar(self):
+        self.valor += 1
+
+c = Contador()
+c.somar()
+print(c.valor)   # 1</pre>
+      <p>Crie uma classe <code>Pescador</code> que guarda o total e tem um método que pega o peixe, se houver.</p>`,
+    inicial: 'class Pescador:\n    def __init__(self):\n        self.total = 0\n\n',
+    mapas: [
+      { linhas: ['G.P.PP..P'], fala: 'Peguei 4 peixes' },
+      { linhas: ['G..P....P'], fala: 'Peguei 2 peixes' },
+      { linhas: ['GPPP.P.PP'], fala: 'Peguei 6 peixes' },
+    ],
+    requisitos: [
+      { tipo: 'usa', no: 'class', texto: 'Criar uma classe' },
+      { tipo: 'usa_nome', nome: 'self', texto: 'Usar self' },
+    ],
+    solucao:
+      'class Pescador:\n    def __init__(self):\n        self.total = 0\n\n    def pescar(self):\n        if tem_peixe():\n            pegar()\n            self.total += 1\n\npescador = Pescador()\nfor passo in range(8):\n    andar()\n    pescador.pescar()\n\nmiar(f"Peguei {pescador.total} peixes")\n',
+  },
+  {
+    id: 'escada-sem-fim',
+    titulo: 'A escada sem fim',
+    conceito: 'Recursão',
+    texto: `
+      <p>A escada voltou, mas cada mapa tem um número diferente de degraus. No topo, depois de pegar o último peixe e virar, o gato fica de frente para a parede.</p>
+      <p>Uma função pode <strong>chamar a si mesma</strong>: é a recursão. Ela precisa de uma condição para parar, senão chama a si mesma para sempre:</p>
+      <pre>def contagem(n):
+    if n == 0:
+        print("Já!")
+    else:
+        print(n)
+        contagem(n - 1)
+
+contagem(3)   # 3, 2, 1, Já!</pre>
+      <p>Faça <code>subir()</code> subir um degrau e, se ainda houver escada, chamar <code>subir()</code> de novo.</p>`,
+    inicial: 'def subir():\n    andar()\n\nsubir()\n',
+    mapas: [
+      { linhas: ['###P', '##P.', '#P.#', 'G.##'] },
+      { linhas: ['####P', '###P.', '##P.#', '#P.##', 'G.###'] },
+      { linhas: ['#####P', '####P.', '###P.#', '##P.##', '#P.###', 'G.####'] },
+    ],
+    requisitos: [{ tipo: 'recursao', texto: 'Uma função que chama a si mesma' }],
+    solucao:
+      'def subir():\n    andar()\n    virar_esquerda()\n    andar()\n    pegar()\n    virar_direita()\n    if not parede_a_frente():\n        subir()\n\nsubir()\n',
+  },
+  {
+    id: 'o-labirinto',
     titulo: 'O labirinto',
     conceito: 'Desafio final',
     texto: `

@@ -641,6 +641,7 @@ button {
 }
 
 .peixe,
+.cama,
 .gato {
   position: absolute;
   top: 10px;
@@ -650,6 +651,10 @@ button {
   display: grid;
   place-items: center;
   pointer-events: none;
+}
+
+.cama svg {
+  width: 88%;
 }
 
 .peixe svg {
@@ -787,7 +792,8 @@ button {
 
 @media (max-width: 860px) {
   .jogo {
-    grid-template-columns: 1fr;
+    /* minmax(0, ...) deixa a coluna encolher abaixo do conteúdo mais largo */
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     height: auto;
   }

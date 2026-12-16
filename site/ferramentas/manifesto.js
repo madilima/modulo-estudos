@@ -751,7 +751,7 @@ const topicos = [
     projetos: [
       {
         nome: "Miau.py (jogo)",
-        descricao: "13 fases em que o seu código Python leva o gato até os peixes: for, def, import, while, if, listas e dicionários.",
+        descricao: "19 fases em que o seu código Python leva o gato até os peixes: for, def, import, while, if, return, listas, dicionários, try/except, classes e recursão.",
         caminho: "jogos/miau-py/",
         tecnologias: ["Python", "Pyodide"],
         demo: "miau-py",
@@ -1388,7 +1388,7 @@ const demos = [
     titulo: "Miau.py",
     categoria: "jogo",
     descricao:
-      "Escreva Python de verdade para levar o gato até os peixes. São 13 fases, de chamar funções a um labirinto, passando por for, def, import, while, if, listas, strings e dicionários.",
+      "Escreva Python de verdade para levar o gato até os peixes. São 19 fases, de chamar funções a um labirinto, passando por for, def, import, while, if, return, listas, zip, dicionários, comprehensions, try/except, classes e recursão.",
     caminho: "jogos/miau-py/index.html",
     tecnologias: ["Python", "Pyodide", "JavaScript"],
     comoUsar: [
@@ -1398,7 +1398,7 @@ const demos = [
       "Depois de 3 tentativas aparece o botão Ver uma solução; o progresso fica salvo no navegador.",
     ],
     leitura: "jogos/miau-py/README.md",
-    progresso: { chave: "miau-py:v1", total: 13 },
+    progresso: { chave: "miau-py:v1", total: 19 },
   },
   {
     id: "cafe-com-bug",

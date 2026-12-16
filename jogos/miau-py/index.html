@@ -27,7 +27,7 @@
           <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.5 1.5 3 6l5.5 4.5z"/></svg>
         </button>
         <button type="button" id="nivel-atual" class="nivel-atual" aria-haspopup="true" aria-expanded="false" aria-controls="menu-niveis">
-          Fase <span id="numero">1</span> de <span id="total">13</span>
+          Fase <span id="numero">1</span> de <span id="total">19</span>
           <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 3.5 6 9l4.5-5.5z"/></svg>
         </button>
         <button type="button" id="seguinte" class="seta" aria-label="Próxima fase">
@@ -57,6 +57,7 @@
           <dt><code>tem_peixe()</code></dt><dd><code>True</code> se há peixe na casa atual</dd>
           <dt><code>parede_a_frente()</code></dt><dd><code>True</code> se a próxima casa é parede</dd>
           <dt><code>miar(texto)</code></dt><dd>o gato fala; <code>print()</code> escreve no console</dd>
+          <dt><code>Parede</code> · <code>SemPeixe</code></dt><dd>as exceções que o gato lança ao bater ou ao pegar onde não há peixe</dd>
         </dl>
       </details>
 
@@ -103,7 +104,7 @@
 <div id="vitoria" class="vitoria" hidden>
   <div class="vitoria-caixa" role="dialog" aria-labelledby="vitoria-titulo">
     <h2 id="vitoria-titulo">O gato está de barriga cheia!</h2>
-    <p>Você passou pelas 13 fases usando funções, <code>for</code>, <code>def</code>, parâmetros, <code>import</code>, <code>while</code>, <code>if</code>, f-strings, listas, strings e dicionários.</p>
+    <p>Você passou por todas as fases usando funções, <code>for</code>, <code>def</code>, parâmetros, <code>import</code>, <code>while</code>, <code>if</code>, f-strings, <code>return</code>, listas, <code>zip</code>, strings, dicionários, comprehensions, <code>try</code>/<code>except</code>, classes e recursão.</p>
     <p>Todos esses assuntos estão na trilha de Python do Caderno Tech.</p>
     <button type="button" id="fechar-vitoria" class="botao principal">Continuar</button>
   </div>
