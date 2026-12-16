@@ -414,5 +414,5 @@ export function bloco(codigo: string, apelido?: string | null, opcoes?: OpcoesBl
     )
     .join("");
 
-  return '<pre class="codigo" data-linguagem="' + canonica + '"><code>' + corpo + "</code></pre>";
+  return '<pre class="codigo" translate="no" data-linguagem="' + canonica + '"><code>' + corpo + "</code></pre>";
 }

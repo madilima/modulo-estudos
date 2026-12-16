@@ -240,6 +240,91 @@ kbd,
   text-align: center;
 }
 
+/* --- Idioma: PT / EN / ES ------------------------------------------------- */
+
+.idiomas {
+  display: flex;
+  gap: 0.125rem;
+  padding: 0.25rem;
+  background: var(--cartao);
+  border-radius: var(--raio-total);
+}
+
+.idiomas__opcao {
+  min-width: 2.25rem;
+  height: 2rem;
+  padding-inline: 0.5rem;
+  border-radius: var(--raio-total);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--tinta-2);
+  transition: background var(--rapido), color var(--rapido);
+}
+
+.idiomas__opcao:hover {
+  background: var(--realce);
+  color: var(--tinta);
+}
+
+.idiomas__opcao[aria-pressed='true'] {
+  background: var(--primaria);
+  color: var(--sobre-primaria);
+}
+
+/* Com o botão de idioma, quatro botões dividem a barra com a marca: em
+   telas estreitas eles chegam mais perto uns dos outros. */
+@media (max-width: 25rem) {
+  .trilho__acoes {
+    gap: 0.25rem;
+  }
+}
+
+/* No celular: um botão redondo com a sigla e o seletor nativo por cima. */
+.idioma-compacto {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--tinta-2);
+  cursor: pointer;
+}
+
+.idioma-compacto select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.idioma-compacto:has(select:focus-visible) {
+  outline: 2px solid var(--primaria);
+  outline-offset: 2px;
+}
+
+/* O tradutor do Google empurra a página para baixo com uma faixa própria e
+   mostra balões ao passar o mouse; o seletor acima já faz esse papel. */
+body {
+  top: 0 !important;
+}
+
+iframe.skiptranslate,
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-yAWNEb-L7lbkb,
+#tradutor-google {
+  display: none !important;
+}
+
+.goog-text-highlight,
+.VIpgJd-yAWNEb-OQGVQe-hSRGPd {
+  background: none !important;
+  box-shadow: none !important;
+}
+
 @media (min-width: 64rem) {
   .trilho {
     position: sticky;

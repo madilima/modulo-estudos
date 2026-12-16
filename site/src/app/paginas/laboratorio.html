@@ -42,7 +42,7 @@
             <svg icone="livro"></svg>Ler o texto de origem
           </a>
         } @else {
-          <p class="texto-pequeno">Escreva qualquer JavaScript e aperte <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.</p>
+          <p class="texto-pequeno">Escreva qualquer JavaScript e aperte <kbd translate="no">Ctrl</kbd> + <kbd translate="no">Enter</kbd>.</p>
         }
       </div>
     </section>
@@ -83,9 +83,9 @@
       </div>
       <div class="cartao__corpo">
         <p class="texto-pequeno">
-          O código roda em um <em>Web Worker</em>: não existe <code class="mono">document</code>, nem
-          <code class="mono">require</code>/<code class="mono">import</code>. É o lugar certo para lógica pura — funções,
-          arrays, objetos, classes — e para ver o que cada <code class="mono">console.log</code> imprime.
+          O código roda em um <em>Web Worker</em>: não existe <code class="mono" translate="no">document</code>, nem
+          <code class="mono" translate="no">require</code>/<code class="mono" translate="no">import</code>. É o lugar certo para lógica pura — funções,
+          arrays, objetos, classes — e para ver o que cada <code class="mono" translate="no">console.log</code> imprime.
         </p>
       </div>
     </section>
@@ -97,7 +97,7 @@
       <figcaption class="janela__barra">
         <span class="janela__esquerda">
           <span class="janela__luzes" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="janela__titulo">{{ nomeDoArquivo() }}</span>
+          <span class="janela__titulo" translate="no">{{ nomeDoArquivo() }}</span>
         </span>
         <span class="janela__acoes">
           <button type="button" class="janela__botao" (click)="restaurar()">Restaurar</button>
@@ -110,7 +110,7 @@
       <div class="editor" [style.height.px]="altura() || null">
         <div class="editor__numeros" #numeros aria-hidden="true">{{ numeracao() }}</div>
         <div class="editor__area">
-          <pre class="editor__realce" #realce aria-hidden="true" [innerHTML]="realcado() | html"></pre>
+          <pre class="editor__realce" translate="no" #realce aria-hidden="true" [innerHTML]="realcado() | html"></pre>
           <textarea
             #entrada
             class="editor__entrada"
@@ -128,7 +128,7 @@
 
       <div class="janela__rodape">
         <span>{{ medidas() }}</span>
-        <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> roda · <kbd>Tab</kbd> indenta</span>
+        <span><kbd translate="no">Ctrl</kbd> + <kbd translate="no">Enter</kbd> roda · <kbd translate="no">Tab</kbd> indenta</span>
       </div>
     </figure>
 

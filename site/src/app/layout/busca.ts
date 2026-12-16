@@ -77,8 +77,8 @@ const LIMITE_POR_GRUPO = 6;
       }
     </div>
     <div class="busca__pe">
-      <span><kbd>↑</kbd> <kbd>↓</kbd> navegar</span>
-      <span><kbd>Enter</kbd> abrir</span>
+      <span><kbd translate="no">↑</kbd> <kbd translate="no">↓</kbd> navegar</span>
+      <span><kbd translate="no">Enter</kbd> abrir</span>
       <span>{{ total() }}</span>
     </div>
   `,

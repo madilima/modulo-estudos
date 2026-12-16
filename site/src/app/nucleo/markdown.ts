@@ -87,7 +87,7 @@ export function inline(texto: string, contexto?: Partial<Contexto>): string {
   // linha seria mais simples, mas quebraria casos como **`read_csv()`**: os
   // asteriscos cairiam em pedaços diferentes e nunca formariam um negrito.
   let saida = String(texto).replace(/(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/g, (_todo: string, _cerca: string, miolo: string) =>
-    guardar("<code>" + escapar(miolo.replace(/^ (.+) $/, "$1")) + "</code>")
+    guardar('<code translate="no">' + escapar(miolo.replace(/^ (.+) $/, "$1")) + "</code>")
   );
 
   saida = escapar(saida);
@@ -222,14 +222,14 @@ function montarCodigo(codigo: string, informado: string, ctx: Contexto): string 
 
   if (linguagem === "saida") {
     return (
-      '<div class="saida"><span class="saida__rotulo">Saída</span><pre>' + escapar(codigo) + "</pre></div>"
+      '<div class="saida"><span class="saida__rotulo">Saída</span><pre translate="no">' + escapar(codigo) + "</pre></div>"
     );
   }
 
   return (
     '<figure class="janela janela--leitura" data-codigo="' + indice + '">' +
     '<figcaption class="janela__barra">' +
-    '<span class="janela__titulo">' + escapar(Realce.rotulo(nome)) + "</span>" +
+    '<span class="janela__titulo" translate="no">' + escapar(Realce.rotulo(nome)) + "</span>" +
     '<span class="janela__acoes">' +
     (linguagem === "javascript"
       ? '<button type="button" class="janela__botao" data-acao="rodar">Rodar</button>'

@@ -6,7 +6,7 @@
     <div class="trilho__topo">
       <a class="marca" link="/" [attr.aria-label]="nome + ', página inicial'">
         <span class="marca__icone"><svg icone="terminal"></svg></span>
-        <span class="marca__nome">{{ nome }}</span>
+        <span class="marca__nome" translate="no">{{ nome }}</span>
       </a>
       <div class="trilho__acoes">
         <button type="button" class="botao-icone" aria-label="Buscar" (click)="ui.abrir('busca')">
@@ -14,6 +14,14 @@
         </button>
         <ng-container *ngTemplateOutlet="botaoSalvos" />
         <ng-container *ngTemplateOutlet="botaoTema" />
+        <label class="botao-icone idioma-compacto" translate="no">
+          <span aria-hidden="true">{{ siglaAtual() }}</span>
+          <select aria-label="Idioma / Language" [value]="idioma.atual()" (change)="escolherIdioma($event)">
+            @for (opcao of idiomas; track opcao.id) {
+              <option [value]="opcao.id" [selected]="opcao.id === idioma.atual()">{{ opcao.nome }}</option>
+            }
+          </select>
+        </label>
       </div>
     </div>
 
@@ -43,7 +51,7 @@
     <!-- ============ Topo da mesa: busca e atalhos (só no desktop) ============ -->
     <div class="topo envolucro">
       <button type="button" class="busca-gatilho" (click)="ui.abrir('busca')">
-        <svg icone="busca"></svg><span>Buscar textos, trechos, demos…</span><kbd>Ctrl K</kbd>
+        <svg icone="busca"></svg><span>Buscar textos, trechos, demos…</span><kbd translate="no">Ctrl K</kbd>
       </button>
       <div class="topo__acoes">
         <ng-container *ngTemplateOutlet="botaoSalvos" />
@@ -51,6 +59,20 @@
           <svg icone="github"></svg>
         </a>
         <ng-container *ngTemplateOutlet="botaoTema" />
+        <div class="idiomas" role="group" aria-label="Idioma / Language" translate="no">
+          @for (opcao of idiomas; track opcao.id) {
+            <button
+              type="button"
+              class="idiomas__opcao"
+              [attr.aria-pressed]="opcao.id === idioma.atual()"
+              [attr.lang]="opcao.id"
+              [title]="opcao.nome"
+              (click)="idioma.escolher(opcao.id)"
+            >
+              {{ opcao.sigla }}
+            </button>
+          }
+        </div>
       </div>
     </div>
 

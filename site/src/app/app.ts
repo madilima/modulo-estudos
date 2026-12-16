@@ -7,6 +7,7 @@ import { DadosService } from './nucleo/dados.service';
 import { EstudoService } from './nucleo/estudo.service';
 import { InterfaceService } from './nucleo/interface.service';
 import { TemaService } from './nucleo/tema.service';
+import { IDIOMAS, Idioma, IdiomaService } from './nucleo/idioma.service';
 import { dataBr, plural, rolarPara } from './nucleo/util';
 import { Icone } from './componentes/icone';
 import { Link } from './componentes/link';
@@ -33,6 +34,9 @@ export class App {
   protected readonly dados = inject(DadosService);
   protected readonly estudo = inject(EstudoService);
   protected readonly tema = inject(TemaService);
+  protected readonly idioma = inject(IdiomaService);
+  protected readonly idiomas = IDIOMAS;
+  protected readonly siglaAtual = computed(() => IDIOMAS.find((opcao) => opcao.id === this.idioma.atual())!.sigla);
   protected readonly ui = inject(InterfaceService);
 
   protected readonly nome = 'Caderno Tech';
@@ -83,6 +87,10 @@ export class App {
     effect(() => {
       document.body.classList.toggle('modo-foco', this.ui.modoFoco());
     });
+  }
+
+  protected escolherIdioma(evento: Event): void {
+    this.idioma.escolher((evento.target as HTMLSelectElement).value as Idioma);
   }
 
   protected pularParaConteudo(evento: Event): void {

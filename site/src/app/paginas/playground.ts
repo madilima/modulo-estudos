@@ -32,7 +32,7 @@ export class PaginaPlayground {
   protected readonly resolvidos = computed(() => this.estudo.resolvidosNoJogo(this.jogo?.progresso?.chave));
   protected readonly cena =
     '<div class="janela__barra"><span class="janela__esquerda"><span class="janela__luzes"><i></i><i></i><i></i></span>' +
-    '<span class="janela__titulo">nivel-07.css</span></span></div>' +
+    '<span class="janela__titulo" translate="no">nivel-07.css</span></span></div>' +
     Realce.bloco(CSS_DA_CENA, 'css', { numeros: false });
 
   private readonly demos = this.dados.dados.demos;

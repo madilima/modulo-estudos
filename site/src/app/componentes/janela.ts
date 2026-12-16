@@ -42,7 +42,7 @@ export function confirmar(rotulo: { set(valor: string): void }, texto: string, o
         @if (!compacta()) {
           <span class="janela__luzes" aria-hidden="true"><i></i><i></i><i></i></span>
         }
-        <span class="janela__titulo">{{ titulo() || arquivo() }}</span>
+        <span class="janela__titulo" translate="no">{{ titulo() || arquivo() }}</span>
       </span>
       <span class="janela__acoes">
         @if (!compacta()) {
