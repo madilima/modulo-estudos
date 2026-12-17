@@ -1734,10 +1734,20 @@
   height: 1rem;
 }
 
+/* Os blocos de cada aba ficam sempre separados pelo mesmo espaço. */
+.painel-estudo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.painel-estudo > .secao {
+  margin: 0;
+}
+
 .grade-estudo {
   display: grid;
-  gap: 1.25rem;
-  margin-bottom: 1.25rem;
+  gap: 1.5rem;
 }
 
 @media (min-width: 56rem) {
@@ -1885,10 +1895,6 @@
 }
 
 /* agenda */
-.agenda {
-  margin-bottom: 1.25rem;
-}
-
 .agenda .cartao__cabeca {
   flex-wrap: wrap;
   gap: 0.5rem;
