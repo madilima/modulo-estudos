@@ -6,6 +6,11 @@ roda e projetos com teste — do HTML ao COBOL, passando por ciência de dados.
 Tudo isso vira um site, o **Caderno Tech**, feito em Angular, que mora em
 [`site/`](site/README.md).
 
+**Acesse o site: <https://madilima.github.io/modulo-estudos/>**
+
+Ele é publicado no GitHub Pages sozinho, a cada push na `main`. Para rodar na
+sua máquina:
+
 ```bash
 npm install
 ```
