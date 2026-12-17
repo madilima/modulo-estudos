@@ -1,0 +1,468 @@
+/* =========================================================
+   Painel administrativo com CSS Grid
+   ========================================================= */
+
+/* ===== Tema: as cores são variáveis =====
+   O tema escuro só troca os valores; nenhuma regra abaixo muda. */
+:root {
+  --fundo: #f4f6fb;
+  --superficie: #ffffff;
+  --texto: #111827;
+  --suave: #6b7280;
+  --borda: #e5e7eb;
+  --cor: #2563eb;
+  --cor-clara: #dbeafe;
+  --alta: #16a34a;
+  --baixa: #dc2626;
+  --raio: 16px;
+  --sombra: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+/* Tema escuro quando o checkbox está marcado. */
+body:has(#tema:checked) {
+  --fundo: #0b1120;
+  --superficie: #131c31;
+  --texto: #e5e7eb;
+  --suave: #94a3b8;
+  --borda: #1f2a44;
+  --cor: #60a5fa;
+  --cor-clara: #1e3a5f;
+  --alta: #4ade80;
+  --baixa: #f87171;
+  --sombra: none;
+  color-scheme: dark;                /* barras de rolagem e inputs também escurecem */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  transition: background 0.3s, color 0.3s;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   1. O esqueleto da página: grid-template-areas
+   Dá nome às regiões e "desenha" o layout com texto.
+   ========================================================= */
+.painel {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "lateral"
+    "topo"
+    "conteudo";
+}
+
+.lateral  { grid-area: lateral; }
+.topo     { grid-area: topo; }
+.conteudo { grid-area: conteudo; }
+
+@media (min-width: 900px) {
+  .painel {
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "lateral topo"
+      "lateral conteudo";
+  }
+}
+
+/* ===== Barra lateral ===== */
+.lateral {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 16px 20px;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
+}
+
+.lateral__marca {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.lateral__marca span {
+  color: var(--cor);
+}
+
+.lateral__menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lateral__menu a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--suave);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.lateral__menu a:hover {
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+/* aria-current="page" marca o link da página atual: usamos o mesmo atributo no CSS. */
+.lateral__menu a[aria-current="page"] {
+  color: var(--cor);
+  background: var(--cor-clara);
+}
+
+@media (min-width: 900px) {
+  .lateral {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    border-bottom: 0;
+    border-right: 1px solid var(--borda);
+    padding: 24px 16px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .lateral__menu {
+    flex-direction: column;
+  }
+}
+
+/* ===== Botão de tema (label do checkbox) ===== */
+.tema__check {
+  position: absolute;
+  opacity: 0;
+}
+
+.tema__botao {
+  margin-left: auto;
+  padding: 8px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .tema__botao {
+    margin: auto 0 0;                /* empurra o botão para o pé da lateral */
+  }
+}
+
+.tema__escuro {
+  display: none;
+}
+
+body:has(#tema:checked) .tema__claro {
+  display: none;
+}
+
+body:has(#tema:checked) .tema__escuro {
+  display: inline;
+}
+
+body:has(#tema:focus-visible) .tema__botao {
+  outline: 3px solid var(--cor);
+  outline-offset: 2px;
+}
+
+/* ===== Topo ===== */
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 24px clamp(16px, 3vw, 32px) 0;
+}
+
+.topo__data {
+  margin: 2px 0 0;
+  color: var(--suave);
+}
+
+.busca input {
+  width: min(320px, 100%);
+  padding: 10px 14px;
+  font: inherit;
+  color: inherit;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+}
+
+/* =========================================================
+   2. A área de conteúdo: uma grade de 12 colunas
+   Cada bloco escolhe quantas colunas ocupa com grid-column: span N.
+   ========================================================= */
+.conteudo {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+  padding: 24px clamp(16px, 3vw, 32px) 40px;
+  align-content: start;
+}
+
+/* No celular, tudo ocupa as 12 colunas (uma embaixo da outra). */
+.kpis,
+.bloco {
+  grid-column: span 12;
+}
+
+@media (min-width: 1100px) {
+  .grafico { grid-column: span 8; }
+  .meta    { grid-column: span 4; }
+  .pedidos { grid-column: span 8; }
+  .ranking { grid-column: span 4; }
+}
+
+.bloco {
+  padding: 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.bloco h2 {
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+
+/* ===== KPIs: auto-fit + minmax =====
+   Quantos cartões de pelo menos 200px couberem, um ao lado do outro. */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.kpi {
+  padding: 18px 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.kpi__titulo {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--suave);
+}
+
+.kpi__valor {
+  margin: 6px 0 4px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;  /* números com a mesma largura */
+}
+
+.kpi__variacao {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.kpi__variacao--alta { color: var(--alta); }
+.kpi__variacao--baixa { color: var(--baixa); }
+
+/* ===== Gráfico de barras =====
+   Uma grade de 4 colunas; cada li é uma coluna com a barra embaixo.
+   A altura vem da variável --valor, definida no HTML. */
+.barras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: 220px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: end;                  /* as barras crescem de baixo para cima */
+  gap: clamp(12px, 4vw, 40px);
+  border-bottom: 2px solid var(--borda);
+}
+
+.barras li {
+  position: relative;
+  height: calc(var(--valor) * 1%);   /* --valor: 72 → height: 72% */
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(var(--cor), var(--cor-clara));
+  animation: subir-barra 0.8s ease-out both;
+}
+
+@keyframes subir-barra {
+  from { height: 0; }
+}
+
+.barras__rotulo,
+.barras__numero {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
+.barras__rotulo {
+  bottom: -26px;
+  color: var(--suave);
+}
+
+.barras__numero {
+  top: -22px;
+  font-weight: 700;
+}
+
+.grafico {
+  padding-bottom: 44px;
+}
+
+/* ===== Anel de progresso com conic-gradient ===== */
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.meta h2 {
+  align-self: flex-start;
+}
+
+.anel {
+  width: 160px;
+  aspect-ratio: 1;                   /* sempre quadrado */
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  /* Uma "pizza": cor até --porcento, cinza no resto. */
+  background: conic-gradient(var(--cor) calc(var(--porcento) * 1%), var(--borda) 0);
+}
+
+.anel span {
+  display: grid;
+  place-items: center;
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--superficie);     /* o "furo" no meio vira anel */
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.meta__texto {
+  margin: 14px 0 0;
+  color: var(--suave);
+}
+
+/* ===== Tabela que rola sozinha no celular ===== */
+.tabela-rolavel {
+  overflow-x: auto;                  /* a tabela rola dentro da caixa, não a página */
+}
+
+table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+}
+
+th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--suave);
+}
+
+tbody tr:hover {
+  background: var(--fundo);
+}
+
+td:nth-child(3) {
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  /* color-mix: mistura a cor do status com transparente para fazer o fundo. */
+  background: color-mix(in srgb, var(--status) 16%, transparent);
+  color: var(--status);
+}
+
+.status--pago      { --status: var(--alta); }
+.status--enviado   { --status: var(--cor); }
+.status--pendente  { --status: #d97706; }
+.status--cancelado { --status: var(--baixa); }
+
+/* ===== Ranking com <meter> ===== */
+.ranking__lista {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.ranking__lista li {
+  margin-bottom: 14px;
+}
+
+.ranking__lista span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.92rem;
+}
+
+meter {
+  width: 100%;
+  height: 10px;
+}
+
+/* ===== Menos movimento ===== */
+@media (prefers-reduced-motion: reduce) {
+  .barras li {
+    animation: none;
+  }
+
+  body {
+    transition: none;
+  }
+}

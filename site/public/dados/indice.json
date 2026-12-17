@@ -142,7 +142,7 @@
    "sigla": "HTML",
    "area": "frontend",
    "subtitulo": "Páginas construídas do zero",
-   "descricao": "Estrutura semântica, formulários, imagens e layout com Flexbox, praticados em páginas completas e no jogo Flexbox Miau.",
+   "descricao": "Estrutura semântica, formulários, imagens e layout com Flexbox, praticados em seis projetos do básico ao avançado e no jogo Flexbox Miau.",
    "destaques": [
     "Semântica",
     "Flexbox",
@@ -165,6 +165,82 @@
      "demo": "flexbox-miau",
      "leitura": "jogos-flexbox-miau-readme",
      "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/flexbox-miau"
+    },
+    {
+     "nome": "Cartão de visita",
+     "descricao": "Básico: semântica, box model e estados de link num cartão de apresentação.",
+     "caminho": "projetos/exemplos/html-css/01-cartao-de-visita/",
+     "tecnologias": [
+      "HTML",
+      "CSS"
+     ],
+     "demo": "cartao-de-visita",
+     "leitura": "projetos-exemplos-html-css-01-cartao-de-visita-readme",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css/01-cartao-de-visita"
+    },
+    {
+     "nome": "Página de receita",
+     "descricao": "Básico: listas, tabela acessível, contadores do CSS e um bolo desenhado com gradientes.",
+     "caminho": "projetos/exemplos/html-css/02-receita/",
+     "tecnologias": [
+      "HTML",
+      "CSS"
+     ],
+     "demo": "receita",
+     "leitura": "projetos-exemplos-html-css-02-receita-readme",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css/02-receita"
+    },
+    {
+     "nome": "Landing page responsiva",
+     "descricao": "Intermediário: mobile first, Flexbox, cabeçalho sticky e fonte fluida com clamp().",
+     "caminho": "projetos/exemplos/html-css/03-landing-page/",
+     "tecnologias": [
+      "HTML",
+      "CSS",
+      "Flexbox"
+     ],
+     "demo": "landing-page",
+     "leitura": "projetos-exemplos-html-css-03-landing-page-readme",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css/03-landing-page"
+    },
+    {
+     "nome": "Formulário de inscrição",
+     "descricao": "Intermediário: formulário acessível validado só com HTML, :user-invalid e :has().",
+     "caminho": "projetos/exemplos/html-css/04-formulario-de-inscricao/",
+     "tecnologias": [
+      "HTML",
+      "CSS",
+      "Formulários"
+     ],
+     "demo": "formulario-inscricao",
+     "leitura": "projetos-exemplos-html-css-04-formulario-de-inscricao-readme",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css/04-formulario-de-inscricao"
+    },
+    {
+     "nome": "Painel com CSS Grid",
+     "descricao": "Avançado: grid-template-areas, gráfico e anel feitos em CSS e tema escuro.",
+     "caminho": "projetos/exemplos/html-css/05-painel-com-grid/",
+     "tecnologias": [
+      "HTML",
+      "CSS",
+      "Grid"
+     ],
+     "demo": "painel-grid",
+     "leitura": "projetos-exemplos-html-css-05-painel-com-grid-readme",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css/05-painel-com-grid"
+    },
+    {
+     "nome": "Galeria moderna",
+     "descricao": "Avançado: scroll-snap, container queries, filtro com :has() e lightbox com :target.",
+     "caminho": "projetos/exemplos/html-css/06-galeria-moderna/",
+     "tecnologias": [
+      "HTML",
+      "CSS",
+      "Container queries"
+     ],
+     "demo": "galeria-moderna",
+     "leitura": "projetos-exemplos-html-css-06-galeria-moderna-readme",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css/06-galeria-moderna"
     }
    ],
    "numero": "02",
@@ -298,10 +374,80 @@
      "palavras": 778,
      "minutos": 4,
      "grupo": "Flexbox Miau"
+    },
+    {
+     "apelido": "projetos-exemplos-html-css-01-cartao-de-visita-readme",
+     "caminho": "projetos/exemplos/html-css/01-cartao-de-visita/README.md",
+     "formato": "markdown",
+     "titulo": "Projeto 1 — Cartão de visita",
+     "resumo": "Um cartão de apresentação com nome, cargo, uma frase e três formas de contato.",
+     "palavras": 309,
+     "minutos": 2,
+     "grupo": "Projetos"
+    },
+    {
+     "apelido": "projetos-exemplos-html-css-02-receita-readme",
+     "caminho": "projetos/exemplos/html-css/02-receita/README.md",
+     "formato": "markdown",
+     "titulo": "Projeto 2 — Página de receita",
+     "resumo": "Uma receita completa: ficha técnica, ingredientes, passos numerados, tabela",
+     "palavras": 308,
+     "minutos": 2,
+     "grupo": "Projetos"
+    },
+    {
+     "apelido": "projetos-exemplos-html-css-03-landing-page-readme",
+     "caminho": "projetos/exemplos/html-css/03-landing-page/README.md",
+     "formato": "markdown",
+     "titulo": "Projeto 3 — Landing page responsiva",
+     "resumo": "A página de apresentação de um app de tarefas fictício, o Foco: cabeçalho",
+     "palavras": 397,
+     "minutos": 2,
+     "grupo": "Projetos"
+    },
+    {
+     "apelido": "projetos-exemplos-html-css-04-formulario-de-inscricao-readme",
+     "caminho": "projetos/exemplos/html-css/04-formulario-de-inscricao/README.md",
+     "formato": "markdown",
+     "titulo": "Projeto 4 — Formulário de inscrição acessível",
+     "resumo": "A inscrição para uma oficina: dados pessoais, nível, turma, interesses e aceite",
+     "palavras": 412,
+     "minutos": 2,
+     "grupo": "Projetos"
+    },
+    {
+     "apelido": "projetos-exemplos-html-css-05-painel-com-grid-readme",
+     "caminho": "projetos/exemplos/html-css/05-painel-com-grid/README.md",
+     "formato": "markdown",
+     "titulo": "Projeto 5 — Painel administrativo com CSS Grid",
+     "resumo": "O painel de uma loja fictícia: menu lateral, indicadores, gráfico de barras,",
+     "palavras": 426,
+     "minutos": 2,
+     "grupo": "Projetos"
+    },
+    {
+     "apelido": "projetos-exemplos-html-css-06-galeria-moderna-readme",
+     "caminho": "projetos/exemplos/html-css/06-galeria-moderna/README.md",
+     "formato": "markdown",
+     "titulo": "Projeto 6 — Galeria moderna",
+     "resumo": "A galeria de um estúdio fictício com carrossel, filtro por categoria, foto",
+     "palavras": 416,
+     "minutos": 2,
+     "grupo": "Projetos"
+    },
+    {
+     "apelido": "projetos-exemplos-html-css-readme",
+     "caminho": "projetos/exemplos/html-css/README.md",
+     "formato": "markdown",
+     "titulo": "Projetos de HTML e CSS — do básico ao avançado",
+     "resumo": "Seis páginas completas, em ordem de dificuldade, feitas só com HTML e CSS",
+     "palavras": 241,
+     "minutos": 1,
+     "grupo": "Projetos"
     }
    ],
-   "minutos": 67,
-   "totalTrechos": 2
+   "minutos": 80,
+   "totalTrechos": 6
   },
   {
    "id": "javascript",
@@ -5417,6 +5563,58 @@
    "executavel": false
   },
   {
+   "id": "html-css--cartoes-responsivos-sem-media-query",
+   "topico": "html-css",
+   "titulo": "Cartões responsivos sem media query",
+   "nota": "flex-wrap e flex-basis: os cartões ficam lado a lado quando cabem e descem quando não cabem.",
+   "linguagem": "css",
+   "arquivo": "projetos/exemplos/html-css/03-landing-page/style.css",
+   "referencia": "linhas 249–264",
+   "tipo": "trecho",
+   "destaque": false,
+   "linhas": 16,
+   "executavel": false
+  },
+  {
+   "id": "html-css--validacao-de-formulario-so-com-css",
+   "topico": "html-css",
+   "titulo": "Validação de formulário só com CSS",
+   "nota": ":user-invalid marca o campo depois que a pessoa mexeu nele, e :has() mostra a mensagem certa.",
+   "linguagem": "css",
+   "arquivo": "projetos/exemplos/html-css/04-formulario-de-inscricao/style.css",
+   "referencia": "linhas 131–151",
+   "tipo": "trecho",
+   "destaque": false,
+   "linhas": 21,
+   "executavel": false
+  },
+  {
+   "id": "html-css--layout-de-painel-com-grid-template-areas",
+   "topico": "html-css",
+   "titulo": "Layout de painel com grid-template-areas",
+   "nota": "As regiões ganham nomes e o layout é desenhado com texto; no desktop, a lateral ocupa duas linhas.",
+   "linguagem": "css",
+   "arquivo": "projetos/exemplos/html-css/05-painel-com-grid/style.css",
+   "referencia": "linhas 68–90",
+   "tipo": "trecho",
+   "destaque": true,
+   "linhas": 23,
+   "executavel": false
+  },
+  {
+   "id": "html-css--container-query-o-componente-se-ajusta-ao-proprio-espaco",
+   "topico": "html-css",
+   "titulo": "Container query: o componente se ajusta ao próprio espaço",
+   "nota": "O mesmo cartão muda de layout conforme a largura do contêiner, não da tela.",
+   "linguagem": "css",
+   "arquivo": "projetos/exemplos/html-css/06-galeria-moderna/style.css",
+   "referencia": "linhas 330–341",
+   "tipo": "trecho",
+   "destaque": false,
+   "linhas": 12,
+   "executavel": false
+  },
+  {
    "id": "html-css--flexbox-miau-os-gatos-pulam-em-onda",
    "topico": "html-css",
    "titulo": "Flexbox Miau: os gatos pulam em onda",
@@ -7245,6 +7443,7 @@
  ],
  "vitrine": {
   "html-css--o-esqueleto-de-toda-pagina": "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Minha Página</title>\n    <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n    <h1>Olá, mundo!</h1>\n</body>\n</html>",
+  "html-css--layout-de-painel-com-grid-template-areas": ".painel {\n  min-height: 100vh;\n  display: grid;\n  grid-template-columns: 1fr;\n  grid-template-areas:\n    \"lateral\"\n    \"topo\"\n    \"conteudo\";\n}\n\n.lateral  { grid-area: lateral; }\n.topo     { grid-area: topo; }\n.conteudo { grid-area: conteudo; }\n\n@media (min-width: 900px) {\n  .painel {\n    grid-template-columns: 240px 1fr;\n    grid-template-rows: auto 1fr;\n    grid-template-areas:\n      \"lateral topo\"\n      \"lateral conteudo\";\n  }\n}",
   "javascript--super-array-push-e-pop-na-mao": "export default class SuperArray {\n  constructor(itens = []) {\n    this.itens = itens;\n  }\n\n  /**\n   * Adiciona um item novo ao final do SuperArray.\n   * @param {*} item Item a ser adicionado no array.\n   * @returns {void}\n   */\n  push(item) {\n    this.itens[this.itens.length] = item;\n  }\n\n  /**\n   * Remove e devolve o último item do SuperArray.\n   * @returns {*} O item removido, ou undefined se o array estiver vazio.\n   */\n  pop() {\n    if (this.itens.length === 0) {\n      return undefined;\n    }\n\n    const ultimo = this.itens[this.itens.length - 1];\n    this.itens.length = this.itens.length - 1;\n\n    return ultimo;\n  }",
   "javascript--films-array-funcional-puro": "/**\n * Filtra as series com ano de estreia maior ou igual ao ano informado\n * e retorna apenas os titulos.\n *\n * @param {Array<Object>} series listagem de series\n * @param {number} ano ano minimo de estreia\n * @returns {Array<string>} titulos das series filtradas\n */\nexport function filtrarPorAnoDeEstreia(series, ano) {\n  return series\n    .filter((serie) => serie.anoEstreia >= ano)\n    .map((serie) => serie.titulo);\n}\n\n/**\n * Verifica se algum ator informado participa do elenco de alguma serie.\n *\n * @param {Array<Object>} series listagem de series\n * @param {string} ator nome do ator procurado\n * @returns {boolean} true quando o ator esta em algum elenco\n */\nexport function possuiAtorNoElenco(series, ator) {\n  const procurado = normalizarNome(ator);\n\n  return series.some((serie) =>\n    serie.elenco.some((nome) => normalizarNome(nome) === procurado)\n  );\n}",
   "javascript--lista-de-leitura-delegacao-de-eventos": "// --- delegação de eventos: um ouvinte na lista atende todos os itens, até os que ainda não existem\nlista.addEventListener(\"click\", (evento) => {\n  const botao = evento.target.closest('[data-acao=\"remover\"]');\n  if (!botao) return;\n  const id = botao.closest(\".livro\").dataset.id;\n  const livro = estado.livros.find((outro) => outro.id === id);\n  if (livro && confirm(`Remover \"${livro.titulo}\"?`)) {\n    atualizar(() => (estado.livros = estado.livros.filter((outro) => outro.id !== id)));\n  }\n});\n\nlista.addEventListener(\"change\", (evento) => {\n  if (!evento.target.matches(\".livro__status\")) return;\n  const id = evento.target.closest(\".livro\").dataset.id;\n  atualizar(() => {\n    const livro = estado.livros.find((outro) => outro.id === id);\n    if (livro) livro.status = evento.target.value;\n  });\n});",
@@ -7262,8 +7461,7 @@
   "python-dados--pandas-na-pratica": "df = pd.DataFrame({\n    \"produto\": [\"Mouse\", \"Teclado\", \"Monitor\", \"Cabo\"],\n    \"preco\":   [45.0, 120.0, 890.0, 15.0],\n    \"estoque\": [30, 12, 5, 100],\n    \"setor\":   [\"Perif\", \"Perif\", \"Tela\", \"Acess\"]\n})\nprint(df)\n#    produto  preco  estoque  setor\n# 0    Mouse   45.0       30  Perif\n# 1  Teclado  120.0       12  Perif\n# 2  Monitor  890.0        5   Tela\n# 3     Cabo   15.0      100  Acess",
   "r--filtrando-os-pares-de-um-vetor": "numeros <- 1:10   # o \":\" cria a sequência 1, 2, 3, ..., 10\nnumeros\n\n# %% é o operador de RESTO da divisão.\n# Um número é par quando o resto da divisão por 2 é zero.\nnumeros %% 2 == 0   # mostra TRUE/FALSE para cada posição\n\n# Usando esse TRUE/FALSE entre colchetes, ficam só os TRUE\npares <- numeros[numeros %% 2 == 0]\nprint(pares)  # 2 4 6 8 10",
   "r--do-dado-bruto-a-resposta-com-dplyr": "# qual produto mais rendeu em cada loja, e quanto ele representa da receita da loja?\nvendas |>\n  drop_na(quantidade) |>\n  mutate(receita = quantidade * preco_unitario) |>\n  summarise(receita = sum(receita), .by = c(loja, produto)) |>\n  mutate(participacao = round(receita / sum(receita) * 100, 1), .by = loja) |>\n  slice_max(receita, n = 1, by = loja) |>\n  arrange(desc(receita))",
-  "spring-angular--fefo-fifo-em-um-comparator": "public static final Comparator<Lote> ORDEM_DE_SAIDA = Comparator\n        .comparing(Lote::getValidade, Comparator.nullsLast(Comparator.naturalOrder()))\n        .thenComparing(Lote::getDataEntrada)\n        .thenComparing(Lote::getCodigo);",
-  "html-css--flexbox-miau-os-gatos-pulam-em-onda": ".arte.entrar {\n  animation: entrar 0.32s ease-out both;\n}\n\n.resolvido .gato .arte {\n  animation: pulo 0.6s cubic-bezier(0.3, 0.7, 0.3, 1) both;\n  animation-delay: calc(var(--i, 0) * 70ms);\n}\n\n.festa .gato .arte {\n  animation: festa 2.4s ease-in-out infinite;\n  animation-delay: calc(var(--i, 0) * 110ms);\n}"
+  "spring-angular--fefo-fifo-em-um-comparator": "public static final Comparator<Lote> ORDEM_DE_SAIDA = Comparator\n        .comparing(Lote::getValidade, Comparator.nullsLast(Comparator.naturalOrder()))\n        .thenComparing(Lote::getDataEntrada)\n        .thenComparing(Lote::getCodigo);"
  },
  "linguagens": [
   {
@@ -7342,8 +7540,8 @@
    "topicos": [
     "html-css"
    ],
-   "total": 1,
-   "amostra": "html-css--flexbox-miau-os-gatos-pulam-em-onda"
+   "total": 5,
+   "amostra": "html-css--layout-de-painel-com-grid-template-areas"
   },
   {
    "id": "java",
@@ -7854,6 +8052,94 @@
    "leitura": null,
    "url": "repo/projetos/exemplos/javascript-mini-apps/sorteador/index.html",
    "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/javascript-mini-apps/sorteador"
+  },
+  {
+   "id": "cartao-de-visita",
+   "titulo": "Cartão de visita",
+   "categoria": "pagina",
+   "descricao": "Básico: semântica, box model e estados de link num cartão de apresentação.",
+   "caminho": "projetos/exemplos/html-css/01-cartao-de-visita/index.html",
+   "tecnologias": [
+    "HTML",
+    "CSS"
+   ],
+   "leitura": null,
+   "url": "repo/projetos/exemplos/html-css/01-cartao-de-visita/index.html",
+   "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css/01-cartao-de-visita"
+  },
+  {
+   "id": "receita",
+   "titulo": "Página de receita",
+   "categoria": "pagina",
+   "descricao": "Básico: listas, tabela acessível, contadores do CSS e um bolo desenhado com gradientes.",
+   "caminho": "projetos/exemplos/html-css/02-receita/index.html",
+   "tecnologias": [
+    "HTML",
+    "CSS"
+   ],
+   "leitura": null,
+   "url": "repo/projetos/exemplos/html-css/02-receita/index.html",
+   "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css/02-receita"
+  },
+  {
+   "id": "landing-page",
+   "titulo": "Landing page responsiva",
+   "categoria": "pagina",
+   "descricao": "Intermediário: mobile first, Flexbox, cabeçalho sticky e fonte fluida com clamp().",
+   "caminho": "projetos/exemplos/html-css/03-landing-page/index.html",
+   "tecnologias": [
+    "HTML",
+    "CSS",
+    "Flexbox"
+   ],
+   "leitura": null,
+   "url": "repo/projetos/exemplos/html-css/03-landing-page/index.html",
+   "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css/03-landing-page"
+  },
+  {
+   "id": "formulario-inscricao",
+   "titulo": "Formulário de inscrição",
+   "categoria": "pagina",
+   "descricao": "Intermediário: formulário acessível validado só com HTML, :user-invalid e :has().",
+   "caminho": "projetos/exemplos/html-css/04-formulario-de-inscricao/index.html",
+   "tecnologias": [
+    "HTML",
+    "CSS",
+    "Formulários"
+   ],
+   "leitura": null,
+   "url": "repo/projetos/exemplos/html-css/04-formulario-de-inscricao/index.html",
+   "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css/04-formulario-de-inscricao"
+  },
+  {
+   "id": "painel-grid",
+   "titulo": "Painel com CSS Grid",
+   "categoria": "pagina",
+   "descricao": "Avançado: grid-template-areas, gráfico e anel feitos em CSS e tema escuro.",
+   "caminho": "projetos/exemplos/html-css/05-painel-com-grid/index.html",
+   "tecnologias": [
+    "HTML",
+    "CSS",
+    "Grid"
+   ],
+   "leitura": null,
+   "url": "repo/projetos/exemplos/html-css/05-painel-com-grid/index.html",
+   "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css/05-painel-com-grid"
+  },
+  {
+   "id": "galeria-moderna",
+   "titulo": "Galeria moderna",
+   "categoria": "pagina",
+   "descricao": "Avançado: scroll-snap, container queries, filtro com :has() e lightbox com :target.",
+   "caminho": "projetos/exemplos/html-css/06-galeria-moderna/index.html",
+   "tecnologias": [
+    "HTML",
+    "CSS",
+    "Container queries"
+   ],
+   "leitura": null,
+   "url": "repo/projetos/exemplos/html-css/06-galeria-moderna/index.html",
+   "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css/06-galeria-moderna"
   }
  ],
  "categoriasDeDemo": [

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Painel · Loja Aurora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    O tema claro/escuro é trocado só com CSS: o checkbox abaixo fica escondido,
+    e o body:has(#tema:checked) troca as variáveis de cor.
+  -->
+  <input type="checkbox" id="tema" class="tema__check">
+
+  <div class="painel">
+    <aside class="lateral">
+      <p class="lateral__marca">Aurora<span>·</span></p>
+      <nav aria-label="Seções do painel">
+        <ul class="lateral__menu">
+          <li><a href="#" aria-current="page">Visão geral</a></li>
+          <li><a href="#">Pedidos</a></li>
+          <li><a href="#">Produtos</a></li>
+          <li><a href="#">Clientes</a></li>
+          <li><a href="#">Relatórios</a></li>
+        </ul>
+      </nav>
+      <label for="tema" class="tema__botao">
+        <span class="tema__claro">🌙 Tema escuro</span>
+        <span class="tema__escuro">☀️ Tema claro</span>
+      </label>
+    </aside>
+
+    <header class="topo">
+      <div>
+        <h1>Visão geral</h1>
+        <p class="topo__data">Março de 2026</p>
+      </div>
+      <label class="busca">
+        <span class="visualmente-oculto">Buscar</span>
+        <input type="search" placeholder="Buscar pedidos, clientes…">
+      </label>
+    </header>
+
+    <main class="conteudo">
+      <!-- ===== Indicadores (KPIs) ===== -->
+      <section class="kpis" aria-label="Indicadores do mês">
+        <article class="kpi">
+          <h2 class="kpi__titulo">Receita</h2>
+          <p class="kpi__valor">R$ 48,2 mil</p>
+          <p class="kpi__variacao kpi__variacao--alta">▲ 12% sobre fevereiro</p>
+        </article>
+        <article class="kpi">
+          <h2 class="kpi__titulo">Pedidos</h2>
+          <p class="kpi__valor">1.284</p>
+          <p class="kpi__variacao kpi__variacao--alta">▲ 8%</p>
+        </article>
+        <article class="kpi">
+          <h2 class="kpi__titulo">Ticket médio</h2>
+          <p class="kpi__valor">R$ 37,50</p>
+          <p class="kpi__variacao kpi__variacao--baixa">▼ 3%</p>
+        </article>
+        <article class="kpi">
+          <h2 class="kpi__titulo">Clientes novos</h2>
+          <p class="kpi__valor">312</p>
+          <p class="kpi__variacao kpi__variacao--alta">▲ 21%</p>
+        </article>
+      </section>
+
+      <!-- ===== Gráfico de barras feito com Grid ===== -->
+      <section class="bloco grafico">
+        <h2>Vendas por semana</h2>
+        <!--
+          Cada barra recebe a altura em --valor (0 a 100).
+          O gráfico é uma grade: cada coluna é uma semana, e a barra
+          ocupa a altura proporcional ao valor.
+        -->
+        <ol class="barras" aria-label="Vendas por semana, em mil reais">
+          <li style="--valor: 55"><span class="barras__rotulo">S1</span><span class="barras__numero">R$ 9,8 mil</span></li>
+          <li style="--valor: 72"><span class="barras__rotulo">S2</span><span class="barras__numero">R$ 12,9 mil</span></li>
+          <li style="--valor: 64"><span class="barras__rotulo">S3</span><span class="barras__numero">R$ 11,5 mil</span></li>
+          <li style="--valor: 88"><span class="barras__rotulo">S4</span><span class="barras__numero">R$ 14,0 mil</span></li>
+        </ol>
+      </section>
+
+      <!-- ===== Meta do mês: anel com conic-gradient ===== -->
+      <section class="bloco meta">
+        <h2>Meta do mês</h2>
+        <div class="anel" style="--porcento: 74" role="img" aria-label="74% da meta atingida">
+          <span>74%</span>
+        </div>
+        <p class="meta__texto">R$ 48,2 mil de R$ 65 mil</p>
+      </section>
+
+      <!-- ===== Tabela de pedidos ===== -->
+      <section class="bloco pedidos">
+        <h2>Últimos pedidos</h2>
+        <div class="tabela-rolavel">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Pedido</th>
+                <th scope="col">Cliente</th>
+                <th scope="col">Valor</th>
+                <th scope="col">Situação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>#1042</td><td>Marina Lopes</td><td>R$ 129,90</td><td><span class="status status--pago">Pago</span></td></tr>
+              <tr><td>#1041</td><td>Pedro Alves</td><td>R$ 54,00</td><td><span class="status status--enviado">Enviado</span></td></tr>
+              <tr><td>#1040</td><td>Júlia Rocha</td><td>R$ 310,50</td><td><span class="status status--pendente">Pendente</span></td></tr>
+              <tr><td>#1039</td><td>Rafael Dias</td><td>R$ 78,20</td><td><span class="status status--pago">Pago</span></td></tr>
+              <tr><td>#1038</td><td>Beatriz Melo</td><td>R$ 42,90</td><td><span class="status status--cancelado">Cancelado</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Produtos mais vendidos ===== -->
+      <section class="bloco ranking">
+        <h2>Mais vendidos</h2>
+        <ol class="ranking__lista">
+          <li><span>Caneca de cerâmica</span><meter min="0" max="100" value="92">92</meter></li>
+          <li><span>Caderno pontilhado</span><meter min="0" max="100" value="76">76</meter></li>
+          <li><span>Kit de canetas</span><meter min="0" max="100" value="61">61</meter></li>
+          <li><span>Ecobag</span><meter min="0" max="100" value="45">45</meter></li>
+        </ol>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

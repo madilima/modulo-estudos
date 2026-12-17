@@ -1,0 +1,239 @@
+/* ===== Variáveis: as cores ficam num lugar só ===== */
+:root {
+  --laranja: #ea580c;
+  --laranja-claro: #fff7ed;
+  --chocolate: #4a2c1a;
+  --texto: #292524;
+  --suave: #78716c;
+  --borda: #e7e5e4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;   /* serifada combina com receita */
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--texto);
+  background: #fafaf9;
+}
+
+/* ===== Cabeçalho e rodapé ===== */
+.topo,
+.rodape {
+  background: var(--chocolate);
+  color: #fff;
+  text-align: center;
+  padding: 12px;
+}
+
+.marca {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.rodape {
+  margin-top: 48px;
+  font-size: 0.85rem;
+}
+
+.rodape p {
+  margin: 0;
+}
+
+/* ===== Coluna de leitura =====
+   Textos longos ficam mais fáceis de ler com cerca de 60 a 75 caracteres por linha:
+   a unidade ch é a largura do caractere "0". */
+.receita {
+  max-width: 68ch;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+h1 {
+  font-size: 2.2rem;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--chocolate);
+}
+
+h2 {
+  margin: 40px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--laranja);
+  color: var(--chocolate);
+}
+
+h3 {
+  margin: 20px 0 4px;
+  font-size: 1.1rem;
+  color: var(--laranja);
+}
+
+.resumo {
+  font-size: 1.15rem;
+  color: var(--suave);
+  font-style: italic;
+}
+
+/* ===== Ficha técnica: dl em "pílulas" lado a lado ===== */
+.ficha {
+  display: flex;
+  flex-wrap: wrap;              /* quebra para a linha de baixo se não couber */
+  gap: 12px;
+  margin: 24px 0;
+  padding: 0;
+}
+
+.ficha div {
+  flex: 1 1 120px;              /* cresce, encolhe e começa com 120px */
+  background: var(--laranja-claro);
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.ficha dt {
+  font-family: system-ui, sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--suave);
+}
+
+.ficha dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ===== Ilustração feita com CSS ===== */
+.ilustracao {
+  margin: 32px 0;
+  text-align: center;
+}
+
+.bolo {
+  width: 220px;
+  height: 120px;
+  margin: 0 auto;
+  border-radius: 12px 12px 20px 20px;
+  /* Duas camadas de fundo: a cobertura (em cima) e a massa (embaixo). */
+  background:
+    linear-gradient(var(--chocolate) 0 30%, transparent 30%),
+    linear-gradient(#f59e0b, var(--laranja));
+  box-shadow: 0 14px 0 -4px #d6d3d1;   /* o "prato" */
+}
+
+figcaption {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: var(--suave);
+}
+
+/* ===== Listas ===== */
+ul {
+  padding-left: 1.2em;
+}
+
+ul li::marker {
+  color: var(--laranja);       /* ::marker estiliza só a bolinha */
+}
+
+li + li {
+  margin-top: 4px;
+}
+
+/* Passos com números grandes: counter do CSS no lugar do número padrão. */
+.passos {
+  list-style: none;
+  padding: 0;
+  counter-reset: passo;
+}
+
+.passos li {
+  counter-increment: passo;
+  position: relative;
+  padding-left: 52px;
+  margin-top: 16px;
+}
+
+.passos li::before {
+  content: counter(passo);
+  position: absolute;          /* posicionado em relação ao li (position: relative) */
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--laranja);
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  font-weight: 700;
+  text-align: center;
+  line-height: 36px;
+}
+
+/* ===== Tabela ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;   /* junta as bordas das células numa linha só */
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+}
+
+caption {
+  caption-side: bottom;
+  padding-top: 8px;
+  font-size: 0.85rem;
+  color: var(--suave);
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--borda);
+  text-align: left;
+}
+
+thead th {
+  background: var(--chocolate);
+  color: #fff;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--laranja-claro);   /* linhas zebradas */
+}
+
+td {
+  text-align: right;
+}
+
+/* ===== Caixa de dica ===== */
+.dica {
+  margin-top: 40px;
+  padding: 16px 20px;
+  border-left: 6px solid var(--laranja);
+  background: var(--laranja-claro);
+  border-radius: 0 10px 10px 0;
+}
+
+.dica h2 {
+  margin: 0 0 4px;
+  border: 0;
+  padding: 0;
+  font-size: 1.1rem;
+}
+
+.dica p {
+  margin: 0;
+}

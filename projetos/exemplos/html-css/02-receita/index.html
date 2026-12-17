@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bolo de cenoura com cobertura de chocolate</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="marca">Caderno de Receitas</p>
+  </header>
+
+  <main class="receita">
+    <h1>Bolo de cenoura com cobertura de chocolate</h1>
+
+    <p class="resumo">
+      Fofinho, alaranjado e coberto de chocolate: o bolo de cenoura de toda
+      tarde de domingo.
+    </p>
+
+    <!-- dl: lista de descrições, perfeita para pares "nome: valor". -->
+    <dl class="ficha">
+      <div><dt>Preparo</dt><dd>20 min</dd></div>
+      <div><dt>Forno</dt><dd>40 min</dd></div>
+      <div><dt>Rende</dt><dd>12 fatias</dd></div>
+      <div><dt>Dificuldade</dt><dd>Fácil</dd></div>
+    </dl>
+
+    <!-- figure + figcaption: uma ilustração com legenda. Aqui o "desenho" é feito com CSS. -->
+    <figure class="ilustracao">
+      <div class="bolo" role="img" aria-label="Desenho de um bolo com cobertura de chocolate"></div>
+      <figcaption>Desenho feito só com CSS (gradientes e bordas arredondadas).</figcaption>
+    </figure>
+
+    <section>
+      <h2>Ingredientes</h2>
+
+      <h3>Massa</h3>
+      <!-- ul: a ordem não importa. -->
+      <ul>
+        <li>3 cenouras médias</li>
+        <li>3 ovos</li>
+        <li>1 xícara de óleo</li>
+        <li>2 xícaras de açúcar</li>
+        <li>2 xícaras de farinha de trigo</li>
+        <li>1 colher (sopa) de fermento em pó</li>
+      </ul>
+
+      <h3>Cobertura</h3>
+      <ul>
+        <li>4 colheres (sopa) de chocolate em pó</li>
+        <li>1 colher (sopa) de manteiga</li>
+        <li>1 xícara de açúcar</li>
+        <li>5 colheres (sopa) de leite</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Modo de preparo</h2>
+      <!-- ol: a ordem importa, então os passos são numerados. -->
+      <ol class="passos">
+        <li>Preaqueça o forno a <strong>180 °C</strong> e unte uma forma com manteiga e farinha.</li>
+        <li>Bata no liquidificador as cenouras, os ovos e o óleo até ficar liso.</li>
+        <li>Numa tigela, misture o açúcar e a farinha. Junte o creme do liquidificador.</li>
+        <li>Acrescente o fermento por último, mexendo devagar.</li>
+        <li>Asse por cerca de <strong>40 minutos</strong>, até o palito sair limpo.</li>
+        <li>Leve os ingredientes da cobertura ao fogo, mexendo até engrossar, e espalhe sobre o bolo.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Tabela nutricional</h2>
+      <!-- table: só para dados em linhas e colunas, nunca para montar layout. -->
+      <table>
+        <caption>Valores aproximados por fatia (80 g)</caption>
+        <thead>
+          <tr><th scope="col">Nutriente</th><th scope="col">Quantidade</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Calorias</th><td>310 kcal</td></tr>
+          <tr><th scope="row">Carboidratos</th><td>42 g</td></tr>
+          <tr><th scope="row">Proteínas</th><td>4 g</td></tr>
+          <tr><th scope="row">Gorduras</th><td>14 g</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <aside class="dica">
+      <h2>Dica</h2>
+      <p>Para o bolo não afundar, <em>não abra o forno</em> nos primeiros 25 minutos.</p>
+    </aside>
+  </main>
+
+  <footer class="rodape">
+    <p>Receita de família · Projeto de estudo de HTML e CSS</p>
+  </footer>
+</body>
+</html>

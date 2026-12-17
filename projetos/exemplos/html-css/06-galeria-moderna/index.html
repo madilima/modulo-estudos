@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estúdio Lume · Galeria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="marca">Estúdio Lume</p>
+    <h1>Cores que contam <em>histórias</em></h1>
+    <p class="topo__sub">Uma galeria fictícia feita só com HTML e CSS: as "fotos" são gradientes.</p>
+  </header>
+
+  <main>
+    <!-- ===== Destaques: carrossel com scroll-snap ===== -->
+    <section class="secao" aria-labelledby="destaques-titulo">
+      <h2 id="destaques-titulo">Destaques da semana</h2>
+      <p class="dica">Arraste para o lado ou use a barra de rolagem.</p>
+      <ul class="carrossel" tabindex="0" aria-label="Destaques, rolagem horizontal">
+        <li class="slide arte arte--1"><span>Amanhecer</span></li>
+        <li class="slide arte arte--2"><span>Maré alta</span></li>
+        <li class="slide arte arte--3"><span>Neblina</span></li>
+        <li class="slide arte arte--4"><span>Fim de tarde</span></li>
+        <li class="slide arte arte--5"><span>Floresta</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== Galeria com filtro só em CSS =====
+         Os radios ficam antes da galeria. O CSS usa :has() para saber
+         qual está marcado e esconder as fotos das outras categorias. -->
+    <section class="secao galeria-secao" aria-labelledby="galeria-titulo">
+      <h2 id="galeria-titulo">Galeria</h2>
+
+      <fieldset class="filtros">
+        <legend class="visualmente-oculto">Filtrar por categoria</legend>
+        <label><input type="radio" name="filtro" value="todas" checked> Todas</label>
+        <label><input type="radio" name="filtro" value="natureza"> Natureza</label>
+        <label><input type="radio" name="filtro" value="cidade"> Cidade</label>
+        <label><input type="radio" name="filtro" value="abstrato"> Abstrato</label>
+      </fieldset>
+
+      <ul class="galeria">
+        <li class="item" data-categoria="natureza">
+          <a class="cartao" href="#foto-1">
+            <div class="arte arte--1"></div>
+            <div class="cartao__info"><h3>Amanhecer</h3><p>Natureza · 2026</p></div>
+          </a>
+        </li>
+        <li class="item item--largo" data-categoria="cidade">
+          <a class="cartao" href="#foto-2">
+            <div class="arte arte--6"></div>
+            <div class="cartao__info"><h3>Avenida à noite</h3><p>Cidade · 2025</p></div>
+          </a>
+        </li>
+        <li class="item" data-categoria="abstrato">
+          <a class="cartao" href="#foto-3">
+            <div class="arte arte--7"></div>
+            <div class="cartao__info"><h3>Ondas</h3><p>Abstrato · 2026</p></div>
+          </a>
+        </li>
+        <li class="item item--alto" data-categoria="natureza">
+          <a class="cartao" href="#foto-4">
+            <div class="arte arte--5"></div>
+            <div class="cartao__info"><h3>Floresta</h3><p>Natureza · 2024</p></div>
+          </a>
+        </li>
+        <li class="item" data-categoria="cidade">
+          <a class="cartao" href="#foto-5">
+            <div class="arte arte--8"></div>
+            <div class="cartao__info"><h3>Concreto</h3><p>Cidade · 2026</p></div>
+          </a>
+        </li>
+        <li class="item" data-categoria="abstrato">
+          <a class="cartao" href="#foto-6">
+            <div class="arte arte--3"></div>
+            <div class="cartao__info"><h3>Neblina</h3><p>Abstrato · 2025</p></div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Vitrine: o mesmo cartão em contêineres de larguras diferentes ===== -->
+    <section class="secao" aria-labelledby="vitrine-titulo">
+      <h2 id="vitrine-titulo">Um componente, dois layouts</h2>
+      <p class="dica">
+        O cartão abaixo é o mesmo nas duas colunas. Com <code>@container</code>,
+        ele muda conforme o espaço que <strong>ele</strong> tem, não conforme a tela.
+      </p>
+      <div class="vitrine">
+        <div class="vitrine__estreita">
+          <article class="produto">
+            <div class="arte arte--2 produto__foto"></div>
+            <div class="produto__texto">
+              <h3>Impressão “Maré alta”</h3>
+              <p>Papel algodão, 30 × 40 cm, tiragem de 50.</p>
+              <p class="produto__preco">R$ 180</p>
+            </div>
+          </article>
+        </div>
+        <div class="vitrine__larga">
+          <article class="produto">
+            <div class="arte arte--2 produto__foto"></div>
+            <div class="produto__texto">
+              <h3>Impressão “Maré alta”</h3>
+              <p>Papel algodão, 30 × 40 cm, tiragem de 50.</p>
+              <p class="produto__preco">R$ 180</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Lightbox com :target =====
+       Clicar em #foto-1 faz o elemento com id="foto-1" virar o :target e aparecer.
+       O link "Fechar" leva para # e ele some de novo. -->
+  <div class="lightbox" id="foto-1"><a class="lightbox__fundo" href="#galeria-titulo" aria-label="Fechar"></a><figure><div class="arte arte--1"></div><figcaption>Amanhecer</figcaption></figure><a class="lightbox__fechar" href="#galeria-titulo">Fechar ✕</a></div>
+  <div class="lightbox" id="foto-2"><a class="lightbox__fundo" href="#galeria-titulo" aria-label="Fechar"></a><figure><div class="arte arte--6"></div><figcaption>Avenida à noite</figcaption></figure><a class="lightbox__fechar" href="#galeria-titulo">Fechar ✕</a></div>
+  <div class="lightbox" id="foto-3"><a class="lightbox__fundo" href="#galeria-titulo" aria-label="Fechar"></a><figure><div class="arte arte--7"></div><figcaption>Ondas</figcaption></figure><a class="lightbox__fechar" href="#galeria-titulo">Fechar ✕</a></div>
+  <div class="lightbox" id="foto-4"><a class="lightbox__fundo" href="#galeria-titulo" aria-label="Fechar"></a><figure><div class="arte arte--5"></div><figcaption>Floresta</figcaption></figure><a class="lightbox__fechar" href="#galeria-titulo">Fechar ✕</a></div>
+  <div class="lightbox" id="foto-5"><a class="lightbox__fundo" href="#galeria-titulo" aria-label="Fechar"></a><figure><div class="arte arte--8"></div><figcaption>Concreto</figcaption></figure><a class="lightbox__fechar" href="#galeria-titulo">Fechar ✕</a></div>
+  <div class="lightbox" id="foto-6"><a class="lightbox__fundo" href="#galeria-titulo" aria-label="Fechar"></a><figure><div class="arte arte--3"></div><figcaption>Neblina</figcaption></figure><a class="lightbox__fechar" href="#galeria-titulo">Fechar ✕</a></div>
+
+  <footer class="rodape">Estúdio Lume é um nome fictício · Projeto de estudo de HTML e CSS</footer>
+</body>
+</html>

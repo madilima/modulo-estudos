@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foco — o app de tarefas que cabe no seu dia</title>
+  <meta name="description" content="Landing page de exemplo de um app de tarefas, feita só com HTML e CSS.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Link escondido que aparece com Tab: pula o menu e vai direto ao conteúdo. -->
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cabecalho">
+    <div class="container cabecalho__linha">
+      <a class="logo" href="#">Foco<span>.</span></a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+        </ul>
+      </nav>
+      <a class="botao botao--pequeno" href="#planos">Começar</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ===== Hero: a primeira dobra da página ===== -->
+    <section class="hero">
+      <div class="container hero__grade">
+        <div class="hero__texto">
+          <p class="selo">Novo · versão 2.0</p>
+          <h1>Organize o dia em <span class="destaque">três minutos</span>.</h1>
+          <p class="hero__sub">
+            Listas simples, lembretes na hora certa e um resumo da semana.
+            Sem distração, sem cadastro complicado.
+          </p>
+          <div class="hero__acoes">
+            <a class="botao" href="#planos">Testar grátis</a>
+            <a class="botao botao--contorno" href="#recursos">Ver recursos</a>
+          </div>
+        </div>
+
+        <!-- Um "celular" desenhado com CSS mostrando a lista de tarefas. -->
+        <div class="celular" aria-hidden="true">
+          <div class="celular__tela">
+            <p class="celular__titulo">Hoje</p>
+            <p class="tarefa tarefa--feita">Responder e-mails</p>
+            <p class="tarefa tarefa--feita">Revisar o relatório</p>
+            <p class="tarefa">Treino às 18h</p>
+            <p class="tarefa">Comprar café</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Recursos: três cartões lado a lado ===== -->
+    <section id="recursos" class="secao">
+      <div class="container">
+        <h2 class="secao__titulo">Tudo o que você precisa, nada além disso</h2>
+        <ul class="cartoes">
+          <li class="cartao">
+            <span class="cartao__icone" aria-hidden="true">✓</span>
+            <h3>Listas rápidas</h3>
+            <p>Crie uma tarefa em um toque. Arraste para reorganizar.</p>
+          </li>
+          <li class="cartao">
+            <span class="cartao__icone" aria-hidden="true">⏰</span>
+            <h3>Lembretes certeiros</h3>
+            <p>Avisos no horário e no lugar certo, sem notificação demais.</p>
+          </li>
+          <li class="cartao">
+            <span class="cartao__icone" aria-hidden="true">📈</span>
+            <h3>Resumo da semana</h3>
+            <p>Todo domingo, um retrato do que você concluiu.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Planos: o do meio em destaque ===== -->
+    <section id="planos" class="secao secao--alternada">
+      <div class="container">
+        <h2 class="secao__titulo">Escolha o seu plano</h2>
+        <div class="planos">
+          <article class="plano">
+            <h3>Grátis</h3>
+            <p class="preco">R$ 0<span>/mês</span></p>
+            <ul>
+              <li>Até 3 listas</li>
+              <li>Lembretes diários</li>
+            </ul>
+            <a class="botao botao--contorno" href="#">Começar</a>
+          </article>
+          <article class="plano plano--destaque">
+            <p class="plano__selo">Mais escolhido</p>
+            <h3>Pro</h3>
+            <p class="preco">R$ 9<span>/mês</span></p>
+            <ul>
+              <li>Listas ilimitadas</li>
+              <li>Lembretes por local</li>
+              <li>Resumo da semana</li>
+            </ul>
+            <a class="botao" href="#">Assinar o Pro</a>
+          </article>
+          <article class="plano">
+            <h3>Equipe</h3>
+            <p class="preco">R$ 25<span>/mês</span></p>
+            <ul>
+              <li>Tudo do Pro</li>
+              <li>Listas compartilhadas</li>
+              <li>Até 10 pessoas</li>
+            </ul>
+            <a class="botao botao--contorno" href="#">Falar com a gente</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Depoimentos: blockquote com cite ===== -->
+    <section id="depoimentos" class="secao">
+      <div class="container">
+        <h2 class="secao__titulo">Quem usa, recomenda</h2>
+        <div class="depoimentos">
+          <figure class="depoimento">
+            <blockquote>“Parei de esquecer reunião. Simples assim.”</blockquote>
+            <figcaption>Carla M., designer</figcaption>
+          </figure>
+          <figure class="depoimento">
+            <blockquote>“O resumo de domingo virou meu ritual da semana.”</blockquote>
+            <figcaption>João P., estudante</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__linha">
+      <p>© 2026 Foco · Página de exemplo, sem produto real.</p>
+      <a href="#">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

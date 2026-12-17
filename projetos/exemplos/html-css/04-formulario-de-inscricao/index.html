@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscrição · Oficina de Fotografia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="pagina">
+    <header class="intro">
+      <p class="intro__data">Sábado, 14 de março · 9h às 17h</p>
+      <h1>Oficina de Fotografia com Celular</h1>
+      <p>Preencha os dados abaixo para garantir a sua vaga. Os campos com <abbr title="obrigatório">*</abbr> são obrigatórios.</p>
+    </header>
+
+    <!--
+      Sem JavaScript: o próprio navegador valida os campos (required, type="email",
+      minlength, pattern) e não deixa enviar enquanto houver erro.
+      action="#" porque é só um exemplo: nada é enviado para lugar nenhum.
+    -->
+    <form class="formulario" action="#" method="post">
+
+      <!-- fieldset agrupa campos relacionados; legend é o título do grupo. -->
+      <fieldset>
+        <legend>Seus dados</legend>
+
+        <div class="campo">
+          <!-- for do label = id do input: clicar no texto foca o campo e o leitor de tela lê o rótulo. -->
+          <label for="nome">Nome completo <abbr title="obrigatório">*</abbr></label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required minlength="3">
+          <p class="campo__erro">Escreva o seu nome (pelo menos 3 letras).</p>
+        </div>
+
+        <div class="duas-colunas">
+          <div class="campo">
+            <label for="email">E-mail <abbr title="obrigatório">*</abbr></label>
+            <input id="email" name="email" type="email" autocomplete="email" required
+                   aria-describedby="email-ajuda">
+            <p class="campo__ajuda" id="email-ajuda">É para lá que vai a confirmação.</p>
+            <p class="campo__erro">Use um e-mail válido, como nome@exemplo.com.</p>
+          </div>
+
+          <div class="campo">
+            <label for="telefone">Celular</label>
+            <!-- pattern: uma expressão regular que o valor precisa seguir. -->
+            <input id="telefone" name="telefone" type="tel" autocomplete="tel"
+                   placeholder="(51) 99999-0000"
+                   pattern="\(\d{2}\) \d{4,5}-\d{4}">
+            <p class="campo__erro">Use o formato (51) 99999-0000.</p>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="nascimento">Data de nascimento</label>
+          <input id="nascimento" name="nascimento" type="date" min="1920-01-01" max="2010-12-31">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Sobre a oficina</legend>
+
+        <!-- Radios com o mesmo name: só um pode ser marcado. -->
+        <div class="campo">
+          <p class="campo__rotulo" id="nivel-rotulo">Seu nível <abbr title="obrigatório">*</abbr></p>
+          <div class="opcoes" role="radiogroup" aria-labelledby="nivel-rotulo">
+            <label class="opcao">
+              <input type="radio" name="nivel" value="iniciante" required>
+              <span>Iniciante</span>
+            </label>
+            <label class="opcao">
+              <input type="radio" name="nivel" value="intermediario">
+              <span>Intermediário</span>
+            </label>
+            <label class="opcao">
+              <input type="radio" name="nivel" value="avancado">
+              <span>Avançado</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="turma">Turma <abbr title="obrigatório">*</abbr></label>
+          <select id="turma" name="turma" required>
+            <option value="">Escolha uma turma</option>
+            <option value="manha">Manhã (9h às 12h)</option>
+            <option value="tarde">Tarde (14h às 17h)</option>
+            <option value="integral">Dia inteiro</option>
+          </select>
+        </div>
+
+        <!-- Checkboxes: pode marcar vários. -->
+        <div class="campo">
+          <p class="campo__rotulo">O que você quer aprender?</p>
+          <div class="opcoes">
+            <label class="opcao"><input type="checkbox" name="temas" value="retrato"><span>Retrato</span></label>
+            <label class="opcao"><input type="checkbox" name="temas" value="paisagem"><span>Paisagem</span></label>
+            <label class="opcao"><input type="checkbox" name="temas" value="comida"><span>Comida</span></label>
+            <label class="opcao"><input type="checkbox" name="temas" value="edicao"><span>Edição</span></label>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="mensagem">Alguma observação?</label>
+          <textarea id="mensagem" name="mensagem" rows="4" maxlength="300"
+                    placeholder="Conte algo que devemos saber"></textarea>
+        </div>
+      </fieldset>
+
+      <label class="opcao opcao--termos">
+        <input type="checkbox" name="termos" required>
+        <span>Li e aceito as regras da oficina. <abbr title="obrigatório">*</abbr></span>
+      </label>
+
+      <div class="acoes">
+        <button type="reset" class="botao botao--secundario">Limpar</button>
+        <button type="submit" class="botao">Garantir minha vaga</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

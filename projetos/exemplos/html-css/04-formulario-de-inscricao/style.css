@@ -1,0 +1,251 @@
+:root {
+  --cor: #7c3aed;
+  --cor-escura: #6d28d9;
+  --cor-clara: #ede9fe;
+  --erro: #dc2626;
+  --ok: #16a34a;
+  --texto: #1e1b4b;
+  --suave: #6b7280;
+  --borda: #d1d5db;
+  --raio: 10px;
+  accent-color: var(--cor);          /* pinta radios, checkboxes e o calendário */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--texto);
+  background: linear-gradient(135deg, var(--cor-clara), #fdf4ff);
+  min-height: 100vh;
+}
+
+.pagina {
+  width: min(720px, 100% - 32px);
+  margin: 40px auto;
+}
+
+/* ===== Introdução ===== */
+.intro h1 {
+  margin: 4px 0 8px;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.intro__data {
+  margin: 0;
+  color: var(--cor-escura);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+abbr[title="obrigatório"] {
+  color: var(--erro);
+  text-decoration: none;
+}
+
+/* ===== O cartão do formulário ===== */
+.formulario {
+  margin-top: 24px;
+  padding: clamp(20px, 5vw, 40px);
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(76, 29, 149, 0.12);
+}
+
+fieldset {
+  border: 0;
+  margin: 0 0 28px;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--cor-escura);
+}
+
+/* ===== Campos ===== */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+label,
+.campo__rotulo {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+input:not([type="radio"], [type="checkbox"]),
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;                     /* inputs não herdam a fonte por padrão */
+  color: inherit;
+  background: #fff;
+  border: 2px solid var(--borda);
+  border-radius: var(--raio);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+textarea {
+  resize: vertical;                  /* só deixa aumentar a altura */
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af;
+}
+
+/* Foco bem visível: anel colorido em volta do campo. */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--cor);
+  box-shadow: 0 0 0 4px var(--cor-clara);
+}
+
+.campo__ajuda {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--suave);
+}
+
+/* ===== Validação só com CSS =====
+   :user-invalid só vale depois que a pessoa mexeu no campo
+   (ao contrário de :invalid, que já marcaria tudo de vermelho ao abrir a página). */
+.campo__erro {
+  display: none;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--erro);
+}
+
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: var(--erro);
+}
+
+/* :has() — "o .campo que TEM um input inválido": o pai reage ao filho. */
+.campo:has(:user-invalid) .campo__erro {
+  display: block;
+}
+
+.campo:has(:user-invalid) label {
+  color: var(--erro);
+}
+
+input:user-valid:not([type="radio"], [type="checkbox"]) {
+  border-color: var(--ok);
+}
+
+/* ===== Duas colunas que viram uma no celular ===== */
+.duas-colunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  column-gap: 16px;
+}
+
+/* ===== Radios e checkboxes como "pílulas" ===== */
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.opcao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 2px solid var(--borda);
+  border-radius: 999px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.opcao input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+/* A pílula fica colorida quando o input de dentro está marcado. */
+.opcao:has(input:checked) {
+  border-color: var(--cor);
+  background: var(--cor-clara);
+}
+
+.opcao:has(input:focus-visible) {
+  outline: 3px solid var(--cor);
+  outline-offset: 2px;
+}
+
+.opcao--termos {
+  border: 0;
+  padding: 0;
+  margin-bottom: 24px;
+  border-radius: 0;
+}
+
+.opcao--termos:has(input:checked) {
+  background: none;
+}
+
+/* ===== Botões ===== */
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.botao {
+  padding: 12px 24px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--cor);
+  border: 2px solid var(--cor);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.botao:hover {
+  background: var(--cor-escura);
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 2px;
+}
+
+.botao--secundario {
+  background: transparent;
+  color: var(--cor-escura);
+}
+
+.botao--secundario:hover {
+  background: var(--cor-clara);
+}
+
+/* Enquanto o formulário tiver erro, o botão de enviar fica "apagado". */
+.formulario:has(:invalid) .botao[type="submit"] {
+  opacity: 0.6;
+}
