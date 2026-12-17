@@ -1500,21 +1500,6 @@ const demos = [
     leitura: "jogos/cafe-com-bug/README.md",
     progresso: { chave: "cafe-com-bug:v1", total: 30 },
   },
-  {
-    id: "adivinhe-o-numero",
-    titulo: "Guessing Game",
-    categoria: "jogo",
-    descricao:
-      "Adivinhe o número entre 1 e 100 em até dez tentativas. O jogo conversa pelas caixas de diálogo do navegador e avisa se o palpite foi alto ou baixo.",
-    caminho: "jogos/adivinhe-o-numero/index.html",
-    tecnologias: ["JavaScript", "prompt / alert"],
-    // O jogo abre caixas de diálogo assim que carrega: só começa com um clique.
-    iniciarComClique: true,
-    comoUsar: [
-      "Ao iniciar, o navegador abre uma caixa pedindo o palpite.",
-      "Para jogar de novo, use o botão Reiniciar.",
-    ],
-  },
 
   // ----- animações e experiências -----
   {
