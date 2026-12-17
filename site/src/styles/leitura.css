@@ -22,6 +22,9 @@
   width: 100%;
   height: 4px;
   pointer-events: none;
+  /* O trilho: a barra corre sobre um fundo próprio, em vez de flutuar solta sobre o texto. */
+  background: var(--contorno-suave);
+  box-shadow: 0 1px 0 var(--contorno-suave);
 }
 
 .rolagem-lida__barra {
@@ -357,6 +360,13 @@
   padding: 0.625rem 0.875rem;
   border-top: 1px solid var(--contorno-suave);
   vertical-align: top;
+}
+
+/* Código dentro de tabela não quebra (PATCH, DELETE, nomes de função): a tabela rola para o lado. */
+.artigo th code,
+.artigo td code {
+  white-space: nowrap;
+  word-break: normal;
 }
 
 /* =========================================================================
