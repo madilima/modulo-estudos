@@ -1,0 +1,55 @@
+# Publica o Caderno Tech no GitHub Pages a cada push na main.
+# O site fica em https://madilima.github.io/modulo-estudos/
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Os dados de site/public/dados já vêm commitados (npm run dados).
+      - name: Build
+        run: npx ng build --base-href /modulo-estudos/
+
+      # O Pages não conhece as rotas do Angular: o 404.html devolve o app,
+      # que então abre a página certa (ex.: /modulo-estudos/trilhas/r).
+      - name: Fallback de rotas
+        run: |
+          cp dist/caderno-tech/browser/index.html dist/caderno-tech/browser/404.html
+          touch dist/caderno-tech/browser/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/caderno-tech/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
