@@ -215,8 +215,6 @@ Construa a página de um **pequeno negócio** (ateliê, cafeteria, estúdio, pro
 8. `<head>` completo e nota acima de 90 no Lighthouse em acessibilidade e SEO.
 9. Publicada no GitHub Pages.
 
-Para referência, os projetos [Página Lorem](../../../projetos/exemplos/html-css-atividades/pagina_lorem/) e o [portfólio da trilha fullstack](../trilha-fullstack/aula01/exercicio03/) mostram páginas completas feitas neste módulo.
-
 ---
 
 ## Conclusão

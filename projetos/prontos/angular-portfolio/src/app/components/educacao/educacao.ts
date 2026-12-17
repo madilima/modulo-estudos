@@ -63,17 +63,6 @@ export class Educacao {
       },
     },
     {
-      tipo: { en: 'Training program', pt: 'Programa de formação' },
-      titulo: { en: 'Formação · Level 1', pt: 'Formação · Nível 1' },
-      instituicao: 'CWI Software',
-      detalhe: { en: '200h', pt: '200h' },
-      emAndamento: false,
-      descricao: {
-        en: 'Object-oriented programming, databases, HTML/CSS and JavaScript, practiced in hands-on projects.',
-        pt: 'Programação orientada a objetos, bancos de dados, HTML/CSS e JavaScript, praticados em projetos.',
-      },
-    },
-    {
       tipo: { en: 'Languages', pt: 'Idiomas' },
       titulo: { en: 'English and Spanish', pt: 'Inglês e Espanhol' },
       instituicao: 'Eagle',

@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-16",
+ "geradoEm": "2026-12-17",
  "perfil": {
   "nome": "Maria Pereira",
   "nomeCompleto": "Maria Eduarda Lima Pereira",
@@ -142,7 +142,7 @@
    "sigla": "HTML",
    "area": "frontend",
    "subtitulo": "Páginas construídas do zero",
-   "descricao": "Estrutura semântica, formulários, imagens e layout com Flexbox, praticados em páginas completas: de uma ficha de filme a um site institucional de três páginas e ao meu portfólio.",
+   "descricao": "Estrutura semântica, formulários, imagens e layout com Flexbox, praticados em páginas completas e no jogo Flexbox Miau.",
    "destaques": [
     "Semântica",
     "Flexbox",
@@ -165,54 +165,6 @@
      "demo": "flexbox-miau",
      "leitura": "jogos-flexbox-miau-readme",
      "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/flexbox-miau"
-    },
-    {
-     "nome": "Portfólio pessoal",
-     "descricao": "Reprodução da versão desktop de um layout do Figma, só com HTML e CSS.",
-     "caminho": "front-end/html-css/trilha-fullstack/aula01/exercicio03/",
-     "tecnologias": [
-      "HTML",
-      "CSS"
-     ],
-     "demo": "portfolio-html",
-     "leitura": "front-end-html-css-trilha-fullstack-aula01-exercicio03-exercicio03",
-     "github": "https://github.com/madilima/modulo-estudos/tree/main/front-end/html-css/trilha-fullstack/aula01/exercicio03"
-    },
-    {
-     "nome": "Página Lorem",
-     "descricao": "Site de três páginas (home, sobre, contato) com CSS organizado por página.",
-     "caminho": "projetos/exemplos/html-css-atividades/pagina_lorem/",
-     "tecnologias": [
-      "HTML",
-      "CSS"
-     ],
-     "demo": "pagina-lorem",
-     "leitura": null,
-     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css-atividades/pagina_lorem"
-    },
-    {
-     "nome": "Ficha de filme",
-     "descricao": "Página sobre A Noiva Cadáver, com uma versão comentada linha a linha para estudo.",
-     "caminho": "projetos/exemplos/html-css-atividades/filme/",
-     "tecnologias": [
-      "HTML",
-      "CSS"
-     ],
-     "demo": "ficha-filme",
-     "leitura": "projetos-exemplos-html-css-atividades-filme-filme",
-     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css-atividades/filme"
-    },
-    {
-     "nome": "Post de Instagram",
-     "descricao": "Reprodução da interface de um post, treinando alinhamento e ícones.",
-     "caminho": "projetos/exemplos/html-css-atividades/post_instagram/",
-     "tecnologias": [
-      "HTML",
-      "CSS"
-     ],
-     "demo": "post-instagram",
-     "leitura": null,
-     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css-atividades/post_instagram"
     }
    ],
    "numero": "02",
@@ -243,7 +195,7 @@
      "formato": "markdown",
      "titulo": "HTML - Aula 04 - Flexbox",
      "resumo": "Nesta aula vamos estudar o Flexbox, um modelo de layout do CSS que facilita o alinhamento e a distribuição de elementos. Os tópicos abordados são:",
-     "palavras": 584,
+     "palavras": 583,
      "minutos": 3,
      "grupo": "Aulas"
     },
@@ -313,7 +265,7 @@
      "formato": "markdown",
      "titulo": "HTML - Aula 11 - Do zero ao ar: acessibilidade, SEO e publicação",
      "resumo": "Esta aula fecha o módulo juntando tudo numa página completa e mostrando o que falta para ela estar pronta de verdade:",
-     "palavras": 1233,
+     "palavras": 1215,
      "minutos": 6,
      "grupo": "Aulas"
     },
@@ -338,36 +290,6 @@
      "grupo": "Resumos"
     },
     {
-     "apelido": "projetos-exemplos-html-css-atividades-filme-filme",
-     "caminho": "projetos/exemplos/html-css-atividades/filme/filme.md",
-     "formato": "markdown",
-     "titulo": "🎬 Exercício Filme",
-     "resumo": "Escolha um filme que você gosta e crie uma página web usando HTML.",
-     "palavras": 127,
-     "minutos": 1,
-     "grupo": "Atividades"
-    },
-    {
-     "apelido": "projetos-exemplos-html-css-atividades-livro-livro",
-     "caminho": "projetos/exemplos/html-css-atividades/livro/livro.md",
-     "formato": "markdown",
-     "titulo": "📚 Exercício do Livro",
-     "resumo": "Repositório de template para projetos em HTML e CSS com validação visual automática na CI.",
-     "palavras": 832,
-     "minutos": 4,
-     "grupo": "Atividades"
-    },
-    {
-     "apelido": "projetos-exemplos-html-css-atividades-primeiro-exercicio",
-     "caminho": "projetos/exemplos/html-css-atividades/primeiro-exercicio.md",
-     "formato": "markdown",
-     "titulo": "Primeiro Exercício — Criando uma página HTML",
-     "resumo": "Se você ainda não conhece HTML, este exercício é uma oportunidade de sair da zona de conforto e aprender algo novo. 😄",
-     "palavras": 202,
-     "minutos": 1,
-     "grupo": "Atividades"
-    },
-    {
      "apelido": "jogos-flexbox-miau-readme",
      "caminho": "jogos/flexbox-miau/README.md",
      "formato": "markdown",
@@ -376,40 +298,10 @@
      "palavras": 778,
      "minutos": 4,
      "grupo": "Flexbox Miau"
-    },
-    {
-     "apelido": "front-end-html-css-trilha-fullstack-aula01-aula01",
-     "caminho": "front-end/html-css/trilha-fullstack/aula01/aula01.md",
-     "formato": "markdown",
-     "titulo": "Aula 1 - HTML/CSS",
-     "resumo": "Resumo dos conteúdos vistos na aula e o exercício de tipos de estilização.",
-     "palavras": 1250,
-     "minutos": 6,
-     "grupo": "Trilha fullstack"
-    },
-    {
-     "apelido": "front-end-html-css-trilha-fullstack-aula01-exercicio02-aula02",
-     "caminho": "front-end/html-css/trilha-fullstack/aula01/exercicio02/aula02.md",
-     "formato": "markdown",
-     "titulo": "Aula02",
-     "resumo": "Exercício 2",
-     "palavras": 50,
-     "minutos": 1,
-     "grupo": "Trilha fullstack"
-    },
-    {
-     "apelido": "front-end-html-css-trilha-fullstack-aula01-exercicio03-exercicio03",
-     "caminho": "front-end/html-css/trilha-fullstack/aula01/exercicio03/exercicio03.md",
-     "formato": "markdown",
-     "titulo": "Exercicio03",
-     "resumo": "",
-     "palavras": 674,
-     "minutos": 3,
-     "grupo": "Trilha fullstack"
     }
    ],
-   "minutos": 83,
-   "totalTrechos": 5
+   "minutos": 67,
+   "totalTrechos": 2
   },
   {
    "id": "javascript",
@@ -5525,45 +5417,6 @@
    "executavel": false
   },
   {
-   "id": "html-css--flexbox-fluxo-reverso-e-tudo-no-centro",
-   "topico": "html-css",
-   "titulo": "Flexbox: fluxo reverso e tudo no centro",
-   "nota": "Exercício da trilha: blocos em linha, de trás para frente, centralizados na tela.",
-   "linguagem": "css",
-   "arquivo": "front-end/html-css/trilha-fullstack/aula01/exercicio02/flexbox.css",
-   "referencia": "linhas 1–20",
-   "tipo": "trecho",
-   "destaque": false,
-   "linhas": 20,
-   "executavel": false
-  },
-  {
-   "id": "html-css--cabecalho-semantico-do-portfolio",
-   "topico": "html-css",
-   "titulo": "Cabeçalho semântico do portfólio",
-   "nota": "header, nav e lista: a estrutura diz o que cada parte é antes de qualquer CSS.",
-   "linguagem": "html",
-   "arquivo": "front-end/html-css/trilha-fullstack/aula01/exercicio03/index.html",
-   "referencia": "linhas 14–26",
-   "tipo": "trecho",
-   "destaque": false,
-   "linhas": 13,
-   "executavel": false
-  },
-  {
-   "id": "html-css--botoes-base-primario-e-secundario",
-   "topico": "html-css",
-   "titulo": "Botões: base, primário e secundário",
-   "nota": "Uma classe com o que é comum e duas variações que só trocam as cores.",
-   "linguagem": "css",
-   "arquivo": "front-end/html-css/trilha-fullstack/aula01/exercicio03/style.css",
-   "referencia": "linhas 165–201",
-   "tipo": "trecho",
-   "destaque": true,
-   "linhas": 37,
-   "executavel": false
-  },
-  {
    "id": "html-css--flexbox-miau-os-gatos-pulam-em-onda",
    "topico": "html-css",
    "titulo": "Flexbox Miau: os gatos pulam em onda",
@@ -7392,7 +7245,6 @@
  ],
  "vitrine": {
   "html-css--o-esqueleto-de-toda-pagina": "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Minha Página</title>\n    <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n    <h1>Olá, mundo!</h1>\n</body>\n</html>",
-  "html-css--botoes-base-primario-e-secundario": ".botao {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 8px;\n  width: 302px;\n  height: 48px;\n  border: 1px solid var(--cor-secundaria);\n  border-radius: 4px;\n  font-weight: 500;\n  text-decoration: none;\n}\n\n.botao img {\n  width: 24px;\n  height: 24px;\n}\n\n.botao-primario {\n  border-color: var(--cor-secundaria-dark);\n  background-color: var(--cor-secundaria-dark);\n  color: var(--cor-branco);\n}\n\n.botao-primario:hover {\n  border-color: var(--cor-secundaria);\n  background-color: var(--cor-secundaria);\n}\n\n.botao-secundario {\n  background-color: var(--cor-branco);\n  color: var(--cor-secundaria);\n}\n\n.botao-secundario:hover {\n  background-color: var(--cor-cinza-claro);\n}",
   "javascript--super-array-push-e-pop-na-mao": "export default class SuperArray {\n  constructor(itens = []) {\n    this.itens = itens;\n  }\n\n  /**\n   * Adiciona um item novo ao final do SuperArray.\n   * @param {*} item Item a ser adicionado no array.\n   * @returns {void}\n   */\n  push(item) {\n    this.itens[this.itens.length] = item;\n  }\n\n  /**\n   * Remove e devolve o último item do SuperArray.\n   * @returns {*} O item removido, ou undefined se o array estiver vazio.\n   */\n  pop() {\n    if (this.itens.length === 0) {\n      return undefined;\n    }\n\n    const ultimo = this.itens[this.itens.length - 1];\n    this.itens.length = this.itens.length - 1;\n\n    return ultimo;\n  }",
   "javascript--films-array-funcional-puro": "/**\n * Filtra as series com ano de estreia maior ou igual ao ano informado\n * e retorna apenas os titulos.\n *\n * @param {Array<Object>} series listagem de series\n * @param {number} ano ano minimo de estreia\n * @returns {Array<string>} titulos das series filtradas\n */\nexport function filtrarPorAnoDeEstreia(series, ano) {\n  return series\n    .filter((serie) => serie.anoEstreia >= ano)\n    .map((serie) => serie.titulo);\n}\n\n/**\n * Verifica se algum ator informado participa do elenco de alguma serie.\n *\n * @param {Array<Object>} series listagem de series\n * @param {string} ator nome do ator procurado\n * @returns {boolean} true quando o ator esta em algum elenco\n */\nexport function possuiAtorNoElenco(series, ator) {\n  const procurado = normalizarNome(ator);\n\n  return series.some((serie) =>\n    serie.elenco.some((nome) => normalizarNome(nome) === procurado)\n  );\n}",
   "javascript--lista-de-leitura-delegacao-de-eventos": "// --- delegação de eventos: um ouvinte na lista atende todos os itens, até os que ainda não existem\nlista.addEventListener(\"click\", (evento) => {\n  const botao = evento.target.closest('[data-acao=\"remover\"]');\n  if (!botao) return;\n  const id = botao.closest(\".livro\").dataset.id;\n  const livro = estado.livros.find((outro) => outro.id === id);\n  if (livro && confirm(`Remover \"${livro.titulo}\"?`)) {\n    atualizar(() => (estado.livros = estado.livros.filter((outro) => outro.id !== id)));\n  }\n});\n\nlista.addEventListener(\"change\", (evento) => {\n  if (!evento.target.matches(\".livro__status\")) return;\n  const id = evento.target.closest(\".livro\").dataset.id;\n  atualizar(() => {\n    const livro = estado.livros.find((outro) => outro.id === id);\n    if (livro) livro.status = evento.target.value;\n  });\n});",
@@ -7410,7 +7262,8 @@
   "python-dados--pandas-na-pratica": "df = pd.DataFrame({\n    \"produto\": [\"Mouse\", \"Teclado\", \"Monitor\", \"Cabo\"],\n    \"preco\":   [45.0, 120.0, 890.0, 15.0],\n    \"estoque\": [30, 12, 5, 100],\n    \"setor\":   [\"Perif\", \"Perif\", \"Tela\", \"Acess\"]\n})\nprint(df)\n#    produto  preco  estoque  setor\n# 0    Mouse   45.0       30  Perif\n# 1  Teclado  120.0       12  Perif\n# 2  Monitor  890.0        5   Tela\n# 3     Cabo   15.0      100  Acess",
   "r--filtrando-os-pares-de-um-vetor": "numeros <- 1:10   # o \":\" cria a sequência 1, 2, 3, ..., 10\nnumeros\n\n# %% é o operador de RESTO da divisão.\n# Um número é par quando o resto da divisão por 2 é zero.\nnumeros %% 2 == 0   # mostra TRUE/FALSE para cada posição\n\n# Usando esse TRUE/FALSE entre colchetes, ficam só os TRUE\npares <- numeros[numeros %% 2 == 0]\nprint(pares)  # 2 4 6 8 10",
   "r--do-dado-bruto-a-resposta-com-dplyr": "# qual produto mais rendeu em cada loja, e quanto ele representa da receita da loja?\nvendas |>\n  drop_na(quantidade) |>\n  mutate(receita = quantidade * preco_unitario) |>\n  summarise(receita = sum(receita), .by = c(loja, produto)) |>\n  mutate(participacao = round(receita / sum(receita) * 100, 1), .by = loja) |>\n  slice_max(receita, n = 1, by = loja) |>\n  arrange(desc(receita))",
-  "spring-angular--fefo-fifo-em-um-comparator": "public static final Comparator<Lote> ORDEM_DE_SAIDA = Comparator\n        .comparing(Lote::getValidade, Comparator.nullsLast(Comparator.naturalOrder()))\n        .thenComparing(Lote::getDataEntrada)\n        .thenComparing(Lote::getCodigo);"
+  "spring-angular--fefo-fifo-em-um-comparator": "public static final Comparator<Lote> ORDEM_DE_SAIDA = Comparator\n        .comparing(Lote::getValidade, Comparator.nullsLast(Comparator.naturalOrder()))\n        .thenComparing(Lote::getDataEntrada)\n        .thenComparing(Lote::getCodigo);",
+  "html-css--flexbox-miau-os-gatos-pulam-em-onda": ".arte.entrar {\n  animation: entrar 0.32s ease-out both;\n}\n\n.resolvido .gato .arte {\n  animation: pulo 0.6s cubic-bezier(0.3, 0.7, 0.3, 1) both;\n  animation-delay: calc(var(--i, 0) * 70ms);\n}\n\n.festa .gato .arte {\n  animation: festa 2.4s ease-in-out infinite;\n  animation-delay: calc(var(--i, 0) * 110ms);\n}"
  },
  "linguagens": [
   {
@@ -7470,7 +7323,7 @@
    "topicos": [
     "html-css"
    ],
-   "total": 2,
+   "total": 1,
    "amostra": "html-css--o-esqueleto-de-toda-pagina"
   },
   {
@@ -7489,8 +7342,8 @@
    "topicos": [
     "html-css"
    ],
-   "total": 3,
-   "amostra": "html-css--botoes-base-primario-e-secundario"
+   "total": 1,
+   "amostra": "html-css--flexbox-miau-os-gatos-pulam-em-onda"
   },
   {
    "id": "java",
@@ -8001,104 +7854,6 @@
    "leitura": null,
    "url": "repo/projetos/exemplos/javascript-mini-apps/sorteador/index.html",
    "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/javascript-mini-apps/sorteador"
-  },
-  {
-   "id": "portfolio-html",
-   "titulo": "Portfólio pessoal",
-   "categoria": "pagina",
-   "descricao": "Meu portfólio em HTML e CSS puros, reproduzindo um layout do Figma.",
-   "caminho": "front-end/html-css/trilha-fullstack/aula01/exercicio03/index.html",
-   "tecnologias": [
-    "HTML",
-    "CSS"
-   ],
-   "leitura": null,
-   "url": "repo/front-end/html-css/trilha-fullstack/aula01/exercicio03/index.html",
-   "github": "https://github.com/madilima/modulo-estudos/tree/main/front-end/html-css/trilha-fullstack/aula01/exercicio03"
-  },
-  {
-   "id": "pagina-lorem",
-   "titulo": "Página Lorem",
-   "categoria": "pagina",
-   "descricao": "Site institucional de três páginas: home, sobre e contato.",
-   "caminho": "projetos/exemplos/html-css-atividades/pagina_lorem/pages/index.html",
-   "tecnologias": [
-    "HTML",
-    "CSS"
-   ],
-   "leitura": null,
-   "url": "repo/projetos/exemplos/html-css-atividades/pagina_lorem/pages/index.html",
-   "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css-atividades/pagina_lorem/pages"
-  },
-  {
-   "id": "ficha-filme",
-   "titulo": "A Noiva Cadáver",
-   "categoria": "pagina",
-   "descricao": "Ficha do filme de Tim Burton, escrita com HTML comentado linha a linha.",
-   "caminho": "projetos/exemplos/html-css-atividades/filme/index.html",
-   "tecnologias": [
-    "HTML",
-    "CSS"
-   ],
-   "leitura": null,
-   "url": "repo/projetos/exemplos/html-css-atividades/filme/index.html",
-   "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css-atividades/filme"
-  },
-  {
-   "id": "elden-ring",
-   "titulo": "Elden Ring",
-   "categoria": "pagina",
-   "descricao": "Página temática sobre as Terras Intermédias.",
-   "caminho": "projetos/exemplos/html-css-atividades/elden/index.html",
-   "tecnologias": [
-    "HTML",
-    "CSS"
-   ],
-   "leitura": null,
-   "url": "repo/projetos/exemplos/html-css-atividades/elden/index.html",
-   "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css-atividades/elden"
-  },
-  {
-   "id": "red-dead-redemption-2",
-   "titulo": "Red Dead Redemption 2",
-   "categoria": "pagina",
-   "descricao": "Página longa sobre o fim do Velho Oeste.",
-   "caminho": "projetos/exemplos/html-css-atividades/red-dead-redemption-2/index.html",
-   "tecnologias": [
-    "HTML",
-    "CSS"
-   ],
-   "leitura": null,
-   "url": "repo/projetos/exemplos/html-css-atividades/red-dead-redemption-2/index.html",
-   "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css-atividades/red-dead-redemption-2"
-  },
-  {
-   "id": "post-instagram",
-   "titulo": "Post de Instagram",
-   "categoria": "pagina",
-   "descricao": "Reprodução da interface de um post.",
-   "caminho": "projetos/exemplos/html-css-atividades/post_instagram/pages/index.html",
-   "tecnologias": [
-    "HTML",
-    "CSS"
-   ],
-   "leitura": null,
-   "url": "repo/projetos/exemplos/html-css-atividades/post_instagram/pages/index.html",
-   "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css-atividades/post_instagram/pages"
-  },
-  {
-   "id": "livro",
-   "titulo": "Livro HTML/CSS",
-   "categoria": "pagina",
-   "descricao": "Atividade de página de conteúdo, com teste visual automatizado.",
-   "caminho": "projetos/exemplos/html-css-atividades/livro/pages/index.html",
-   "tecnologias": [
-    "HTML",
-    "CSS"
-   ],
-   "leitura": null,
-   "url": "repo/projetos/exemplos/html-css-atividades/livro/pages/index.html",
-   "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/exemplos/html-css-atividades/livro/pages"
   }
  ],
  "categoriasDeDemo": [

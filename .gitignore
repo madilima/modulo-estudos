@@ -7,5 +7,3 @@ target/
 __pycache__/
 .DS_Store
 
-# Repositório do curso de Spring Boot: tem Git e remoto próprios
-java/spring-boot/modulo-java/

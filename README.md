@@ -45,11 +45,10 @@ modulo-estudos/
 │
 ├── java/                     Java
 │   ├── fundamentos/          os 12 capítulos + exemplos (Java 25, Maven, JUnit)
-│   ├── orientacao-a-objetos/ as aulas 1–20 de OO e o resumo
-│   └── spring-boot/          Java com Spring Boot (repositório do curso, à parte)
+│   └── orientacao-a-objetos/ as aulas 1–20 de OO e o resumo
 │
 ├── front-end/
-│   ├── html-css/             curso de HTML e a trilha fullstack
+│   ├── html-css/             curso de HTML e CSS
 │   ├── javascript/
 │   ├── typescript/
 │   ├── angular/  react/  nextjs/   capítulos + a pasta exemplos/ de cada um
@@ -97,7 +96,3 @@ modulo-estudos/
 Um `.md` ou `.ipynb` novo entra no site sozinho: basta ele estar numa dessas
 pastas e rodar `npm run dados`. A regra de qual pasta vai para qual trilha está
 em [`site/ferramentas/manifesto.js`](site/ferramentas/manifesto.js).
-
-> `java/spring-boot/modulo-java/` é um repositório Git próprio (o do
-> curso, com remoto próprio). Ele mora aqui dentro, mas não é versionado por
-> este repositório (está no `.gitignore`) e não entra no site.

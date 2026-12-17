@@ -63,7 +63,7 @@ const topicos = [
     area: "frontend",
     subtitulo: "Páginas construídas do zero",
     descricao:
-      "Estrutura semântica, formulários, imagens e layout com Flexbox, praticados em páginas completas: de uma ficha de filme a um site institucional de três páginas e ao meu portfólio.",
+      "Estrutura semântica, formulários, imagens e layout com Flexbox, praticados em páginas completas e no jogo Flexbox Miau.",
     destaques: ["Semântica", "Flexbox", "Grid", "Formulários", "Responsivo", "Acessibilidade", "Animações"],
     projetos: [
       {
@@ -73,34 +73,6 @@ const topicos = [
         tecnologias: ["HTML", "CSS", "JavaScript"],
         demo: "flexbox-miau",
       },
-      {
-        nome: "Portfólio pessoal",
-        descricao: "Reprodução da versão desktop de um layout do Figma, só com HTML e CSS.",
-        caminho: "front-end/html-css/trilha-fullstack/aula01/exercicio03/",
-        tecnologias: ["HTML", "CSS"],
-        demo: "portfolio-html",
-      },
-      {
-        nome: "Página Lorem",
-        descricao: "Site de três páginas (home, sobre, contato) com CSS organizado por página.",
-        caminho: "projetos/exemplos/html-css-atividades/pagina_lorem/",
-        tecnologias: ["HTML", "CSS"],
-        demo: "pagina-lorem",
-      },
-      {
-        nome: "Ficha de filme",
-        descricao: "Página sobre A Noiva Cadáver, com uma versão comentada linha a linha para estudo.",
-        caminho: "projetos/exemplos/html-css-atividades/filme/",
-        tecnologias: ["HTML", "CSS"],
-        demo: "ficha-filme",
-      },
-      {
-        nome: "Post de Instagram",
-        descricao: "Reprodução da interface de um post, treinando alinhamento e ícones.",
-        caminho: "projetos/exemplos/html-css-atividades/post_instagram/",
-        tecnologias: ["HTML", "CSS"],
-        demo: "post-instagram",
-      },
     ],
     trechos: [
       {
@@ -109,31 +81,6 @@ const topicos = [
         linguagem: "html",
         arquivo: "front-end/html-css/curso-html/resumo.md",
         bloco: 0,
-        destaque: true,
-      },
-      {
-        titulo: "Flexbox: fluxo reverso e tudo no centro",
-        nota: "Exercício da trilha: blocos em linha, de trás para frente, centralizados na tela.",
-        linguagem: "css",
-        arquivo: "front-end/html-css/trilha-fullstack/aula01/exercicio02/flexbox.css",
-        linhas: [1, 20],
-        contem: "flex-direction: row-reverse",
-      },
-      {
-        titulo: "Cabeçalho semântico do portfólio",
-        nota: "header, nav e lista: a estrutura diz o que cada parte é antes de qualquer CSS.",
-        linguagem: "html",
-        arquivo: "front-end/html-css/trilha-fullstack/aula01/exercicio03/index.html",
-        linhas: [14, 26],
-        contem: '<header class="cabecalho">',
-      },
-      {
-        titulo: "Botões: base, primário e secundário",
-        nota: "Uma classe com o que é comum e duas variações que só trocam as cores.",
-        linguagem: "css",
-        arquivo: "front-end/html-css/trilha-fullstack/aula01/exercicio03/style.css",
-        linhas: [165, 201],
-        contem: ".botao-primario:hover",
         destaque: true,
       },
       {
@@ -1247,8 +1194,6 @@ const regras = [
   ["fundamentos/faculdade/", "fundamentos"],
   ["fundamentos/algoritmos/", "algoritmos"],
   ["front-end/html-css/curso-html/", "html-css"],
-  ["front-end/html-css/trilha-fullstack/", "html-css", "Trilha fullstack"],
-  ["projetos/exemplos/html-css-atividades/", "html-css", "Atividades"],
   ["jogos/flexbox-miau/", "html-css", "Flexbox Miau"],
   ["jogos/miau-py/", "python", "Miau.py (jogo)"],
   ["jogos/cafe-com-bug/", "java", "Café com Bug (jogo)"],
@@ -1281,8 +1226,7 @@ const regras = [
 ];
 
 // Pastas que nunca são lidas. `arquivo/` guarda versões antigas (indexá-las
-// mostraria tudo em dobro), `site/` é o próprio Caderno Tech e
-// `java/spring-boot/` é um repositório à parte, que não vai para o GitHub daqui.
+// mostraria tudo em dobro) e `site/` é o próprio Caderno Tech.
 const ignorarPastas = [
   ".git",
   ".claude",
@@ -1299,7 +1243,6 @@ const ignorarPastas = [
   "__pycache__",
   "arquivo",
   "site",
-  "java/spring-boot",
 ];
 
 // Arquivos .md que existem no repositório mas não são material de estudo.
@@ -1663,62 +1606,6 @@ const demos = [
   },
 
   // ----- páginas -----
-  {
-    id: "portfolio-html",
-    titulo: "Portfólio pessoal",
-    categoria: "pagina",
-    descricao: "Meu portfólio em HTML e CSS puros, reproduzindo um layout do Figma.",
-    caminho: "front-end/html-css/trilha-fullstack/aula01/exercicio03/index.html",
-    tecnologias: ["HTML", "CSS"],
-  },
-  {
-    id: "pagina-lorem",
-    titulo: "Página Lorem",
-    categoria: "pagina",
-    descricao: "Site institucional de três páginas: home, sobre e contato.",
-    caminho: "projetos/exemplos/html-css-atividades/pagina_lorem/pages/index.html",
-    tecnologias: ["HTML", "CSS"],
-  },
-  {
-    id: "ficha-filme",
-    titulo: "A Noiva Cadáver",
-    categoria: "pagina",
-    descricao: "Ficha do filme de Tim Burton, escrita com HTML comentado linha a linha.",
-    caminho: "projetos/exemplos/html-css-atividades/filme/index.html",
-    tecnologias: ["HTML", "CSS"],
-  },
-  {
-    id: "elden-ring",
-    titulo: "Elden Ring",
-    categoria: "pagina",
-    descricao: "Página temática sobre as Terras Intermédias.",
-    caminho: "projetos/exemplos/html-css-atividades/elden/index.html",
-    tecnologias: ["HTML", "CSS"],
-  },
-  {
-    id: "red-dead-redemption-2",
-    titulo: "Red Dead Redemption 2",
-    categoria: "pagina",
-    descricao: "Página longa sobre o fim do Velho Oeste.",
-    caminho: "projetos/exemplos/html-css-atividades/red-dead-redemption-2/index.html",
-    tecnologias: ["HTML", "CSS"],
-  },
-  {
-    id: "post-instagram",
-    titulo: "Post de Instagram",
-    categoria: "pagina",
-    descricao: "Reprodução da interface de um post.",
-    caminho: "projetos/exemplos/html-css-atividades/post_instagram/pages/index.html",
-    tecnologias: ["HTML", "CSS"],
-  },
-  {
-    id: "livro",
-    titulo: "Livro HTML/CSS",
-    categoria: "pagina",
-    descricao: "Atividade de página de conteúdo, com teste visual automatizado.",
-    caminho: "projetos/exemplos/html-css-atividades/livro/pages/index.html",
-    tecnologias: ["HTML", "CSS"],
-  },
 ];
 
 const categoriasDeDemo = [

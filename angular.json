@@ -41,16 +41,6 @@
                 "ignore": ["**/*.test.js"]
               },
               {
-                "glob": "**/*",
-                "input": "projetos/exemplos/html-css-atividades",
-                "output": "repo/projetos/exemplos/html-css-atividades"
-              },
-              {
-                "glob": "**/*",
-                "input": "front-end/html-css/trilha-fullstack",
-                "output": "repo/front-end/html-css/trilha-fullstack"
-              },
-              {
                 "glob": "**/*.{png,jpg,jpeg,gif,svg,webp}",
                 "input": ".",
                 "output": "repo",
@@ -62,12 +52,9 @@
                   ".git/**",
                   "site/**",
                   "arquivo/**",
-                  "java/spring-boot/**",
                   "jogos/**",
                   "animacoes/**",
-                  "projetos/exemplos/javascript-mini-apps/**",
-                  "projetos/exemplos/html-css-atividades/**",
-                  "front-end/html-css/trilha-fullstack/**"
+                  "projetos/exemplos/javascript-mini-apps/**"
                 ]
               }
             ],

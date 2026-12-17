@@ -40,10 +40,6 @@ export class Experiencia {
           pt: 'Desenvolvo aplicações web full stack com Java no back-end, SQL no banco de dados e Angular com TypeScript no front-end.',
         },
         {
-          en: 'Take part in a training program, covering Java with Spring Boot, application security, DevOps and AI-assisted development.',
-          pt: 'Participo do programa de formação, com Java e Spring Boot, segurança de aplicações, DevOps e desenvolvimento assistido por IA.',
-        },
-        {
           en: 'Apply object-oriented programming and database fundamentals in hands-on projects.',
           pt: 'Aplico programação orientada a objetos e fundamentos de banco de dados em projetos práticos.',
         },
