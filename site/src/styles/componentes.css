@@ -102,11 +102,11 @@
   background: var(--primaria-viva);
   border-radius: var(--raio);
   color: var(--sobre-primaria);
-  transition: transform var(--mola);
+  transition: filter var(--rapido);
 }
 
 .marca:hover .marca__icone {
-  transform: rotate(-8deg) scale(1.06);
+  filter: brightness(1.08);
 }
 
 .marca__nome {
@@ -205,15 +205,11 @@ kbd,
   place-items: center;
   background: var(--cartao);
   border-radius: 50%;
-  transition: background var(--rapido), transform var(--rapido);
+  transition: background var(--rapido);
 }
 
 .botao-icone:hover {
   background: var(--realce);
-}
-
-.botao-icone:active {
-  transform: scale(0.94);
 }
 
 .trilho .botao-icone {
@@ -392,15 +388,11 @@ iframe.skiptranslate,
   font-weight: 600;
   line-height: 1.3;
   color: var(--tinta);
-  transition: background var(--rapido), color var(--rapido), transform var(--rapido);
+  transition: background var(--rapido), color var(--rapido);
 }
 
 .botao:hover {
   background: var(--realce);
-}
-
-.botao:active {
-  transform: scale(0.97);
 }
 
 .botao--primario {
@@ -459,7 +451,6 @@ iframe.skiptranslate,
 .botao[disabled] {
   opacity: 0.45;
   cursor: not-allowed;
-  transform: none;
 }
 
 .botao-redondo {
@@ -471,11 +462,11 @@ iframe.skiptranslate,
   background: var(--primaria-viva);
   border-radius: 50%;
   color: var(--sobre-primaria);
-  transition: transform var(--rapido);
+  transition: filter var(--rapido);
 }
 
 .botao-redondo:hover {
-  transform: scale(1.08);
+  filter: brightness(1.08);
 }
 
 /* filtros */
@@ -733,11 +724,10 @@ iframe.skiptranslate,
 }
 
 .cartao--link {
-  transition: transform var(--rapido), box-shadow var(--rapido);
+  transition: box-shadow var(--rapido);
 }
 
 .cartao--link:hover {
-  transform: translateY(-3px);
   box-shadow: var(--sombra-2);
 }
 
@@ -1118,11 +1108,11 @@ iframe.skiptranslate,
   height: 1.5rem;
   border-radius: 50%;
   box-shadow: 0 0 0 1px var(--contorno);
-  transition: transform var(--rapido);
+  transition: box-shadow var(--rapido);
 }
 
 .postits__cor:hover {
-  transform: scale(1.12);
+  box-shadow: 0 0 0 2px var(--tinta);
 }
 
 .postits__cor[aria-pressed="true"] {

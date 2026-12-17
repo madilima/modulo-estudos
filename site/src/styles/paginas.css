@@ -48,11 +48,10 @@
   padding: 1rem;
   background: var(--lavanda);
   border-radius: var(--raio-m);
-  transition: transform var(--rapido), box-shadow var(--rapido);
+  transition: box-shadow var(--rapido);
 }
 
 .metrica:hover {
-  transform: translateY(-2px);
   box-shadow: var(--sombra-2);
 }
 
@@ -253,7 +252,7 @@
   padding: 1rem;
   background: var(--lavanda);
   border-radius: var(--raio-g);
-  transition: transform var(--rapido), box-shadow var(--rapido);
+  transition: box-shadow var(--rapido);
 }
 
 .trilha[data-area="frontend"],
@@ -266,7 +265,6 @@
 }
 
 .trilha:hover {
-  transform: translateY(-2px);
   box-shadow: var(--sombra-2);
 }
 
@@ -518,15 +516,10 @@
 .chamada-jogo__cena svg {
   width: 3.25rem;
   height: 3.25rem;
-  transition: transform var(--mola);
 }
 
 .chamada-jogo__cena svg:nth-child(2) {
   margin-bottom: 1rem;
-}
-
-.chamada-jogo:hover .chamada-jogo__cena svg:nth-child(2) {
-  transform: translateY(-0.75rem);
 }
 
 /* quiz */
@@ -764,11 +757,10 @@
 .leitura-linha__meta .icone {
   width: 0.9375rem;
   height: 0.9375rem;
-  transition: transform var(--rapido);
+  transition: color var(--rapido);
 }
 
 .leitura-linha:hover .leitura-linha__meta .icone {
-  transform: translateX(3px);
   color: var(--primaria);
 }
 
@@ -855,7 +847,7 @@
 }
 
 .linguagem {
-  transition: transform var(--rapido), box-shadow var(--rapido);
+  transition: box-shadow var(--rapido);
 }
 
 .linguagem:nth-child(3n + 1) {
@@ -871,7 +863,6 @@
 }
 
 .linguagem:hover {
-  transform: translateY(-2px);
   box-shadow: var(--sombra-2);
 }
 
@@ -1229,11 +1220,6 @@
   width: 2.25rem;
   height: 2.25rem;
   stroke-width: 1.5;
-  transition: transform var(--mola);
-}
-
-.demo:hover .demo__capa > .icone {
-  transform: scale(1.18) rotate(-6deg);
 }
 
 .demo[data-categoria="jogo"] .demo__capa {
