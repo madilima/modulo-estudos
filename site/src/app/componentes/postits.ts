@@ -22,7 +22,7 @@ const LIMITE = 280;
  *     <article postits [leitura]="apelido"></article> só as daquele texto
  *
  * Uma nota escrita dentro de uma leitura fica presa a ela e, no mural da
- * página inicial, vira um atalho de volta. Tudo fica no navegador.
+ * painel Meu estudo, vira um atalho de volta. Tudo fica no navegador.
  */
 @Component({
   selector: 'article[postits]',

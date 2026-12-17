@@ -127,6 +127,12 @@
   padding: 1rem;
   background: color-mix(in srgb, var(--mesa) 85%, transparent);
   border-radius: var(--raio-m);
+  color: inherit;
+  text-decoration: none;
+}
+
+a.sequencia:hover {
+  box-shadow: inset 0 0 0 1px var(--contorno);
 }
 
 :root[data-tema="escuro"] .sequencia {

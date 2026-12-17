@@ -8,7 +8,6 @@ import { Gato, Icone } from '../componentes/icone';
 import { Janela } from '../componentes/janela';
 import { Link } from '../componentes/link';
 import { CartaoDemo, CartaoTopico, LinhaLeitura, Progresso } from '../componentes/pecas';
-import { PostIts } from '../componentes/postits';
 
 // Quantas trilhas aparecem antes do botão "mostrar todas".
 const TRILHAS_VISIVEIS = 6;
@@ -17,12 +16,12 @@ const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
 /**
  * Tópicos de Estudo — o painel de entrada: onde continuar, números do acervo,
  * as trilhas com o progresso de leitura, o trecho do dia e as animações; na
- * lateral, o perfil, o jogo, os post-its, um desafio relâmpago, a atividade
- * da semana e os últimos textos abertos.
+ * lateral, o perfil, o jogo, um desafio relâmpago e os últimos textos
+ * abertos. A atividade da semana e os post-its moram em Meu estudo.
  */
 @Component({
   selector: 'main[pagina-inicio]',
-  imports: [Icone, Gato, Link, Janela, Progresso, CartaoTopico, CartaoDemo, LinhaLeitura, PostIts],
+  imports: [Icone, Gato, Link, Janela, Progresso, CartaoTopico, CartaoDemo, LinhaLeitura],
   templateUrl: './inicio.html',
   host: { id: 'conteudo', class: 'envolucro conteudo colunas' },
 })
@@ -218,20 +217,7 @@ export class PaginaInicio {
     this.pergunta.set(this.proximaPergunta());
   }
 
-  // --- atividade da semana e recentes -------------------------------------------------------------
-
-  protected readonly semana = computed(() => {
-    const dias = this.estudo.semana();
-    const total = dias.reduce((soma, dia) => soma + dia.total, 0);
-    const maior = Math.max(1, ...dias.map((dia) => dia.total));
-    return {
-      dias: dias.map((dia) => ({ ...dia, altura: dia.total ? Math.max(12, (dia.total / maior) * 100) : 0 })),
-      total,
-      leituras: plural(total, 'leitura'),
-      descricao: plural(total, 'leitura concluída', 'leituras concluídas') + ' nos últimos 7 dias',
-      media: (total / 7).toFixed(1).replace('.', ','),
-    };
-  });
+  // --- recentes -------------------------------------------------------------
 
   protected readonly recentes = computed(() =>
     this.estudo

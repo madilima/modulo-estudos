@@ -158,11 +158,6 @@
     </section>
   }
 
-  <!-- ============ Post-its ============ -->
-  <section id="postits" class="secao">
-    <article postits></article>
-  </section>
-
   <!-- ============ Desafio relâmpago ============ -->
   @if (pergunta(); as pergunta) {
     <section>
@@ -206,37 +201,6 @@
       </article>
     </section>
   }
-
-  <!-- ============ Atividade semanal ============ -->
-  @let s = semana();
-  <section>
-    <article class="cartao cartao--suave">
-      <div class="cartao__cabeca">
-        <h2 class="cartao__titulo"><svg icone="calendario"></svg>Atividade semanal</h2>
-        <span class="rotulo" style="color: var(--secundaria)">{{ s.leituras }}</span>
-      </div>
-      <div class="cartao__corpo">
-        <p class="texto-pequeno">Textos marcados como lidos nos últimos 7 dias.</p>
-        <div class="semana" role="img" [attr.aria-label]="s.descricao">
-          @for (dia of s.dias; track dia.inicio) {
-            <div class="semana__dia" [attr.data-tem]="dia.total ? '' : null" [attr.data-hoje]="dia.hoje ? '' : null">
-              <span class="semana__valor">{{ dia.total || '' }}</span>
-              <span class="semana__barra" [style.height.%]="dia.altura"></span>
-              <span class="semana__rotulo">{{ dia.hoje ? 'hoje' : dia.rotulo }}</span>
-            </div>
-          }
-        </div>
-        @if (s.total === 0) {
-          <p class="texto-pequeno">Marque um texto como lido e ele aparece aqui.</p>
-        } @else {
-          <div class="fileira fileira--entre rotulo" style="padding-top: 0.25rem">
-            <span>Média: {{ s.media }} por dia</span>
-            <span>{{ lidas() }} de {{ totalDeTextos }} no total</span>
-          </div>
-        }
-      </div>
-    </article>
-  </section>
 
   <!-- ============ Abertos por último ============ -->
   <section>

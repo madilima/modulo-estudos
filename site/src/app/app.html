@@ -34,13 +34,13 @@
     </nav>
 
     <div class="trilho__pe">
-      <div class="sequencia">
+      <a class="sequencia" link="/meu-estudo" title="Abrir o painel Meu estudo">
         <span class="sequencia__rotulo">Sequência de estudo</span>
         <span class="sequencia__linha">
           <strong>{{ diasSeguidos() }}</strong><span>{{ diasNaSemana() }} de 7 na semana</span>
         </span>
         <span class="barra" aria-hidden="true"><i [style.width.%]="(diasNaSemana() / 7) * 100"></i></span>
-      </div>
+      </a>
       <button type="button" class="trilho__link" (click)="tema.alternar()">
         <svg [icone]="escuro() ? 'sol' : 'lua'"></svg><span>{{ escuro() ? 'Tema claro' : 'Tema escuro' }}</span>
       </button>

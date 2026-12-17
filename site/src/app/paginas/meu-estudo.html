@@ -1,0 +1,398 @@
+<!-- ============ Abertura ============ -->
+<section class="faixa">
+  <div class="envolucro pilha" style="--vao: 1.25rem">
+    <div class="abertura__texto">
+      <span><span class="etiqueta etiqueta--lilas">● Só seu · fica salvo neste navegador</span></span>
+      <h1 class="titulo-pagina">Meu <span class="marca-texto">estudo</span></h1>
+      <p class="texto-grande">
+        Seu progresso, um cronômetro de foco, os textos para revisar e as suas anotações: agenda, tarefas e post-its.
+      </p>
+    </div>
+
+    <div class="placar-estudo">
+      @for (item of placar(); track item.rotulo) {
+        <div class="placar-estudo__item">
+          <span class="rotulo">{{ item.rotulo }}</span>
+          <strong>{{ item.valor }}</strong>
+          <span class="texto-pequeno">{{ item.detalhe }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="rolagem-x abas-estudo" role="tablist" aria-label="Partes do painel">
+      @for (item of abas; track item.id) {
+        <button
+          type="button"
+          role="tab"
+          class="chip chip--roxo"
+          [attr.aria-selected]="item.id === abaAtual()"
+          [attr.aria-pressed]="item.id === abaAtual()"
+          (click)="escolherAba(item.id)"
+        >
+          <svg [icone]="item.icone"></svg>{{ item.titulo }}
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<div class="envolucro conteudo">
+  @switch (abaAtual()) {
+    <!-- ================================================================== -->
+    @case ('progresso') {
+      <div class="grade-estudo">
+        <!-- Meta da semana -->
+        @let m = meta();
+        <article class="cartao">
+          <div class="cartao__cabeca">
+            <h2 class="cartao__titulo"><svg icone="foco"></svg>Meta da semana</h2>
+            @if (m.batida) {
+              <span class="etiqueta etiqueta--lilas">Meta batida!</span>
+            }
+          </div>
+          <div class="cartao__corpo">
+            <div [progresso]="m.andamento" [rotulo]="m.rotulo"></div>
+            <div class="fileira fileira--entre">
+              <span class="texto-pequeno">Quantos textos você quer ler por semana?</span>
+              <div class="contador-meta" role="group" aria-label="Meta de textos por semana">
+                <button type="button" class="botao-icone" aria-label="Diminuir a meta" (click)="mudarMeta(-1)" [disabled]="m.alvo <= 1">−</button>
+                <strong aria-live="polite">{{ m.alvo }}</strong>
+                <button type="button" class="botao-icone" aria-label="Aumentar a meta" (click)="mudarMeta(1)">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Atividade semanal -->
+        @let s = semana();
+        <article class="cartao cartao--suave">
+          <div class="cartao__cabeca">
+            <h2 class="cartao__titulo"><svg icone="calendario"></svg>Atividade semanal</h2>
+            <span class="rotulo" style="color: var(--secundaria)">{{ s.leituras }}</span>
+          </div>
+          <div class="cartao__corpo">
+            <p class="texto-pequeno">Textos marcados como lidos nos últimos 7 dias.</p>
+            <div class="semana" role="img" [attr.aria-label]="s.descricao">
+              @for (dia of s.dias; track dia.inicio) {
+                <div class="semana__dia" [attr.data-tem]="dia.total ? '' : null" [attr.data-hoje]="dia.hoje ? '' : null">
+                  <span class="semana__valor">{{ dia.total || '' }}</span>
+                  <span class="semana__barra" [style.height.%]="dia.altura"></span>
+                  <span class="semana__rotulo">{{ dia.hoje ? 'hoje' : dia.rotulo }}</span>
+                </div>
+              }
+            </div>
+            @if (s.total === 0) {
+              <p class="texto-pequeno">Marque um texto como lido e ele aparece aqui.</p>
+            } @else {
+              <div class="fileira fileira--entre rotulo" style="padding-top: 0.25rem">
+                <span>Média: {{ s.media }} por dia</span>
+                <span>{{ estudo.totalLidas() }} lidos no total</span>
+              </div>
+            }
+          </div>
+        </article>
+      </div>
+
+      <!-- Trilhas em andamento -->
+      <section class="secao">
+        <div class="secao-cabeca">
+          <div>
+            <h2 class="titulo-secao">Trilhas em andamento</h2>
+            <p class="secao-cabeca__sub">
+              {{ emAndamento().length }} começadas · {{ naoComecadas() }} ainda não começadas
+            </p>
+          </div>
+          <a class="link-seta" link="/#trilhas">Ver todas as trilhas</a>
+        </div>
+        @if (emAndamento().length === 0) {
+          <div class="vazio">
+            <strong>Nenhuma trilha começada</strong>
+            <span class="texto-pequeno">Abra uma trilha e marque um texto como lido para ele aparecer aqui.</span>
+          </div>
+        } @else {
+          <div class="lista-andamento">
+            @for (item of emAndamento(); track item.topico.id) {
+              <article class="cartao andamento">
+                <span [sigla]="item.topico"></span>
+                <div class="andamento__texto">
+                  <a class="andamento__titulo" [link]="'/trilha/' + item.topico.id">{{ item.topico.titulo }}</a>
+                  <div [progresso]="item.andamento"></div>
+                </div>
+                @if (item.proxima; as proxima) {
+                  <a class="botao botao--pequeno botao--primario" [link]="'/leitura/' + proxima.apelido" [title]="proxima.titulo">
+                    Continuar<svg icone="seta-direita"></svg>
+                  </a>
+                } @else {
+                  <span class="etiqueta etiqueta--lilas">Concluída</span>
+                }
+              </article>
+            }
+          </div>
+        }
+      </section>
+
+      <div class="grade-estudo">
+        <!-- Jogos -->
+        <article class="cartao">
+          <div class="cartao__cabeca">
+            <h2 class="cartao__titulo"><svg icone="jogo"></svg>Jogos</h2>
+          </div>
+          <div class="cartao__corpo">
+            @for (item of jogos(); track item.demo.id) {
+              <a class="jogo-linha" [link]="'/jogar/' + item.demo.id">
+                <span class="jogo-linha__titulo">{{ item.demo.titulo }}</span>
+                <div [progresso]="{ feitas: item.feitos, total: item.demo.progresso!.total }" [rotulo]="item.feitos + ' de ' + item.demo.progresso!.total"></div>
+              </a>
+            }
+          </div>
+        </article>
+
+        <!-- Cópia de segurança -->
+        <article class="cartao cartao--suave">
+          <div class="cartao__cabeca">
+            <h2 class="cartao__titulo"><svg icone="pasta"></svg>Cópia de segurança</h2>
+          </div>
+          <div class="cartao__corpo">
+            <p class="texto-pequeno">
+              O progresso, as anotações e os jogos ficam só neste navegador. Baixe uma cópia para não perder nada ou
+              para continuar em outro computador.
+            </p>
+            <div class="fileira" style="--vao: 0.5rem">
+              <button type="button" class="botao botao--pequeno botao--secundario" (click)="exportar()">
+                <svg icone="arquivo"></svg>Baixar cópia
+              </button>
+              <label class="botao botao--pequeno">
+                <svg icone="recarregar"></svg>Restaurar cópia
+                <input type="file" accept="application/json,.json" class="so-leitor" (change)="importar($event)" />
+              </label>
+            </div>
+            @if (avisoDaCopia()) {
+              <p class="texto-pequeno" aria-live="polite">{{ avisoDaCopia() }}</p>
+            }
+          </div>
+        </article>
+      </div>
+    }
+
+    <!-- ================================================================== -->
+    @case ('foco') {
+      <div class="grade-estudo">
+        <!-- Cronômetro -->
+        <article class="cartao cronometro" [attr.data-modo]="foco.modo()">
+          <div class="cartao__cabeca">
+            <h2 class="cartao__titulo"><svg icone="relogio"></svg>Cronômetro de foco</h2>
+            <span class="texto-pequeno">{{ estudo.focosDeHoje() }} {{ estudo.focosDeHoje() === 1 ? 'bloco' : 'blocos' }} hoje</span>
+          </div>
+          <div class="cartao__corpo">
+            <div class="rolagem-x" role="group" aria-label="Ritmo">
+              @for (ritmo of ritmos; track ritmo.id) {
+                <button
+                  type="button"
+                  class="chip"
+                  [attr.aria-pressed]="ritmo.id === foco.ritmo().id"
+                  (click)="foco.escolherRitmo(ritmo.id)"
+                >
+                  {{ ritmo.nome }} min
+                </button>
+              }
+            </div>
+            <div class="cronometro__mostrador">
+              <span class="rotulo">{{ foco.modo() === 'foco' ? 'Foco' : 'Pausa' }}</span>
+              <strong role="timer" [attr.aria-label]="'Faltam ' + foco.mostrador()">{{ foco.mostrador() }}</strong>
+              <span class="barra" aria-hidden="true"><i [style.width.%]="foco.andamento() * 100"></i></span>
+            </div>
+            <div class="fileira" style="--vao: 0.5rem; justify-content: center">
+              <button type="button" class="botao botao--primario" (click)="foco.alternar()">
+                <svg [icone]="foco.rodando() ? 'relogio' : 'play'"></svg>{{ foco.rodando() ? 'Pausar' : 'Começar' }}
+              </button>
+              <button type="button" class="botao" (click)="foco.zerar()"><svg icone="recarregar"></svg>Recomeçar</button>
+              <button type="button" class="botao" (click)="foco.pular()">
+                {{ foco.modo() === 'foco' ? 'Ir para a pausa' : 'Voltar ao foco' }}
+              </button>
+            </div>
+            <p class="texto-pequeno">
+              Estude sem distração até o tempo acabar, descanse na pausa e repita. O cronômetro continua contando
+              enquanto você abre um texto e toca um aviso no fim de cada bloco.
+            </p>
+          </div>
+        </article>
+
+        <!-- Revisão espaçada -->
+        <article class="cartao cartao--suave">
+          <div class="cartao__cabeca">
+            <h2 class="cartao__titulo"><svg icone="recarregar"></svg>Para revisar hoje</h2>
+            <span class="texto-pequeno">{{ paraRevisar().length }}</span>
+          </div>
+          <div class="cartao__corpo">
+            <p class="texto-pequeno">
+              Rever um texto 1, 3, 7, 14 e 30 dias depois da leitura ajuda a guardar o conteúdo. Aqui aparecem os que
+              chegaram a um desses dias.
+            </p>
+            @if (paraRevisar().length === 0) {
+              <div class="vazio">
+                <strong>Nada para revisar hoje</strong>
+                <span class="texto-pequeno">Os textos que você ler voltam aqui no dia certo.</span>
+              </div>
+            } @else {
+              <ul class="lista-revisao">
+                @for (item of paraRevisar(); track item.leitura.apelido) {
+                  <li>
+                    @if (item.topico; as topico) {
+                      <span [sigla]="topico" [pequena]="true"></span>
+                    }
+                    <div class="lista-revisao__texto">
+                      <a [link]="'/leitura/' + item.leitura.apelido">{{ item.leitura.titulo }}</a>
+                      <span class="texto-pequeno">{{ item.quando }}</span>
+                    </div>
+                    <button type="button" class="botao botao--pequeno" (click)="estudo.marcarRevisado(item.leitura.apelido)">
+                      <svg icone="check"></svg>Revisei
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+        </article>
+      </div>
+    }
+
+    <!-- ================================================================== -->
+    @case ('anotacoes') {
+      <!-- Agenda -->
+      <article class="cartao agenda">
+        <div class="cartao__cabeca">
+          <h2 class="cartao__titulo"><svg icone="calendario"></svg>Agenda de estudos</h2>
+          <div class="fileira" style="--vao: 0.375rem">
+            <button type="button" class="botao-icone" aria-label="Mês anterior" (click)="mudarMes(-1)">‹</button>
+            <strong class="agenda__mes" aria-live="polite">{{ tituloDoMes() }}</strong>
+            <button type="button" class="botao-icone" aria-label="Próximo mês" (click)="mudarMes(1)">›</button>
+            <button type="button" class="botao botao--pequeno" (click)="voltarParaHoje()">Hoje</button>
+          </div>
+        </div>
+        <div class="cartao__corpo agenda__corpo">
+          <div class="agenda__grade" role="grid" [attr.aria-label]="'Calendário de ' + tituloDoMes()">
+            @for (nome of diasDaSemana; track nome) {
+              <span class="agenda__semana" aria-hidden="true">{{ nome }}</span>
+            }
+            @for (celula of calendario(); track $index) {
+              @if (celula) {
+                <button
+                  type="button"
+                  class="agenda__dia"
+                  [attr.data-hoje]="celula.hoje ? '' : null"
+                  [attr.data-plano]="celula.plano ? '' : null"
+                  [attr.data-lido]="celula.leituras ? '' : null"
+                  [attr.aria-pressed]="celula.chave === diaEscolhido()"
+                  [attr.aria-label]="celula.numero + (celula.plano ? ', com plano' : '') + (celula.leituras ? ', ' + celula.leituras + ' lidos' : '')"
+                  (click)="diaEscolhido.set(celula.chave)"
+                >
+                  <span class="agenda__numero">{{ celula.numero }}</span>
+                  @if (celula.plano) {
+                    <span class="agenda__previa">{{ celula.plano }}</span>
+                  }
+                  @if (celula.leituras) {
+                    <span class="agenda__lidos">✓ {{ celula.leituras }}</span>
+                  }
+                </button>
+              } @else {
+                <span aria-hidden="true"></span>
+              }
+            }
+          </div>
+
+          @let d = dia();
+          <div class="agenda__painel">
+            <h3 class="agenda__data">{{ d.titulo }}</h3>
+            <label class="rotulo" for="plano-do-dia">O que estudar neste dia</label>
+            @for (chave of [d.chave]; track chave) {
+              <textarea
+                #plano
+                id="plano-do-dia"
+                class="campo"
+                rows="5"
+                maxlength="1000"
+                placeholder="Ex.: ler a aula 3 de SQL, refazer os exercícios de reflexivos…"
+                [value]="d.plano"
+                (blur)="salvarPlano(plano.value)"
+              ></textarea>
+              <div class="fileira fileira--entre">
+                <span class="texto-pequeno" aria-live="polite">{{ salvoAgora() ? 'Salvo ✓' : 'Salva sozinho ao sair do campo' }}</span>
+                <button type="button" class="botao botao--pequeno botao--secundario" (click)="salvarPlano(plano.value)">Salvar</button>
+              </div>
+            }
+            @if (d.lidas.length) {
+              <span class="rotulo">Lidos neste dia</span>
+              <ul class="agenda__lidas">
+                @for (leitura of d.lidas; track leitura.apelido) {
+                  <li><a [link]="'/leitura/' + leitura.apelido">{{ leitura.titulo }}</a></li>
+                }
+              </ul>
+            }
+          </div>
+        </div>
+      </article>
+
+      <div class="grade-estudo">
+        <!-- Próximos planos -->
+        <article class="cartao cartao--suave">
+          <div class="cartao__cabeca">
+            <h2 class="cartao__titulo"><svg icone="lista"></svg>Próximos planos</h2>
+          </div>
+          <div class="cartao__corpo">
+            @if (proximosPlanos().length === 0) {
+              <p class="texto-pequeno">Escolha um dia na agenda e escreva o que quer estudar.</p>
+            } @else {
+              <ul class="lista-planos">
+                @for (plano of proximosPlanos(); track plano.chave) {
+                  <li>
+                    <button type="button" class="lista-planos__dia" (click)="abrirDia(plano.chave)">{{ plano.rotulo }}</button>
+                    <span class="lista-planos__texto">{{ plano.texto }}</span>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+        </article>
+
+        <!-- Tarefas -->
+        <article class="cartao">
+          <div class="cartao__cabeca">
+            <h2 class="cartao__titulo"><svg icone="check"></svg>Tarefas</h2>
+            <span class="texto-pequeno">{{ feitas() }} de {{ tarefas().length }} feitas</span>
+          </div>
+          <div class="cartao__corpo">
+            <form class="tarefas__nova" (submit)="criarTarefa($event, nova)">
+              <input #nova class="campo" type="text" maxlength="200" placeholder="Nova tarefa (ex.: entregar a lista 2)" aria-label="Nova tarefa" />
+              <button type="submit" class="botao botao--pequeno botao--secundario">Adicionar</button>
+            </form>
+            @if (tarefas().length) {
+              <ul class="tarefas">
+                @for (tarefa of tarefas(); track tarefa.id) {
+                  <li [attr.data-feita]="tarefa.feita ? '' : null">
+                    <label>
+                      <input type="checkbox" [checked]="tarefa.feita" (change)="estudo.alternarTarefa(tarefa.id)" />
+                      <span>{{ tarefa.texto }}</span>
+                    </label>
+                    <button type="button" class="botao-icone" [attr.aria-label]="'Apagar ' + tarefa.texto" (click)="estudo.apagarTarefa(tarefa.id)">
+                      <svg icone="lixeira"></svg>
+                    </button>
+                  </li>
+                }
+              </ul>
+              @if (feitas()) {
+                <button type="button" class="link-seta" style="align-self: start" (click)="estudo.limparFeitas()">Limpar as feitas</button>
+              }
+            } @else {
+              <p class="texto-pequeno">Uma lista simples para o que precisa ser feito: trabalhos, provas, exercícios.</p>
+            }
+          </div>
+        </article>
+      </div>
+
+      <!-- Post-its -->
+      <section id="postits" class="secao">
+        <article postits></article>
+      </section>
+    }
+  }
+</div>

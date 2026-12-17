@@ -1702,3 +1702,398 @@
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
 }
+
+/* =========================================================================
+   Meu estudo — placar, abas, meta, trilhas em andamento, cronômetro,
+   revisão, agenda e tarefas
+   ========================================================================= */
+
+.placar-estudo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.placar-estudo__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.875rem 1rem;
+  background: var(--cartao);
+  border-radius: var(--raio-m);
+}
+
+.placar-estudo__item strong {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--tinta);
+}
+
+.abas-estudo .chip .icone {
+  width: 1rem;
+  height: 1rem;
+}
+
+.grade-estudo {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 56rem) {
+  .grade-estudo {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.contador-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contador-meta strong {
+  min-width: 1.75rem;
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+/* trilhas em andamento */
+.lista-andamento {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 56rem) {
+  .lista-andamento {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.andamento {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+}
+
+.andamento__texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.andamento__titulo {
+  overflow: hidden;
+  font-weight: 700;
+  color: var(--tinta);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.andamento__titulo:hover {
+  color: var(--primaria);
+}
+
+/* jogos */
+.jogo-linha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0.625rem;
+  margin-inline: -0.625rem;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--raio-m);
+}
+
+.jogo-linha:hover {
+  background: var(--realce);
+}
+
+.jogo-linha__titulo {
+  font-weight: 600;
+}
+
+/* cronômetro */
+.cronometro__mostrador {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 1rem 0;
+}
+
+.cronometro__mostrador strong {
+  font-family: var(--mono);
+  font-size: clamp(3rem, 10vw, 4.5rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--primaria);
+}
+
+.cronometro[data-modo="pausa"] .cronometro__mostrador strong {
+  color: var(--secundaria);
+}
+
+.cronometro__mostrador .barra {
+  width: min(100%, 18rem);
+}
+
+/* revisão */
+.lista-revisao,
+.lista-planos,
+.tarefas,
+.agenda__lidas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-revisao li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  background: var(--superficie);
+  border-radius: var(--raio-m);
+}
+
+.lista-revisao__texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lista-revisao__texto a {
+  font-weight: 600;
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.lista-revisao__texto a:hover {
+  color: var(--primaria);
+}
+
+/* agenda */
+.agenda {
+  margin-bottom: 1.25rem;
+}
+
+.agenda .cartao__cabeca {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.agenda__mes {
+  min-width: 9rem;
+  text-align: center;
+}
+
+.agenda__corpo {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 64rem) {
+  .agenda__corpo {
+    grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr);
+    align-items: start;
+  }
+}
+
+.agenda__grade {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+
+.agenda__semana {
+  padding-bottom: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--tinta-3);
+  text-align: center;
+}
+
+.agenda__dia {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+  min-width: 0;
+  min-height: 4.5rem;
+  padding: 0.375rem;
+  background: var(--superficie);
+  border: 1.5px solid transparent;
+  border-radius: var(--raio-m);
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.agenda__dia:hover {
+  border-color: var(--contorno);
+}
+
+.agenda__dia[aria-pressed="true"] {
+  border-color: var(--primaria);
+  background: var(--primaria-suave);
+}
+
+.agenda__numero {
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.agenda__dia[data-hoje] .agenda__numero {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--primaria);
+  color: var(--sobre-primaria);
+  border-radius: 50%;
+}
+
+.agenda__previa {
+  display: -webkit-box;
+  width: 100%;
+  overflow: hidden;
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  color: var(--tinta-2);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.agenda__lidos {
+  margin-top: auto;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--secundaria);
+}
+
+@media (max-width: 40rem) {
+  .agenda__dia {
+    min-height: 3rem;
+    align-items: center;
+  }
+
+  /* no celular a prévia não cabe: um ponto avisa que há plano */
+  .agenda__previa {
+    display: none;
+  }
+
+  .agenda__dia[data-plano]::after {
+    content: "";
+    width: 0.375rem;
+    height: 0.375rem;
+    background: var(--primaria);
+    border-radius: 50%;
+  }
+
+  .agenda__lidos {
+    font-size: 0.625rem;
+  }
+}
+
+.agenda__painel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.agenda__data {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.agenda__data::first-letter {
+  text-transform: uppercase;
+}
+
+.agenda__lidas a {
+  color: var(--primaria);
+}
+
+/* próximos planos */
+.lista-planos li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.lista-planos__dia {
+  flex: none;
+  min-width: 5.5rem;
+  padding: 0.125rem 0.5rem;
+  background: var(--primaria-suave);
+  border: 0;
+  border-radius: var(--raio-total);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lista-planos__texto {
+  overflow: hidden;
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* tarefas */
+.tarefas__nova {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tarefas__nova .campo {
+  flex: 1;
+  min-width: 0;
+}
+
+.tarefas li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: var(--raio-m);
+}
+
+.tarefas li:hover {
+  background: var(--realce);
+}
+
+.tarefas label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.625rem;
+  cursor: pointer;
+}
+
+.tarefas input[type="checkbox"] {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--primaria);
+}
+
+.tarefas li[data-feita] span {
+  color: var(--tinta-3);
+  text-decoration: line-through;
+}

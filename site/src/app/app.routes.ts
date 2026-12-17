@@ -5,6 +5,7 @@ import { PaginaJogar } from './paginas/jogar';
 import { PaginaLaboratorio } from './paginas/laboratorio';
 import { PaginaLeitura } from './paginas/leitura';
 import { PaginaLinguagens } from './paginas/linguagens';
+import { PaginaMeuEstudo } from './paginas/meu-estudo';
 import { PaginaPlayground } from './paginas/playground';
 import { PaginaSnippets } from './paginas/snippets';
 import { PaginaTrilha } from './paginas/trilha';
@@ -20,6 +21,7 @@ export const routes: Routes = [
   { path: 'playground', component: PaginaPlayground },
   { path: 'laboratorio', component: PaginaLaboratorio },
   { path: 'idiomas', component: PaginaIdiomas },
+  { path: 'meu-estudo', component: PaginaMeuEstudo },
   { path: 'trilha/:trilha', component: PaginaTrilha },
   { path: 'leitura/:apelido', component: PaginaLeitura },
   { path: 'jogar/:demo', component: PaginaJogar },
