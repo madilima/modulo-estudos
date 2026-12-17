@@ -4843,7 +4843,7 @@
      "formato": "markdown",
      "titulo": "Ciência de Dados: programação em R",
      "resumo": "Material de estudo de ciência de dados com a linguagem R: teoria, exemplos que rodam, exercícios e projetos.",
-     "palavras": 397,
+     "palavras": 446,
      "minutos": 2,
      "grupo": "Visão geral"
     },
@@ -4948,6 +4948,16 @@
      "grupo": "Capítulos"
     },
     {
+     "apelido": "ciencia-de-dados-linguagem-r-capitulos-11-limpeza-e-tratamento-de-dados",
+     "caminho": "ciencia-de-dados/linguagem-r/capitulos/11-limpeza-e-tratamento-de-dados.md",
+     "formato": "markdown",
+     "titulo": "Capítulo 11: limpeza e tratamento de dados",
+     "resumo": "Antes de qualquer gráfico ou modelo, os dados precisam ser confiáveis. Base real chega com cadastro digitado de jeitos diferentes (\"F\", \"Fem\", \"Feminino\"), campos vazios, idades…",
+     "palavras": 2726,
+     "minutos": 14,
+     "grupo": "Capítulos"
+    },
+    {
      "apelido": "ciencia-de-dados-linguagem-r-exercicios-lista-01-basico",
      "caminho": "ciencia-de-dados/linguagem-r/exercicios/lista-01-basico.md",
      "formato": "markdown",
@@ -4966,9 +4976,29 @@
      "palavras": 171,
      "minutos": 1,
      "grupo": "Exercícios"
+    },
+    {
+     "apelido": "ciencia-de-dados-linguagem-r-exercicios-lista-02-tempo-enunciado",
+     "caminho": "ciencia-de-dados/linguagem-r/exercicios/lista-02-tempo-enunciado.md",
+     "formato": "markdown",
+     "titulo": "Lista 02: tratar os dados de tempo.csv (enunciado)",
+     "resumo": "A base dados/tempo.csv registra, a cada dia, o tempo e se foi possível jogar ao ar livre. Separador: ponto e vírgula.",
+     "palavras": 201,
+     "minutos": 1,
+     "grupo": "Exercícios"
+    },
+    {
+     "apelido": "ciencia-de-dados-linguagem-r-exercicios-lista-02-tempo",
+     "caminho": "ciencia-de-dados/linguagem-r/exercicios/lista-02-tempo.md",
+     "formato": "markdown",
+     "titulo": "Lista 02: tratar os dados de tempo.csv (solução)",
+     "resumo": "Solução comentada do enunciado. O código completo, pronto para rodar, está em lista-02-tempo.R. A teoria está no capítulo 11.",
+     "palavras": 811,
+     "minutos": 4,
+     "grupo": "Exercícios"
     }
    ],
-   "minutos": 89,
+   "minutos": 108,
    "totalTrechos": 5
   },
   {

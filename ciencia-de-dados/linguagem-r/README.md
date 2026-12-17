@@ -8,9 +8,9 @@ Material de estudo de ciência de dados com a linguagem **R**: teoria, exemplos 
 
 | Pasta | O que guarda |
 |-------|--------------|
-| [capitulos/](capitulos/) | O conteúdo, em dez capítulos, com a saída real de cada bloco de código |
+| [capitulos/](capitulos/) | O conteúdo, em onze capítulos, com a saída real de cada bloco de código |
 | [exemplos/](exemplos/) | Arquivos completos usados nos capítulos, como o relatório [`relatorio-vendas.Rmd`](exemplos/relatorio-vendas.Rmd) |
-| [dados/](dados/) | Bases pequenas usadas nos exemplos: vendas de três lojas, cadastro das lojas e clientes em JSON |
+| [dados/](dados/) | Bases pequenas usadas nos exemplos: vendas de três lojas, cadastro das lojas, clientes em JSON e as bases de estudo de limpeza (`Churn.csv` e `tempo.csv`) |
 | [exercicios/](exercicios/) | Exercícios e gabaritos |
 
 ## Exercícios
@@ -18,6 +18,7 @@ Material de estudo de ciência de dados com a linguagem **R**: teoria, exemplos 
 | Lista | Enunciado | Solução comentada | Código |
 |-------|-----------|-------------------|--------|
 | 01: primeiros passos (variáveis, vetores, data frames, `plot`) | [enunciado](exercicios/lista-01-enunciado.md) | [solução](exercicios/lista-01-basico.md) | [lista-01-basico.R](exercicios/lista-01-basico.R) |
+| 02: tratar os dados de `tempo.csv` (domínio, `NA`, moda e mediana) | [enunciado](exercicios/lista-02-tempo-enunciado.md) | [solução](exercicios/lista-02-tempo.md) | [lista-02-tempo.R](exercicios/lista-02-tempo.R) |
 
 ## Índice (ordem sugerida de estudo)
 
@@ -33,6 +34,7 @@ Material de estudo de ciência de dados com a linguagem **R**: teoria, exemplos 
 | 8 | Modelos (regressão, classificação) com `tidymodels` | [08-modelos-tidymodels.md](capitulos/08-modelos-tidymodels.md) |
 | 9 | Relatórios com R Markdown / Quarto | [09-relatorios-rmarkdown-quarto.md](capitulos/09-relatorios-rmarkdown-quarto.md) |
 | 10 | Guia rápido: atalhos, armadilhas, R para quem vem do Python, onde continuar | [10-guia-rapido-e-armadilhas.md](capitulos/10-guia-rapido-e-armadilhas.md) |
+| 11 | **Limpeza e tratamento de dados**: `NA`, padronização de categorias, domínio, duplicados e outliers (base Churn) | [11-limpeza-e-tratamento-de-dados.md](capitulos/11-limpeza-e-tratamento-de-dados.md) |
 
 Todas as saídas dos capítulos são reais: cada bloco foi executado no R 4.6.2, com `dplyr` 1.1, `ggplot2` 4 e `tidymodels` 1.
 
