@@ -99,7 +99,7 @@
   color-scheme: dark;
 
   --fundo: #04132b;
-  --moldura: #000e26;
+  --moldura: #0e2142; /* um degrau mais claro que o fundo, para o menu se destacar */
   --mesa: #04132b;
   --cartao: #111f38;
   --superficie: #1c2a43;
