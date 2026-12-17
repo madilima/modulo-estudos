@@ -106,7 +106,7 @@ export class PaginaInicio {
       },
       {
         rotulo: 'Trilhas',
-        numero: this.indice.topicos.length,
+        numero: this.indice.topicos.filter((topico) => topico.area !== 'idiomas').length,
         texto: 'Do HTML ao COBOL, passando por ciência de dados',
         icone: 'trilha',
         cor: 'lilas',
@@ -138,18 +138,20 @@ export class PaginaInicio {
 
   protected readonly areaAtiva = signal('todas');
   protected readonly todasAbertas = signal(false);
-  protected readonly totalTrilhas = this.indice.topicos.length;
+  // Os idiomas têm página própria (Bônus: Idiomas), então ficam fora desta lista.
+  private readonly trilhas = this.indice.topicos.filter((topico) => topico.area !== 'idiomas');
+  protected readonly totalTrilhas = this.trilhas.length;
 
-  protected readonly areas = [{ id: 'todas', titulo: 'Todas' }, ...this.indice.areas].map((area) => ({
-    ...area,
-    total:
-      area.id === 'todas'
-        ? this.indice.topicos.length
-        : this.indice.topicos.filter((topico) => topico.area === area.id).length,
-  }));
+  protected readonly areas = [{ id: 'todas', titulo: 'Todas' }, ...this.indice.areas]
+    .filter((area) => area.id !== 'idiomas')
+    .map((area) => ({
+      ...area,
+      total:
+        area.id === 'todas' ? this.trilhas.length : this.trilhas.filter((topico) => topico.area === area.id).length,
+    }));
 
   private readonly daArea = computed(() =>
-    this.indice.topicos.filter((topico) => this.areaAtiva() === 'todas' || topico.area === this.areaAtiva()),
+    this.trilhas.filter((topico) => this.areaAtiva() === 'todas' || topico.area === this.areaAtiva()),
   );
 
   /** Com uma área escolhida a lista já é curta: o corte só vale em "Todas". */

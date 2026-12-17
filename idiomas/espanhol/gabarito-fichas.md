@@ -526,3 +526,239 @@ Teoria: [09-verbos-gustar.md](09-verbos-gustar.md)
 10. Esos pantalones te quedan grandes.
 11. A ti te sientan (te quedan) muy bien los sombreros, Amalia.
 12. ¿Le apetece a usted un gazpacho, Matías? —No, gracias. Me duele el estómago.
+
+---
+
+## 10. Pretérito indefinido irregular — *Pasado Simple teoría verbos regulares e irregulares.pdf* (Unidades 17 e 18)
+
+Teoria: [10-preterito-indefinido.md](10-preterito-indefinido.md). As respostas da Unidade 17 (regulares) estão em [preterito_indefinido_regulares.md](preterito_indefinido_regulares.md). *Pasado simple verbos regulares.pdf* é a mesma Unidade 17.
+
+**Unidade 18 · A** — O dia da Virginia
+1. se levantó
+2. Desayunó
+3. Cogió
+4. Tuvo
+5. Comió
+6. Salió
+7. pasó / compró
+8. Volvió
+9. Cenó
+10. Se acostó
+
+**B** — Forme frases
+1. Roberto no hizo los deberes.
+2. El profesor nos explicó los verbos irregulares.
+3. Yo hice la cena.
+4. Carmen pidió una ensalada.
+5. Nosotros estuvimos en Sevilla.
+6. ¿Vd. comió paella en la playa?
+7. ¿Tú leíste el periódico ayer?
+8. ¿Dónde estuvisteis el sábado?
+9. ¿A qué hora vino el médico?
+10. Ayer ella no fue a clase porque no pudo.
+11. Este puente lo construyeron los romanos.
+12. El testigo no dijo la verdad.
+13. Yo no le dije nada a Teresa.
+14. Yo busqué el gato, pero no lo encontré.
+15. Los niños leyeron todos los cuentos.
+16. El año pasado nosotros tuvimos un accidente.
+
+**C** — Perguntas para um cantor
+1. ¿Cuándo empezaste a cantar?
+2. ¿Cuál fue tu primera canción de éxito?
+3. ¿Dónde conociste a tu primera mujer?
+4. ¿Por qué te separaste de tu segunda mujer?
+5. ¿Cuándo te casaste por última vez?
+6. ¿Dónde fuiste de vacaciones el verano pasado?
+7. ¿Dónde estuviste cantando anoche?
+
+**D** — Infinitivo
+1. decir · 2. poner · 3. pedir · 4. caer · 5. estar · 6. querer · 7. venir · 8. hacer · 9. tener · 10. jugar · 11. leer · 12. decir · 13. ir **ou** ser · 14. querer
+
+**E** — Diálogo
+(ejemplo) estuviste · 1. fuimos · 2. gustó · 3. me gustaron · 4. disfrutó · 5. estuvisteis · 6. Pasamos · 7. aprendiste · 8. aprendió · 9. tuviste · 10. pasé
+
+**F** — Frida Kahlo
+1. nació · 2. tuvo · 3. pasó · 4. empezó · 5. se casó · 6. se divorció · 7. Hizo · 8. conoció · 9. se casó · 10. Murió
+
+---
+
+## 11. Pretérito perfecto — *DOC-20240417-WA0020..pdf* (Unidade 24)
+
+Teoria: [11-preterito-perfecto.md](11-preterito-perfecto.md)
+
+**A** — Relacione (pela cena de cada desenho)
+1. O rapaz pensando no ônibus que perdeu → *Hoy he llegado tarde a clase porque he perdido el autobús.* (ejemplo)
+2. O homem com a camiseta "ITALIA" → *Luis ha estado en Italia varias veces.*
+3. O casal com o bebê → *Ángel y Susi han tenido un niño.*
+4. O homem na cozinha, junto da cafeteira → *Todavía no he desayunado, voy a desayunar.*
+5. O homem mostrando os bilhetes → *Juan ya ha comprado los billetes para el viaje a Canarias.*
+
+**B**
+1. ha empezado · 2. se ha levantado · 3. ha trabajado · 4. se han casado · 5. habéis escrito · 6. han vuelto · 7. ha conocido · 8. he dicho · 9. he comido · 10. hemos recibido · 11. han ido · 12. he abierto · 13. has bebido · 14. ha vivido · 15. hemos encontrado · 16. has puesto
+
+**C** — Enquete
+1. ¿Has fumado alguna vez?
+2. ¿Has bebido alcohol alguna vez?
+3. ¿Has trabajado alguna vez?
+4. ¿Has viajado al extranjero alguna vez?
+5. ¿Has escrito poesía / una novela alguna vez?
+6. ¿Has tenido un accidente alguna vez?
+7. ¿Has escalado una montaña alguna vez?
+8. ¿Has ido a una discoteca alguna vez?
+9. ¿Has estado en la cárcel alguna vez?
+
+**D** — Tarefas da casa
+1. ¿Has comprado ya el pan?
+2. ¿Has ido ya al banco?
+3. ¿Has pasado ya la aspiradora?
+4. ¿Has fregado ya los platos?
+5. ¿Has llamado ya al fontanero?
+6. ¿Has tendido ya la ropa?
+7. ¿Has planchado ya las camisas?
+
+**E**
+1. ha hecho · 2. he llegado · 3. ha ganado · 4. has abierto · 5. ha empezado · 6. ha dicho · 7. he comido (ou *hemos comido*) · 8. ¿Has estado · 9. ha ido
+
+**F** — O dia da Rosa
+1. he podido · 2. Me he levantado · 3. he desayunado · 4. he preparado · 5. hemos salido · 6. hemos llegado · 7. he estado · 8. he ido · 9. he hecho · 10. he salido · 11. me he sentado
+
+**G** — Presente ou perfecto
+1. salgo · nos hemos quedado
+2. has hecho · he ido
+3. me levanto · escribo · miro · como · he comido · ha invitado
+4. ha viajado · viaja
+
+---
+
+## 12. Pretérito imperfecto — *Pasado imperfecto teoría y ejercicios.pdf* (Unidade 27)
+
+Teoria: [12-preterito-imperfecto.md](12-preterito-imperfecto.md)
+
+**A**
+1. jugaba · 2. gustaban · 3. era / tenía · 4. era / llevaba · 5. dolía · 6. iba · 7. podían
+
+**B**
+1. iba (hábito: *todos los domingos*) · 2. era / vivían · 3. era · 4. tenía / trajeron · 5. llegaron · 6. fuimos / estaba · 7. iba / eran · 8. era · 9. llamaron · 10. éramos / regalaba
+
+**C** — Resposta livre. Modelo: *Cuando yo tenía 10 años, vivía en..., iba al colegio en bici, me gustaba...*
+
+---
+
+## 13. Pretérito pluscuamperfecto — *pasado pluscuamperfecto.pdf* (Unidade 19)
+
+Teoria: [13-pluscuamperfecto.md](13-pluscuamperfecto.md)
+
+**Diálogo**
+1. había dejado · 2. había discutido · 3. había despedido · 4. había quitado
+
+**A**
+1. Cuando entramos en el cine, la película ya había empezado. (ejemplo)
+2. Cuando conocí a mi marido, ya había hecho la tesis doctoral.
+3. Cuando empecé a trabajar en esta empresa, ya había tenido un hijo.
+4. Cuando nosotros llegamos, ellos ya habían comido.
+5. Cuando Joaquín llamó, Luis ya había telefoneado para dar la noticia.
+6. Cuando ellos fueron a Francia, yo ya había vuelto.
+7. Cuando Fernando la llamó para invitarla al cine, Julia ya había quedado con sus amigos.
+8. Cuando llegó la policía, los ladrones ya habían escapado por la ventana.
+9. Cuando nosotros llegamos, Susana ya había salido a comprar.
+10. Cuando Rosa me llamó, yo ya me había enterado de la boda.
+
+**B**
+1. había conocido · le habían subido · se había comprado
+2. había probado
+3. habían viajado
+4. había visto
+5. había desaparecido
+6. se había perdido · había vuelto
+7. habíamos visto
+8. había visto
+9. había terminado
+10. había dejado
+
+**C** — Antes de vir para a Espanha
+1. Nunca habían visto la nieve.
+2. Nunca habían probado la paella.
+3. Nunca se habían comprado un abrigo.
+4. Nunca habían oído hablar en catalán.
+5. Nunca habían tomado doce uvas en Nochevieja.
+6. Nunca habían montado en metro.
+7. Nunca habían jugado al mus.
+8. Nunca habían visto el Museo del Prado.
+
+---
+
+## 14. *Ir a* + infinitivo — *Ir A infinitivo.pdf* (Unidade 21)
+
+Teoria: [14-ir-a-infinitivo.md](14-ir-a-infinitivo.md)
+
+**Relacione** — a) a moça no computador · b) a moça na cama · c) o casal diante da TV · d) o homem no chuveiro
+
+**A**
+1. Eva va a apuntarse a un gimnasio. (ejemplo)
+2. Mi hermano va a casarse este verano.
+3. ¿Vd. va a ver el Museo del Prado?
+4. Nosotros vamos a ir de viaje a Cuba.
+5. ¿Tú vas a ver el partido de fútbol en la tele?
+6. Yo voy a dar una vuelta con Maribel.
+7. Ellos no van a ir de vacaciones este año.
+8. ¿Tú vas a ducharte ahora?
+9. Nosotros vamos a comer en un restaurante el domingo.
+
+**B**
+1. c — Me duele la cabeza. Voy a tomar una aspirina.
+2. d — Hace calor en esta habitación. Voy a abrir la ventana.
+3. e — Las plantas están secas. Voy a regarlas.
+4. f — Ana no entiende la gramática. Va a preguntar al profesor.
+5. a — Su coche no funciona. Va a llamar al mecánico.
+6. g — Mi madre no está bien. Voy a ir a verla.
+7. b — Carlos está muy cansado. Va a acostarse.
+
+**C** — Resposta livre.
+
+---
+
+## 15. Futuro simple — *Futuro Simple.pdf* (Unidade 25)
+
+Teoria: [15-futuro-simple.md](15-futuro-simple.md)
+
+**A**
+1. volveré (ejemplo) · 2. compraré · 3. ganará · 4. iremos (ou *iré*)
+
+**B**
+1. No, lo limpiaré esta tarde. (ejemplo)
+2. No, los llamaré más tarde.
+3. No, lo compraré luego.
+4. No, la haré dentro de una hora.
+5. No, lo abriré mañana.
+6. No, la veré el sábado que viene.
+
+**C** — Resposta livre.
+
+---
+
+## 16. Condicional simple — *Condicional simple.pdf* (Unidade 60)
+
+Teoria: [16-condicional-simple.md](16-condicional-simple.md)
+
+**60.1**
+1. estaría · 2. estaríamos · 3. sería · 4. tocaríais · 5. vivirían · 6. trabajaría · 7. me sentiría · 8. hablaría · 9. jugarías · 10. correríamos
+
+**60.2**
+1. Nos gustaría · 2. le encantaría · 3. A mí no me gustaría · 4. ¿Les gustaría (a ustedes) · 5. preferiría · 6. les encantaría · 7. preferiríamos · 8. bebería
+
+**60.3**
+1. gustaría · 2. encanta · 3. Preferiría · 4. gustaría · 5. encanta · 6. gusta · 7. Prefiero · 8. encantaría
+
+**60.4**
+1. Deberíais · 2. Sería · 3. dormiría · 4. estudiaría · 5. buscaría · 6. deberías · 7. iría · 8. Deberíais · 9. Sería · 10. hablaría / pediría
+
+---
+
+## 17. *Tener que* / *hay que* — *tener hay que.pdf* (Unidade 20)
+
+Teoria: [17-tener-que-hay-que.md](17-tener-que-hay-que.md)
+
+1. hay que (ejemplo) · 2. hay que · 3. tengo que · 4. tienes que · 5. tienes · 6. tenéis
+
+(Nos itens 5 e 6 o *que* já vem impresso depois do espaço.)

@@ -29,6 +29,9 @@ const areas = [
   { id: "dados", titulo: "Ciência de dados" },
   { id: "fundamentos", titulo: "Fundamentos" },
   { id: "extras", titulo: "Projetos & extras" },
+  // Fica fora da lista de trilhas da página inicial: tem página própria
+  // no menu lateral, "Bônus: Idiomas".
+  { id: "idiomas", titulo: "Bônus: Idiomas" },
 ];
 
 // ---------------------------------------------------------------------------
@@ -1238,12 +1241,20 @@ const topicos = [
     id: "espanhol",
     titulo: "Espanhol",
     sigla: "ES",
-    area: "extras",
-    subtitulo: "Gramática básica (A1/A2)",
+    area: "idiomas",
+    subtitulo: "Gramática do A1 ao B1",
     descricao:
-      "Resumos feitos a partir das fichas de aula, com exemplos extras, dicas para quem fala português e exercícios com gabarito.",
-    destaques: ["Artigos", "Demonstrativos", "Possessivos", "Verbos regulares", "Reflexivos", "Gustar"],
-    projetos: [],
+      "Resumos feitos a partir das fichas de aula, com exemplos extras, dicas para quem fala português, exercícios com gabarito e um quiz para praticar.",
+    destaques: ["Artigos", "Presente", "Reflexivos", "Gustar", "Passados", "Futuro", "Condicional", "Quiz"],
+    projetos: [
+      {
+        nome: "¡Olé! Quiz de espanhol (jogo)",
+        descricao: "107 perguntas de múltipla escolha em 14 temas, com explicação da regra a cada resposta e rodada só com os erros.",
+        caminho: "jogos/quiz-espanhol/",
+        tecnologias: ["HTML", "CSS", "JavaScript"],
+        demo: "quiz-espanhol",
+      },
+    ],
     trechos: [],
   },
 ];
@@ -1273,6 +1284,7 @@ const regras = [
   ["jogos/flexbox-miau/", "html-css", "Flexbox Miau"],
   ["jogos/miau-py/", "python", "Miau.py (jogo)"],
   ["jogos/cafe-com-bug/", "java", "Café com Bug (jogo)"],
+  ["jogos/quiz-espanhol/", "espanhol", "Quiz (jogo)"],
   ["front-end/javascript/", "javascript"],
   ["projetos/exemplos/javascript/", "javascript", "Projetos"],
   ["front-end/typescript/", "typescript"],
@@ -1499,6 +1511,23 @@ const demos = [
     ],
     leitura: "jogos/cafe-com-bug/README.md",
     progresso: { chave: "cafe-com-bug:v1", total: 30 },
+  },
+  {
+    id: "quiz-espanhol",
+    titulo: "¡Olé! Quiz de espanhol",
+    categoria: "jogo",
+    descricao:
+      "107 perguntas para praticar espanhol: artigos, presente, reflexivos, gustar, os passados, futuro, condicional e falsos amigos.",
+    caminho: "jogos/quiz-espanhol/index.html",
+    tecnologias: ["Espanhol", "JavaScript"],
+    comoUsar: [
+      "Marque os temas e escolha 10, 20 ou todas as perguntas.",
+      "Responda com o mouse ou com as teclas 1 a 4; Enter passa para a próxima.",
+      "Cada resposta mostra a regra; no fim dá para refazer só os erros.",
+      "As perguntas que você ainda não acertou entram primeiro; o progresso fica salvo no navegador.",
+    ],
+    leitura: "jogos/quiz-espanhol/README.md",
+    progresso: { chave: "quiz-espanhol:v1", total: 107 },
   },
 
   // ----- animações e experiências -----

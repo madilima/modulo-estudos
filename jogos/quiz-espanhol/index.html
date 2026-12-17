@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¡Olé! Quiz de espanhol</title>
+<meta name="description" content="Quiz para praticar gramática e vocabulário de espanhol: artigos, verbos, passados, futuro, condicional e falsos amigos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <h1 class="logo"><span class="logo__exclamacao" aria-hidden="true">¡</span>Olé<span class="logo__exclamacao" aria-hidden="true">!</span> <small>Quiz de espanhol</small></h1>
+  <p class="placar" id="placar-geral" aria-live="polite"></p>
+</header>
+
+<main>
+  <!-- ============ Início: escolher temas ============ -->
+  <section id="tela-inicio" class="tela">
+    <div class="cartao">
+      <h2>Escolha os temas</h2>
+      <p class="sub">Cada rodada sorteia perguntas dos temas marcados. Errou? A explicação aparece na hora.</p>
+
+      <div class="temas" id="temas" role="group" aria-label="Temas"></div>
+      <div class="atalhos">
+        <button type="button" class="link" id="marcar-todos">Marcar todos</button>
+        <button type="button" class="link" id="desmarcar-todos">Desmarcar todos</button>
+      </div>
+
+      <fieldset class="tamanho">
+        <legend>Perguntas por rodada</legend>
+        <label><input type="radio" name="tamanho" value="10" checked> 10</label>
+        <label><input type="radio" name="tamanho" value="20"> 20</label>
+        <label><input type="radio" name="tamanho" value="0"> Todas</label>
+      </fieldset>
+
+      <button type="button" class="botao botao--grande" id="comecar">¡Vamos!</button>
+      <p class="aviso" id="aviso-temas" hidden>Marque pelo menos um tema.</p>
+    </div>
+  </section>
+
+  <!-- ============ Pergunta ============ -->
+  <section id="tela-pergunta" class="tela" hidden>
+    <div class="cartao">
+      <div class="barra-topo">
+        <span id="contador" class="contador"></span>
+        <span id="sequencia" class="sequencia" aria-live="polite"></span>
+      </div>
+      <div class="barra" aria-hidden="true"><i id="barra"></i></div>
+
+      <p class="tema" id="tema-atual"></p>
+      <h2 class="frase" id="frase" lang="es"></h2>
+
+      <div class="opcoes" id="opcoes" lang="es"></div>
+
+      <div class="retorno" id="retorno" hidden aria-live="polite">
+        <strong id="retorno-titulo"></strong>
+        <p id="retorno-texto"></p>
+      </div>
+
+      <div class="acoes">
+        <button type="button" class="link" id="sair">Sair da rodada</button>
+        <button type="button" class="botao" id="proxima" hidden>Siguiente →</button>
+      </div>
+      <p class="dica-teclado">Teclas <kbd>1</kbd>–<kbd>4</kbd> respondem, <kbd>Enter</kbd> avança.</p>
+    </div>
+  </section>
+
+  <!-- ============ Resultado ============ -->
+  <section id="tela-fim" class="tela" hidden>
+    <div class="cartao">
+      <p class="medalha" id="medalha" aria-hidden="true"></p>
+      <h2 id="fim-titulo"></h2>
+      <p class="sub" id="fim-texto"></p>
+
+      <div id="revisao" class="revisao"></div>
+
+      <div class="acoes acoes--centro">
+        <button type="button" class="botao" id="de-novo">Jugar otra vez</button>
+        <button type="button" class="botao botao--suave" id="refazer-erros">Refazer os erros</button>
+        <button type="button" class="link" id="voltar">Trocar temas</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pe">
+  As regras de cada tema estão nas aulas de espanhol do Caderno Tech (pasta <code>idiomas/espanhol</code>).
+  <button type="button" class="link" id="zerar">Zerar progresso</button>
+</footer>
+
+<script src="perguntas.js"></script>
+<script src="jogo.js"></script>
+</body>
+</html>

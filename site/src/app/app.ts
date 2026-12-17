@@ -53,7 +53,18 @@ export class App {
     { initialValue: this.router.url },
   );
 
-  protected readonly secaoAtual = computed(() => secaoDoEndereco(this.endereco(), this.dados.jogo));
+  protected readonly secaoAtual = computed(() =>
+    this.ehDeIdioma(this.endereco()) ? 'idiomas' : secaoDoEndereco(this.endereco(), this.dados.jogo),
+  );
+
+  /** Trilhas e leituras de idioma acendem "Bônus: Idiomas" no menu, não "Tópicos de Estudo". */
+  private ehDeIdioma(url: string): boolean {
+    const partes = url.split(/[?#]/)[0].match(/^\/(trilha|leitura)\/([^/]+)/);
+    if (!partes) return false;
+    const id = decodeURIComponent(partes[2]);
+    const trilha = partes[1] === 'trilha' ? id : this.dados.leitura(id)?.topico;
+    return this.dados.topico(trilha)?.area === 'idiomas';
+  }
 
   protected readonly escuro = computed(() => this.tema.atual() === 'escuro');
   protected readonly totalSalvos = computed(() => this.estudo.salvos().length);

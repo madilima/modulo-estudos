@@ -1,0 +1,49 @@
+<!-- ============ Abertura ============ -->
+<section class="faixa">
+  <div class="envolucro pilha" style="--vao: 1.25rem">
+    <div class="abertura abertura--com-placar">
+      <div class="abertura__texto">
+        <span><span class="etiqueta etiqueta--lilas">● Bônus · além da programação</span></span>
+        <h1 class="titulo-pagina">Bônus: <span class="marca-texto">idiomas</span></h1>
+        <p class="texto-grande">
+          Resumos de gramática, exemplos e exercícios com gabarito para estudar línguas estrangeiras, no mesmo
+          formato das trilhas de programação.
+        </p>
+      </div>
+      <div class="placar">
+        <span class="rotulo">Neste bônus</span>
+        <span class="placar__numero">{{ placar.numero }}</span>
+        <span class="mono texto-pequeno">{{ placar.textos }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Trilhas de idioma ============ -->
+<div class="envolucro conteudo">
+  <section class="secao">
+    <div class="secao-cabeca">
+      <h2 class="titulo-secao">Trilhas</h2>
+    </div>
+    <div class="lista-trilhas">
+      @for (topico of trilhas; track topico.id) {
+        <article [cartaoTopico]="topico"></article>
+      }
+    </div>
+  </section>
+
+  <section class="faixa-final">
+    <div class="pilha" style="--vao: 0.75rem">
+      <span><span class="etiqueta etiqueta--neutro">Para praticar</span></span>
+      <h2 class="titulo-pagina" style="font-size: 1.75rem" translate="no">¡Olé! Quiz de espanhol</h2>
+      <p class="texto-grande">
+        107 perguntas sobre os temas das aulas, com a explicação da regra a cada resposta e uma rodada só com os
+        erros no final.
+      </p>
+    </div>
+    <div class="pilha" style="--vao: 0.75rem">
+      <a class="botao botao--primario botao--bloco" link="/jogar/quiz-espanhol">Jogar o quiz <svg icone="jogo"></svg></a>
+      <a class="botao botao--bloco" link="/trilha/espanhol">Ver as aulas <svg icone="livro"></svg></a>
+    </div>
+  </section>
+</div>

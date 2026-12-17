@@ -3,8 +3,12 @@
   <section class="faixa">
     <div class="envolucro pilha" style="--vao: 1rem">
       <nav class="caminho" aria-label="Você está em">
-        <a link="/">Tópicos de Estudo</a><span>/</span>
-        <span>{{ area()?.titulo }}</span><span>/</span>
+        @if (topico.area === 'idiomas') {
+          <a link="/idiomas">Bônus: Idiomas</a><span>/</span>
+        } @else {
+          <a link="/">Tópicos de Estudo</a><span>/</span>
+          <span>{{ area()?.titulo }}</span><span>/</span>
+        }
         <span class="etiqueta etiqueta--lilas">Trilha {{ topico.numero }}</span>
       </nav>
       <div class="trilha-topo">

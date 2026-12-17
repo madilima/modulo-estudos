@@ -15,6 +15,7 @@ export function SECOES(jogo: Demo | undefined): Secao[] {
     { id: 'snippets', titulo: 'Snippets & Exemplos', link: '/snippets', icone: 'chaves' },
     { id: 'playground', titulo: 'Playground Interativo', link: '/playground', icone: 'brilho' },
     { id: 'laboratorio', titulo: 'Laboratório JS', link: '/laboratorio', icone: 'terminal' },
+    { id: 'idiomas', titulo: 'Bônus: Idiomas', link: '/idiomas', icone: 'globo' },
   ];
 
   if (jogo) secoes.push({ id: 'jogo', titulo: 'Mini-jogo', link: '/jogar/' + jogo.id, icone: 'jogo' });
@@ -32,5 +33,6 @@ export function secaoDoEndereco(url: string, jogo: Demo | undefined): string {
   if (caminho.startsWith('/snippets')) return 'snippets';
   if (caminho.startsWith('/playground')) return 'playground';
   if (caminho.startsWith('/laboratorio')) return 'laboratorio';
+  if (caminho.startsWith('/idiomas')) return 'idiomas';
   return 'topicos';
 }

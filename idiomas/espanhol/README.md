@@ -1,4 +1,4 @@
-# Espanhol — Gramática Básica (A1/A2)
+# Espanhol — Gramática (A1/A2/B1)
 
 Resumos feitos a partir das fichas de aula, com exemplos extras, dicas para quem fala português e exercícios com gabarito.
 
@@ -16,6 +16,14 @@ Resumos feitos a partir das fichas de aula, com exemplos extras, dicas para quem
 | 7 | Presente dos verbos regulares | [07-presente-verbos-regulares.md](07-presente-verbos-regulares.md) |
 | 8 | Verbos reflexivos — *me levanto, te duchas* | [08-verbos-reflexivos.md](08-verbos-reflexivos.md) |
 | 9 | Verbos como *gustar* — *me gusta, me duele* | [09-verbos-gustar.md](09-verbos-gustar.md) |
+| 10 | Pretérito indefinido — *ayer comí, fui, hice* (regulares e irregulares) | [10-preterito-indefinido.md](10-preterito-indefinido.md) |
+| 11 | Pretérito perfecto — *hoy he comido, nunca he estado* | [11-preterito-perfecto.md](11-preterito-perfecto.md) |
+| 12 | Pretérito imperfecto — *antes iba, cuando era niña* | [12-preterito-imperfecto.md](12-preterito-imperfecto.md) |
+| 13 | Pretérito pluscuamperfecto — *ya se había ido* | [13-pluscuamperfecto.md](13-pluscuamperfecto.md) |
+| 14 | *Ir a* + infinitivo — *voy a salir* | [14-ir-a-infinitivo.md](14-ir-a-infinitivo.md) |
+| 15 | Futuro simple — *mañana lloverá* | [15-futuro-simple.md](15-futuro-simple.md) |
+| 16 | Condicional simple — *me gustaría, deberías* | [16-condicional-simple.md](16-condicional-simple.md) |
+| 17 | Obrigação — *tener que* / *hay que* | [17-tener-que-hay-que.md](17-tener-que-hay-que.md) |
 | ✔ | Gabarito dos exercícios das fichas (PDFs) | [gabarito-fichas.md](gabarito-fichas.md) |
 
 Legenda usada nos arquivos:

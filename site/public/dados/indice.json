@@ -32,6 +32,10 @@
   {
    "id": "extras",
    "titulo": "Projetos & extras"
+  },
+  {
+   "id": "idiomas",
+   "titulo": "Bônus: Idiomas"
   }
  ],
  "topicos": [
@@ -5409,27 +5413,43 @@
    "id": "espanhol",
    "titulo": "Espanhol",
    "sigla": "ES",
-   "area": "extras",
-   "subtitulo": "Gramática básica (A1/A2)",
-   "descricao": "Resumos feitos a partir das fichas de aula, com exemplos extras, dicas para quem fala português e exercícios com gabarito.",
+   "area": "idiomas",
+   "subtitulo": "Gramática do A1 ao B1",
+   "descricao": "Resumos feitos a partir das fichas de aula, com exemplos extras, dicas para quem fala português, exercícios com gabarito e um quiz para praticar.",
    "destaques": [
     "Artigos",
-    "Demonstrativos",
-    "Possessivos",
-    "Verbos regulares",
+    "Presente",
     "Reflexivos",
-    "Gustar"
+    "Gustar",
+    "Passados",
+    "Futuro",
+    "Condicional",
+    "Quiz"
    ],
-   "projetos": [],
+   "projetos": [
+    {
+     "nome": "¡Olé! Quiz de espanhol (jogo)",
+     "descricao": "107 perguntas de múltipla escolha em 14 temas, com explicação da regra a cada resposta e rodada só com os erros.",
+     "caminho": "jogos/quiz-espanhol/",
+     "tecnologias": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+     ],
+     "demo": "quiz-espanhol",
+     "leitura": "jogos-quiz-espanhol-readme",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/quiz-espanhol"
+    }
+   ],
    "numero": "21",
    "materiais": [
     {
      "apelido": "idiomas-espanhol-readme",
      "caminho": "idiomas/espanhol/README.md",
      "formato": "markdown",
-     "titulo": "Espanhol — Gramática Básica (A1/A2)",
+     "titulo": "Espanhol — Gramática (A1/A2/B1)",
      "resumo": "Resumos feitos a partir das fichas de aula, com exemplos extras, dicas para quem fala português e exercícios com gabarito.",
-     "palavras": 783,
+     "palavras": 890,
      "minutos": 4,
      "grupo": "Visão geral"
     },
@@ -5524,6 +5544,86 @@
      "grupo": "Capítulos"
     },
     {
+     "apelido": "idiomas-espanhol-10-preterito-indefinido",
+     "caminho": "idiomas/espanhol/10-preterito-indefinido.md",
+     "formato": "markdown",
+     "titulo": "Pretérito indefinido — ayer comí, el año pasado fui",
+     "resumo": "É o passado \"fechado\": uma ação que começou e terminou num momento do passado que já acabou. Corresponde ao nosso pretérito perfeito (\"comi\", \"fui\").",
+     "palavras": 963,
+     "minutos": 5,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "idiomas-espanhol-11-preterito-perfecto",
+     "caminho": "idiomas/espanhol/11-preterito-perfecto.md",
+     "formato": "markdown",
+     "titulo": "Pretérito perfecto — hoy he comido, nunca he estado",
+     "resumo": "Passado ligado ao presente: algo que aconteceu dentro de um período que ainda não terminou (hoy, esta semana) ou uma experiência de vida, sem dizer quando.",
+     "palavras": 697,
+     "minutos": 3,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "idiomas-espanhol-12-preterito-imperfecto",
+     "caminho": "idiomas/espanhol/12-preterito-imperfecto.md",
+     "formato": "markdown",
+     "titulo": "Pretérito imperfecto — antes iba, cuando era niña",
+     "resumo": "O passado \"em andamento\": descreve como as coisas eram e o que se fazia habitualmente, sem marcar o fim. Corresponde ao nosso pretérito imperfeito (\"eu ia\", \"era\", \"tinha\").",
+     "palavras": 696,
+     "minutos": 3,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "idiomas-espanhol-13-pluscuamperfecto",
+     "caminho": "idiomas/espanhol/13-pluscuamperfecto.md",
+     "formato": "markdown",
+     "titulo": "Pretérito pluscuamperfecto — cuando llegué, ya se había ido",
+     "resumo": "O \"passado do passado\": uma ação que aconteceu antes de outra ação também passada. Corresponde ao nosso \"tinha feito\" / \"havia feito\".",
+     "palavras": 524,
+     "minutos": 3,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "idiomas-espanhol-14-ir-a-infinitivo",
+     "caminho": "idiomas/espanhol/14-ir-a-infinitivo.md",
+     "formato": "markdown",
+     "titulo": "Ir a + infinitivo — voy a salir, vamos a comer",
+     "resumo": "O futuro mais usado na conversa: fala de planos e intenções, igual ao nosso \"vou sair\", \"vamos comer\". A diferença é a preposição a, que em espanhol é obrigatória.",
+     "palavras": 496,
+     "minutos": 2,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "idiomas-espanhol-15-futuro-simple",
+     "caminho": "idiomas/espanhol/15-futuro-simple.md",
+     "formato": "markdown",
+     "titulo": "Futuro simple — mañana lloverá, el año que viene iré",
+     "resumo": "O futuro \"de uma palavra só\": hablaré, comerás, vivirá. É mais formal que ir a + infinitivo e aparece muito em previsões e promessas.",
+     "palavras": 604,
+     "minutos": 3,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "idiomas-espanhol-16-condicional-simple",
+     "caminho": "idiomas/espanhol/16-condicional-simple.md",
+     "formato": "markdown",
+     "titulo": "Condicional simple — me gustaría, deberías, sería mejor",
+     "resumo": "O \"futuro do pretérito\": trabajaría, comería, viviría. Serve para desejos, conselhos, hipóteses e pedidos educados.",
+     "palavras": 552,
+     "minutos": 3,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "idiomas-espanhol-17-tener-que-hay-que",
+     "caminho": "idiomas/espanhol/17-tener-que-hay-que.md",
+     "formato": "markdown",
+     "titulo": "Tener que / hay que — obrigação",
+     "resumo": "Duas formas de dizer que algo precisa ser feito: uma pessoal e outra geral.",
+     "palavras": 457,
+     "minutos": 2,
+     "grupo": "Capítulos"
+    },
+    {
      "apelido": "idiomas-espanhol-preterito-indefinido-regulares",
      "caminho": "idiomas/espanhol/preterito_indefinido_regulares.md",
      "formato": "markdown",
@@ -5534,17 +5634,27 @@
      "grupo": "Resumos"
     },
     {
+     "apelido": "jogos-quiz-espanhol-readme",
+     "caminho": "jogos/quiz-espanhol/README.md",
+     "formato": "markdown",
+     "titulo": "¡Olé! Quiz de espanhol",
+     "resumo": "Quiz de múltipla escolha para praticar o que está nas aulas de idiomas/espanhol. São 107 perguntas em 14 temas.",
+     "palavras": 327,
+     "minutos": 2,
+     "grupo": "Quiz (jogo)"
+    },
+    {
      "apelido": "idiomas-espanhol-gabarito-fichas",
      "caminho": "idiomas/espanhol/gabarito-fichas.md",
      "formato": "markdown",
      "titulo": "Gabarito — Exercícios das Fichas (PDFs)",
      "resumo": "Respostas dos exercícios dos PDFs da aula, na mesma ordem dos resumos. O item 1 de cada exercício já vem resolvido na ficha, então aparece aqui só como referência.",
-     "palavras": 2719,
-     "minutos": 14,
+     "palavras": 4308,
+     "minutos": 22,
      "grupo": "Questões e revisão"
     }
    ],
-   "minutos": 69,
+   "minutos": 103,
    "totalTrechos": 0
   }
  ],
@@ -7751,6 +7861,30 @@
    },
    "url": "repo/jogos/cafe-com-bug/index.html",
    "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/cafe-com-bug"
+  },
+  {
+   "id": "quiz-espanhol",
+   "titulo": "¡Olé! Quiz de espanhol",
+   "categoria": "jogo",
+   "descricao": "107 perguntas para praticar espanhol: artigos, presente, reflexivos, gustar, os passados, futuro, condicional e falsos amigos.",
+   "caminho": "jogos/quiz-espanhol/index.html",
+   "tecnologias": [
+    "Espanhol",
+    "JavaScript"
+   ],
+   "comoUsar": [
+    "Marque os temas e escolha 10, 20 ou todas as perguntas.",
+    "Responda com o mouse ou com as teclas 1 a 4; Enter passa para a próxima.",
+    "Cada resposta mostra a regra; no fim dá para refazer só os erros.",
+    "As perguntas que você ainda não acertou entram primeiro; o progresso fica salvo no navegador."
+   ],
+   "leitura": "jogos-quiz-espanhol-readme",
+   "progresso": {
+    "chave": "quiz-espanhol:v1",
+    "total": 107
+   },
+   "url": "repo/jogos/quiz-espanhol/index.html",
+   "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/quiz-espanhol"
   },
   {
    "id": "terras-intermedias",
