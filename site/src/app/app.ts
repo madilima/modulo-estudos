@@ -41,7 +41,7 @@ export class App {
 
   protected readonly nome = 'Caderno Tech';
   protected readonly perfil = this.dados.dados.perfil;
-  protected readonly secoes = SECOES(this.dados.jogo);
+  protected readonly secoes = SECOES();
   protected readonly atualizadoEm = dataBr(this.dados.dados.geradoEm);
   protected readonly ano = this.dados.dados.geradoEm.slice(0, 4);
 
@@ -54,7 +54,7 @@ export class App {
   );
 
   protected readonly secaoAtual = computed(() =>
-    this.ehDeIdioma(this.endereco()) ? 'idiomas' : secaoDoEndereco(this.endereco(), this.dados.jogo),
+    this.ehDeIdioma(this.endereco()) ? 'idiomas' : secaoDoEndereco(this.endereco()),
   );
 
   /** Trilhas e leituras de idioma acendem "Bônus: Idiomas" no menu, não "Tópicos de Estudo". */

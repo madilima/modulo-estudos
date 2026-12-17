@@ -91,7 +91,7 @@ export class Busca {
   private readonly campo = viewChild.required<ElementRef<HTMLInputElement>>('campo');
   private readonly lista = viewChild.required<ElementRef<HTMLElement>>('lista');
 
-  protected readonly secoes = SECOES(this.dados.jogo);
+  protected readonly secoes = SECOES();
   protected readonly consulta = signal('');
   protected readonly selecionado = signal(0);
 
