@@ -633,7 +633,9 @@ const ROTULOS_DE_PASTA = {
   pandas: "pandas",
   numpy: "NumPy",
   "coletando-os-dados": "Coletando os dados",
+  "analise-exploratoria": "Análise exploratória",
   "tratando-os-dados": "Tratando os dados",
+  visualizacao: "Visualização",
   "transformando-dados-em-insights": "Transformando dados em insights",
 };
 
@@ -651,6 +653,14 @@ const PESO_DO_GRUPO = {
   "Intermediário": 13,
   "No navegador": 14,
   "Do script ao projeto": 15,
+  // Python para dados: as bibliotecas e depois as etapas de uma análise.
+  "pandas": 20,
+  "NumPy": 21,
+  "Coletando os dados": 22,
+  "Análise exploratória": 23,
+  "Tratando os dados": 24,
+  "Visualização": 25,
+  "Transformando dados em insights": 26,
   "Exemplos": 80,
   "Exercícios": 81,
   "Desafios": 82,
