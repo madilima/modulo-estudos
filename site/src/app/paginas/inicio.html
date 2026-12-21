@@ -126,7 +126,7 @@
   <!-- ============ Perfil ============ -->
   <section>
     <div class="perfil">
-      <span class="perfil__foto" aria-hidden="true">{{ iniciais }}</span>
+      <span class="perfil__foto" translate="no" aria-hidden="true">{{ iniciais }}</span>
       <span class="perfil__texto">
         <strong>{{ perfil.nome }}</strong>
         <span class="texto-pequeno">{{ perfil.papel }}</span>
@@ -188,7 +188,7 @@
                 [disabled]="escolhida() !== null"
                 (click)="responder($index)"
               >
-                <span class="quiz__letra">{{ letras[$index] }}</span><span>{{ opcao }}</span>
+                <span class="quiz__letra" translate="no">{{ letras[$index] }}</span><span>{{ opcao }}</span>
               </button>
             }
           </div>

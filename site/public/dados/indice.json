@@ -4707,6 +4707,16 @@
      "grupo": "Resumos"
     },
     {
+     "apelido": "ciencia-de-dados-fundamentos-caso-dashboard-marketing",
+     "caminho": "ciencia-de-dados/fundamentos/caso-dashboard-marketing.md",
+     "formato": "markdown",
+     "titulo": "Caso Prático — O dashboard de campanhas de um e-commerce",
+     "resumo": "A empresa lançou várias campanhas digitais, mas os dashboards são confusos, cheios de gráficos coloridos e pouco úteis para análise. A gerente quer saber:",
+     "palavras": 971,
+     "minutos": 5,
+     "grupo": "Resumos"
+    },
+    {
      "apelido": "ciencia-de-dados-fundamentos-causalidade-vieses",
      "caminho": "ciencia-de-dados/fundamentos/causalidade-vieses.md",
      "formato": "markdown",
@@ -4852,8 +4862,8 @@
      "formato": "markdown",
      "titulo": "Gráficos, visualização e dashboards",
      "resumo": "Na ciência de dados, o caminho é transformar dados em informação e depois em conhecimento. A visualização é a etapa em que esse conhecimento chega a outra pessoa. Sem ela a anál…",
-     "palavras": 2683,
-     "minutos": 13,
+     "palavras": 2700,
+     "minutos": 14,
      "grupo": "Resumos"
     },
     {
@@ -4865,9 +4875,19 @@
      "palavras": 652,
      "minutos": 3,
      "grupo": "Questões e revisão"
+    },
+    {
+     "apelido": "ciencia-de-dados-fundamentos-quiz-visualizacao-dashboards",
+     "caminho": "ciencia-de-dados/fundamentos/quiz_visualizacao_dashboards.md",
+     "formato": "markdown",
+     "titulo": "Quiz: Visualização de Dados e Dashboards",
+     "resumo": "",
+     "palavras": 970,
+     "minutos": 5,
+     "grupo": "Questões e revisão"
     }
    ],
-   "minutos": 130,
+   "minutos": 141,
    "totalTrechos": 0
   },
   {
@@ -4876,7 +4896,7 @@
    "sigla": "R",
    "area": "dados",
    "subtitulo": "Os mesmos conceitos, outra ferramenta",
-   "descricao": "Ciência de dados na linguagem R em dez capítulos com as saídas reais de cada bloco: tipos e estruturas, funções, importação de dados, dplyr e tidyr, ggplot2, estatística, modelos com tidymodels e relatórios em R Markdown e Quarto. Termina com um guia de armadilhas e de R para quem vem do Python.",
+   "descricao": "Ciência de dados na linguagem R em doze capítulos com as saídas reais de cada bloco: tipos e estruturas, funções, importação de dados, dplyr e tidyr, ggplot2, estatística, modelos com tidymodels e relatórios em R Markdown e Quarto. Traz também um guia de armadilhas e de R para quem vem do Python, limpeza de dados e os gráficos do R base.",
    "destaques": [
     "Vetores e data frames",
     "dplyr",
@@ -4905,7 +4925,7 @@
      "formato": "markdown",
      "titulo": "Ciência de Dados: programação em R",
      "resumo": "Material de estudo de ciência de dados com a linguagem R: teoria, exemplos que rodam, exercícios e projetos.",
-     "palavras": 446,
+     "palavras": 463,
      "minutos": 2,
      "grupo": "Visão geral"
     },
@@ -5015,8 +5035,18 @@
      "formato": "markdown",
      "titulo": "Capítulo 11: limpeza e tratamento de dados",
      "resumo": "Antes de qualquer gráfico ou modelo, os dados precisam ser confiáveis. Base real chega com cadastro digitado de jeitos diferentes (\"F\", \"Fem\", \"Feminino\"), campos vazios, idades…",
-     "palavras": 2726,
+     "palavras": 2739,
      "minutos": 14,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "ciencia-de-dados-linguagem-r-capitulos-12-graficos-basicos-r-base",
+     "caminho": "ciencia-de-dados/linguagem-r/capitulos/12-graficos-basicos-r-base.md",
+     "formato": "markdown",
+     "titulo": "Capítulo 12: gráficos básicos com o R base",
+     "resumo": "O R já vem com funções de gráfico: hist(), plot(), lines(), legend(). Não precisa instalar nada, e uma linha basta para olhar os dados durante a análise. Para gráficos de aprese…",
+     "palavras": 1126,
+     "minutos": 6,
      "grupo": "Capítulos"
     },
     {
@@ -5060,7 +5090,7 @@
      "grupo": "Exercícios"
     }
    ],
-   "minutos": 108,
+   "minutos": 114,
    "totalTrechos": 5
   },
   {
@@ -8853,6 +8883,136 @@
    "correta": 0,
    "explicacao": "O JOIN combina linhas de duas ou mais tabelas com base em uma relação entre colunas (geralmente chave primária/estrangeira). Existem vários tipos: INNER JOIN, LEFT JOIN, RIGHT JOIN e FULL JOIN.",
    "leitura": "ciencia-de-dados-fundamentos-questoes-analise-dados",
+   "topico": "analytics"
+  },
+  {
+   "pergunta": "Qual é a opção falsa sobre a capacidade de percepção do cérebro humano?",
+   "opcoes": [
+    "Temos dificuldade de distinguir dados que usam saturação.",
+    "O cérebro tem maior capacidade de perceber volume do que ângulos.",
+    "Distinguimos melhor dados em uma escala do que dados representados por uma área.",
+    "Temos certa facilidade de distinguir dados em uma escala não alinhada."
+   ],
+   "correta": 1,
+   "explicacao": "É o contrário: percebemos ângulos melhor do que volume. No ranking de Cleveland e McGill, da leitura mais precisa para a menos precisa, vêm posição em escala comum, posição em escala não alinhada, comprimento, ângulo, área, volume e, por último, saturação de cor.",
+   "leitura": "ciencia-de-dados-fundamentos-quiz-visualizacao-dashboards",
+   "topico": "analytics"
+  },
+  {
+   "pergunta": "Um dashboard tem 5 gráficos: 1 no canto superior esquerdo, 2 no superior direito, 3 no centro, 4 no inferior esquerdo e 5 no inferior direito. Em quais áreas ficam os 2 mais importantes?",
+   "opcoes": [
+    "1 e 2",
+    "1 e 3",
+    "3 e 2",
+    "4 e 3"
+   ],
+   "correta": 1,
+   "explicacao": "Segundo Stephen Few, o canto superior esquerdo (onde a leitura começa) e o centro são as áreas de maior ênfase. O superior direito e o inferior esquerdo são neutros, e o inferior direito é o de menor destaque. O centro só ganha essa força quando se diferencia do que está em volta, com espaço em branco ou contraste.",
+   "leitura": "ciencia-de-dados-fundamentos-quiz-visualizacao-dashboards",
+   "topico": "analytics"
+  },
+  {
+   "pergunta": "Qual opção melhor define o conceito de Data-Ink Ratio, criado por Edward Tufte?",
+   "opcoes": [
+    "Todo gráfico deve ter um título.",
+    "Jamais usar ornamentos em gráficos.",
+    "Maximizar o uso da tinta para mostrar dados.",
+    "Produzir gráficos usando apenas a cor preta."
+   ],
+   "correta": 2,
+   "explicacao": "O data-ink ratio é a tinta usada nos dados dividida pela tinta total do gráfico; quanto mais perto de 1, melhor. \"Tinta\" é qualquer elemento visual, de qualquer cor. Reduzir ornamentos é uma consequência do princípio, não a definição dele.",
+   "leitura": "ciencia-de-dados-fundamentos-quiz-visualizacao-dashboards",
+   "topico": "analytics"
+  },
+  {
+   "pergunta": "Qual é o melhor gráfico para comparar dois valores contínuos?",
+   "opcoes": [
+    "Histograma",
+    "Gráfico de barras",
+    "Boxplot",
+    "Gráfico de dispersão"
+   ],
+   "correta": 3,
+   "explicacao": "A dispersão põe uma variável contínua em cada eixo e mostra a relação entre elas: correlação, grupos e outliers. O histograma mostra uma variável só, as barras comparam categorias e o boxplot resume uma distribuição.",
+   "leitura": "ciencia-de-dados-fundamentos-quiz-visualizacao-dashboards",
+   "topico": "analytics"
+  },
+  {
+   "pergunta": "Qual é a afirmação falsa sobre gráficos de setores (pizza)?",
+   "opcoes": [
+    "Não devem ser usados.",
+    "São bons para comparar partes de um todo.",
+    "Por usarem ângulos, nosso cérebro pode ter dificuldade para distinguir dados.",
+    "Devem ser usados quando não é necessária precisão."
+   ],
+   "correta": 0,
+   "explicacao": "O erro está na generalização. A pizza tem limitações, mas funciona para passar uma ideia geral de partes de um todo, com poucas fatias e diferenças visíveis. Quando a comparação precisa ser exata, barras são a melhor escolha.",
+   "leitura": "ciencia-de-dados-fundamentos-quiz-visualizacao-dashboards",
+   "topico": "analytics"
+  },
+  {
+   "pergunta": "Quais gráficos são recomendados para analisar a distribuição de uma variável contínua?",
+   "opcoes": [
+    "Boxplot e histograma",
+    "Dispersão e setores",
+    "Boxplot e setores",
+    "Dispersão e histograma"
+   ],
+   "correta": 0,
+   "explicacao": "Os dois se complementam: o histograma mostra a forma da distribuição (concentração, assimetria, mais de um pico), e o boxplot resume mediana, quartis e outliers. A dispersão relaciona duas variáveis, e setores servem para dados categóricos.",
+   "leitura": "ciencia-de-dados-fundamentos-quiz-visualizacao-dashboards",
+   "topico": "analytics"
+  },
+  {
+   "pergunta": "Quais gráficos são recomendados para visualizar dados categóricos?",
+   "opcoes": [
+    "Histograma e barras",
+    "Barras e boxplot",
+    "Barras e setores",
+    "Histograma e boxplot"
+   ],
+   "correta": 2,
+   "explicacao": "Barras comparam o valor de cada categoria, e setores mostram quanto cada uma representa do total. O histograma se parece com o gráfico de barras, mas o eixo x dele tem faixas numéricas contínuas, sem espaço entre as barras e em ordem fixa.",
+   "leitura": "ciencia-de-dados-fundamentos-quiz-visualizacao-dashboards",
+   "topico": "analytics"
+  },
+  {
+   "pergunta": "Ao revisar um dashboard pelas boas práticas, qual destes itens você não aplicaria?",
+   "opcoes": [
+    "Verificar se existe um número excessivo de elementos.",
+    "Verificar se todos os elementos estão nas áreas de mais ênfase (superior esquerda e central).",
+    "Verificar se o dashboard trata de um mesmo assunto (tema único).",
+    "Trocar por barras os gráficos de setores que precisam de maior precisão."
+   ],
+   "correta": 1,
+   "explicacao": "O problema está na palavra \"todos\". As áreas de ênfase são para os elementos mais importantes: se tudo tem destaque, nada se destaca. As outras três são boas práticas.",
+   "leitura": "ciencia-de-dados-fundamentos-quiz-visualizacao-dashboards",
+   "topico": "analytics"
+  },
+  {
+   "pergunta": "Qual gráfico é ideal para comparar variáveis contínuas, mas pode apresentar sobreposição de dados?",
+   "opcoes": [
+    "Boxplot",
+    "Barras",
+    "Dispersão",
+    "Setores"
+   ],
+   "correta": 2,
+   "explicacao": "A dispersão desenha um ponto por observação, então com muitos dados os pontos caem uns sobre os outros (overplotting). Transparência, pontos menores, jitter, hexbin e amostragem reduzem o problema. O boxplot quase não sofre com isso porque resume os dados.",
+   "leitura": "ciencia-de-dados-fundamentos-quiz-visualizacao-dashboards",
+   "topico": "analytics"
+  },
+  {
+   "pergunta": "Em um boxplot, o que representa um ponto isolado além do fim da haste?",
+   "opcoes": [
+    "3º quartil",
+    "Desvio padrão",
+    "Mediana",
+    "Observação fora do padrão (outlier)"
+   ],
+   "correta": 3,
+   "explicacao": "Pela regra mais usada, é outlier o valor acima de Q3 + 1,5 × IQR ou abaixo de Q1 − 1,5 × IQR. Com Q1 = 19 e Q3 = 37, o IQR é 18 e o limite superior é 64, então um ponto em 77 é outlier. O 3º quartil é o topo da caixa, a mediana é a linha dentro dela e o desvio padrão não aparece no boxplot.",
+   "leitura": "ciencia-de-dados-fundamentos-quiz-visualizacao-dashboards",
    "topico": "analytics"
   },
   {

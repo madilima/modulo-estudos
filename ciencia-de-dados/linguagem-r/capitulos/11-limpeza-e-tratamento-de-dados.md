@@ -460,3 +460,5 @@ limpos <- dados |>
 ## Exercício
 
 Faça você mesmo: trate a base `tempo.csv`. Enunciado em [lista-02-tempo-enunciado.md](../exercicios/lista-02-tempo-enunciado.md).
+
+**Anterior:** [Capítulo 10](10-guia-rapido-e-armadilhas.md) · **Próximo:** [Capítulo 12: gráficos básicos com o R base](12-graficos-basicos-r-base.md)

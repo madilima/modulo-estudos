@@ -3,6 +3,8 @@
 > Por que a visualização é parte do trabalho (e não um enfeite no fim), o que o cérebro lê bem num gráfico, como escolher entre dispersão, histograma e boxplot, dicas e um checklist para montar dashboards, o *data-ink ratio* de Edward Tufte, os princípios ACCENT de D. A. Burn e as regras gerais para não enganar quem lê.
 >
 > **Na prática:** cada dica deste resumo aparece aplicada, com o gráfico ruim ao lado do bom, no notebook [`python-para-dados/visualizacao/Visualizacao_e_dashboards_Churn.ipynb`](../python-para-dados/visualizacao/Visualizacao_e_dashboards_Churn.ipynb).
+>
+> **Para praticar:** [quiz com 10 questões comentadas](quiz_visualizacao_dashboards.md) · [caso do dashboard de campanhas de marketing](caso-dashboard-marketing.md).
 
 ---
 

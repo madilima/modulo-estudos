@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+import type { Revisor } from './revisor';
 
 export type Idioma = 'pt' | 'en' | 'es';
 
@@ -12,7 +13,8 @@ const CHAVE = 'estudos:idioma';
 const SCRIPT = 'https://translate.google.com/translate_a/element.js?cb=iniciarTradutorDoCaderno';
 
 /**
- * Tradução automática pelo tradutor do Google: ninguém traduz nada à mão.
+ * Tradução automática pelo tradutor do Google; só os termos que ele erra são
+ * escritos à mão, em glossario.ts, e aplicados pelo Revisor.
  * O site é escrito em português; escolher EN ou ES carrega o script do
  * Google, que traduz a página inteira (inclusive o que chega depois, ao
  * trocar de rota). Código, teclas e nomes de arquivo ficam de fora porque
@@ -27,9 +29,11 @@ export class IdiomaService {
   readonly atual = signal<Idioma>(this.salvo() || 'pt');
 
   private carregado = false;
+  private revisor: Revisor | null = null;
 
   constructor() {
-    if (this.atual() !== 'pt') this.traduzir(this.atual());
+    const idioma = this.atual();
+    if (idioma !== 'pt') this.traduzir(idioma);
   }
 
   escolher(idioma: Idioma): void {
@@ -47,7 +51,18 @@ export class IdiomaService {
     this.traduzir(idioma);
   }
 
-  private traduzir(idioma: Idioma): void {
+  private async traduzir(idioma: Exclude<Idioma, 'pt'>): Promise<void> {
+    // Antes do Google: o que está no glossário já chega protegido. Vem sob
+    // demanda porque quem lê em português não precisa dele; se falhar, a
+    // tradução segue sem as correções.
+    try {
+      this.revisor ??= new (await import('./revisor')).Revisor();
+      if (this.atual() !== idioma) return;
+      this.revisor.iniciar(idioma);
+    } catch (erro) {
+      console.warn('Glossário da tradução indisponível', erro);
+    }
+
     document.cookie = 'googtrans=/pt/' + idioma + '; path=/';
 
     // Script já na página: basta trocar o idioma no seletor (escondido) do Google.

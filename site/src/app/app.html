@@ -92,7 +92,7 @@
             <h2 class="rodape__titulo">Índice de linguagens</h2>
             <div class="rodape__siglas">
               @for (linguagem of linguagens; track linguagem.id) {
-                <a class="rodape__sigla" [link]="'/snippets?ling=' + linguagem.id" [title]="linguagem.nome">{{ linguagem.sigla }}</a>
+                <a class="rodape__sigla" translate="no" [link]="'/snippets?ling=' + linguagem.id" [title]="linguagem.nome">{{ linguagem.sigla }}</a>
               }
             </div>
             <p class="texto-pequeno" style="margin-top: 0.875rem">

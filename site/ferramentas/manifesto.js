@@ -998,7 +998,7 @@ const topicos = [
     area: "dados",
     subtitulo: "Os mesmos conceitos, outra ferramenta",
     descricao:
-      "Ciência de dados na linguagem R em dez capítulos com as saídas reais de cada bloco: tipos e estruturas, funções, importação de dados, dplyr e tidyr, ggplot2, estatística, modelos com tidymodels e relatórios em R Markdown e Quarto. Termina com um guia de armadilhas e de R para quem vem do Python.",
+      "Ciência de dados na linguagem R em doze capítulos com as saídas reais de cada bloco: tipos e estruturas, funções, importação de dados, dplyr e tidyr, ggplot2, estatística, modelos com tidymodels e relatórios em R Markdown e Quarto. Traz também um guia de armadilhas e de R para quem vem do Python, limpeza de dados e os gráficos do R base.",
     destaques: ["Vetores e data frames", "dplyr", "ggplot2", "Testes de hipóteses", "tidymodels"],
     projetos: [
       {

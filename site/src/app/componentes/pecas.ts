@@ -36,6 +36,7 @@ export const ICONE_DA_CATEGORIA: Record<string, string> = {
   selector: 'span[sigla]',
   template: '{{ sigla().sigla }}',
   host: {
+    translate: 'no',
     'aria-hidden': 'true',
     '[class]': 'classes()',
   },
@@ -206,7 +207,7 @@ const CURVAS = [
         <path [attr.d]="curva() + 'V105H-5Z'" />
         <path [attr.d]="curva()" />
       </svg>
-      <span class="capa__sigla">{{ cartaoTopico().sigla }}</span>
+      <span class="capa__sigla" translate="no">{{ cartaoTopico().sigla }}</span>
     </span>
     <div class="trilha__corpo">
       <div class="trilha__topo">
