@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-17",
+ "geradoEm": "2026-12-21",
  "perfil": {
   "nome": "Maria Pereira",
   "nomeCompleto": "Maria Eduarda Lima Pereira",
@@ -3675,26 +3675,6 @@
      "grupo": "Intermediário"
     },
     {
-     "apelido": "python-do-script-ao-projeto-projeto-gastos-pytest-cache-readme",
-     "caminho": "python/do-script-ao-projeto/projeto-gastos/.pytest_cache/README.md",
-     "formato": "markdown",
-     "titulo": "pytest cache directory",
-     "resumo": "This directory contains data from the pytest's cache plugin,",
-     "palavras": 40,
-     "minutos": 1,
-     "grupo": "Do script ao projeto"
-    },
-    {
-     "apelido": "python-do-script-ao-projeto-projeto-gastos-venv-lib-python3-12-site-packages-mypy-typeshed-stdlib-typeshed-readme",
-     "caminho": "python/do-script-ao-projeto/projeto-gastos/.venv/lib/python3.12/site-packages/mypy/typeshed/stdlib/_typeshed/README.md",
-     "formato": "markdown",
-     "titulo": "Utility types for typeshed",
-     "resumo": "This package and its submodules contain various common types used by",
-     "palavras": 169,
-     "minutos": 1,
-     "grupo": "Do script ao projeto"
-    },
-    {
      "apelido": "python-do-script-ao-projeto-projeto-gastos-readme",
      "caminho": "python/do-script-ao-projeto/projeto-gastos/README.md",
      "formato": "markdown",
@@ -3795,7 +3775,7 @@
      "grupo": "Desafios"
     }
    ],
-   "minutos": 264,
+   "minutos": 262,
    "totalTrechos": 2
   },
   {
@@ -3983,176 +3963,6 @@
      "grupo": "Resumos"
     },
     {
-     "apelido": "ciencia-de-dados-python-para-dados-coletando-os-dados-aula-3-6-lendo-dados-com-pandas",
-     "caminho": "ciencia-de-dados/python-para-dados/coletando-os-dados/Aula 3.6_Lendo_dados_com_pandas.ipynb",
-     "formato": "notebook",
-     "titulo": "Lendo dados com Pandas",
-     "resumo": "Pandas é a principal biblioteca de Python para análise de dados tabulares (tipo Excel).",
-     "palavras": 958,
-     "minutos": 5,
-     "grupo": "Coletando os dados"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-coletando-os-dados-aula-3-7-lendo-dados-url-e-api",
-     "caminho": "ciencia-de-dados/python-para-dados/coletando-os-dados/Aula 3.7_Lendo_dados_URL_e_API.ipynb",
-     "formato": "notebook",
-     "titulo": "Lendo dados de URL e APIs com Python",
-     "resumo": "Você pode usar pd.read_csv() diretamente com o link para o arquivo.",
-     "palavras": 360,
-     "minutos": 2,
-     "grupo": "Coletando os dados"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-coletando-os-dados-aula-3-8-lendo-arquivos-google-drive",
-     "caminho": "ciencia-de-dados/python-para-dados/coletando-os-dados/Aula 3.8_Lendo_arquivos_Google_Drive.ipynb",
-     "formato": "notebook",
-     "titulo": "Lendo arquivos diretamente do Google Drive no Colab",
-     "resumo": "✅ Ideal para: CSVs, Excel, imagens, e qualquer outro arquivo usado em análise de dados.",
-     "palavras": 167,
-     "minutos": 1,
-     "grupo": "Coletando os dados"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-numpy-atributos-array",
-     "caminho": "ciencia-de-dados/python-para-dados/numpy/Atributos_array.ipynb",
-     "formato": "notebook",
-     "titulo": "Atributos de um Array NumPy",
-     "resumo": "Os arrays NumPy possuem vários atributos que fornecem informações sobre sua estrutura e dados.",
-     "palavras": 345,
-     "minutos": 2,
-     "grupo": "NumPy"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-numpy-combinacao-divisao-arrays",
-     "caminho": "ciencia-de-dados/python-para-dados/numpy/Combinacao_divisao_arrays.ipynb",
-     "formato": "notebook",
-     "titulo": "Combinação e Divisão de Arrays",
-     "resumo": "NumPy oferece diversas funções para combinar e dividir arrays, o que é fundamental para manipular conjuntos de dados maiores ou reestruturá-los para análises específicas.",
-     "palavras": 1172,
-     "minutos": 6,
-     "grupo": "NumPy"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-numpy-criando-arrays",
-     "caminho": "ciencia-de-dados/python-para-dados/numpy/criando-arrays.md",
-     "formato": "markdown",
-     "titulo": "NumPy na prática: criando arrays",
-     "resumo": "Anotações da aula de criação de arrays: tipos (dtype), conversão (astype), matrizes, arrays prontos (zeros, empty), números aleatórios, unique e acesso a elementos. Todas as saí…",
-     "palavras": 1398,
-     "minutos": 7,
-     "grupo": "NumPy"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-numpy-exercicios",
-     "caminho": "ciencia-de-dados/python-para-dados/numpy/exercicios.ipynb",
-     "formato": "notebook",
-     "titulo": "📚 Pack de Exercícios - NumPy",
-     "resumo": "Bem-vindo ao pack de exercícios! Complete cada exercício nas células de código fornecidas.",
-     "palavras": 3062,
-     "minutos": 15,
-     "grupo": "NumPy"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-numpy-funcoes-agregacao",
-     "caminho": "ciencia-de-dados/python-para-dados/numpy/Funcoes_agregacao.ipynb",
-     "formato": "notebook",
-     "titulo": "Funções de Agregação",
-     "resumo": "NumPy oferece várias funções para agregar (resumir) dados em um array.",
-     "palavras": 488,
-     "minutos": 2,
-     "grupo": "NumPy"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-numpy-funcoes-uteis",
-     "caminho": "ciencia-de-dados/python-para-dados/numpy/Funcoes_uteis.ipynb",
-     "formato": "notebook",
-     "titulo": "Funcoes uteis",
-     "resumo": "",
-     "palavras": 682,
-     "minutos": 3,
-     "grupo": "NumPy"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-numpy-gabarito",
-     "caminho": "ciencia-de-dados/python-para-dados/numpy/gabarito.ipynb",
-     "formato": "notebook",
-     "titulo": "✅ Gabarito - Pack de Exercícios NumPy",
-     "resumo": "Este notebook contém as soluções comentadas de todos os exercícios.",
-     "palavras": 5933,
-     "minutos": 30,
-     "grupo": "NumPy"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-numpy-indexacao-booleana",
-     "caminho": "ciencia-de-dados/python-para-dados/numpy/Indexacao_booleana.ipynb",
-     "formato": "notebook",
-     "titulo": "Indexação Booleana e Filtragem Condicional",
-     "resumo": "A indexação booleana é uma técnica poderosa para filtrar elementos de um array com base em uma ou mais condições lógicas. Você cria um array booleano (True/False) e o usa para s…",
-     "palavras": 381,
-     "minutos": 2,
-     "grupo": "NumPy"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-numpy-indexacao-fatiamento",
-     "caminho": "ciencia-de-dados/python-para-dados/numpy/Indexacao_fatiamento.ipynb",
-     "formato": "notebook",
-     "titulo": "Indexação e Fatiamento",
-     "resumo": "A indexação e o fatiamento são operações cruciais para acessar e manipular subconjuntos de dados dentro dos arrays NumPy.",
-     "palavras": 385,
-     "minutos": 2,
-     "grupo": "NumPy"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-numpy-instalacao-numpy",
-     "caminho": "ciencia-de-dados/python-para-dados/numpy/Instalacao_numpy.ipynb",
-     "formato": "notebook",
-     "titulo": "Instalacao numpy",
-     "resumo": "",
-     "palavras": 106,
-     "minutos": 1,
-     "grupo": "NumPy"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-numpy-intro-arrays-numpy",
-     "caminho": "ciencia-de-dados/python-para-dados/numpy/Intro_Arrays_numpy.ipynb",
-     "formato": "notebook",
-     "titulo": "Arrays Numpy",
-     "resumo": "Similar à função range() do Python, np.arange() cria arrays com valores dentro de um intervalo especificado.",
-     "palavras": 451,
-     "minutos": 2,
-     "grupo": "NumPy"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-numpy-manipulacao-de-formas",
-     "caminho": "ciencia-de-dados/python-para-dados/numpy/Manipulacao_de_formas.ipynb",
-     "formato": "notebook",
-     "titulo": "Manipulação de Formas (Shapes)",
-     "resumo": "A manipulação da forma (shape) de um array é uma operação fundamental no NumPy, permitindo que você reestruture seus dados sem alterá-los. Isso é muito comum em tarefas de Machi…",
-     "palavras": 1080,
-     "minutos": 5,
-     "grupo": "NumPy"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-numpy-operacoes-arrays",
-     "caminho": "ciencia-de-dados/python-para-dados/numpy/Operacoes_arrays.ipynb",
-     "formato": "notebook",
-     "titulo": "Operações Elementares (Aritméticas)",
-     "resumo": "As operações aritméticas com arrays NumPy são realizadas elemento a elemento.",
-     "palavras": 299,
-     "minutos": 1,
-     "grupo": "NumPy"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-numpy-operacoes-logicas-comparacoes",
-     "caminho": "ciencia-de-dados/python-para-dados/numpy/Operacoes_logicas_comparacoes.ipynb",
-     "formato": "notebook",
-     "titulo": "Operações Lógicas e Comparações",
-     "resumo": "As operações lógicas e comparações com arrays NumPy também são realizadas elemento a elemento, resultando em arrays booleanos.",
-     "palavras": 175,
-     "minutos": 1,
-     "grupo": "NumPy"
-    },
-    {
      "apelido": "ciencia-de-dados-python-para-dados-pandas-apply-map",
      "caminho": "ciencia-de-dados/python-para-dados/pandas/Apply_Map.ipynb",
      "formato": "notebook",
@@ -4333,94 +4143,184 @@
      "grupo": "pandas"
     },
     {
-     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-analise-temporal-arima",
-     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Analise_Temporal_ARIMA.ipynb",
+     "apelido": "ciencia-de-dados-python-para-dados-numpy-atributos-array",
+     "caminho": "ciencia-de-dados/python-para-dados/numpy/Atributos_array.ipynb",
      "formato": "notebook",
-     "titulo": "Análise Temporal: Padrões, Tendências e Sazonalidade",
-     "resumo": "Aprender a manipular dados temporais, criar colunas úteis de tempo, e detectar padrões como tendências de longo prazo, picos sazonais e comportamentos recorrentes em séries temp…",
-     "palavras": 1138,
+     "titulo": "Atributos de um Array NumPy",
+     "resumo": "Os arrays NumPy possuem vários atributos que fornecem informações sobre sua estrutura e dados.",
+     "palavras": 345,
+     "minutos": 2,
+     "grupo": "NumPy"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-numpy-combinacao-divisao-arrays",
+     "caminho": "ciencia-de-dados/python-para-dados/numpy/Combinacao_divisao_arrays.ipynb",
+     "formato": "notebook",
+     "titulo": "Combinação e Divisão de Arrays",
+     "resumo": "NumPy oferece diversas funções para combinar e dividir arrays, o que é fundamental para manipular conjuntos de dados maiores ou reestruturá-los para análises específicas.",
+     "palavras": 1172,
      "minutos": 6,
-     "grupo": "Transformando dados em insights"
+     "grupo": "NumPy"
     },
     {
-     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-arvores-rf-xgb",
-     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Arvores_RF_XGB.ipynb",
-     "formato": "notebook",
-     "titulo": "Escolhendo com Árvores de Decisão, Random Forest e XGBoost",
-     "resumo": "!image.png",
-     "palavras": 1965,
-     "minutos": 10,
-     "grupo": "Transformando dados em insights"
+     "apelido": "ciencia-de-dados-python-para-dados-numpy-criando-arrays",
+     "caminho": "ciencia-de-dados/python-para-dados/numpy/criando-arrays.md",
+     "formato": "markdown",
+     "titulo": "NumPy na prática: criando arrays",
+     "resumo": "Anotações da aula de criação de arrays: tipos (dtype), conversão (astype), matrizes, arrays prontos (zeros, empty), números aleatórios, unique e acesso a elementos. Todas as saí…",
+     "palavras": 1398,
+     "minutos": 7,
+     "grupo": "NumPy"
     },
     {
-     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-avaliando-modelos",
-     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Avaliando_Modelos.ipynb",
+     "apelido": "ciencia-de-dados-python-para-dados-numpy-exercicios",
+     "caminho": "ciencia-de-dados/python-para-dados/numpy/exercicios.ipynb",
      "formato": "notebook",
-     "titulo": "Avaliando Modelos: Regressão e Classificação",
-     "resumo": "Aprender as principais métricas de avaliação para modelos de regressão e classificação.",
-     "palavras": 896,
-     "minutos": 4,
-     "grupo": "Transformando dados em insights"
+     "titulo": "📚 Pack de Exercícios - NumPy",
+     "resumo": "Bem-vindo ao pack de exercícios! Complete cada exercício nas células de código fornecidas.",
+     "palavras": 3062,
+     "minutos": 15,
+     "grupo": "NumPy"
     },
     {
-     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-caso-pratico-completo",
-     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Caso_Pratico_Completo.ipynb",
+     "apelido": "ciencia-de-dados-python-para-dados-numpy-funcoes-agregacao",
+     "caminho": "ciencia-de-dados/python-para-dados/numpy/Funcoes_agregacao.ipynb",
      "formato": "notebook",
-     "titulo": "Previsão de Churn em Clientes SaaS",
-     "resumo": "Removemos identificadores e a coluna constante, pois não agregam nenhuma informação preditiva.",
-     "palavras": 1263,
-     "minutos": 6,
-     "grupo": "Transformando dados em insights"
+     "titulo": "Funções de Agregação",
+     "resumo": "NumPy oferece várias funções para agregar (resumir) dados em um array.",
+     "palavras": 488,
+     "minutos": 2,
+     "grupo": "NumPy"
     },
     {
-     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-clusterizacao",
-     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Clusterizacao.ipynb",
+     "apelido": "ciencia-de-dados-python-para-dados-numpy-funcoes-uteis",
+     "caminho": "ciencia-de-dados/python-para-dados/numpy/Funcoes_uteis.ipynb",
      "formato": "notebook",
-     "titulo": "Clusterização para Segmentação de Clientes",
-     "resumo": "Aprender a usar técnicas de clusterização para agrupar clientes (ou produtos) com base em seu comportamento.",
-     "palavras": 921,
-     "minutos": 5,
-     "grupo": "Transformando dados em insights"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-correlacao-pratica",
-     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Correlacao_Prática.ipynb",
-     "formato": "notebook",
-     "titulo": "Correlação: Pearson, Spearman e Kendall na prática",
-     "resumo": "Vamos explorar as três principais medidas de correlação usadas na prática: Pearson, Spearman e Kendall.",
-     "palavras": 1002,
-     "minutos": 5,
-     "grupo": "Transformando dados em insights"
-    },
-    {
-     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-regressao-linear-pratico",
-     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Regressao_Linear_Pratico.ipynb",
-     "formato": "notebook",
-     "titulo": "Aula Prática: Regressão Linear Simples e Múltipla",
-     "resumo": "Este notebook é uma continuação da aula teórica de regressão e traz prática completa sobre:",
-     "palavras": 610,
+     "titulo": "Funcoes uteis",
+     "resumo": "",
+     "palavras": 682,
      "minutos": 3,
-     "grupo": "Transformando dados em insights"
+     "grupo": "NumPy"
     },
     {
-     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-regressao-logistica",
-     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Regressao_Logistica.ipynb",
+     "apelido": "ciencia-de-dados-python-para-dados-numpy-gabarito",
+     "caminho": "ciencia-de-dados/python-para-dados/numpy/gabarito.ipynb",
      "formato": "notebook",
-     "titulo": "Regressão Logística: Prevendo Categorias",
-     "resumo": "Aprender quando e como usar a regressão logística para prever categorias, especialmente em situações reais como churn de clientes, conversão de leads e respostas a campanhas.",
-     "palavras": 947,
+     "titulo": "✅ Gabarito - Pack de Exercícios NumPy",
+     "resumo": "Este notebook contém as soluções comentadas de todos os exercícios.",
+     "palavras": 5933,
+     "minutos": 30,
+     "grupo": "NumPy"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-numpy-indexacao-booleana",
+     "caminho": "ciencia-de-dados/python-para-dados/numpy/Indexacao_booleana.ipynb",
+     "formato": "notebook",
+     "titulo": "Indexação Booleana e Filtragem Condicional",
+     "resumo": "A indexação booleana é uma técnica poderosa para filtrar elementos de um array com base em uma ou mais condições lógicas. Você cria um array booleano (True/False) e o usa para s…",
+     "palavras": 381,
+     "minutos": 2,
+     "grupo": "NumPy"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-numpy-indexacao-fatiamento",
+     "caminho": "ciencia-de-dados/python-para-dados/numpy/Indexacao_fatiamento.ipynb",
+     "formato": "notebook",
+     "titulo": "Indexação e Fatiamento",
+     "resumo": "A indexação e o fatiamento são operações cruciais para acessar e manipular subconjuntos de dados dentro dos arrays NumPy.",
+     "palavras": 385,
+     "minutos": 2,
+     "grupo": "NumPy"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-numpy-instalacao-numpy",
+     "caminho": "ciencia-de-dados/python-para-dados/numpy/Instalacao_numpy.ipynb",
+     "formato": "notebook",
+     "titulo": "Instalacao numpy",
+     "resumo": "",
+     "palavras": 106,
+     "minutos": 1,
+     "grupo": "NumPy"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-numpy-intro-arrays-numpy",
+     "caminho": "ciencia-de-dados/python-para-dados/numpy/Intro_Arrays_numpy.ipynb",
+     "formato": "notebook",
+     "titulo": "Arrays Numpy",
+     "resumo": "Similar à função range() do Python, np.arange() cria arrays com valores dentro de um intervalo especificado.",
+     "palavras": 451,
+     "minutos": 2,
+     "grupo": "NumPy"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-numpy-manipulacao-de-formas",
+     "caminho": "ciencia-de-dados/python-para-dados/numpy/Manipulacao_de_formas.ipynb",
+     "formato": "notebook",
+     "titulo": "Manipulação de Formas (Shapes)",
+     "resumo": "A manipulação da forma (shape) de um array é uma operação fundamental no NumPy, permitindo que você reestruture seus dados sem alterá-los. Isso é muito comum em tarefas de Machi…",
+     "palavras": 1080,
      "minutos": 5,
-     "grupo": "Transformando dados em insights"
+     "grupo": "NumPy"
     },
     {
-     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-testes-estatisticos",
-     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Testes_Estatisticos.ipynb",
+     "apelido": "ciencia-de-dados-python-para-dados-numpy-operacoes-arrays",
+     "caminho": "ciencia-de-dados/python-para-dados/numpy/Operacoes_arrays.ipynb",
      "formato": "notebook",
-     "titulo": "Testes estatísticos: t, ANOVA e Qui-quadrado",
-     "resumo": "Eles nos ajudam a responder perguntas como:",
-     "palavras": 1148,
+     "titulo": "Operações Elementares (Aritméticas)",
+     "resumo": "As operações aritméticas com arrays NumPy são realizadas elemento a elemento.",
+     "palavras": 299,
+     "minutos": 1,
+     "grupo": "NumPy"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-numpy-operacoes-logicas-comparacoes",
+     "caminho": "ciencia-de-dados/python-para-dados/numpy/Operacoes_logicas_comparacoes.ipynb",
+     "formato": "notebook",
+     "titulo": "Operações Lógicas e Comparações",
+     "resumo": "As operações lógicas e comparações com arrays NumPy também são realizadas elemento a elemento, resultando em arrays booleanos.",
+     "palavras": 175,
+     "minutos": 1,
+     "grupo": "NumPy"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-coletando-os-dados-aula-3-6-lendo-dados-com-pandas",
+     "caminho": "ciencia-de-dados/python-para-dados/coletando-os-dados/Aula 3.6_Lendo_dados_com_pandas.ipynb",
+     "formato": "notebook",
+     "titulo": "Lendo dados com Pandas",
+     "resumo": "Pandas é a principal biblioteca de Python para análise de dados tabulares (tipo Excel).",
+     "palavras": 958,
+     "minutos": 5,
+     "grupo": "Coletando os dados"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-coletando-os-dados-aula-3-7-lendo-dados-url-e-api",
+     "caminho": "ciencia-de-dados/python-para-dados/coletando-os-dados/Aula 3.7_Lendo_dados_URL_e_API.ipynb",
+     "formato": "notebook",
+     "titulo": "Lendo dados de URL e APIs com Python",
+     "resumo": "Você pode usar pd.read_csv() diretamente com o link para o arquivo.",
+     "palavras": 360,
+     "minutos": 2,
+     "grupo": "Coletando os dados"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-coletando-os-dados-aula-3-8-lendo-arquivos-google-drive",
+     "caminho": "ciencia-de-dados/python-para-dados/coletando-os-dados/Aula 3.8_Lendo_arquivos_Google_Drive.ipynb",
+     "formato": "notebook",
+     "titulo": "Lendo arquivos diretamente do Google Drive no Colab",
+     "resumo": "✅ Ideal para: CSVs, Excel, imagens, e qualquer outro arquivo usado em análise de dados.",
+     "palavras": 167,
+     "minutos": 1,
+     "grupo": "Coletando os dados"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-analise-exploratoria-analise-exploratoria-churn",
+     "caminho": "ciencia-de-dados/python-para-dados/analise-exploratoria/Analise_exploratoria_Churn.ipynb",
+     "formato": "notebook",
+     "titulo": "Análise exploratória da base Churn",
+     "resumo": "Antes de tratar ou modelar, é preciso conhecer os dados: quantas linhas há, o que cada coluna guarda, como os valores se distribuem e onde estão os problemas. Esta é a primeira…",
+     "palavras": 1239,
      "minutos": 6,
-     "grupo": "Transformando dados em insights"
+     "grupo": "Análise exploratória"
     },
     {
      "apelido": "ciencia-de-dados-python-para-dados-tratando-os-dados-aula-4-5-quartis",
@@ -4523,6 +4423,116 @@
      "grupo": "Tratando os dados"
     },
     {
+     "apelido": "ciencia-de-dados-python-para-dados-tratando-os-dados-limpeza-e-tratamento-churn",
+     "caminho": "ciencia-de-dados/python-para-dados/tratando-os-dados/Limpeza_e_tratamento_Churn.ipynb",
+     "formato": "notebook",
+     "titulo": "Limpeza e tratamento da base Churn",
+     "resumo": "Segunda parte da aula de limpeza e tratamento de dados: com os problemas encontrados na análise exploratória (analise-exploratoria/Analise_exploratoria_Churn.ipynb), cada um é t…",
+     "palavras": 1499,
+     "minutos": 7,
+     "grupo": "Tratando os dados"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-visualizacao-visualizacao-e-dashboards-churn",
+     "caminho": "ciencia-de-dados/python-para-dados/visualizacao/Visualizacao_e_dashboards_Churn.ipynb",
+     "formato": "notebook",
+     "titulo": "Visualização e dashboards na prática",
+     "resumo": "As dicas de visualização da aula aplicadas à base Churn (clientes de um banco e quem saiu). Para cada dica, o gráfico ❌ como não fazer (título “Evite”) fica ao lado do ✅ como fa…",
+     "palavras": 4058,
+     "minutos": 20,
+     "grupo": "Visualização"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-analise-temporal-arima",
+     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Analise_Temporal_ARIMA.ipynb",
+     "formato": "notebook",
+     "titulo": "Análise Temporal: Padrões, Tendências e Sazonalidade",
+     "resumo": "Aprender a manipular dados temporais, criar colunas úteis de tempo, e detectar padrões como tendências de longo prazo, picos sazonais e comportamentos recorrentes em séries temp…",
+     "palavras": 1138,
+     "minutos": 6,
+     "grupo": "Transformando dados em insights"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-arvores-rf-xgb",
+     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Arvores_RF_XGB.ipynb",
+     "formato": "notebook",
+     "titulo": "Escolhendo com Árvores de Decisão, Random Forest e XGBoost",
+     "resumo": "!image.png",
+     "palavras": 1965,
+     "minutos": 10,
+     "grupo": "Transformando dados em insights"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-avaliando-modelos",
+     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Avaliando_Modelos.ipynb",
+     "formato": "notebook",
+     "titulo": "Avaliando Modelos: Regressão e Classificação",
+     "resumo": "Aprender as principais métricas de avaliação para modelos de regressão e classificação.",
+     "palavras": 896,
+     "minutos": 4,
+     "grupo": "Transformando dados em insights"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-caso-pratico-completo",
+     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Caso_Pratico_Completo.ipynb",
+     "formato": "notebook",
+     "titulo": "Previsão de Churn em Clientes SaaS",
+     "resumo": "Removemos identificadores e a coluna constante, pois não agregam nenhuma informação preditiva.",
+     "palavras": 1263,
+     "minutos": 6,
+     "grupo": "Transformando dados em insights"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-clusterizacao",
+     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Clusterizacao.ipynb",
+     "formato": "notebook",
+     "titulo": "Clusterização para Segmentação de Clientes",
+     "resumo": "Aprender a usar técnicas de clusterização para agrupar clientes (ou produtos) com base em seu comportamento.",
+     "palavras": 921,
+     "minutos": 5,
+     "grupo": "Transformando dados em insights"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-correlacao-pratica",
+     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Correlacao_Prática.ipynb",
+     "formato": "notebook",
+     "titulo": "Correlação: Pearson, Spearman e Kendall na prática",
+     "resumo": "Vamos explorar as três principais medidas de correlação usadas na prática: Pearson, Spearman e Kendall.",
+     "palavras": 1002,
+     "minutos": 5,
+     "grupo": "Transformando dados em insights"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-regressao-linear-pratico",
+     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Regressao_Linear_Pratico.ipynb",
+     "formato": "notebook",
+     "titulo": "Aula Prática: Regressão Linear Simples e Múltipla",
+     "resumo": "Este notebook é uma continuação da aula teórica de regressão e traz prática completa sobre:",
+     "palavras": 610,
+     "minutos": 3,
+     "grupo": "Transformando dados em insights"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-regressao-logistica",
+     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Regressao_Logistica.ipynb",
+     "formato": "notebook",
+     "titulo": "Regressão Logística: Prevendo Categorias",
+     "resumo": "Aprender quando e como usar a regressão logística para prever categorias, especialmente em situações reais como churn de clientes, conversão de leads e respostas a campanhas.",
+     "palavras": 947,
+     "minutos": 5,
+     "grupo": "Transformando dados em insights"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-transformando-dados-em-insights-testes-estatisticos",
+     "caminho": "ciencia-de-dados/python-para-dados/transformando-dados-em-insights/Testes_Estatisticos.ipynb",
+     "formato": "notebook",
+     "titulo": "Testes estatísticos: t, ANOVA e Qui-quadrado",
+     "resumo": "Eles nos ajudam a responder perguntas como:",
+     "palavras": 1148,
+     "minutos": 6,
+     "grupo": "Transformando dados em insights"
+    },
+    {
      "apelido": "ciencia-de-dados-python-para-dados-desafios-desafio-de-dados-shoply",
      "caminho": "ciencia-de-dados/python-para-dados/desafios/desafio_de_dados_shoply.ipynb",
      "formato": "notebook",
@@ -4563,7 +4573,7 @@
      "grupo": "Desafios"
     }
    ],
-   "minutos": 476,
+   "minutos": 509,
    "totalTrechos": 4
   },
   {
@@ -4837,6 +4847,16 @@
      "grupo": "Resumos"
     },
     {
+     "apelido": "ciencia-de-dados-fundamentos-visualizacao-graficos-dashboards",
+     "caminho": "ciencia-de-dados/fundamentos/visualizacao-graficos-dashboards.md",
+     "formato": "markdown",
+     "titulo": "Gráficos, visualização e dashboards",
+     "resumo": "Na ciência de dados, o caminho é transformar dados em informação e depois em conhecimento. A visualização é a etapa em que esse conhecimento chega a outra pessoa. Sem ela a anál…",
+     "palavras": 2683,
+     "minutos": 13,
+     "grupo": "Resumos"
+    },
+    {
      "apelido": "ciencia-de-dados-fundamentos-questoes-analise-dados",
      "caminho": "ciencia-de-dados/fundamentos/questoes_analise_dados.md",
      "formato": "markdown",
@@ -4847,7 +4867,7 @@
      "grupo": "Questões e revisão"
     }
    ],
-   "minutos": 117,
+   "minutos": 130,
    "totalTrechos": 0
   },
   {
@@ -8673,6 +8693,45 @@
    "topico": "python-dados"
   },
   {
+   "pergunta": "O que vendas[\"produto\"] devolve?",
+   "opcoes": [
+    "Uma Series",
+    "Um DataFrame",
+    "Uma lista",
+    "Um array NumPy"
+   ],
+   "correta": 0,
+   "explicacao": "uma coluna é uma Series; com colchete duplo (vendas[[\"produto\"]]), viria um DataFrame.",
+   "leitura": "ciencia-de-dados-python-para-dados-pandas-primeiros-passos",
+   "topico": "python-dados"
+  },
+  {
+   "pergunta": "Qual é a diferença entre np.unique e o unique do pandas?",
+   "opcoes": [
+    "Nenhuma",
+    "O np.unique ordena o resultado; o do pandas mantém a ordem de aparição",
+    "O do pandas conta as repetições",
+    "O np.unique só funciona com números"
+   ],
+   "correta": 1,
+   "explicacao": "para contar as repetições no pandas, use value_counts.",
+   "leitura": "ciencia-de-dados-python-para-dados-pandas-primeiros-passos",
+   "topico": "python-dados"
+  },
+  {
+   "pergunta": "Por que notas.idxmax() devolve Bruno e não 1?",
+   "opcoes": [
+    "Porque Bruno vem primeiro em ordem alfabética",
+    "Porque devolve o rótulo do índice onde está o maior valor",
+    "Porque converte o número em texto",
+    "Porque max não funciona em Series"
+   ],
+   "correta": 1,
+   "explicacao": "o índice da Series são os nomes; idxmax devolve o rótulo, max devolve o valor.",
+   "leitura": "ciencia-de-dados-python-para-dados-pandas-primeiros-passos",
+   "topico": "python-dados"
+  },
+  {
    "pergunta": "Qual é o resultado de np.array([3.6, -5.1]).astype(int)?",
    "opcoes": [
     "[4 -5]",
@@ -8722,45 +8781,6 @@
    "correta": 1,
    "explicacao": ": pega todas as linhas, e 2 a terceira coluna.",
    "leitura": "ciencia-de-dados-python-para-dados-numpy-criando-arrays",
-   "topico": "python-dados"
-  },
-  {
-   "pergunta": "O que vendas[\"produto\"] devolve?",
-   "opcoes": [
-    "Uma Series",
-    "Um DataFrame",
-    "Uma lista",
-    "Um array NumPy"
-   ],
-   "correta": 0,
-   "explicacao": "uma coluna é uma Series; com colchete duplo (vendas[[\"produto\"]]), viria um DataFrame.",
-   "leitura": "ciencia-de-dados-python-para-dados-pandas-primeiros-passos",
-   "topico": "python-dados"
-  },
-  {
-   "pergunta": "Qual é a diferença entre np.unique e o unique do pandas?",
-   "opcoes": [
-    "Nenhuma",
-    "O np.unique ordena o resultado; o do pandas mantém a ordem de aparição",
-    "O do pandas conta as repetições",
-    "O np.unique só funciona com números"
-   ],
-   "correta": 1,
-   "explicacao": "para contar as repetições no pandas, use value_counts.",
-   "leitura": "ciencia-de-dados-python-para-dados-pandas-primeiros-passos",
-   "topico": "python-dados"
-  },
-  {
-   "pergunta": "Por que notas.idxmax() devolve Bruno e não 1?",
-   "opcoes": [
-    "Porque Bruno vem primeiro em ordem alfabética",
-    "Porque devolve o rótulo do índice onde está o maior valor",
-    "Porque converte o número em texto",
-    "Porque max não funciona em Series"
-   ],
-   "correta": 1,
-   "explicacao": "o índice da Series são os nomes; idxmax devolve o rótulo, max devolve o valor.",
-   "leitura": "ciencia-de-dados-python-para-dados-pandas-primeiros-passos",
    "topico": "python-dados"
   },
   {
