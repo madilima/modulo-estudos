@@ -1356,6 +1356,8 @@ const ignorarPastas = [
   "coverage",
   "target",
   "__pycache__",
+  ".venv",
+  ".pytest_cache",
   "arquivo",
   "site",
 ];
