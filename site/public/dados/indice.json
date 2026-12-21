@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-20",
+ "geradoEm": "2026-12-21",
  "perfil": {
   "nome": "Maria Pereira",
   "nomeCompleto": "Maria Eduarda Lima Pereira",
@@ -3675,26 +3675,6 @@
      "grupo": "Intermediário"
     },
     {
-     "apelido": "python-do-script-ao-projeto-projeto-gastos-pytest-cache-readme",
-     "caminho": "python/do-script-ao-projeto/projeto-gastos/.pytest_cache/README.md",
-     "formato": "markdown",
-     "titulo": "pytest cache directory",
-     "resumo": "This directory contains data from the pytest's cache plugin,",
-     "palavras": 40,
-     "minutos": 1,
-     "grupo": "Do script ao projeto"
-    },
-    {
-     "apelido": "python-do-script-ao-projeto-projeto-gastos-venv-lib-python3-12-site-packages-mypy-typeshed-stdlib-typeshed-readme",
-     "caminho": "python/do-script-ao-projeto/projeto-gastos/.venv/lib/python3.12/site-packages/mypy/typeshed/stdlib/_typeshed/README.md",
-     "formato": "markdown",
-     "titulo": "Utility types for typeshed",
-     "resumo": "This package and its submodules contain various common types used by",
-     "palavras": 169,
-     "minutos": 1,
-     "grupo": "Do script ao projeto"
-    },
-    {
      "apelido": "python-do-script-ao-projeto-projeto-gastos-readme",
      "caminho": "python/do-script-ao-projeto/projeto-gastos/README.md",
      "formato": "markdown",
@@ -3795,7 +3775,7 @@
      "grupo": "Desafios"
     }
    ],
-   "minutos": 264,
+   "minutos": 262,
    "totalTrechos": 2
   },
   {
