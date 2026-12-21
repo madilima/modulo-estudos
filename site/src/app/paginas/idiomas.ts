@@ -7,8 +7,8 @@ import { Link } from '../componentes/link';
 import { CartaoTopico } from '../componentes/pecas';
 
 /**
- * Bônus: Idiomas — as trilhas de línguas estrangeiras (por enquanto, o
- * espanhol). Ficam aqui, fora da lista de trilhas da página inicial, porque
+ * Bônus: Idiomas — as trilhas de línguas estrangeiras (espanhol e inglês).
+ * Ficam aqui, fora da lista de trilhas da página inicial, porque
  * não são programação.
  */
 @Component({

@@ -73,16 +73,25 @@
       }
     </div>
 
-    <div class="lista-trilhas">
-      @for (topico of trilhasVisiveis(); track topico.id) {
-        <article [cartaoTopico]="topico"></article>
-      }
-    </div>
+    @for (grupo of gruposVisiveis(); track grupo.id) {
+      <section class="grupo-trilhas" [id]="'area-' + grupo.id" [attr.aria-labelledby]="'titulo-area-' + grupo.id">
+        <h3 class="grupo-trilhas__titulo" [id]="'titulo-area-' + grupo.id">
+          {{ grupo.titulo }}
+          <span class="grupo-trilhas__total">{{ grupo.trilhas.length }}</span>
+        </h3>
 
-    @if (mostraBotaoTodas()) {
-      <button type="button" class="botao botao--suave botao--centro" [attr.aria-expanded]="todasAbertas()" (click)="alternarTodas()">
-        {{ todasAbertas() ? 'Mostrar menos' : 'Mostrar as ' + totalTrilhas + ' trilhas' }}
-      </button>
+        <div class="lista-trilhas">
+          @for (topico of grupo.visiveis; track topico.id) {
+            <article [cartaoTopico]="topico"></article>
+          }
+        </div>
+
+        @if (areaAtiva() === 'todas' && grupo.sobra) {
+          <button type="button" class="botao botao--suave botao--centro" [attr.aria-expanded]="grupo.aberto" (click)="alternarGrupo(grupo.id)">
+            {{ grupo.aberto ? 'Mostrar menos' : 'Ver as ' + grupo.trilhas.length + ' de ' + grupo.titulo }}
+          </button>
+        }
+      </section>
     }
   </section>
 

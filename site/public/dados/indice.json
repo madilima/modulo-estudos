@@ -5676,6 +5676,275 @@
    ],
    "minutos": 103,
    "totalTrechos": 0
+  },
+  {
+   "id": "ingles",
+   "titulo": "Inglês",
+   "sigla": "EN",
+   "area": "idiomas",
+   "subtitulo": "Do básico ao inglês técnico",
+   "descricao": "Gramática do A1 ao B1 com exemplos, dicas para quem fala português e exercícios com gabarito, terminando no inglês do dia a dia de quem programa: documentação, erros, commits, pull requests e reuniões.",
+   "destaques": [
+    "To be",
+    "Presente",
+    "Passado",
+    "Futuro",
+    "Modais",
+    "Present perfect",
+    "Condicionais",
+    "Inglês técnico",
+    "Quiz"
+   ],
+   "projetos": [
+    {
+     "nome": "Hello, World! Quiz de inglês (jogo)",
+     "descricao": "164 perguntas de múltipla escolha em 22 temas, do to be ao inglês técnico, com explicação da regra a cada resposta e rodada só com os erros.",
+     "caminho": "jogos/quiz-ingles/",
+     "tecnologias": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+     ],
+     "demo": "quiz-ingles",
+     "leitura": "jogos-quiz-ingles-readme",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/quiz-ingles"
+    }
+   ],
+   "numero": "22",
+   "materiais": [
+    {
+     "apelido": "idiomas-ingles-readme",
+     "caminho": "idiomas/ingles/README.md",
+     "formato": "markdown",
+     "titulo": "Inglês — do básico ao inglês técnico (A1 → B1 + Tech)",
+     "resumo": "Resumos de gramática com exemplos, dicas para quem fala português e exercícios com gabarito. A trilha começa no verbo to be e termina no inglês do dia a dia de quem programa: do…",
+     "palavras": 941,
+     "minutos": 5,
+     "grupo": "Visão geral"
+    },
+    {
+     "apelido": "idiomas-ingles-basico-01-verbo-to-be",
+     "caminho": "idiomas/ingles/basico/01-verbo-to-be.md",
+     "formato": "markdown",
+     "titulo": "Verbo To Be — I am, you are, she is",
+     "resumo": "O verbo mais importante do inglês: serve para \"ser\" e \"estar\", e também para idade, fome, frio e pressa.",
+     "palavras": 734,
+     "minutos": 4,
+     "grupo": "Básico (A1)"
+    },
+    {
+     "apelido": "idiomas-ingles-basico-02-artigos",
+     "caminho": "idiomas/ingles/basico/02-artigos.md",
+     "formato": "markdown",
+     "titulo": "Artigos — a, an, the",
+     "resumo": "Quando usar a, an e the — e, o mais difícil para brasileiros, quando não usar artigo nenhum.",
+     "palavras": 711,
+     "minutos": 4,
+     "grupo": "Básico (A1)"
+    },
+    {
+     "apelido": "idiomas-ingles-basico-03-plural-e-demonstrativos",
+     "caminho": "idiomas/ingles/basico/03-plural-e-demonstrativos.md",
+     "formato": "markdown",
+     "titulo": "Plural e Demonstrativos — this, that, these, those",
+     "resumo": "Como formar o plural (inclusive os irregulares e os incontáveis) e apontar coisas com this, that, these, those.",
+     "palavras": 662,
+     "minutos": 3,
+     "grupo": "Básico (A1)"
+    },
+    {
+     "apelido": "idiomas-ingles-basico-04-possessivos",
+     "caminho": "idiomas/ingles/basico/04-possessivos.md",
+     "formato": "markdown",
+     "titulo": "Possessivos — my, your, 's, mine",
+     "resumo": "Os possessivos concordam com o dono, não com a coisa; e o 's inverte a ordem do português: Maria's car.",
+     "palavras": 766,
+     "minutos": 4,
+     "grupo": "Básico (A1)"
+    },
+    {
+     "apelido": "idiomas-ingles-basico-05-numeros-horas-datas",
+     "caminho": "idiomas/ingles/basico/05-numeros-horas-datas.md",
+     "formato": "markdown",
+     "titulo": "Números, Horas e Datas",
+     "resumo": "Contar, dizer as horas, escrever datas sem confundir mês e dia, e ler e-mails, telefones e versões em voz alta.",
+     "palavras": 885,
+     "minutos": 4,
+     "grupo": "Básico (A1)"
+    },
+    {
+     "apelido": "idiomas-ingles-basico-06-presente-simples",
+     "caminho": "idiomas/ingles/basico/06-presente-simples.md",
+     "formato": "markdown",
+     "titulo": "Presente Simples — I work, she works, do/does",
+     "resumo": "O tempo da rotina, dos fatos e da documentação técnica: o -s da terceira pessoa e o auxiliar do/does.",
+     "palavras": 721,
+     "minutos": 4,
+     "grupo": "Básico (A1)"
+    },
+    {
+     "apelido": "idiomas-ingles-basico-07-there-is-e-preposicoes",
+     "caminho": "idiomas/ingles/basico/07-there-is-e-preposicoes.md",
+     "formato": "markdown",
+     "titulo": "There is / There are e Preposições de Lugar — in, on, at",
+     "resumo": "",
+     "palavras": 678,
+     "minutos": 3,
+     "grupo": "Básico (A1)"
+    },
+    {
+     "apelido": "idiomas-ingles-pre-intermediario-08-presente-continuo",
+     "caminho": "idiomas/ingles/pre-intermediario/08-presente-continuo.md",
+     "formato": "markdown",
+     "titulo": "Presente Contínuo — I'm working",
+     "resumo": "O que está acontecendo agora ou neste período: to be + verbo com -ing, e os verbos que não aceitam essa forma.",
+     "palavras": 657,
+     "minutos": 3,
+     "grupo": "Pré-intermediário (A2)"
+    },
+    {
+     "apelido": "idiomas-ingles-pre-intermediario-09-passado-simples",
+     "caminho": "idiomas/ingles/pre-intermediario/09-passado-simples.md",
+     "formato": "markdown",
+     "titulo": "Passado Simples — worked, went, did",
+     "resumo": "Ações terminadas num momento definido do passado: verbos regulares com -ed, os irregulares mais usados e o auxiliar did.",
+     "palavras": 854,
+     "minutos": 4,
+     "grupo": "Pré-intermediário (A2)"
+    },
+    {
+     "apelido": "idiomas-ingles-pre-intermediario-10-futuro-will-going-to",
+     "caminho": "idiomas/ingles/pre-intermediario/10-futuro-will-going-to.md",
+     "formato": "markdown",
+     "titulo": "Futuro — will × going to",
+     "resumo": "Duas formas principais de falar do futuro: will para decisões na hora e previsões, going to para planos já decididos.",
+     "palavras": 682,
+     "minutos": 3,
+     "grupo": "Pré-intermediário (A2)"
+    },
+    {
+     "apelido": "idiomas-ingles-pre-intermediario-11-comparativos-superlativos",
+     "caminho": "idiomas/ingles/pre-intermediario/11-comparativos-superlativos.md",
+     "formato": "markdown",
+     "titulo": "Comparativos e Superlativos — faster, the fastest",
+     "resumo": "Como comparar coisas (faster than, more reliable than) e dizer qual é a melhor ou a pior (the best, the worst).",
+     "palavras": 704,
+     "minutos": 4,
+     "grupo": "Pré-intermediário (A2)"
+    },
+    {
+     "apelido": "idiomas-ingles-pre-intermediario-12-modais",
+     "caminho": "idiomas/ingles/pre-intermediario/12-modais.md",
+     "formato": "markdown",
+     "titulo": "Modais — can, could, must, should, have to",
+     "resumo": "Verbos que expressam habilidade, permissão, conselho e obrigação — e a diferença entre mustn't e don't have to.",
+     "palavras": 758,
+     "minutos": 4,
+     "grupo": "Pré-intermediário (A2)"
+    },
+    {
+     "apelido": "idiomas-ingles-pre-intermediario-13-quantificadores",
+     "caminho": "idiomas/ingles/pre-intermediario/13-quantificadores.md",
+     "formato": "markdown",
+     "titulo": "Contáveis, Incontáveis e Quantificadores — some, any, much, many",
+     "resumo": "Por que information e feedback não têm plural, e quando usar some, any, much, many, few e little.",
+     "palavras": 773,
+     "minutos": 4,
+     "grupo": "Pré-intermediário (A2)"
+    },
+    {
+     "apelido": "idiomas-ingles-intermediario-14-present-perfect",
+     "caminho": "idiomas/ingles/intermediario/14-present-perfect.md",
+     "formato": "markdown",
+     "titulo": "Present Perfect — I have worked, have you ever...?",
+     "resumo": "O tempo que liga o passado ao presente: experiências, ações recentes e o que começou no passado e continua (for / since).",
+     "palavras": 825,
+     "minutos": 4,
+     "grupo": "Intermediário (B1)"
+    },
+    {
+     "apelido": "idiomas-ingles-intermediario-15-condicionais",
+     "caminho": "idiomas/ingles/intermediario/15-condicionais.md",
+     "formato": "markdown",
+     "titulo": "Condicionais — if it rains, if I were you",
+     "resumo": "Os quatro tipos de if: fatos, possibilidades reais, hipóteses (if I were you) e o passado que não aconteceu.",
+     "palavras": 761,
+     "minutos": 4,
+     "grupo": "Intermediário (B1)"
+    },
+    {
+     "apelido": "idiomas-ingles-intermediario-16-voz-passiva",
+     "caminho": "idiomas/ingles/intermediario/16-voz-passiva.md",
+     "formato": "markdown",
+     "titulo": "Voz Passiva — the bug was fixed",
+     "resumo": "Quando o foco é o que aconteceu, e não quem fez: the bug was fixed. Aparece o tempo todo em documentação e mensagens de sistema.",
+     "palavras": 766,
+     "minutos": 4,
+     "grupo": "Intermediário (B1)"
+    },
+    {
+     "apelido": "idiomas-ingles-intermediario-17-phrasal-verbs",
+     "caminho": "idiomas/ingles/intermediario/17-phrasal-verbs.md",
+     "formato": "markdown",
+     "titulo": "Phrasal Verbs do Dia a Dia (e do Código)",
+     "resumo": "Verbo + partícula com sentido novo: figure out, run out of, roll back, set up. Os mais usados na rotina e no trabalho com código.",
+     "palavras": 1055,
+     "minutos": 5,
+     "grupo": "Intermediário (B1)"
+    },
+    {
+     "apelido": "idiomas-ingles-tecnico-18-vocabulario-de-programacao",
+     "caminho": "idiomas/ingles/tecnico/18-vocabulario-de-programacao.md",
+     "formato": "markdown",
+     "titulo": "Vocabulário de Programação e Falsos Amigos",
+     "resumo": "Os termos de código, os símbolos do teclado, os verbos do dia a dia e os falsos amigos que confundem quem programa.",
+     "palavras": 1201,
+     "minutos": 6,
+     "grupo": "Inglês técnico"
+    },
+    {
+     "apelido": "idiomas-ingles-tecnico-19-documentacao-e-erros",
+     "caminho": "idiomas/ingles/tecnico/19-documentacao-e-erros.md",
+     "formato": "markdown",
+     "titulo": "Lendo Documentação e Mensagens de Erro",
+     "resumo": "Como se organiza uma documentação, o vocabulário da referência de API e como entender mensagens de erro e stack traces.",
+     "palavras": 1085,
+     "minutos": 5,
+     "grupo": "Inglês técnico"
+    },
+    {
+     "apelido": "idiomas-ingles-tecnico-20-commits-e-pull-requests",
+     "caminho": "idiomas/ingles/tecnico/20-commits-e-pull-requests.md",
+     "formato": "markdown",
+     "titulo": "Commits, Pull Requests e Code Review",
+     "resumo": "Mensagens de commit no imperativo, descrição de pull request e como comentar e responder num code review com educação.",
+     "palavras": 1016,
+     "minutos": 5,
+     "grupo": "Inglês técnico"
+    },
+    {
+     "apelido": "idiomas-ingles-tecnico-21-reunioes-e-entrevistas",
+     "caminho": "idiomas/ingles/tecnico/21-reunioes-e-entrevistas.md",
+     "formato": "markdown",
+     "titulo": "Reuniões, Daily, Mensagens e Entrevistas",
+     "resumo": "Frases prontas para a daily, para reuniões, Slack e e-mail, e para responder às perguntas mais comuns de entrevistas.",
+     "palavras": 1173,
+     "minutos": 6,
+     "grupo": "Inglês técnico"
+    },
+    {
+     "apelido": "jogos-quiz-ingles-readme",
+     "caminho": "jogos/quiz-ingles/README.md",
+     "formato": "markdown",
+     "titulo": "Hello, World! Quiz de inglês",
+     "resumo": "Quiz de múltipla escolha para praticar o que está nas aulas de idiomas/ingles, do verbo to be ao inglês técnico. São 164 perguntas em 22 temas.",
+     "palavras": 410,
+     "minutos": 2,
+     "grupo": "Quiz (jogo)"
+    }
+   ],
+   "minutos": 94,
+   "totalTrechos": 0
   }
  ],
  "trechos": [
@@ -7905,6 +8174,30 @@
    },
    "url": "repo/jogos/quiz-espanhol/index.html",
    "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/quiz-espanhol"
+  },
+  {
+   "id": "quiz-ingles",
+   "titulo": "Hello, World! Quiz de inglês",
+   "categoria": "jogo",
+   "descricao": "164 perguntas para praticar inglês do básico ao técnico: to be, tempos verbais, modais, condicionais, voz passiva, phrasal verbs, documentação, commits e reuniões.",
+   "caminho": "jogos/quiz-ingles/index.html",
+   "tecnologias": [
+    "Inglês",
+    "JavaScript"
+   ],
+   "comoUsar": [
+    "Marque os temas e escolha 10, 20 ou todas as perguntas.",
+    "Responda com o mouse ou com as teclas 1 a 4; Enter passa para a próxima.",
+    "Cada resposta mostra a regra; no fim dá para refazer só os erros.",
+    "As perguntas que você ainda não acertou entram primeiro; o progresso fica salvo no navegador."
+   ],
+   "leitura": "jogos-quiz-ingles-readme",
+   "progresso": {
+    "chave": "quiz-ingles:v1",
+    "total": 164
+   },
+   "url": "repo/jogos/quiz-ingles/index.html",
+   "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/quiz-ingles"
   },
   {
    "id": "terras-intermedias",

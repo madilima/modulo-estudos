@@ -244,6 +244,34 @@
   margin: 1rem auto 0;
 }
 
+/* trilhas separadas por área: um título pequeno acima de cada grupo */
+.grupo-trilhas {
+  margin-top: 1.75rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.grupo-trilhas__titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.grupo-trilhas__titulo::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--tinta-3) 25%, transparent);
+}
+
+.grupo-trilhas__total {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--tinta-3);
+}
+
 .trilha {
   position: relative;
   display: flex;

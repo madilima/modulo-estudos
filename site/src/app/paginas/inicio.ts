@@ -9,8 +9,8 @@ import { Janela } from '../componentes/janela';
 import { Link } from '../componentes/link';
 import { CartaoDemo, CartaoTopico, LinhaLeitura, Progresso } from '../componentes/pecas';
 
-// Quantas trilhas aparecem antes do botão "mostrar todas".
-const TRILHAS_VISIVEIS = 6;
+// Quantas trilhas cada área mostra antes do botão "ver todas".
+const TRILHAS_POR_AREA = 3;
 const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
 /**
@@ -133,43 +133,57 @@ export class PaginaInicio {
     ];
   });
 
-  // --- trilhas e filtro por área ---------------------------------------------------------
+  // --- trilhas agrupadas por área ---------------------------------------------------------
 
   protected readonly areaAtiva = signal('todas');
-  protected readonly todasAbertas = signal(false);
+  protected readonly gruposAbertos = signal<ReadonlySet<string>>(new Set());
   // Os idiomas têm página própria (Bônus: Idiomas), então ficam fora desta lista.
   private readonly trilhas = this.indice.topicos.filter((topico) => topico.area !== 'idiomas');
   protected readonly totalTrilhas = this.trilhas.length;
 
-  protected readonly areas = [{ id: 'todas', titulo: 'Todas' }, ...this.indice.areas]
+  /** Cada área com as suas trilhas, na ordem do índice; áreas vazias somem. */
+  private readonly grupos = this.indice.areas
     .filter((area) => area.id !== 'idiomas')
-    .map((area) => ({
-      ...area,
-      total:
-        area.id === 'todas' ? this.trilhas.length : this.trilhas.filter((topico) => topico.area === area.id).length,
-    }));
+    .map((area) => ({ ...area, trilhas: this.trilhas.filter((topico) => topico.area === area.id) }))
+    .filter((grupo) => grupo.trilhas.length > 0);
 
-  private readonly daArea = computed(() =>
-    this.trilhas.filter((topico) => this.areaAtiva() === 'todas' || topico.area === this.areaAtiva()),
-  );
+  protected readonly areas = [
+    { id: 'todas', titulo: 'Todas', total: this.totalTrilhas },
+    ...this.grupos.map((grupo) => ({ id: grupo.id, titulo: grupo.titulo, total: grupo.trilhas.length })),
+  ];
 
-  /** Com uma área escolhida a lista já é curta: o corte só vale em "Todas". */
-  protected readonly trilhasVisiveis = computed(() => {
-    const limite = this.areaAtiva() === 'todas' && !this.todasAbertas() ? TRILHAS_VISIVEIS : Infinity;
-    return this.daArea().slice(0, limite);
+  /** Em "Todas", cada área mostra só as primeiras trilhas até ser aberta. */
+  protected readonly gruposVisiveis = computed(() => {
+    const ativa = this.areaAtiva();
+    const abertos = this.gruposAbertos();
+    return this.grupos
+      .filter((grupo) => ativa === 'todas' || grupo.id === ativa)
+      .map((grupo) => {
+        const aberto = ativa !== 'todas' || abertos.has(grupo.id);
+        return {
+          ...grupo,
+          aberto,
+          visiveis: aberto ? grupo.trilhas : grupo.trilhas.slice(0, TRILHAS_POR_AREA),
+          sobra: grupo.trilhas.length > TRILHAS_POR_AREA,
+        };
+      });
   });
 
-  protected readonly contagemTrilhas = computed(
-    () => 'Mostrando ' + this.trilhasVisiveis().length + ' de ' + this.totalTrilhas + ' trilhas',
-  );
+  protected readonly contagemTrilhas = computed(() => {
+    const grupos = this.gruposVisiveis();
+    const trilhas = grupos.reduce((soma, grupo) => soma + grupo.trilhas.length, 0);
+    return this.areaAtiva() === 'todas'
+      ? this.totalTrilhas + ' trilhas em ' + grupos.length + ' áreas'
+      : plural(trilhas, 'trilha') + ' de ' + this.totalTrilhas;
+  });
 
-  protected readonly mostraBotaoTodas = computed(
-    () => this.areaAtiva() === 'todas' && this.totalTrilhas > TRILHAS_VISIVEIS,
-  );
-
-  protected alternarTodas(): void {
-    this.todasAbertas.update((valor) => !valor);
-    if (!this.todasAbertas()) rolarPara('trilhas');
+  protected alternarGrupo(id: string): void {
+    const abertos = new Set(this.gruposAbertos());
+    const fechar = abertos.has(id);
+    if (fechar) abertos.delete(id);
+    else abertos.add(id);
+    this.gruposAbertos.set(abertos);
+    if (fechar) rolarPara('area-' + id);
   }
 
   // --- trecho do dia e animações ------------------------------------------------------------
