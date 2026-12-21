@@ -71,6 +71,7 @@ modulo-estudos/
 │                             páginas HTML/CSS, To-Do em Flask)
 │
 ├── jogos/                    os jogos do site: Flexbox Miau (CSS), Miau.py (Python),
+│                             Ateliê R (gráficos em R),
 │                             Café com Bug (Java), Adivinhe o número,
 │                             Terras Intermédias
 ├── animacoes/                as animações em CSS/canvas do playground

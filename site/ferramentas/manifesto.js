@@ -1002,6 +1002,13 @@ const topicos = [
     destaques: ["Vetores e data frames", "dplyr", "ggplot2", "Testes de hipóteses", "tidymodels"],
     projetos: [
       {
+        nome: "Ateliê R (jogo)",
+        descricao: "15 fases para aprender gráficos: escreva o código em R, veja o resultado na hora e reproduza o quadro-modelo. Tem modo livre para testar qualquer gráfico.",
+        caminho: "jogos/atelie-r/",
+        tecnologias: ["R", "WebR"],
+        demo: "atelie-r",
+      },
+      {
         nome: "Lista 01: primeiros passos",
         descricao: "Sete exercícios com variáveis, vetores, data frames prontos do R (iris, women, CO2) e o primeiro gráfico.",
         caminho: "ciencia-de-dados/linguagem-r/exercicios/lista-01-basico.R",
@@ -1303,6 +1310,7 @@ const regras = [
   ["projetos/exemplos/html-css/", "html-css", "Projetos"],
   ["jogos/flexbox-miau/", "html-css", "Flexbox Miau"],
   ["jogos/miau-py/", "python", "Miau.py (jogo)"],
+  ["jogos/atelie-r/", "r", "Ateliê R (jogo)"],
   ["jogos/cafe-com-bug/", "java", "Café com Bug (jogo)"],
   ["jogos/quiz-espanhol/", "espanhol", "Quiz (jogo)"],
   ["jogos/quiz-ingles/", "ingles", "Quiz (jogo)"],
@@ -1523,6 +1531,23 @@ const demos = [
     ],
     leitura: "jogos/miau-py/README.md",
     progresso: { chave: "miau-py:v1", total: 24 },
+  },
+  {
+    id: "atelie-r",
+    titulo: "Ateliê R",
+    categoria: "jogo",
+    descricao:
+      "Escreva R de verdade e veja o gráfico na hora. São 15 fases para reproduzir quadros-modelo, do primeiro histograma a um painel, passando por densidade, dispersão, jitter, legenda e boxplot, e um modo livre para testar o que quiser.",
+    caminho: "jogos/atelie-r/index.html",
+    tecnologias: ["R", "WebR", "JavaScript"],
+    comoUsar: [
+      "Na primeira vez o R demora um pouco para carregar; depois fica em cache.",
+      "Escreva o código no editor e aperte Rodar ou Ctrl + Enter: o seu gráfico aparece embaixo do modelo.",
+      "O gráfico não precisa ser idêntico: textos e cores são escolha sua. A mensagem diz o que falta.",
+      "No menu de fases, a Tela em branco é o modo livre: qualquer código, qualquer gráfico.",
+    ],
+    leitura: "jogos/atelie-r/README.md",
+    progresso: { chave: "atelie-r:v1", total: 15 },
   },
   {
     id: "cafe-com-bug",

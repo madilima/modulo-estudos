@@ -4906,6 +4906,18 @@
    ],
    "projetos": [
     {
+     "nome": "Ateliê R (jogo)",
+     "descricao": "15 fases para aprender gráficos: escreva o código em R, veja o resultado na hora e reproduza o quadro-modelo. Tem modo livre para testar qualquer gráfico.",
+     "caminho": "jogos/atelie-r/",
+     "tecnologias": [
+      "R",
+      "WebR"
+     ],
+     "demo": "atelie-r",
+     "leitura": "jogos-atelie-r-readme",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/atelie-r"
+    },
+    {
      "nome": "Lista 01: primeiros passos",
      "descricao": "Sete exercícios com variáveis, vetores, data frames prontos do R (iris, women, CO2) e o primeiro gráfico.",
      "caminho": "ciencia-de-dados/linguagem-r/exercicios/lista-01-basico.R",
@@ -5045,9 +5057,19 @@
      "formato": "markdown",
      "titulo": "Capítulo 12: gráficos básicos com o R base",
      "resumo": "O R já vem com funções de gráfico: hist(), plot(), lines(), legend(). Não precisa instalar nada, e uma linha basta para olhar os dados durante a análise. Para gráficos de aprese…",
-     "palavras": 1126,
+     "palavras": 1146,
      "minutos": 6,
      "grupo": "Capítulos"
+    },
+    {
+     "apelido": "jogos-atelie-r-readme",
+     "caminho": "jogos/atelie-r/README.md",
+     "formato": "markdown",
+     "titulo": "Ateliê R",
+     "resumo": "Jogo para aprender gráficos em R escrevendo código de verdade: na parede fica o quadro-modelo, e o seu código pinta o quadro ao lado. São 15 fases, que acompanham o capítulo 12…",
+     "palavras": 586,
+     "minutos": 3,
+     "grupo": "Ateliê R (jogo)"
     },
     {
      "apelido": "ciencia-de-dados-linguagem-r-exercicios-lista-01-basico",
@@ -5090,7 +5112,7 @@
      "grupo": "Exercícios"
     }
    ],
-   "minutos": 114,
+   "minutos": 117,
    "totalTrechos": 5
   },
   {
@@ -8156,6 +8178,31 @@
    },
    "url": "repo/jogos/miau-py/index.html",
    "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/miau-py"
+  },
+  {
+   "id": "atelie-r",
+   "titulo": "Ateliê R",
+   "categoria": "jogo",
+   "descricao": "Escreva R de verdade e veja o gráfico na hora. São 15 fases para reproduzir quadros-modelo, do primeiro histograma a um painel, passando por densidade, dispersão, jitter, legenda e boxplot, e um modo livre para testar o que quiser.",
+   "caminho": "jogos/atelie-r/index.html",
+   "tecnologias": [
+    "R",
+    "WebR",
+    "JavaScript"
+   ],
+   "comoUsar": [
+    "Na primeira vez o R demora um pouco para carregar; depois fica em cache.",
+    "Escreva o código no editor e aperte Rodar ou Ctrl + Enter: o seu gráfico aparece embaixo do modelo.",
+    "O gráfico não precisa ser idêntico: textos e cores são escolha sua. A mensagem diz o que falta.",
+    "No menu de fases, a Tela em branco é o modo livre: qualquer código, qualquer gráfico."
+   ],
+   "leitura": "jogos-atelie-r-readme",
+   "progresso": {
+    "chave": "atelie-r:v1",
+    "total": 15
+   },
+   "url": "repo/jogos/atelie-r/index.html",
+   "github": "https://github.com/madilima/modulo-estudos/tree/main/jogos/atelie-r"
   },
   {
    "id": "cafe-com-bug",

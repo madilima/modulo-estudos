@@ -37,7 +37,7 @@ const NOMES = [
   'setInterval', 'Math.random', 'box-shadow', 'node:test', 'net/http', 'useState', 'useEffect', 'useReducer', 'Position',
   'Concat', 'Merge', 'Filter', 'Series', 'Sort Values', 'Enum', 'Head tail shape info describe', 'pd.to_datetime()',
   // Nomes próprios
-  'Caderno Tech', 'Maria Pereira', 'Flexbox Miau', 'Miau.py', 'Café com Bug', 'Terras Intermédias', 'Lê+', 'Meu Caixa',
+  'Caderno Tech', 'Maria Pereira', 'Flexbox Miau', 'Miau.py', 'Ateliê R', 'Café com Bug', 'Terras Intermédias', 'Lê+', 'Meu Caixa',
   'Kardex', 'Konecta', 'UniMatrícula', 'Favorite Things', 'VSCode Portfolio',
 ];
 

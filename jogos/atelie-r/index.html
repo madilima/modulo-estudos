@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ateliê R</title>
+<meta name="description" content="Jogo para aprender gráficos em R: escreva o código, veja o seu gráfico e reproduza o quadro-modelo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main class="jogo">
+  <section class="painel" aria-label="Instruções e código">
+    <header class="topo">
+      <h1 class="logo">
+        <svg viewBox="0 0 34 30" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="31" height="27" rx="2" fill="none" stroke="currentColor" stroke-width="3"/>
+          <path d="M8 23v-6M14 23V11M20 23V7M26 23v-9" stroke="currentColor" stroke-width="4"/>
+        </svg>
+        <span>Ateliê <em>R</em></span>
+      </h1>
+      <nav class="fases" aria-label="Fases">
+        <button type="button" id="anterior" class="seta" aria-label="Fase anterior">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.5 1.5 3 6l5.5 4.5z"/></svg>
+        </button>
+        <button type="button" id="fase-atual" class="fase-atual" aria-expanded="false" aria-controls="menu">
+          <span id="posicao"></span>
+          <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 3.5 6 9l4.5-5.5z"/></svg>
+        </button>
+        <button type="button" id="seguinte" class="seta" aria-label="Próxima fase">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1.5 9 6l-5.5 4.5z"/></svg>
+        </button>
+      </nav>
+      <div id="menu" class="menu" hidden>
+        <button type="button" id="abrir-livre" class="item-livre">Tela em branco<small>Modo livre: qualquer código, qualquer gráfico</small></button>
+        <ol id="lista-fases" class="lista-fases"></ol>
+        <button type="button" id="apagar" class="apagar">Apagar progresso</button>
+      </div>
+    </header>
+
+    <div class="conteudo">
+      <p class="conceito" id="conceito"></p>
+      <h2 class="titulo-fase" id="titulo-fase"></h2>
+      <div id="texto" class="texto"></div>
+
+      <div class="editor">
+        <div id="numeros" class="numeros" aria-hidden="true"></div>
+        <textarea id="codigo" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Seu código R" aria-describedby="atalhos"></textarea>
+      </div>
+      <p id="atalhos" class="atalhos">Ctrl + Enter roda o código</p>
+
+      <div class="botoes">
+        <button type="button" id="rodar" class="botao principal" disabled>Carregando o R…</button>
+        <button type="button" id="recomecar" class="botao">Recomeçar código</button>
+        <button type="button" id="solucao" class="botao" hidden>Ver uma solução</button>
+        <button type="button" id="proxima" class="botao destaque" hidden>Próxima fase</button>
+      </div>
+
+      <div id="resultado" class="resultado" aria-live="polite"></div>
+    </div>
+
+    <footer class="rodape">
+      R de verdade rodando no navegador com o <a href="https://docs.r-wasm.org/webr/latest/" target="_blank" rel="noopener">WebR</a>. A primeira vez demora mais, porque ele precisa ser baixado. O progresso fica salvo neste navegador.
+    </footer>
+  </section>
+
+  <section class="parede" aria-label="Gráficos">
+    <figure class="quadro modelo" id="quadro-modelo">
+      <div class="moldura"><canvas id="modelo" role="img" aria-label="Gráfico-modelo da fase"></canvas><p class="vazio" id="modelo-vazio">Pendurando o quadro…</p></div>
+      <figcaption>Modelo</figcaption>
+    </figure>
+    <figure class="quadro meu">
+      <div class="moldura"><canvas id="meu" role="img" aria-label="O gráfico do seu código" hidden></canvas><p class="vazio" id="meu-vazio">Rode o código para ver o seu gráfico aqui.</p></div>
+      <figcaption>Seu gráfico <button type="button" id="baixar" class="baixar" hidden>Baixar imagem</button></figcaption>
+    </figure>
+    <div class="console-caixa">
+      <h3>Console</h3>
+      <pre id="console" class="console" tabindex="0"></pre>
+    </div>
+  </section>
+</main>
+
+<script src="fases.js"></script>
+<script type="module" src="jogo.js"></script>
+</body>
+</html>

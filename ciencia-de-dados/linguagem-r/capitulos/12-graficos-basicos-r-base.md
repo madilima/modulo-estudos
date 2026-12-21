@@ -3,6 +3,8 @@
 O R já vem com funções de gráfico: `hist()`, `plot()`, `lines()`, `legend()`. Não precisa instalar nada, e uma linha basta para **olhar os dados** durante a análise. Para gráficos de apresentação, o [`ggplot2`](06-ggplot2.md) costuma ser mais prático.
 
 > Resumo da aula "Gráficos Básicos" da Formação Cientista de Dados (prof. Fernando Amaral). As saídas e os gráficos são **reais**, do R 4.6.2. O script completo está em [`exemplos/graficos-basicos.R`](../exemplos/graficos-basicos.R).
+>
+> **Para praticar:** no jogo [Ateliê R](../../../jogos/atelie-r/README.md), você escreve estes comandos no navegador e vê o gráfico na hora.
 
 ## Os dados
 
