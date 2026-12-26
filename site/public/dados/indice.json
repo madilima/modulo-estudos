@@ -3858,8 +3858,8 @@
      "formato": "markdown",
      "titulo": "Glossário de Python para dados: o que cada termo significa",
      "resumo": "Todos os termos usados nas aulas de Python para dados: do primeiro print() até os modelos de machine learning. Cada linha diz o nome, o que ele significa em português e para que…",
-     "palavras": 6297,
-     "minutos": 31,
+     "palavras": 6411,
+     "minutos": 32,
      "grupo": "Resumos"
     },
     {
@@ -4443,12 +4443,42 @@
      "grupo": "Tratando os dados"
     },
     {
+     "apelido": "ciencia-de-dados-python-para-dados-visualizacao-densidade-seaborn",
+     "caminho": "ciencia-de-dados/python-para-dados/visualizacao/Densidade_seaborn.ipynb",
+     "formato": "notebook",
+     "titulo": "Gráfico de densidade com seaborn",
+     "resumo": "A curva de densidade é uma versão suave do histograma: mostra onde os valores se concentram, sem depender das faixas. O seaborn desenha a curva sozinha ou junto com as barras.",
+     "palavras": 633,
+     "minutos": 3,
+     "grupo": "Visualização"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-visualizacao-dispersao-com-legenda-matplotlib",
+     "caminho": "ciencia-de-dados/python-para-dados/visualizacao/Dispersao_com_legenda_matplotlib.ipynb",
+     "formato": "notebook",
+     "titulo": "Gráfico de dispersão com legenda",
+     "resumo": "A dispersão mostra a relação entre dois números. Com uma cor por categoria e uma legenda, dá para comparar grupos no mesmo gráfico.",
+     "palavras": 734,
+     "minutos": 4,
+     "grupo": "Visualização"
+    },
+    {
+     "apelido": "ciencia-de-dados-python-para-dados-visualizacao-divisao-da-tela-matplotlib",
+     "caminho": "ciencia-de-dados/python-para-dados/visualizacao/Divisao_da_tela_matplotlib.ipynb",
+     "formato": "notebook",
+     "titulo": "Divisão da tela: vários gráficos juntos",
+     "resumo": "Colocar os gráficos lado a lado ajuda a comparar. No matplotlib, o plt.subplot() divide a figura em uma grade e escolhe em qual espaço desenhar.",
+     "palavras": 638,
+     "minutos": 3,
+     "grupo": "Visualização"
+    },
+    {
      "apelido": "ciencia-de-dados-python-para-dados-visualizacao-histograma-matplotlib",
      "caminho": "ciencia-de-dados/python-para-dados/visualizacao/Histograma_matplotlib.ipynb",
      "formato": "notebook",
      "titulo": "Histograma com NumPy e matplotlib",
      "resumo": "O histograma divide os valores em faixas (bins) e conta quantos caem em cada uma. O NumPy faz a conta, e o matplotlib desenha.",
-     "palavras": 743,
+     "palavras": 755,
      "minutos": 4,
      "grupo": "Visualização"
     },
@@ -4593,7 +4623,7 @@
      "grupo": "Desafios"
     }
    ],
-   "minutos": 544,
+   "minutos": 555,
    "totalTrechos": 4
   },
   {
@@ -5077,7 +5107,7 @@
      "formato": "markdown",
      "titulo": "Capítulo 12: gráficos básicos com o R base",
      "resumo": "O R já vem com funções de gráfico: hist(), plot(), boxplot(), barplot(), pie(). Não precisa instalar nada, e uma linha basta para olhar os dados durante a análise. Para gráficos…",
-     "palavras": 2470,
+     "palavras": 2490,
      "minutos": 12,
      "grupo": "Capítulos"
     },

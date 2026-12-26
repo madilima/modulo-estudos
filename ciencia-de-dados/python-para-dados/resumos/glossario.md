@@ -46,6 +46,7 @@ Todos os termos usados nas aulas de Python para dados: do primeiro `print()` at�
 |--------|-------------|------------|
 | `[ ]` ou `list()` | lista | guardar vários itens em ordem |
 | `{chave: valor}` ou `dict()` | dicionário | guardar pares, como nome e preço |
+| `set()` | conjunto | tirar as repetições; não guarda a ordem |
 | `[0]` | posição zero | pegar o **primeiro** item: a contagem começa em 0 |
 | `[1:4]` | fatia | pegar da posição 1 até a 3; a 4 fica de fora |
 | `[-1]` | posição a partir do fim | pegar o último item |
@@ -406,6 +407,7 @@ Das aulas de [`visualizacao/`](../visualizacao/) e [`tratando-os-dados/`](../tra
 | `.bar3d()` | barras em 3D | mostrar barras em três dimensões; difícil de ler |
 | `pd.plotting.scatter_matrix()` | matriz de dispersão | cruzar todas as colunas numéricas |
 | `sns.histplot()`, `sns.distplot()` | histograma do seaborn | ver a distribuição; `distplot` é o nome antigo |
+| `sns.kdeplot()` | gráfico de densidade | ver a distribuição como curva suave |
 | `sns.boxplot()`, `sns.barplot()` | caixa, barras | o mesmo, com visual pronto |
 | `sns.scatterplot()` | dispersão | colorir os pontos por categoria com `hue` |
 | `sns.heatmap()` | mapa de calor | mostrar uma tabela em cores, como a de correlação |
@@ -425,6 +427,7 @@ Das aulas de [`visualizacao/`](../visualizacao/) e [`tratando-os-dados/`](../tra
 | `.set_xlabel()`, `.set_ylabel()` | definir rótulo de x, de y | o mesmo, em um subgráfico |
 | `plt.xticks()`, `plt.yticks()` | marcas do eixo x, do eixo y | escolher ou girar os valores do eixo |
 | `.set_xticks()`, `.set_yticks()`, `.set_xticklabels()` | definir as marcas, os textos das marcas | o mesmo, em um subgráfico |
+| `.set()` | definir | mudar título, rótulos e limites de uma vez: `.set(title='...')` |
 | `.tick_params()` | parâmetros das marcas | mudar o tamanho e a cor das marcas |
 | `.set_xlim()`, `.set_ylim()` | limite de x, limite de y | definir onde os eixos começam e terminam |
 | `.invert_yaxis()` | inverter o eixo y | deixar a maior barra em cima |
@@ -459,11 +462,14 @@ Das aulas de [`visualizacao/`](../visualizacao/) e [`tratando-os-dados/`](../tra
 | `linewidth`, `linestyle` | largura da linha, estilo da linha | engrossar ou deixar tracejada |
 | `marker` | marcador | escolher o símbolo do ponto |
 | `label` | rótulo | dar o nome que aparece na legenda |
+| `loc` | *location*, localização | escolher o canto da legenda: `'lower right'` |
+| `sharex`, `sharey` | compartilhar x, compartilhar y | deixar os subgráficos na mesma escala |
 | `rotation` | rotação | girar os textos do eixo |
 | `hue` | matiz, cor | separar por categoria no seaborn |
 | `palette`, `cmap` | paleta, *color map* (mapa de cores) | escolher o conjunto de cores |
 | `annot`, `fmt` | anotar, formato | escrever os valores no mapa de calor |
 | `kde` | *kernel density estimate*, estimativa de densidade | desenhar a curva suave sobre o histograma |
+| `bw_adjust` | *bandwidth adjust*, ajuste da largura | deixar a curva de densidade mais detalhada ou mais lisa |
 | `ha`, `va` | alinhamento horizontal, vertical | posicionar o texto |
 
 ## 7. Testes estatísticos
@@ -595,8 +601,10 @@ Das aulas da pasta [`transformando-dados-em-insights/`](../transformando-dados-e
 | contar por categoria | `table(x)` | `x.value_counts()` |
 | achar faltantes | `is.na(x)` | `x.isna()` |
 | fazer um histograma | `hist(x)` | `plt.hist(x)` |
+| desenhar a densidade | `plot(density(x))` | `sns.kdeplot(x)` |
 | fazer um boxplot | `boxplot(x)` | `plt.boxplot(x)` |
 | fazer dispersão | `plot(x, y)` | `plt.scatter(x, y)` |
+| dividir a tela | `par(mfrow = c(2, 2))` | `plt.subplots(2, 2)` |
 | escrever o título | `main = "..."` | `plt.title("...")` |
 
 **Veja também:** [glossário de R](../../linguagem-r/glossario.md) · [resumo de pandas](pandas.md) · [resumo de NumPy](numpy.md) · [histograma com matplotlib](../visualizacao/Histograma_matplotlib.ipynb)

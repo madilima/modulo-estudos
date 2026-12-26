@@ -5,6 +5,8 @@ O R já vem com funções de gráfico: `hist()`, `plot()`, `boxplot()`, `barplot
 > Resumo das aulas "Gráficos Básicos" e "Gráficos Básicos - Continuação" da Formação Cientista de Dados (prof. Fernando Amaral). As saídas e os gráficos são **reais**, do R 4.6.2. O script completo está em [`exemplos/graficos-basicos.R`](../exemplos/graficos-basicos.R).
 >
 > **Para praticar:** no jogo [Ateliê R](../../../jogos/atelie-r/README.md), você escreve estes comandos no navegador e vê o gráfico na hora.
+>
+> **Em Python:** as mesmas ideias estão nos notebooks de [histograma](../../python-para-dados/visualizacao/Histograma_matplotlib.ipynb), [densidade](../../python-para-dados/visualizacao/Densidade_seaborn.ipynb), [dispersão com legenda](../../python-para-dados/visualizacao/Dispersao_com_legenda_matplotlib.ipynb) e [divisão da tela](../../python-para-dados/visualizacao/Divisao_da_tela_matplotlib.ipynb).
 
 ## Os dados
 
