@@ -351,12 +351,12 @@ sapply(list(a = 1:3, b = 4:6), sum)
 
 ```r
 # vapply garante o tipo do resultado
-vapply(c("ana", "bruno"), nchar, integer(1))
+vapply(c("ana", "breno"), nchar, integer(1))
 ```
 
 **Saída:**
 ```
-  ana bruno 
+  ana breno 
     3     5 
 ```
 

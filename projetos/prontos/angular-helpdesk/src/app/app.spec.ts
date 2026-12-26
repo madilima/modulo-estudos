@@ -60,7 +60,7 @@ describe('Helpdesk (integração)', () => {
   });
 
   it('cliente abre um chamado novo e vai para a página dele', async () => {
-    await entrarComo('bruno@cliente.test', 'cliente123');
+    await entrarComo('breno@cliente.test', 'cliente123');
     const harness = await RouterTestingHarness.create('/chamados/novo');
     const tela = TestbedHarnessEnvironment.loader(harness.fixture);
 

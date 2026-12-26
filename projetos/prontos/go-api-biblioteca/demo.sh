@@ -33,12 +33,12 @@ pedir() {
 }
 
 pedir "Buscar livros do Machado" GET "/livros?q=machado"
-pedir "Situação do Bruno (pegou um livro há 20 dias)" GET "/leitores/2"
-pedir "Bruno tenta pegar outro livro" POST "/emprestimos" '{"livro_id": 2, "leitor_id": 2}'
+pedir "Situação do Breno (pegou um livro há 20 dias)" GET "/leitores/2"
+pedir "Breno tenta pegar outro livro" POST "/emprestimos" '{"livro_id": 2, "leitor_id": 2}'
 pedir "Empréstimos atrasados" GET "/emprestimos?situacao=atrasado"
-pedir "Bruno devolve (com multa)" POST "/emprestimos/1/devolucao"
-pedir "Agora o Bruno consegue" POST "/emprestimos" '{"livro_id": 2, "leitor_id": 2}'
-pedir "Carla tenta O Cortiço (o único exemplar está com a Ana)" POST "/emprestimos" '{"livro_id": 3, "leitor_id": 3}'
+pedir "Breno devolve (com multa)" POST "/emprestimos/1/devolucao"
+pedir "Agora o Breno consegue" POST "/emprestimos" '{"livro_id": 2, "leitor_id": 2}'
+pedir "Clara tenta O Cortiço (o único exemplar está com a Ana)" POST "/emprestimos" '{"livro_id": 3, "leitor_id": 3}'
 pedir "Ana renova Vidas Secas" POST "/emprestimos/3/renovacao"
 pedir "Cadastrar livro sem a chave" POST "/livros" '{"isbn": "9788535914849"}' --sem-chave
 pedir "Cadastrar livro com dados inválidos" POST "/livros" '{"isbn": "123", "titulo": "", "ano": 3000}'

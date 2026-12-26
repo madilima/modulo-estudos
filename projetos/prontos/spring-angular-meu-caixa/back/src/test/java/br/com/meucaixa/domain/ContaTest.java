@@ -8,7 +8,7 @@ import java.util.List;
 
 import static br.com.meucaixa.domain.Fabrica.AGORA;
 import static br.com.meucaixa.domain.Fabrica.ana;
-import static br.com.meucaixa.domain.Fabrica.bruno;
+import static br.com.meucaixa.domain.Fabrica.breno;
 import static br.com.meucaixa.domain.Fabrica.comSaldo;
 import static br.com.meucaixa.domain.Fabrica.corrente;
 import static br.com.meucaixa.domain.Fabrica.poupanca;
@@ -143,7 +143,7 @@ class ContaTest {
         @Test
         void paraOutraPessoaDebitaComACategoriaEscolhidaECreditaComoReceita() {
             Conta origem = comSaldo(corrente(ana(), "0"), "100.00");
-            Conta destino = poupanca(bruno());
+            Conta destino = poupanca(breno());
 
             Transferencia pix = origem.transferirPara(destino, reais("40.00"), MeioTransferencia.PIX,
                     "Almoço", Categoria.ALIMENTACAO, AGORA);
@@ -152,7 +152,7 @@ class ContaTest {
             assertThat(destino.getSaldo()).isEqualByComparingTo("40.00");
             assertThat(pix.debito().getTipo()).isEqualTo(TipoLancamento.PIX_ENVIADO);
             assertThat(pix.debito().getCategoria()).isEqualTo(Categoria.ALIMENTACAO);
-            assertThat(pix.debito().getContraparte()).isEqualTo("Bruno Carvalho");
+            assertThat(pix.debito().getContraparte()).isEqualTo("Breno Carvalho");
             assertThat(pix.credito().getTipo()).isEqualTo(TipoLancamento.PIX_RECEBIDO);
             assertThat(pix.credito().getCategoria()).isEqualTo(Categoria.RECEITA);
             assertThat(pix.credito().getContraparte()).isEqualTo("Ana Souza");
@@ -177,7 +177,7 @@ class ContaTest {
         void semCategoriaUsaOutros() {
             Conta origem = comSaldo(corrente(ana(), "0"), "100.00");
 
-            Transferencia transferencia = origem.transferirPara(corrente(bruno(), "0"), reais("10.00"),
+            Transferencia transferencia = origem.transferirPara(corrente(breno(), "0"), reais("10.00"),
                     MeioTransferencia.TRANSFERENCIA, null, null, AGORA);
 
             assertThat(transferencia.debito().getCategoria()).isEqualTo(Categoria.OUTROS);
@@ -186,7 +186,7 @@ class ContaTest {
         @Test
         void naoTransfereParaAMesmaContaNemParaContaEncerrada() {
             Conta origem = comSaldo(corrente(ana(), "0"), "100.00");
-            Conta encerrada = poupanca(bruno());
+            Conta encerrada = poupanca(breno());
             encerrada.encerrar();
 
             assertThatThrownBy(() -> origem.transferirPara(origem, reais("1.00"), MeioTransferencia.PIX, null, null, AGORA))
@@ -199,7 +199,7 @@ class ContaTest {
         @Test
         void semSaldoNadaMudaEmNenhumaDasContas() {
             Conta origem = comSaldo(poupanca(ana()), "10.00");
-            Conta destino = poupanca(bruno());
+            Conta destino = poupanca(breno());
 
             assertThatThrownBy(() -> origem.transferirPara(destino, reais("10.01"), MeioTransferencia.PIX, null, null, AGORA))
                     .isInstanceOf(RegraNegocioException.class);

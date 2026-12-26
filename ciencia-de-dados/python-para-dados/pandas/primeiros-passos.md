@@ -36,24 +36,24 @@ dtype: float64
 À esquerda está o **índice** (os rótulos); à direita, os valores. Sem índice informado, ele vai de 0 em diante. Com rótulos, a `Series` fica bem mais legível:
 
 ```python
-notas = pd.Series([7.5, 9.0, 6.0, 8.5], index=["Ana", "Bruno", "Carla", "Diego"])
+notas = pd.Series([7.5, 9.0, 6.0, 8.5], index=["Ana", "Breno", "Clara", "Diogo"])
 print(notas)
 ```
 
 ```
 Ana      7.5
-Bruno    9.0
-Carla    6.0
-Diego    8.5
+Breno    9.0
+Clara    6.0
+Diogo    8.5
 dtype: float64
 ```
 
 ```python
-print(notas["Bruno"])      # 9.0  → pelo rótulo
+print(notas["Breno"])      # 9.0  → pelo rótulo
 print(notas.iloc[0])       # 7.5  → pela posição
 print(notas.mean())        # 7.75
 print(notas.max())         # 9.0
-print(notas.idxmax())      # Bruno → o RÓTULO do maior valor
+print(notas.idxmax())      # Breno → o RÓTULO do maior valor
 ```
 
 ### Tudo o que o NumPy faz, a `Series` também faz
@@ -63,8 +63,8 @@ print(notas[notas >= 8])   # filtro booleano, como no NumPy
 ```
 
 ```
-Bruno    9.0
-Diego    8.5
+Breno    9.0
+Diogo    8.5
 dtype: float64
 ```
 
@@ -74,9 +74,9 @@ print(notas + 0.5)         # operação vetorizada: soma 0.5 em todas
 
 ```
 Ana      8.0
-Bruno    9.5
-Carla    6.5
-Diego    9.0
+Breno    9.5
+Clara    6.5
+Diogo    9.0
 dtype: float64
 ```
 
@@ -286,8 +286,8 @@ As duas vendas de Mouse (135 + 225) viraram uma linha só. O `groupby` é a ferr
 
 **Explicação:** para contar as repetições no pandas, use `value_counts`.
 
-### 3. Por que `notas.idxmax()` devolve `Bruno` e não `1`?
-- [ ] Porque Bruno vem primeiro em ordem alfabética
+### 3. Por que `notas.idxmax()` devolve `Breno` e não `1`?
+- [ ] Porque Breno vem primeiro em ordem alfabética
 - [x] Porque devolve o rótulo do índice onde está o maior valor
 - [ ] Porque converte o número em texto
 - [ ] Porque `max` não funciona em `Series`

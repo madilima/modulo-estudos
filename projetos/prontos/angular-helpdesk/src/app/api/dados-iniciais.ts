@@ -18,9 +18,9 @@ export interface Dados {
  */
 export const USUARIOS_TESTE: UsuarioComSenha[] = [
   { id: 1, nome: 'Ana Souza', email: 'ana@helpdesk.test', senha: 'atende123', papel: 'atendente' },
-  { id: 2, nome: 'Diego Alves', email: 'diego@helpdesk.test', senha: 'atende123', papel: 'atendente' },
-  { id: 3, nome: 'Bruno Lima', email: 'bruno@cliente.test', senha: 'cliente123', papel: 'cliente' },
-  { id: 4, nome: 'Carla Dias', email: 'carla@cliente.test', senha: 'cliente123', papel: 'cliente' },
+  { id: 2, nome: 'Diogo Alves', email: 'diogo@helpdesk.test', senha: 'atende123', papel: 'atendente' },
+  { id: 3, nome: 'Breno Lima', email: 'breno@cliente.test', senha: 'cliente123', papel: 'cliente' },
+  { id: 4, nome: 'Clara Dias', email: 'clara@cliente.test', senha: 'cliente123', papel: 'cliente' },
 ];
 
 /** Monta chamados de exemplo com datas relativas a "agora" (assim sempre há SLA estourado). */
@@ -43,7 +43,7 @@ export function dadosIniciais(agora: Date): Dados {
       prioridade: 'media',
       status: 'aberto',
       solicitanteId: solicitante,
-      solicitanteNome: solicitante === 3 ? 'Bruno Lima' : 'Carla Dias',
+      solicitanteNome: solicitante === 3 ? 'Breno Lima' : 'Clara Dias',
       responsavelNome: null,
       criadoEm: horasAtras(horas),
       atualizadoEm: horasAtras(Math.max(0, horas - 1)),
@@ -55,16 +55,16 @@ export function dadosIniciais(agora: Date): Dados {
   const chamados: Chamado[] = [
     chamado(1, 3, 'Não consigo acessar o e-mail corporativo', { horas: 2, categoria: 'acesso', prioridade: 'urgente' }),
     chamado(2, 4, 'Impressora do 3º andar não imprime', { horas: 30, categoria: 'hardware', status: 'em-andamento', responsavelNome: 'Ana Souza' }),
-    chamado(3, 3, 'VPN cai a cada 10 minutos', { horas: 10, categoria: 'rede', prioridade: 'alta', status: 'em-andamento', responsavelNome: 'Diego Alves' }),
+    chamado(3, 3, 'VPN cai a cada 10 minutos', { horas: 10, categoria: 'rede', prioridade: 'alta', status: 'em-andamento', responsavelNome: 'Diogo Alves' }),
     chamado(4, 4, 'Pedido de licença do Figma', { horas: 50, categoria: 'software', prioridade: 'baixa' }),
     chamado(5, 3, 'Notebook esquentando muito', { horas: 80, categoria: 'hardware', status: 'aguardando-cliente', responsavelNome: 'Ana Souza' }),
     chamado(6, 4, 'Senha do sistema de RH expirou', { horas: 5, categoria: 'acesso', prioridade: 'alta', status: 'resolvido', responsavelNome: 'Ana Souza' }),
     chamado(7, 3, 'Planilha de custos não abre', { horas: 20, categoria: 'software' }),
-    chamado(8, 4, 'Wi-Fi lento na sala de reuniões', { horas: 26, categoria: 'rede', status: 'resolvido', responsavelNome: 'Diego Alves' }),
+    chamado(8, 4, 'Wi-Fi lento na sala de reuniões', { horas: 26, categoria: 'rede', status: 'resolvido', responsavelNome: 'Diogo Alves' }),
     chamado(9, 3, 'Instalar Node.js 22 na máquina nova', { horas: 1, categoria: 'software', prioridade: 'baixa' }),
     chamado(10, 4, 'Monitor piscando', { horas: 6, categoria: 'hardware', prioridade: 'alta' }),
     chamado(11, 3, 'Acesso à pasta compartilhada do financeiro', { horas: 3, categoria: 'acesso', status: 'em-andamento', responsavelNome: 'Ana Souza' }),
-    chamado(12, 4, 'Erro 500 ao emitir nota fiscal', { horas: 7, categoria: 'software', prioridade: 'urgente', status: 'em-andamento', responsavelNome: 'Diego Alves' }),
+    chamado(12, 4, 'Erro 500 ao emitir nota fiscal', { horas: 7, categoria: 'software', prioridade: 'urgente', status: 'em-andamento', responsavelNome: 'Diogo Alves' }),
   ];
 
   // Uma conversa de exemplo
@@ -72,7 +72,7 @@ export function dadosIniciais(agora: Date): Dados {
     { id: comentario++, autorNome: 'Ana Souza', autorPapel: 'atendente', texto: 'Você pode verificar se as entradas de ar estão livres?', criadoEm: horasAtras(70) },
   ];
   chamados[1].comentarios = [
-    { id: comentario++, autorNome: 'Carla Dias', autorPapel: 'cliente', texto: 'Aparece "papel atolado", mas não tem papel preso.', criadoEm: horasAtras(29) },
+    { id: comentario++, autorNome: 'Clara Dias', autorPapel: 'cliente', texto: 'Aparece "papel atolado", mas não tem papel preso.', criadoEm: horasAtras(29) },
     { id: comentario++, autorNome: 'Ana Souza', autorPapel: 'atendente', texto: 'Vou passar aí depois do almoço.', criadoEm: horasAtras(28) },
   ];
 

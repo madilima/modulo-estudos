@@ -41,13 +41,13 @@ class BuscarPerfilServiceTest {
     @Test
     void deveBuscarPerfilDeAmigo() {
         when(usuarioAutenticadoService.getId()).thenReturn(1L);
-        when(usuarioRepository.findByIdAndRole(2L, Role.USER)).thenReturn(Optional.of(usuario(2L, "Bruno Lima")));
+        when(usuarioRepository.findByIdAndRole(2L, Role.USER)).thenReturn(Optional.of(usuario(2L, "Breno Lima")));
         when(verificarAmizadeService.saoAmigos(1L, 2L)).thenReturn(true);
 
         PerfilResponse response = tested.buscar(2L);
 
         assertEquals(2L, response.getId());
-        assertEquals("Bruno Lima", response.getNomeCompleto());
+        assertEquals("Breno Lima", response.getNomeCompleto());
         assertTrue(response.isAmigo());
     }
 

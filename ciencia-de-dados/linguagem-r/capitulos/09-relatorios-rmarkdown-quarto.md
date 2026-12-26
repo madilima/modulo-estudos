@@ -181,6 +181,79 @@ quarto preview relatorio.qmd   # abre e atualiza a cada vez que você salva
 
 > ✅ **Qual escolher?** Para começar hoje, Quarto. R Markdown continua funcionando e aparece em muito material antigo; a sintaxe é quase a mesma, então aprender um é aprender o outro.
 
+## Tabelas prontas com o stargazer
+
+O pacote `stargazer` transforma um data frame (ou um modelo, como o do `lm()`) em uma tabela formatada, em LaTeX, HTML ou texto. As saídas abaixo são reais, da versão 5.2.3.
+
+```r
+# install.packages("stargazer")   # só na primeira vez
+library(stargazer)
+
+stargazer(iris, type = "text")   # texto, bom para conferir no console
+```
+
+**Saída:**
+```
+===========================================
+Statistic     N  Mean  St. Dev.  Min   Max 
+-------------------------------------------
+Sepal.Length 150 5.843  0.828   4.300 7.900
+Sepal.Width  150 3.057  0.436   2.000 4.400
+Petal.Length 150 3.758  1.765   1.000 6.900
+Petal.Width  150 1.199  0.762   0.100 2.500
+-------------------------------------------
+```
+
+**O padrão é o resumo**, não os dados: uma linha por coluna numérica, com quantidade, média, desvio padrão, mínimo e máximo. `Species` fica de fora por ser categórica.
+
+### LaTeX e HTML
+
+```r
+stargazer(iris)                  # LaTeX, o padrão
+stargazer(iris, type = "html")   # HTML
+```
+
+**Saída do LaTeX** (sem os comentários do início):
+```
+\begin{table}[!htbp] \centering 
+  \caption{} 
+  \label{} 
+\begin{tabular}{@{\extracolsep{5pt}}lccccc} 
+\\[-1.8ex]\hline 
+\hline \\[-1.8ex] 
+Statistic & \multicolumn{1}{c}{N} & \multicolumn{1}{c}{Mean} & \multicolumn{1}{c}{St. Dev.} & \multicolumn{1}{c}{Min} & \multicolumn{1}{c}{Max} \\ 
+\hline \\[-1.8ex] 
+Sepal.Length & 150 & 5.843 & 0.828 & 4.300 & 7.900 \\ 
+Sepal.Width & 150 & 3.057 & 0.436 & 2.000 & 4.400 \\ 
+Petal.Length & 150 & 3.758 & 1.765 & 1.000 & 6.900 \\ 
+Petal.Width & 150 & 1.199 & 0.762 & 0.100 & 2.500 \\ 
+\hline \\[-1.8ex] 
+\end{tabular} 
+\end{table} 
+```
+
+O HTML traz a mesma tabela em `<table>`, `<tr>` e `<td>`. No R Markdown, use a opção `results = "asis"` no bloco: sem ela, esse código aparece escrito no relatório em vez de virar tabela. Combine também o `type` com a saída: `"html"` para HTML e `"latex"` para PDF.
+
+### Salvar em disco
+
+```r
+# summary = FALSE mostra os dados, e não o resumo
+stargazer(women, out = "women.tex", summary = FALSE)
+```
+
+O arquivo `women.tex` sai na pasta de trabalho, e a tabela também aparece no console. A extensão escolhe o formato: com `out = "women.txt"`, o arquivo sai em texto, e começa assim:
+
+```
+================
+   height weight
+----------------
+1    58    115  
+2    59    117  
+3    60    120  
+```
+
+> ⚠️ **Cuidado com tibble.** Com `stargazer(tibble::as_tibble(iris), type = "text")`, a tabela sai só com o cabeçalho, sem nenhuma linha e **sem erro**. Quem lê os dados com `read_csv()` recebe um tibble: converta antes com `as.data.frame()`.
+
 ## Resumo
 
 - `.Rmd` e `.qmd` juntam texto, código e resultados; o relatório é refeito a cada execução.

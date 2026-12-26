@@ -51,7 +51,7 @@ public class PixController {
         pixService.excluirChave(id);
     }
 
-    /** GET /pix/chaves/consulta?chave=bruno@email.com — para quem vai o Pix, antes de confirmar. */
+    /** GET /pix/chaves/consulta?chave=breno@email.com — para quem vai o Pix, antes de confirmar. */
     @GetMapping("/chaves/consulta")
     public ConsultaChaveResponse consultar(@RequestParam String chave) {
         return pixService.consultar(chave);

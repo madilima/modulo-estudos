@@ -74,4 +74,4 @@ obrigatórios do `expected_tests.txt`, há testes para o teste de mesa completo,
 limite de rodadas, validações e erros de HTTP. As chamadas HTTP são testadas com
 um `fetch` falso, então a suíte não depende de rede.
 
-`npm start` roda a corrida de verdade, buscando pista e personagens nas APIs.
+`npm start` roda a corrida de verdade, lendo pista e personagens da pasta `dados/`.

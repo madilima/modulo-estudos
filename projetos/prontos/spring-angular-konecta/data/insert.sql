@@ -24,13 +24,13 @@ VALUES
     (2, 'Ana Souza',     'ana@konecta.com',    'aninha', '1998-03-15',
      '$2a$10$6ceSE380BqqpQXVwhyo.yOsMwObeaFDhRzuj43eW423iz4BegCI0y', 'https://i.pravatar.cc/300?img=47', 'USER',
      TRUE, TRUE, TRUE, TRUE),
-    (3, 'Bruno Lima',    'bruno@konecta.com',  'brunao', '1995-07-22',
+    (3, 'Breno Lima',    'breno@konecta.com',  'brenao', '1995-07-22',
      '$2a$10$6ceSE380BqqpQXVwhyo.yOsMwObeaFDhRzuj43eW423iz4BegCI0y', 'https://i.pravatar.cc/300?img=12', 'USER',
      TRUE, TRUE, TRUE, TRUE),
-    (4, 'Carla Mendes',  'carla@konecta.com',  NULL,     '2000-11-02',
+    (4, 'Clara Mendes',  'clara@konecta.com',  NULL,     '2000-11-02',
      '$2a$10$6ceSE380BqqpQXVwhyo.yOsMwObeaFDhRzuj43eW423iz4BegCI0y', NULL, 'USER',
      TRUE, TRUE, TRUE, TRUE),
-    (5, 'Diego Rocha',   'diego@konecta.com',  'dr',     '1992-05-30',
+    (5, 'Diogo Rocha',   'diogo@konecta.com',  'dr',     '1992-05-30',
      '$2a$10$6ceSE380BqqpQXVwhyo.yOsMwObeaFDhRzuj43eW423iz4BegCI0y', 'https://i.pravatar.cc/300?img=33', 'USER',
      TRUE, TRUE, TRUE, TRUE),
     -- Usuária com permissões bloqueadas
@@ -130,12 +130,12 @@ VALUES
     (2, 2, 2, 'Recomendo o "Spring Boot in Action".',          CURRENT_TIMESTAMP - INTERVAL '7 days'),
     (3, 2, 5, 'A documentação oficial também é ótima.',        CURRENT_TIMESTAMP - INTERVAL '7 days'),
     (4, 3, 4, 'Que lugar lindo!',                              CURRENT_TIMESTAMP - INTERVAL '4 days'),
-    (5, 4, 2, 'Parabéns, Carla! 🎉',                           CURRENT_TIMESTAMP - INTERVAL '2 days');
+    (5, 4, 2, 'Parabéns, Clara! 🎉',                           CURRENT_TIMESTAMP - INTERVAL '2 days');
 
 -- Mensagens entre amigos
 INSERT INTO mensagem (id, remetente_id, destinatario_id, conteudo, data_envio)
 VALUES
-    (1, 2, 3, 'Bruno, você vai no encontro de sábado?',            CURRENT_TIMESTAMP - INTERVAL '3 days'),
+    (1, 2, 3, 'Breno, você vai no encontro de sábado?',            CURRENT_TIMESTAMP - INTERVAL '3 days'),
     (2, 3, 2, 'Vou sim! Levo o café ☕',                            CURRENT_TIMESTAMP - INTERVAL '3 days' + INTERVAL '20 minutes'),
     (3, 2, 7, 'Oi Madi! Seja bem-vinda ao Konecta 💜',              CURRENT_TIMESTAMP - INTERVAL '2 days'),
     (4, 7, 2, 'Obrigada, Ana! Estou amando a rede.',                CURRENT_TIMESTAMP - INTERVAL '2 days' + INTERVAL '1 hour'),
@@ -183,7 +183,7 @@ VALUES
      '$2a$10$6ceSE380BqqpQXVwhyo.yOsMwObeaFDhRzuj43eW423iz4BegCI0y', 'https://i.pravatar.cc/300?img=57', 'USER'),
     (28, 'Fernanda Rezende', 'fe@konecta.com',       'fe',       '2000-07-07',
      '$2a$10$6ceSE380BqqpQXVwhyo.yOsMwObeaFDhRzuj43eW423iz4BegCI0y', 'https://i.pravatar.cc/300?img=38', 'USER'),
-    (29, 'Gustavo Araújo',   'gustavo@konecta.com',  'guga',     '1999-05-22',
+    (29, 'Giovani Araújo',   'giovani@konecta.com',  'giova',    '1999-05-22',
      '$2a$10$6ceSE380BqqpQXVwhyo.yOsMwObeaFDhRzuj43eW423iz4BegCI0y', 'https://i.pravatar.cc/300?img=68', 'USER'),
     (30, 'Helena Castro',    'helena@konecta.com',   'lena',     '1996-02-02',
      '$2a$10$6ceSE380BqqpQXVwhyo.yOsMwObeaFDhRzuj43eW423iz4BegCI0y', 'https://i.pravatar.cc/300?img=41', 'USER');

@@ -815,9 +815,9 @@ Uma linha por setor, em **ordem alfabética** do setor: `{setor}: {media} ({qtd}
 ```text
 4
 Ana;Engenharia;1000
-Bruno;Produto;2000
-Carla;Engenharia;3000
-Diego;Produto;1000
+Breno;Produto;2000
+Clara;Engenharia;3000
+Diogo;Produto;1000
 ```
 
 **Saída:**

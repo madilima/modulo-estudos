@@ -127,7 +127,7 @@ Antes dele, cada um escrevia o seu "contains". Hoje:
 A função de comparação devolve **negativo** (a vem antes), **zero** (empate) ou **positivo** (b vem antes). O pacote `cmp` ajuda:
 
 ```go
-alunos := []Aluno{{"Ana", 8.7}, {"Bruno", 6.2}, {"Carla", 9.4}, {"Davi", 6.2}}
+alunos := []Aluno{{"Ana", 8.7}, {"Breno", 6.2}, {"Clara", 9.4}, {"Davi", 6.2}}
 
 // Maior média primeiro; no empate, ordem alfabética.
 slices.SortFunc(alunos, func(a, b Aluno) int {
@@ -136,7 +136,7 @@ slices.SortFunc(alunos, func(a, b Aluno) int {
 		strings.Compare(a.Nome, b.Nome), // só é usado se o anterior der 0
 	)
 })
-// [{Carla 9.4} {Ana 8.7} {Bruno 6.2} {Davi 6.2}]
+// [{Clara 9.4} {Ana 8.7} {Breno 6.2} {Davi 6.2}]
 ```
 
 `cmp.Or` devolve o primeiro valor diferente de zero: é o jeito elegante de ordenar por vários critérios.
@@ -251,8 +251,8 @@ Max / Min   : 42 / 3
 Sorted      : [3 7 19 25 42] | original: [42 7 19 3 25]
 Sort+Reverse: [42 25 19 7 3]
 Delete(1,3) : [42 7 3]
-ranking     : [{Carla 9.4} {Ana 8.7} {Bruno 6.2} {Davi 6.2}]
-1º abaixo de 7: Bruno
+ranking     : [{Clara 9.4} {Ana 8.7} {Breno 6.2} {Davi 6.2}]
+1º abaixo de 7: Breno
 
 === 5. MAPS ===
 lápis não cadastrado (qtd devolvida: 0)

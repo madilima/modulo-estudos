@@ -268,10 +268,10 @@ Criados na primeira subida (banco sem clientes) pela classe `DadosIniciais`, **p
 | Cliente | Contas | Cenário |
 |---|---|---|
 | Ana Souza (`ana@email.com`) | Corrente (limite R$ 1.500) e poupança | Salário, aluguel, mercado, delivery, transporte...; reserva mensal para a poupança; Tesouro Selic já resgatado, CDB rendendo e **LCI ainda na carência** |
-| Bruno Carvalho (`bruno@email.com`) | Corrente (limite R$ 800) | Termina o período **usando R$ 320 do cheque especial** depois de comprar um notebook |
-| Carla Mendes (`carla@email.com`) | Poupança | Recebe a bolsa de estágio, envia Pix e saca |
+| Breno Carvalho (`breno@email.com`) | Corrente (limite R$ 800) | Termina o período **usando R$ 320 do cheque especial** depois de comprar um notebook |
+| Clara Mendes (`clara@email.com`) | Poupança | Recebe a bolsa de estágio, envia Pix e saca |
 
-Chaves Pix para testar: `ana@email.com`, `529.982.247-25` (CPF da Ana), `bruno@email.com`, `(51) 98888-7777` e `carla@email.com`.
+Chaves Pix para testar: `ana@email.com`, `529.982.247-25` (CPF da Ana), `breno@email.com`, `(51) 98888-7777` e `clara@email.com`.
 
 ## Rotas
 

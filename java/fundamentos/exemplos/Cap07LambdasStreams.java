@@ -13,11 +13,11 @@ record Venda(String vendedor, String regiao, String produto, int quantidade, Big
 
 final List<Venda> VENDAS = List.of(
         new Venda("Ana", "Sul", "Notebook", 2, new BigDecimal("8400.00")),
-        new Venda("Bruno", "Sudeste", "Mouse", 10, new BigDecimal("900.00")),
+        new Venda("Breno", "Sudeste", "Mouse", 10, new BigDecimal("900.00")),
         new Venda("Ana", "Sul", "Monitor", 3, new BigDecimal("3600.00")),
-        new Venda("Carla", "Nordeste", "Notebook", 1, new BigDecimal("4200.00")),
-        new Venda("Bruno", "Sudeste", "Teclado", 5, new BigDecimal("1250.00")),
-        new Venda("Carla", "Nordeste", "Mouse", 4, new BigDecimal("360.00")));
+        new Venda("Clara", "Nordeste", "Notebook", 1, new BigDecimal("4200.00")),
+        new Venda("Breno", "Sudeste", "Teclado", 5, new BigDecimal("1250.00")),
+        new Venda("Clara", "Nordeste", "Mouse", 4, new BigDecimal("360.00")));
 
 void main() {
     lambdas();

@@ -11,7 +11,7 @@ import {
 
 let series;
 
-// Uma unica requisicao ao servidor para todos os testes do arquivo.
+// Uma unica leitura dos dados para todos os testes do arquivo.
 before(async () => {
   series = await buscarSeries();
 });
@@ -24,7 +24,7 @@ test("Deve filtrar as series com ano de estreia maior ou igual a 2010 e retornar
     "Game Of Thrones",
     "The Walking Dead",
     "Band of Brothers",
-    "Gus and Will The Masters of the Wizards",
+    "Gio and Wall The Masters of the Wizards",
     "10 Days Why",
     "Mr. Robot",
     "Narcos",
@@ -58,7 +58,7 @@ test("Deve agrupar corretamente em um objeto os titulos das series baseado na Di
     Netflix: ["Stranger Things", "Narcos"],
     HBO: ["Game Of Thrones", "Band of Brothers", "Westworld"],
     AMC: ["The Walking Dead", "Breaking Bad"],
-    CWI: ["Gus and Will The Masters of the Wizards"],
+    CWI: ["Gio and Wall The Masters of the Wizards"],
     JS: ["10 Days Why"],
     "USA Network": ["Mr. Robot"],
   });

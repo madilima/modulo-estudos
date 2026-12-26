@@ -58,7 +58,7 @@ func TestDadosDeExemplo(t *testing.T) {
 	svc := biblioteca.NovoServico(repo, nil, biblioteca.ConfigPadrao())
 	atrasados, _ := svc.ListarEmprestimos(ctx, biblioteca.FiltroEmprestimos{Situacao: biblioteca.SituacaoAtrasado})
 	if len(atrasados) != 1 || atrasados[0].LeitorID != 2 {
-		t.Errorf("deveria haver 1 empréstimo atrasado (do Bruno): %+v", atrasados)
+		t.Errorf("deveria haver 1 empréstimo atrasado (do Breno): %+v", atrasados)
 	}
 	livros, _ := svc.ListarLivros(ctx, biblioteca.FiltroLivros{})
 	if livros.Total != 10 {

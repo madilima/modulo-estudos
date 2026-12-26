@@ -185,22 +185,22 @@ O `id_requisicao` também volta no cabeçalho `X-Request-ID` e aparece no log. Q
 (As datas serão as do dia em que você rodar; aqui, 18/10/2026.)
 
 ```
-### Situação do Bruno (pegou um livro há 20 dias)
+### Situação do Breno (pegou um livro há 20 dias)
 > GET /leitores/2
-{"id":2,"nome":"Bruno Costa","email":"bruno@exemplo.com","criado_em":"2026-09-28T16:33:08.451783-03:00","emprestimos_ativos":[{"id":1,"livro_id":1,"leitor_id":2,"retirado_em":"2026-09-28T16:33:08.451783-03:00","devolver_ate":"2026-10-12","renovacoes":0,"situacao":"atrasado","dias_atraso":6,"multa_centavos":0}],"atrasados":1,"pode_emprestar":false,"motivo":"o leitor tem empréstimo atrasado e precisa devolver antes","multas_cobradas_centavos":0,"multa_pendente_centavos":1200}
+{"id":2,"nome":"Breno Costa","email":"breno@exemplo.com","criado_em":"2026-09-28T16:33:08.451783-03:00","emprestimos_ativos":[{"id":1,"livro_id":1,"leitor_id":2,"retirado_em":"2026-09-28T16:33:08.451783-03:00","devolver_ate":"2026-10-12","renovacoes":0,"situacao":"atrasado","dias_atraso":6,"multa_centavos":0}],"atrasados":1,"pode_emprestar":false,"motivo":"o leitor tem empréstimo atrasado e precisa devolver antes","multas_cobradas_centavos":0,"multa_pendente_centavos":1200}
 < 200
 
-### Bruno tenta pegar outro livro
+### Breno tenta pegar outro livro
 > POST /emprestimos {"livro_id": 2, "leitor_id": 2}
 {"erro":{"codigo":"leitor_com_atraso","mensagem":"o leitor tem empréstimo atrasado e precisa devolver antes","id_requisicao":"GM7F5QBGIWGLACI4"}}
 < 409
 
-### Bruno devolve (com multa)
+### Breno devolve (com multa)
 > POST /emprestimos/1/devolucao
 {"id":1,"livro_id":1,"leitor_id":2,"retirado_em":"2026-09-28T16:33:08.451783-03:00","devolver_ate":"2026-10-12","devolvido_em":"2026-10-18T16:33:08.502678-03:00","renovacoes":0,"situacao":"devolvido","dias_atraso":6,"multa_centavos":1200}
 < 200
 
-### Agora o Bruno consegue
+### Agora o Breno consegue
 > POST /emprestimos {"livro_id": 2, "leitor_id": 2}
 {"id":4,"livro_id":2,"leitor_id":2,"retirado_em":"2026-10-18T16:33:08.508082-03:00","devolver_ate":"2026-11-01","renovacoes":0,"situacao":"no_prazo","dias_atraso":0,"multa_centavos":0}
 < 201

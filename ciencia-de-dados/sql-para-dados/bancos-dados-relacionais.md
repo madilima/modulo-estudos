@@ -24,8 +24,8 @@ Em vez de guardar tudo em uma planilha gigante, o modelo relacional **separa cad
 │ id │ nome     │          │ id │ cliente_id │ valor  │
 ├────┼──────────┤          ├────┼────────────┼────────┤
 │  1 │ Ana      │◄─────────│ 10 │     1      │ 250.00 │
-│  2 │ Bruno    │◄────┐    │ 11 │     1      │  90.00 │
-│  3 │ Carla    │     └────│ 12 │     2      │ 430.00 │
+│  2 │ Breno    │◄────┐    │ 11 │     1      │  90.00 │
+│  3 │ Clara    │     └────│ 12 │     2      │ 430.00 │
 └────┴──────────┘          └────┴────────────┴────────┘
                                       ↑
                           a coluna em comum é o relacionamento
@@ -107,7 +107,7 @@ CLIENTES
 │    (PK)      │       │                 │
 ├──────────────┼───────┼─────────────────┤
 │      1       │ Ana   │ ana@email.com   │
-│      2       │ Bruno │ bruno@email.com │
+│      2       │ Breno │ breno@email.com │
 └──────────────┴───────┴─────────────────┘
 ```
 

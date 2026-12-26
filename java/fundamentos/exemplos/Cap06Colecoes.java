@@ -42,7 +42,7 @@ void listas() {
 
 void conjuntos() {
     IO.println("--- Set (sem repetidos) ---");
-    var visitantes = new HashSet<>(List.of("ana", "bruno", "ana", "carla", "bruno"));
+    var visitantes = new HashSet<>(List.of("ana", "breno", "ana", "clara", "breno"));
     IO.println("HashSet (sem ordem garantida): " + visitantes.size() + " pessoas");
     IO.println("LinkedHashSet (ordem de inserção): " + new LinkedHashSet<>(List.of("c", "a", "b", "a")));
     IO.println("TreeSet (ordenado): " + new TreeSet<>(List.of("c", "a", "b", "a")));

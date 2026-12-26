@@ -232,7 +232,7 @@ cd api && mvn spring-boot:run
 cd app && npm install && npm start
 ```
 
-Usuários do `insert.sql`: `admin@konecta.com` (senha `admin123`), `madi@konecta.com.br` (senha `1234M`, com 15 amigos) e `ana`, `bruno`, `carla`, `diego`, `elisa`, `felipe`, `gabi`, `henrique`, `isa`, `joao`, `lari`, `marcos`, `nati`, `otavio`, `paula` `@konecta.com` (senha `123456`).
+Usuários do `insert.sql`: `admin@konecta.com` (senha `admin123`), `madi@konecta.com.br` (senha `1234M`, com 15 amigos) e `ana`, `breno`, `clara`, `diogo`, `elisa`, `felipe`, `gabi`, `henrique`, `isa`, `joao`, `lari`, `marcos`, `nati`, `otavio`, `paula` `@konecta.com` (senha `123456`).
 
 O `insert.sql` também cria 4 comunidades (Amantes de Gatos, Clube do Livro, Pedal & Trilha e Receitas de Casa) com membros, publicações, curtidas e comentários. A Madi participa de três delas e não participa da Pedal & Trilha, para testar o botão de entrar.
 

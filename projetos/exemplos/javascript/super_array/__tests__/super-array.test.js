@@ -99,8 +99,8 @@ describe("SuperArray", () => {
       "Fabio Junqueira",
       "Pablo Oliveira",
       "Sergio Andrade",
-      "Gustavo Büttenbender Rodrigues",
-      "William Cardozo",
+      "Giovani Vasconcelos Cavalcanti",
+      "Wallace Barbosa",
       "Diandra Rocha",
       "Rafael Zorzanelo",
       "Victor Herzog Damke",
@@ -124,8 +124,8 @@ describe("SuperArray", () => {
     assert.ok(dandoAula instanceof SuperArray);
     assert.notStrictEqual(dandoAula, instrutores);
     assert.deepStrictEqual(dandoAula.itens, [
-      { nome: "Gustavo Büttenbender Rodrigues", dandoAula: true },
-      { nome: "William Cardozo", dandoAula: true },
+      { nome: "Giovani Vasconcelos Cavalcanti", dandoAula: true },
+      { nome: "Wallace Barbosa", dandoAula: true },
     ]);
     assert.strictEqual(instrutores.itens.length, 8);
   });
@@ -161,7 +161,7 @@ describe("SuperArray", () => {
     const primeiro = instrutores.find((instrutor) => instrutor.dandoAula);
 
     assert.deepStrictEqual(primeiro, {
-      nome: "Gustavo Büttenbender Rodrigues",
+      nome: "Giovani Vasconcelos Cavalcanti",
       dandoAula: true,
     });
   });

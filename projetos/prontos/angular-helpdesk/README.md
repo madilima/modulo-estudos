@@ -35,9 +35,9 @@ Na tela de login há botões que preenchem as **contas de teste**:
 | Papel | E-mail | Senha | O que pode fazer |
 |---|---|---|---|
 | Atendente | `ana@helpdesk.test` | `atende123` | Ver todos os chamados, assumir, mudar status, comentar |
-| Atendente | `diego@helpdesk.test` | `atende123` | Idem |
-| Cliente | `bruno@cliente.test` | `cliente123` | Abrir chamados, ver **só os seus**, comentar |
-| Cliente | `carla@cliente.test` | `cliente123` | Idem |
+| Atendente | `diogo@helpdesk.test` | `atende123` | Idem |
+| Cliente | `breno@cliente.test` | `cliente123` | Abrir chamados, ver **só os seus**, comentar |
+| Cliente | `clara@cliente.test` | `cliente123` | Idem |
 
 No menu do usuário (ícone no canto superior direito) há:
 - **Simular instabilidade**: 40% das requisições passam a falhar com 503. As leituras são repetidas automaticamente (`retry`); se ainda assim falharem, aparece um aviso e um botão "Tentar de novo".

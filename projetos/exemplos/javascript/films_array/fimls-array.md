@@ -9,12 +9,12 @@ Clone este repositório (`git clone`) e em seguida instale as dependências (`np
 
 O objetivo desse exercício, é implementar os metódos do arquivo `src/metodos.js`. Todos os métodos já estão com o contrato desenvolvido. É necessário que você façam o corpo da função para que o resultado esperado nos testes seja atendido. 
 
-Os dados que vocês iram consumir estão localizados no seguinte endpoint: `https://gustavobuttenbender.github.io/film-array/data/films.json`
+Os dados que vocês iram consumir estão localizados no arquivo `dados/series.json`
 
-É um JSON de series que vocês devem consumir, utilizando o `axios`, como vimos em aula. E com esses dados, vocês iram realizar os testes.
-Vocês não devem salvar as informaçoes locais, elas devem ser buscadas no servidor no momento do teste.
+É um JSON de series que vocês devem consumir pela função `buscarSeries`, de `src/api.js`. E com esses dados, vocês iram realizar os testes.
+Vocês não devem copiar as informaçoes para dentro dos testes, elas devem ser lidas do arquivo no momento do teste.
 
-A ideia é aqui é vocês explorarem os metódos de array e consumirem a informação de um servidor externo. 
+A ideia é aqui é vocês explorarem os metódos de array e consumirem a informação de forma assíncrona. 
 
 # IMPORTANTE!
 **Bom Exercício**

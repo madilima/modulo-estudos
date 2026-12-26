@@ -167,7 +167,7 @@ void main() {
     IO.println("--- Herança, polimorfismo e composição ---");
     List<Funcionario> equipe = List.of(
             new Analista("Ana", new BigDecimal("6000")),
-            new Gerente("Bruno", new BigDecimal("9000"), new BigDecimal("2500")));
+            new Gerente("Breno", new BigDecimal("9000"), new BigDecimal("2500")));
     IO.println("Equipe: " + equipe);
     new FolhaDePagamento(new NotificadorConsole()).pagar(equipe);
     // Uma interface com um método só pode ser implementada com uma lambda:

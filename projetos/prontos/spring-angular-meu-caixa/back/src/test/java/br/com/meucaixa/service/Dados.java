@@ -37,8 +37,8 @@ final class Dados {
         return cliente(1L, "Ana Souza", "52998224725");
     }
 
-    static Cliente bruno() {
-        return cliente(2L, "Bruno Carvalho", "11144477735");
+    static Cliente breno() {
+        return cliente(2L, "Breno Carvalho", "11144477735");
     }
 
     static ContaCorrente corrente(long id, Cliente titular, String saldo) {

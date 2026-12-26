@@ -115,8 +115,8 @@
            DISPLAY " "
            DISPLAY "=== BOLETIM (TABELA DE DUAS DIMENSOES) ==="
            MOVE "ANA"   TO WS-ALUNO-NOME(1)
-           MOVE "BRUNO" TO WS-ALUNO-NOME(2)
-           MOVE "CARLA" TO WS-ALUNO-NOME(3)
+           MOVE "BRENO" TO WS-ALUNO-NOME(2)
+           MOVE "CLARA" TO WS-ALUNO-NOME(3)
            MOVE 8.5 TO WS-NOTA(1, 1)
            MOVE 7.0 TO WS-NOTA(1, 2)
            MOVE 9.0 TO WS-NOTA(1, 3)

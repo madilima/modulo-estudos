@@ -252,4 +252,6 @@ list.files()                 # o que tem na pasta
 - `install.packages()` instala uma vez; `library()` carrega em cada sessão.
 - Trabalhe com **projetos**, não com `setwd()`.
 
+**Consulte sempre:** [glossário de R](../glossario.md), com o significado de cada termo
+
 **Próximo:** [Capítulo 2: tipos, vetores, listas, data frames e fatores](02-tipos-e-estruturas.md)

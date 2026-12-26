@@ -359,8 +359,8 @@ clientes = {
         "compras": [150.00, 89.90]
     },
     "cliente2": {
-        "nome": "Bruno Lima",
-        "email": "bruno@email.com",
+        "nome": "Breno Lima",
+        "email": "breno@email.com",
         "compras": [320.50]
     }
 }
@@ -379,7 +379,7 @@ for id_cliente, dados in clientes.items():
     print(f"{dados['nome']} — R$ {total:.2f}")
 
 # Ana Paula — R$ 239.90
-# Bruno Lima — R$ 320.50
+# Breno Lima — R$ 320.50
 ```
 
 ---
@@ -415,8 +415,8 @@ frutas = {}      # ERRADO — isso cria um dicionário vazio, não um set!
 ### Uso prático: remover duplicados de uma lista
 
 ```python
-nomes = ["Ana", "Bruno", "Ana", "Carla", "Bruno"]
-unicos = list(set(nomes))    # ['Ana', 'Bruno', 'Carla'] (ordem não garantida)
+nomes = ["Ana", "Breno", "Ana", "Clara", "Breno"]
+unicos = list(set(nomes))    # ['Ana', 'Breno', 'Clara'] (ordem não garantida)
 ```
 
 ---
@@ -459,11 +459,11 @@ a.issuperset({1, 2})        # True  → contém
 Exemplo prático — comparando duas listas de clientes:
 
 ```python
-janeiro = {"Ana", "Bruno", "Carla"}
-fevereiro = {"Bruno", "Carla", "Diego"}
+janeiro = {"Ana", "Breno", "Clara"}
+fevereiro = {"Breno", "Clara", "Diogo"}
 
-janeiro & fevereiro   # {'Bruno', 'Carla'} → clientes recorrentes
-fevereiro - janeiro   # {'Diego'}          → clientes novos
+janeiro & fevereiro   # {'Breno', 'Clara'} → clientes recorrentes
+fevereiro - janeiro   # {'Diogo'}          → clientes novos
 janeiro - fevereiro   # {'Ana'}            → clientes perdidos
 ```
 

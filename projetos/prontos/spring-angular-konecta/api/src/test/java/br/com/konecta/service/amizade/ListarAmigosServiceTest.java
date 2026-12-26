@@ -45,20 +45,20 @@ class ListarAmigosServiceTest {
     void deveListarAmigosFiltrandoPorNomeOuEmail() {
         Usuario amigo = new Usuario();
         amigo.setId(4L);
-        amigo.setNomeCompleto("Carla Mendes");
-        amigo.setEmail("carla@konecta.com");
+        amigo.setNomeCompleto("Clara Mendes");
+        amigo.setEmail("clara@konecta.com");
 
         when(usuarioAutenticadoService.getId()).thenReturn(2L);
-        when(usuarioRepository.buscarAmigos(eq(2L), eq(StatusAmizade.ACEITA), eq("carla"), any(Pageable.class)))
+        when(usuarioRepository.buscarAmigos(eq(2L), eq(StatusAmizade.ACEITA), eq("clara"), any(Pageable.class)))
                 .thenReturn(new PageImpl<>(List.of(amigo), PageRequest.of(1, 5), 6));
 
-        Page<ContatoResponse> pagina = tested.listar(" carla ", PageRequest.of(1, 5));
+        Page<ContatoResponse> pagina = tested.listar(" clara ", PageRequest.of(1, 5));
 
         assertEquals(1, pagina.getContent().size());
         assertEquals(4L, pagina.getContent().get(0).getId());
         assertEquals(6, pagina.getTotalElements());
 
-        verify(usuarioRepository).buscarAmigos(eq(2L), eq(StatusAmizade.ACEITA), eq("carla"), pageableCaptor.capture());
+        verify(usuarioRepository).buscarAmigos(eq(2L), eq(StatusAmizade.ACEITA), eq("clara"), pageableCaptor.capture());
         Pageable usado = pageableCaptor.getValue();
         assertEquals(1, usado.getPageNumber());
         assertEquals(5, usado.getPageSize());

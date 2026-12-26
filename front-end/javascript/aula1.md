@@ -203,11 +203,11 @@ console.log(numero); // Saída: 10
 As variáveis mutáveis são declaradas com a palavra-chave `let`. Ao contrário das constantes, o valor de uma variável `let` pode ser alterado após sua declaração.
 
 ```javascript
-let texto = 'Meu nome é Will';
-console.log(texto); // Saída: Meu nome é Will
+let texto = 'Meu nome é Wall';
+console.log(texto); // Saída: Meu nome é Wall
 
-texto = 'Meu nome é Gus';
-console.log(texto); // Saída: Meu nome é Gus
+texto = 'Meu nome é Gio';
+console.log(texto); // Saída: Meu nome é Gio
 ```
 
 ### 3. Variáveis obsoletas (`var`)
@@ -238,10 +238,10 @@ console.log(numero);
 **Exemplo 2 — Variável mutável:**
 
 ```javascript
-let texto = 'Meu nome é Will';
+let texto = 'Meu nome é Wall';
 console.log(texto);
 
-texto = 'Meu nome é Gus';
+texto = 'Meu nome é Gio';
 console.log(texto);
 ```
 
@@ -487,7 +487,7 @@ array[3] = 'test'; // Adiciona 'test' no índice 3
 Também é possível acessar e modificar elementos diretamente:
 
 ```javascript
-array[2] = 'Will';
+array[2] = 'Wall';
 ```
 
 ### Comportamento de arrays
@@ -569,7 +569,7 @@ Aqui, criamos um objeto vazio chamado `pessoa`. Agora vamos adicionar atributos 
 
 ```javascript
 const pessoa = {
-    nome: 'Will',
+    nome: 'Wall',
     idade: 23
 };
 ```
@@ -579,7 +579,7 @@ const pessoa = {
 Podemos acessar os atributos de um objeto usando a notação de ponto:
 
 ```javascript
-console.log(pessoa.nome);  // Saída: Will
+console.log(pessoa.nome);  // Saída: Wall
 console.log(pessoa.idade); // Saída: 23
 ```
 
@@ -589,7 +589,7 @@ Os objetos também podem conter arrays:
 
 ```javascript
 const pessoa = {
-    nome: 'Will',
+    nome: 'Wall',
     idade: 23,
     cachorros: ['Pipoca', 'Rex']
 };
@@ -602,8 +602,8 @@ console.log(pessoa.cachorros); // Saída: ['Pipoca', 'Rex']
 Podemos alterar os atributos de um objeto a qualquer momento:
 
 ```javascript
-pessoa.nome = 'William';
-console.log(pessoa.nome); // Saída: William
+pessoa.nome = 'Wallace';
+console.log(pessoa.nome); // Saída: Wallace
 ```
 
 ### Acesso dinâmico a atributos
@@ -612,7 +612,7 @@ console.log(pessoa.nome); // Saída: William
 
 ```javascript
 const atributo = 'nome';
-console.log(pessoa[atributo]); // Saída: William
+console.log(pessoa[atributo]); // Saída: Wallace
 ```
 
 ### Importante sobre constantes
@@ -621,10 +621,10 @@ Embora tenhamos usado `const` para definir o objeto `pessoa`, podemos alterar se
 
 ```javascript
 const pessoa = {
-    nome: 'Will'
+    nome: 'Wall'
 };
 
-pessoa.nome = 'William'; // Isso é permitido
+pessoa.nome = 'Wallace'; // Isso é permitido
 ```
 
 ### Try it out
@@ -1003,7 +1003,7 @@ function cumprimentar(nome) {
     return `Olá ${nome}, bem-vindo ao JavaScript!`;
 }
 
-console.log(cumprimentar('Will')); // Olá Will, bem-vindo ao JavaScript!
+console.log(cumprimentar('Wall')); // Olá Wall, bem-vindo ao JavaScript!
 ```
 
 ### Boas práticas

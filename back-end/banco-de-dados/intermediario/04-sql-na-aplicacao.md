@@ -35,7 +35,7 @@ A aspa digitada **fechou** o texto, e o resto virou parte do comando. `'1'='1'` 
 ```
 ataque (inseguro):
   SQL montado: SELECT id, email FROM usuario WHERE email = 'qualquer' OR '1'='1'
-  devolveu: [{'id': 1, 'email': 'ana@exemplo.com'}, {'id': 2, 'email': 'bruno@exemplo.com'}]
+  devolveu: [{'id': 1, 'email': 'ana@exemplo.com'}, {'id': 2, 'email': 'breno@exemplo.com'}]
 ```
 
 Num login, isso entra sem senha. Com `'; DROP TABLE usuario; --`, em bancos que aceitam vários comandos de uma vez, apaga a tabela. Injeção de SQL está há décadas entre as falhas de segurança mais exploradas da web.
@@ -99,9 +99,9 @@ def transferir(origem: int, destino: int, centavos: int) -> None:
 ```
 
 ```
-depois de transferir 30: {'Ana': 70, 'Bruno': 80}
+depois de transferir 30: {'Ana': 70, 'Breno': 80}
 transferência recusada: CHECK constraint failed: saldo >= 0
-saldos intactos: {'Ana': 70, 'Bruno': 80}
+saldos intactos: {'Ana': 70, 'Breno': 80}
 ```
 
 Na transferência recusada, o primeiro `UPDATE` (somar 500 à Ana) **chegou a rodar**. Quando o segundo falhou no `CHECK`, o `with` desfez tudo. Sem a transação, a Ana teria ganhado R$ 5 de graça.

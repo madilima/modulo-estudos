@@ -48,7 +48,7 @@ class ListarAmigosDoPerfilServiceTest {
     void deveListarAmigosDoPerfilOrdenadosPorNome() {
         Usuario amigo = new Usuario();
         amigo.setId(3L);
-        amigo.setNomeCompleto("Bruno Lima");
+        amigo.setNomeCompleto("Breno Lima");
         when(usuarioRepository.existsByIdAndRole(2L, Role.USER)).thenReturn(true);
         when(usuarioRepository.buscarAmigos(eq(2L), eq(StatusAmizade.ACEITA), eq(""), any(Pageable.class)))
                 .thenReturn(new PageImpl<>(List.of(amigo), PageRequest.of(0, 8), 1));
@@ -56,7 +56,7 @@ class ListarAmigosDoPerfilServiceTest {
         Page<UsuarioResumoResponse> pagina = tested.listar(2L, PageRequest.of(0, 8));
 
         assertEquals(3L, pagina.getContent().get(0).getId());
-        assertEquals("Bruno Lima", pagina.getContent().get(0).getNomeCompleto());
+        assertEquals("Breno Lima", pagina.getContent().get(0).getNomeCompleto());
         verify(usuarioRepository).buscarAmigos(eq(2L), eq(StatusAmizade.ACEITA), eq(""), pageableCaptor.capture());
         assertEquals(Sort.by("nomeCompleto").and(Sort.by("id")), pageableCaptor.getValue().getSort());
         assertEquals(8, pageableCaptor.getValue().getPageSize());

@@ -59,8 +59,8 @@ SELECT nome, COALESCE(cidade, 'não informada') AS cidade FROM cliente WHERE id 
 ```
      nome     |    cidade
 --------------+---------------
- Carla Mendes | Porto Alegre
- Diego Rocha  | não informada
+ Clara Mendes | Porto Alegre
+ Diogo Rocha  | não informada
 ```
 
 `NULLIF(a, b)` faz o contrário: devolve `NULL` se `a = b`. O uso clássico é evitar divisão por zero:
@@ -97,7 +97,7 @@ ORDER BY pc.gasto DESC;
 ```
      nome     | pedidos | gasto
 --------------+---------+--------
- Carla Mendes |       2 | 583.40
+ Clara Mendes |       2 | 583.40
 ```
 
 - Várias CTEs separadas por vírgula; cada uma pode usar as anteriores.
@@ -153,7 +153,7 @@ WHERE p.id IS NULL;
 ```
     nome
 -------------
- Diego Rocha
+ Diogo Rocha
 ```
 
 O `LEFT JOIN` mantém todos os clientes; quem não tem pedido fica com as colunas de `pedido` em `NULL`. O mesmo resultado sai com `WHERE NOT EXISTS (SELECT 1 FROM pedido p WHERE p.cliente_id = c.id)`.
@@ -172,7 +172,7 @@ SELECT nome, 'funcionário' FROM funcionario WHERE chefe_id = 1;
        nome        |    tipo
 -------------------+-------------
  Ana Souza         | cliente
- Carla Mendes      | cliente
+ Clara Mendes      | cliente
  Paulo (vendas)    | funcionário
  Rita (tecnologia) | funcionário
 ```

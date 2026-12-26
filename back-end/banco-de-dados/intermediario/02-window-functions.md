@@ -55,12 +55,12 @@ FROM venda GROUP BY cliente ORDER BY pedidos DESC, cliente;
    cliente    | pedidos | row_number | rank | dense_rank
 --------------+---------+------------+------+------------
  Ana Souza    |       3 |          1 |    1 |          1
- Carla Mendes |       2 |          2 |    2 |          2
- Bruno Lima   |       1 |          3 |    3 |          3
+ Clara Mendes |       2 |          2 |    2 |          2
+ Breno Lima   |       1 |          3 |    3 |          3
  Elisa Prado  |       1 |          4 |    3 |          3
 ```
 
-Bruno e Elisa empataram:
+Breno e Elisa empataram:
 
 | Função | Empate | Depois do empate |
 |--------|--------|------------------|
@@ -133,9 +133,9 @@ ORDER BY cliente, feito_em;
  Ana Souza    |         1 | 2026-10-02 |
  Ana Souza    |         3 | 2026-10-20 |                  18
  Ana Souza    |         7 | 2026-12-01 |                  42
- Bruno Lima   |         2 | 2026-10-05 |
- Carla Mendes |         4 | 2026-11-03 |
- Carla Mendes |         6 | 2026-11-25 |                  22
+ Breno Lima   |         2 | 2026-10-05 |
+ Clara Mendes |         4 | 2026-11-03 |
+ Clara Mendes |         6 | 2026-11-25 |                  22
  Elisa Prado  |         8 | 2026-12-08 |
 ```
 

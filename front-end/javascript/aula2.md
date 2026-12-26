@@ -131,22 +131,22 @@ As exportações nomeadas permitem exportar variáveis, funções ou objetos com
 **1. Exportação direta** — usando a palavra `export` na frente da declaração:
 
 ```javascript
-export const will = 12;
+export const wall = 12;
 ```
 
 **2. Exportação após a declaração** — usando chaves:
 
 ```javascript
-const will = 12;
-export { will };
+const wall = 12;
+export { wall };
 ```
 
-Ambas as formas exportam a variável `will` com o nome que foi declarado. É possível exportar múltiplas variáveis nomeadas no mesmo arquivo:
+Ambas as formas exportam a variável `wall` com o nome que foi declarado. É possível exportar múltiplas variáveis nomeadas no mesmo arquivo:
 
 ```javascript
-const will = 12;
-const gus = 'Gustavo';
-export { will, gus };
+const wall = 12;
+const gio = 'Giovani';
+export { wall, gio };
 ```
 
 ### Importações nomeadas
@@ -154,13 +154,13 @@ export { will, gus };
 Para importar variáveis nomeadas, use a palavra `import` e abra chaves:
 
 ```javascript
-import { will, gus } from './alunos.js';
+import { wall, gio } from './alunos.js';
 ```
 
 Lembre-se de incluir a extensão `.js` ao importar. Também é possível importar apenas uma variável:
 
 ```javascript
-import { will } from './alunos.js';
+import { wall } from './alunos.js';
 ```
 
 ### Exportação padrão
@@ -168,13 +168,13 @@ import { will } from './alunos.js';
 A exportação padrão (`export default`) permite exportar um único valor sem nome. Pode ser feita diretamente:
 
 ```javascript
-export default 'William Cardoso';
+export default 'Wallace Barbosa';
 ```
 
 Ou após a declaração:
 
 ```javascript
-const u = 'William Cardoso';
+const u = 'Wallace Barbosa';
 export default u;
 ```
 
@@ -189,14 +189,14 @@ import aluno from './alunos.js';
 É possível misturar exportações nomeadas e padrão em um mesmo arquivo:
 
 ```javascript
-export const will = 12;
-export default 'William Cardoso';
+export const wall = 12;
+export default 'Wallace Barbosa';
 ```
 
 E para importar ambos:
 
 ```javascript
-import aluno, { will } from './alunos.js';
+import aluno, { wall } from './alunos.js';
 ```
 
 ### Exportações e importações renomeadas
@@ -206,13 +206,13 @@ import aluno, { will } from './alunos.js';
 **Exportação renomeada:**
 
 ```javascript
-export { will as William };
+export { wall as Wallace };
 ```
 
 **Importação renomeada:**
 
 ```javascript
-import { William } from './alunos.js';
+import { Wallace } from './alunos.js';
 ```
 
 ### Conclusão
@@ -225,18 +225,18 @@ As exportações nomeadas permitem múltiplas exportações em um arquivo, enqua
 
 ```javascript
 // alunos.js
-export const will = 12;
-export const gus = 'Gustavo';
-export default 'William Cardoso';
+export const wall = 12;
+export const gio = 'Giovani';
+export default 'Wallace Barbosa';
 ```
 
 ```javascript
 // aula.js
-import aluno, { will, gus } from './alunos.js';
+import aluno, { wall, gio } from './alunos.js';
 
-console.log(will);  // 12
-console.log(gus);   // Gustavo
-console.log(aluno); // William Cardoso
+console.log(wall);  // 12
+console.log(gio);   // Giovani
+console.log(aluno); // Wallace Barbosa
 ```
 
 ---
@@ -590,8 +590,8 @@ Ao comparar objetos, utilize `toEqual` em vez de `toBe`: `toBe` compara referên
 
 ```javascript
 it('should compare two objects', () => {
-  const obj1 = { name: 'Will' };
-  const obj2 = { name: 'Will' };
+  const obj1 = { name: 'Wall' };
+  const obj2 = { name: 'Wall' };
   expect(obj1).toEqual(obj2);
 });
 ```

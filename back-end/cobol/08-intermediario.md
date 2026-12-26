@@ -197,9 +197,9 @@ Exemplo completo: [ex11-sort.cbl](exemplos/ex11-sort.cbl)
 UF  SALDO         NOME
 BA      7,600.25  FERNANDO GOMES
 CE     12,750.00  KARINA DUARTE
-MG     28,900.00  CARLA MENDES RIBEIRO
+MG     28,900.00  CLARA MENDES RIBEIRO
 PR      1,200.00  HEITOR NASCIMENTO
-RJ      3,450.50  BRUNO HENRIQUE LIMA
+RJ      3,450.50  BRENO HENRIQUE LIMA
 RS     54,300.80  GABRIELA ROCHA
 SC     19,999.99  ISABELA MARTINS
 SP     15,200.00  ANA PAULA SOUZA
@@ -220,9 +220,9 @@ Também existe `MERGE`, que junta arquivos **já ordenados** numa saída ordenad
 
 ```
  COMERCIAL  ALINE    3.069,99  ┐
- COMERCIAL  BRUNO    1.933,77  ├─▶ TOTAL COMERCIAL  10.539,15
+ COMERCIAL  BRENO    1.933,77  ├─▶ TOTAL COMERCIAL  10.539,15
  COMERCIAL  CAMILA   5.535,39  ┘
- FINANCEIRO DIEGO    3.864,96  ┐   ◀── mudou o departamento: "quebra"!
+ FINANCEIRO DIOGO    3.864,96  ┐   ◀── mudou o departamento: "quebra"!
  FINANCEIRO ELISA    7.323,80  ├─▶ TOTAL FINANCEIRO 12.705,93
  ...
                                    TOTAL GERAL      51.640,44

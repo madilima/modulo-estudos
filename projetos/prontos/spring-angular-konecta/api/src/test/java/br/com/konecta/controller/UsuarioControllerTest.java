@@ -77,9 +77,9 @@ class UsuarioControllerTest {
     void deveBuscarContatos() {
         Pageable pageable = PageRequest.of(0, 10);
         Page<ContatoResponse> pagina = new PageImpl<>(List.of(new ContatoResponse()));
-        when(buscarContatosService.buscar("bruno", pageable)).thenReturn(pagina);
+        when(buscarContatosService.buscar("breno", pageable)).thenReturn(pagina);
 
-        assertSame(pagina, tested.buscar("bruno", pageable));
+        assertSame(pagina, tested.buscar("breno", pageable));
     }
 
     @Test

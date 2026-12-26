@@ -113,7 +113,7 @@ class ContaServiceTest {
     @Test
     void transferenciaSalvaODebitoEOCredito() {
         Conta origem = Dados.corrente(1L, Dados.ana(), "500.00");
-        Conta destino = Dados.corrente(3L, Dados.bruno(), "0");
+        Conta destino = Dados.corrente(3L, Dados.breno(), "0");
         when(contaRepository.buscarId("0001", "100003-0")).thenReturn(Optional.of(3L));
         when(carregadorDeContas.travarPar(1L, 3L)).thenReturn(new CarregadorDeContas.Par(origem, destino));
 
@@ -126,7 +126,7 @@ class ContaServiceTest {
                 .extracting(Lancamento::getTipo)
                 .containsExactly(TipoLancamento.TRANSFERENCIA_ENVIADA, TipoLancamento.TRANSFERENCIA_RECEBIDA);
         assertThat(comprovante.meio()).isEqualTo(MeioTransferencia.TRANSFERENCIA);
-        assertThat(comprovante.destinoNome()).isEqualTo("Bruno Carvalho");
+        assertThat(comprovante.destinoNome()).isEqualTo("Breno Carvalho");
         assertThat(comprovante.saldoAposEnvio()).isEqualByComparingTo("300.00");
         assertThat(destino.getSaldo()).isEqualByComparingTo("200.00");
     }

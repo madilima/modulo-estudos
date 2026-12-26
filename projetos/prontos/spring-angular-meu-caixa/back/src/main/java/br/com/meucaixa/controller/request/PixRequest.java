@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 
-/** Exemplo: { "contaOrigemId": 1, "chave": "bruno@email.com", "valor": 45.90, "categoria": "ALIMENTACAO" } */
+/** Exemplo: { "contaOrigemId": 1, "chave": "breno@email.com", "valor": 45.90, "categoria": "ALIMENTACAO" } */
 public record PixRequest(
 
         @NotNull(message = "O contaOrigemId é obrigatório")

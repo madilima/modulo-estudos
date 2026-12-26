@@ -249,8 +249,8 @@ clientes
 ```
   id  nome       cidade              compras
 1  1   Ana Porto Alegre          120.5, 89.9
-2  2 Bruno       Canoas                   45
-3  3 Carla Porto Alegre 210.00, 33.40, 18.75
+2  2 Breno       Canoas                   45
+3  3 Clara Porto Alegre 210.00, 33.40, 18.75
 ```
 
 ```r
@@ -263,7 +263,7 @@ sapply(clientes$compras, sum)
 ```
 'data.frame':	3 obs. of  4 variables:
  $ id     : int  1 2 3
- $ nome   : chr  "Ana" "Bruno" "Carla"
+ $ nome   : chr  "Ana" "Breno" "Clara"
  $ cidade : chr  "Porto Alegre" "Canoas" "Porto Alegre"
  $ compras:List of 3
   ..$ : num  120.5 89.9

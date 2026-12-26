@@ -50,32 +50,32 @@ class PixServiceTest {
     private PixService pixService;
 
     private Conta contaDaAna;
-    private Conta contaDoBruno;
+    private Conta contaDoBreno;
 
     @BeforeEach
     void setUp() {
         pixService = new PixService(chavePixRepository, contaRepository, lancamentoRepository,
                 carregadorDeContas, Dados.RELOGIO);
         contaDaAna = Dados.corrente(1L, Dados.ana(), "6000.00");
-        contaDoBruno = Dados.corrente(3L, Dados.bruno(), "0");
+        contaDoBreno = Dados.corrente(3L, Dados.breno(), "0");
     }
 
     @Test
     void enviaPixQuandoEstaDentroDoLimiteDiario() {
-        prepararChaveDoBruno();
+        prepararChaveDoBreno();
         when(lancamentoRepository.somaEnviada(eq(1L), eq(TipoLancamento.PIX_ENVIADO), eq(Categoria.TRANSFERENCIA),
                 any(), any())).thenReturn(new BigDecimal("4000.00"));
 
         var comprovante = pixService.enviar(pix("1000.00"));
 
-        assertThat(comprovante.destinoNome()).isEqualTo("Bruno Carvalho");
-        assertThat(contaDoBruno.getSaldo()).isEqualByComparingTo("1000.00");
+        assertThat(comprovante.destinoNome()).isEqualTo("Breno Carvalho");
+        assertThat(contaDoBreno.getSaldo()).isEqualByComparingTo("1000.00");
         verify(lancamentoRepository, times(2)).save(any());
     }
 
     @Test
     void recusaPixQueEstouraOLimiteDiarioSemMexerNosSaldos() {
-        prepararChaveDoBruno();
+        prepararChaveDoBreno();
         when(lancamentoRepository.somaEnviada(eq(1L), eq(TipoLancamento.PIX_ENVIADO), eq(Categoria.TRANSFERENCIA),
                 any(), any())).thenReturn(new BigDecimal("4000.00"));
 
@@ -97,11 +97,11 @@ class PixServiceTest {
 
     @Test
     void consultaMostraONomeEOCpfMascarado() {
-        prepararChaveDoBruno();
+        prepararChaveDoBreno();
 
-        var consulta = pixService.consultar("Bruno@Email.com");
+        var consulta = pixService.consultar("Breno@Email.com");
 
-        assertThat(consulta.titularNome()).isEqualTo("Bruno Carvalho");
+        assertThat(consulta.titularNome()).isEqualTo("Breno Carvalho");
         assertThat(consulta.titularCpf()).isEqualTo("***.444.777-**");
     }
 
@@ -138,15 +138,15 @@ class PixServiceTest {
                 .hasMessageContaining("5 chaves");
     }
 
-    private void prepararChaveDoBruno() {
-        Cliente bruno = contaDoBruno.getTitular();
-        ChavePix chave = new ChavePix(contaDoBruno, TipoChavePix.EMAIL, bruno.getEmail(), Dados.AGORA);
+    private void prepararChaveDoBreno() {
+        Cliente breno = contaDoBreno.getTitular();
+        ChavePix chave = new ChavePix(contaDoBreno, TipoChavePix.EMAIL, breno.getEmail(), Dados.AGORA);
         when(chavePixRepository.buscarPorValores(anyCollection())).thenReturn(List.of(chave));
         lenient().when(carregadorDeContas.travarPar(1L, 3L))
-                .thenReturn(new CarregadorDeContas.Par(contaDaAna, contaDoBruno));
+                .thenReturn(new CarregadorDeContas.Par(contaDaAna, contaDoBreno));
     }
 
     private static PixRequest pix(String valor) {
-        return new PixRequest(1L, "bruno@email.com", new BigDecimal(valor), "Aluguel", Categoria.MORADIA);
+        return new PixRequest(1L, "breno@email.com", new BigDecimal(valor), "Aluguel", Categoria.MORADIA);
     }
 }

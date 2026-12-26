@@ -58,7 +58,7 @@ vendas.iloc[1]           # 340   → por posição
 ### A partir de um dicionário
 
 ```python
-s = pd.Series({"Ana": 8.5, "Bruno": 7.0, "Carla": 9.2})
+s = pd.Series({"Ana": 8.5, "Breno": 7.0, "Clara": 9.2})
 # as chaves viram o índice
 ```
 
@@ -855,7 +855,7 @@ df = pd.concat([pd.read_csv(f) for f in arquivos], ignore_index=True)
 ```python
 clientes = pd.DataFrame({
     "id_cliente": [1, 2, 3],
-    "nome": ["Ana", "Bruno", "Carla"]
+    "nome": ["Ana", "Breno", "Clara"]
 })
 
 pedidos = pd.DataFrame({
@@ -872,7 +872,7 @@ pd.merge(clientes, pedidos, on="id_cliente", how="inner")
 # só id_cliente 1 → 2 linhas (Ana com seus 2 pedidos)
 
 pd.merge(clientes, pedidos, on="id_cliente", how="left")
-# todos os clientes; Bruno e Carla ficam com NaN em valor
+# todos os clientes; Breno e Clara ficam com NaN em valor
 
 pd.merge(clientes, pedidos, on="id_cliente", how="right")
 # todos os pedidos; o pedido do cliente 4 fica sem nome
@@ -940,13 +940,13 @@ pd.merge(clientes, pedidos, on="id_cliente", how="left", validate="one_to_many")
 `join` combina **pelo índice** — é um atalho do merge para esse caso.
 
 ```python
-a = pd.DataFrame({"nome": ["Ana", "Bruno"]}, index=[1, 2])
+a = pd.DataFrame({"nome": ["Ana", "Breno"]}, index=[1, 2])
 b = pd.DataFrame({"cidade": ["Recife", "Olinda"]}, index=[1, 3])
 
 a.join(b)                    # how='left' é o PADRÃO aqui (no merge é 'inner')
 #      nome  cidade
 # 1     Ana  Recife
-# 2   Bruno     NaN
+# 2   Breno     NaN
 
 a.join(b, how="inner")       # só o índice 1
 a.join(b, how="outer")       # índices 1, 2 e 3

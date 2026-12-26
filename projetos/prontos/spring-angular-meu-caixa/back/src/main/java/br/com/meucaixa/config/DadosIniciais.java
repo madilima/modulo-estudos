@@ -90,40 +90,40 @@ public class DadosIniciais implements ApplicationRunner {
         LocalDate diaAbertura = inicio.minusDays(1);
 
         Cliente ana = clienteRepository.save(new Cliente("Ana Souza", "529.982.247-25", "ana@email.com", diaAbertura));
-        Cliente bruno = clienteRepository.save(new Cliente("Bruno Carvalho", "111.444.777-35", "bruno@email.com", diaAbertura));
-        Cliente carla = clienteRepository.save(new Cliente("Carla Mendes", "390.533.447-05", "carla@email.com", diaAbertura));
+        Cliente breno = clienteRepository.save(new Cliente("Breno Carvalho", "111.444.777-35", "breno@email.com", diaAbertura));
+        Cliente clara = clienteRepository.save(new Cliente("Clara Mendes", "390.533.447-05", "clara@email.com", diaAbertura));
 
         Conta anaCorrente = contaRepository.save(
                 new ContaCorrente(ana, contaRepository.proximoNumero(), new BigDecimal("1500.00"), diaAbertura));
         Conta anaPoupanca = contaRepository.save(new ContaPoupanca(ana, contaRepository.proximoNumero(), diaAbertura));
-        Conta brunoCorrente = contaRepository.save(
-                new ContaCorrente(bruno, contaRepository.proximoNumero(), new BigDecimal("800.00"), diaAbertura));
-        Conta carlaPoupanca = contaRepository.save(new ContaPoupanca(carla, contaRepository.proximoNumero(), diaAbertura));
+        Conta brenoCorrente = contaRepository.save(
+                new ContaCorrente(breno, contaRepository.proximoNumero(), new BigDecimal("800.00"), diaAbertura));
+        Conta claraPoupanca = contaRepository.save(new ContaPoupanca(clara, contaRepository.proximoNumero(), diaAbertura));
 
         LocalDateTime abertura = diaAbertura.atTime(9, 0);
         chavePixRepository.save(new ChavePix(anaCorrente, TipoChavePix.CPF, ana.getCpf(), abertura));
         chavePixRepository.save(new ChavePix(anaCorrente, TipoChavePix.EMAIL, "ana@email.com", abertura));
-        chavePixRepository.save(new ChavePix(brunoCorrente, TipoChavePix.EMAIL, "bruno@email.com", abertura));
-        chavePixRepository.save(new ChavePix(brunoCorrente, TipoChavePix.TELEFONE, "(51) 98888-7777", abertura));
-        chavePixRepository.save(new ChavePix(carlaPoupanca, TipoChavePix.EMAIL, "carla@email.com", abertura));
+        chavePixRepository.save(new ChavePix(brenoCorrente, TipoChavePix.EMAIL, "breno@email.com", abertura));
+        chavePixRepository.save(new ChavePix(brenoCorrente, TipoChavePix.TELEFONE, "(51) 98888-7777", abertura));
+        chavePixRepository.save(new ChavePix(claraPoupanca, TipoChavePix.EMAIL, "clara@email.com", abertura));
 
         // Saldos de abertura.
         agendar(abertura, t -> List.of(anaCorrente.depositar(dinheiro(6000), "Saldo trazido de outro banco", t)));
         agendar(abertura, t -> List.of(anaPoupanca.depositar(dinheiro(8000), "Saldo trazido de outro banco", t)));
-        agendar(abertura, t -> List.of(brunoCorrente.depositar(dinheiro(350), "Depósito inicial", t)));
-        agendar(abertura, t -> List.of(carlaPoupanca.depositar(dinheiro(900), "Depósito inicial", t)));
+        agendar(abertura, t -> List.of(brenoCorrente.depositar(dinheiro(350), "Depósito inicial", t)));
+        agendar(abertura, t -> List.of(claraPoupanca.depositar(dinheiro(900), "Depósito inicial", t)));
 
         for (YearMonth mes = YearMonth.from(inicio); !mes.isAfter(mesAtual); mes = mes.plusMonths(1)) {
-            rotinaDaAna(mes, anaCorrente, anaPoupanca, brunoCorrente);
-            rotinaDoBruno(mes, brunoCorrente, anaCorrente);
-            rotinaDaCarla(mes, carlaPoupanca, brunoCorrente);
+            rotinaDaAna(mes, anaCorrente, anaPoupanca, brenoCorrente);
+            rotinaDoBreno(mes, brenoCorrente, anaCorrente);
+            rotinaDaClara(mes, claraPoupanca, brenoCorrente);
         }
 
-        // Bruno comprou um notebook acima do que tinha: termina usando R$ 320 do cheque especial.
+        // Breno comprou um notebook acima do que tinha: termina usando R$ 320 do cheque especial.
         agendar(agora.minusDays(2).with(LocalTime.of(16, 40)), t -> {
-            BigDecimal valor = brunoCorrente.getSaldo().add(dinheiro(320));
+            BigDecimal valor = brenoCorrente.getSaldo().add(dinheiro(320));
             return valor.signum() > 0
-                    ? List.of(brunoCorrente.pagar("Notebook novo", valor, Categoria.COMPRAS, t))
+                    ? List.of(brenoCorrente.pagar("Notebook novo", valor, Categoria.COMPRAS, t))
                     : List.of();
         });
 
@@ -159,7 +159,7 @@ public class DadosIniciais implements ApplicationRunner {
                 lancamentos.size(), investimentos.size());
     }
 
-    private void rotinaDaAna(YearMonth mes, Conta corrente, Conta poupanca, Conta bruno) {
+    private void rotinaDaAna(YearMonth mes, Conta corrente, Conta poupanca, Conta breno) {
         agendar(mes, 5, 8, 30, t -> List.of(corrente.depositar(dinheiro(7200), "Salário - Estúdio Norte", t)));
         agendar(mes, 6, 9, 0, t -> transferir(corrente, poupanca, dinheiro(1000), MeioTransferencia.TRANSFERENCIA,
                 "Reserva do mês", null, t));
@@ -182,11 +182,11 @@ public class DadosIniciais implements ApplicationRunner {
         for (int dia : new int[]{2, 9, 16, 23}) {
             agendar(mes, dia, 8, 50, t -> pagar(corrente, "Corrida por app", entre(18, 46), Categoria.TRANSPORTE, t));
         }
-        agendar(mes, 22, 13, 30, t -> transferir(corrente, bruno, entre(60, 110), MeioTransferencia.PIX,
+        agendar(mes, 22, 13, 30, t -> transferir(corrente, breno, entre(60, 110), MeioTransferencia.PIX,
                 "Rachando o almoço", Categoria.ALIMENTACAO, t));
     }
 
-    private void rotinaDoBruno(YearMonth mes, Conta corrente, Conta ana) {
+    private void rotinaDoBreno(YearMonth mes, Conta corrente, Conta ana) {
         agendar(mes, 5, 9, 10, t -> List.of(corrente.depositar(dinheiro(3100), "Salário - Oficina Criativa", t)));
         agendar(mes, 10, 10, 0, t -> pagar(corrente, "Aluguel", dinheiro(1250), Categoria.MORADIA, t));
         agendar(mes, 12, 9, 0, t -> pagar(corrente, "Faculdade", dinheiro(690), Categoria.EDUCACAO, t));
@@ -203,9 +203,9 @@ public class DadosIniciais implements ApplicationRunner {
         }
     }
 
-    private void rotinaDaCarla(YearMonth mes, Conta poupanca, Conta bruno) {
+    private void rotinaDaClara(YearMonth mes, Conta poupanca, Conta breno) {
         agendar(mes, 5, 10, 0, t -> List.of(poupanca.depositar(dinheiro(1800), "Bolsa de estágio", t)));
-        agendar(mes, 12, 11, 30, t -> transferir(poupanca, bruno, dinheiro(150), MeioTransferencia.PIX,
+        agendar(mes, 12, 11, 30, t -> transferir(poupanca, breno, dinheiro(150), MeioTransferencia.PIX,
                 "Aluguel da bicicleta", Categoria.TRANSPORTE, t));
         agendar(mes, 20, 16, 0, t -> List.of(poupanca.sacar(dinheiro(300), t)));
     }

@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-21",
+ "geradoEm": "2026-12-26",
  "perfil": {
   "nome": "Maria Pereira",
   "nomeCompleto": "Maria Eduarda Lima Pereira",
@@ -721,7 +721,7 @@
      "formato": "markdown",
      "titulo": "Notas de implementação",
      "resumo": "Decisões tomadas para transformar o enunciado do README em código, e como cada",
-     "palavras": 590,
+     "palavras": 591,
      "minutos": 3,
      "grupo": "Projetos"
     },
@@ -731,7 +731,7 @@
      "formato": "markdown",
      "titulo": "projeto - films-array-js",
      "resumo": "Bora praticar um pouco mais o que aprendemos sobre callback e metodos de array",
-     "palavras": 334,
+     "palavras": 333,
      "minutos": 2,
      "grupo": "Projetos"
     },
@@ -3853,6 +3853,16 @@
      "grupo": "Resumos"
     },
     {
+     "apelido": "ciencia-de-dados-python-para-dados-resumos-glossario",
+     "caminho": "ciencia-de-dados/python-para-dados/resumos/glossario.md",
+     "formato": "markdown",
+     "titulo": "Glossário de Python para dados: o que cada termo significa",
+     "resumo": "Todos os termos usados nas aulas de Python para dados: do primeiro print() até os modelos de machine learning. Cada linha diz o nome, o que ele significa em português e para que…",
+     "palavras": 6297,
+     "minutos": 31,
+     "grupo": "Resumos"
+    },
+    {
      "apelido": "ciencia-de-dados-python-para-dados-resumos-lendo-dados-google-drive",
      "caminho": "ciencia-de-dados/python-para-dados/resumos/lendo-dados-google-drive.md",
      "formato": "markdown",
@@ -4433,6 +4443,16 @@
      "grupo": "Tratando os dados"
     },
     {
+     "apelido": "ciencia-de-dados-python-para-dados-visualizacao-histograma-matplotlib",
+     "caminho": "ciencia-de-dados/python-para-dados/visualizacao/Histograma_matplotlib.ipynb",
+     "formato": "notebook",
+     "titulo": "Histograma com NumPy e matplotlib",
+     "resumo": "O histograma divide os valores em faixas (bins) e conta quantos caem em cada uma. O NumPy faz a conta, e o matplotlib desenha.",
+     "palavras": 743,
+     "minutos": 4,
+     "grupo": "Visualização"
+    },
+    {
      "apelido": "ciencia-de-dados-python-para-dados-visualizacao-visualizacao-e-dashboards-churn",
      "caminho": "ciencia-de-dados/python-para-dados/visualizacao/Visualizacao_e_dashboards_Churn.ipynb",
      "formato": "notebook",
@@ -4573,7 +4593,7 @@
      "grupo": "Desafios"
     }
    ],
-   "minutos": 509,
+   "minutos": 544,
    "totalTrechos": 4
   },
   {
@@ -4937,8 +4957,8 @@
      "formato": "markdown",
      "titulo": "Ciência de Dados: programação em R",
      "resumo": "Material de estudo de ciência de dados com a linguagem R: teoria, exemplos que rodam, exercícios e projetos.",
-     "palavras": 463,
-     "minutos": 2,
+     "palavras": 553,
+     "minutos": 3,
      "grupo": "Visão geral"
     },
     {
@@ -4947,8 +4967,8 @@
      "formato": "markdown",
      "titulo": "Capítulo 1: o que é R e como começar",
      "resumo": "R é uma linguagem feita por estatísticos, para análise de dados. Ela nasceu em 1993 como uma versão livre da linguagem S e hoje é mantida pelo R Core Team, com mais de 20 mil pa…",
-     "palavras": 1098,
-     "minutos": 5,
+     "palavras": 1109,
+     "minutos": 6,
      "grupo": "Capítulos"
     },
     {
@@ -5027,8 +5047,8 @@
      "formato": "markdown",
      "titulo": "Capítulo 9: relatórios com R Markdown e Quarto",
      "resumo": "Uma análise só termina quando alguém consegue lê-la. Com R Markdown e Quarto, texto, código, tabelas e gráficos ficam no mesmo arquivo, e o relatório é gerado de novo com um cli…",
-     "palavras": 973,
-     "minutos": 5,
+     "palavras": 1354,
+     "minutos": 7,
      "grupo": "Capítulos"
     },
     {
@@ -5056,10 +5076,30 @@
      "caminho": "ciencia-de-dados/linguagem-r/capitulos/12-graficos-basicos-r-base.md",
      "formato": "markdown",
      "titulo": "Capítulo 12: gráficos básicos com o R base",
-     "resumo": "O R já vem com funções de gráfico: hist(), plot(), lines(), legend(). Não precisa instalar nada, e uma linha basta para olhar os dados durante a análise. Para gráficos de aprese…",
-     "palavras": 1146,
+     "resumo": "O R já vem com funções de gráfico: hist(), plot(), boxplot(), barplot(), pie(). Não precisa instalar nada, e uma linha basta para olhar os dados durante a análise. Para gráficos…",
+     "palavras": 2470,
+     "minutos": 12,
+     "grupo": "Capítulos"
+    },
+    {
+     "apelido": "ciencia-de-dados-linguagem-r-capitulos-13-graficos-lattice",
+     "caminho": "ciencia-de-dados/linguagem-r/capitulos/13-graficos-lattice.md",
+     "formato": "markdown",
+     "titulo": "Capítulo 13: gráficos condicionais com o lattice",
+     "resumo": "O lattice é outro sistema de gráficos do R. O ponto forte dele é o gráfico condicional: o mesmo gráfico repetido em painéis, um para cada grupo, todos na mesma escala. Ele já ve…",
+     "palavras": 1152,
      "minutos": 6,
      "grupo": "Capítulos"
+    },
+    {
+     "apelido": "ciencia-de-dados-linguagem-r-glossario",
+     "caminho": "ciencia-de-dados/linguagem-r/glossario.md",
+     "formato": "markdown",
+     "titulo": "Glossário de R: o que cada termo significa",
+     "resumo": "Todos os termos usados nas aulas de R, na ordem em que aparecem: do primeiro exemplo (2 + 3) até os gráficos com lattice. Cada linha diz o nome, o que ele significa em português…",
+     "palavras": 5830,
+     "minutos": 29,
+     "grupo": "Resumos"
     },
     {
      "apelido": "jogos-atelie-r-readme",
@@ -5110,9 +5150,19 @@
      "palavras": 811,
      "minutos": 4,
      "grupo": "Exercícios"
+    },
+    {
+     "apelido": "ciencia-de-dados-linguagem-r-exercicios-lista-03-diarias-enunciado",
+     "caminho": "ciencia-de-dados/linguagem-r/exercicios/lista-03-diarias-enunciado.md",
+     "formato": "markdown",
+     "titulo": "Lista 03: análise exploratória de diárias e PIB (enunciado)",
+     "resumo": "O arquivo dados.csv traz o valor empenhado em diárias por municípios gaúchos e o PIB de cada um:",
+     "palavras": 282,
+     "minutos": 1,
+     "grupo": "Exercícios"
     }
    ],
-   "minutos": 117,
+   "minutos": 163,
    "totalTrechos": 5
   },
   {
@@ -9219,9 +9269,9 @@
    "topico": "python-dados"
   },
   {
-   "pergunta": "Por que notas.idxmax() devolve Bruno e não 1?",
+   "pergunta": "Por que notas.idxmax() devolve Breno e não 1?",
    "opcoes": [
-    "Porque Bruno vem primeiro em ordem alfabética",
+    "Porque Breno vem primeiro em ordem alfabética",
     "Porque devolve o rótulo do índice onde está o maior valor",
     "Porque converte o número em texto",
     "Porque max não funciona em Series"

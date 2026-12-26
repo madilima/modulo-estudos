@@ -132,7 +132,7 @@ Desde o Angular 20, o CLI **não coloca mais o tipo no nome do arquivo** dos com
 
 ```ts
 let total: number = 0;
-const nomes: string[] = ['Ana', 'Bruno'];
+const nomes: string[] = ['Ana', 'Breno'];
 
 interface Produto {
   id: number;

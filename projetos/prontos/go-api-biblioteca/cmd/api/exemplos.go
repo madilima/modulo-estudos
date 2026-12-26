@@ -40,8 +40,8 @@ func carregarExemplos(ctx context.Context, repo biblioteca.Repositorio, regras b
 
 	leitores := []biblioteca.DadosLeitor{
 		{Nome: "Ana Lima", Email: "ana@exemplo.com"},
-		{Nome: "Bruno Costa", Email: "bruno@exemplo.com"},
-		{Nome: "Carla Dias", Email: "carla@exemplo.com"},
+		{Nome: "Breno Costa", Email: "breno@exemplo.com"},
+		{Nome: "Clara Dias", Email: "clara@exemplo.com"},
 	}
 	for _, l := range leitores {
 		if _, err := passado.CadastrarLeitor(ctx, l); err != nil {
@@ -49,7 +49,7 @@ func carregarExemplos(ctx context.Context, repo biblioteca.Repositorio, regras b
 		}
 	}
 
-	// Bruno pegou Dom Casmurro há 20 dias (prazo de 14): está ATRASADO.
+	// Breno pegou Dom Casmurro há 20 dias (prazo de 14): está ATRASADO.
 	if _, err := passado.Emprestar(ctx, 1, 2); err != nil {
 		return err
 	}

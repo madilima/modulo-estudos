@@ -545,7 +545,7 @@ O data frame é **a** estrutura da análise de dados: uma tabela em que cada col
 ```r
 # criando um data frame
 alunos <- data.frame(
-  nome  = c("Ana", "Bruno", "Carla", "Davi"),
+  nome  = c("Ana", "Breno", "Clara", "Davi"),
   idade = c(20, 23, 21, 25),
   nota  = c(8.5, 6.0, 9.2, 7.1),
   curso = c("ADS", "SI", "ADS", "CC")
@@ -557,8 +557,8 @@ alunos
 ```
    nome idade nota curso
 1   Ana    20  8.5   ADS
-2 Bruno    23  6.0    SI
-3 Carla    21  9.2   ADS
+2 Breno    23  6.0    SI
+3 Clara    21  9.2   ADS
 4  Davi    25  7.1    CC
 ```
 
@@ -571,7 +571,7 @@ summary(alunos)
 **Saída:**
 ```
 'data.frame':	4 obs. of  4 variables:
- $ nome : chr  "Ana" "Bruno" "Carla" "Davi"
+ $ nome : chr  "Ana" "Breno" "Clara" "Davi"
  $ idade: num  20 23 21 25
  $ nota : num  8.5 6 9.2 7.1
  $ curso: chr  "ADS" "SI" "ADS" "CC"
@@ -606,15 +606,15 @@ alunos[alunos$nota >= 7, ]
 **Saída:**
 ```
    nome idade nota curso
-2 Bruno    23    6    SI
+2 Breno    23    6    SI
    nome nota
 1   Ana  8.5
-2 Bruno  6.0
-3 Carla  9.2
+2 Breno  6.0
+3 Clara  9.2
 4  Davi  7.1
    nome idade nota curso
 1   Ana    20  8.5   ADS
-3 Carla    21  9.2   ADS
+3 Clara    21  9.2   ADS
 4  Davi    25  7.1    CC
 ```
 
@@ -627,7 +627,7 @@ subset(alunos, curso == "ADS", select = c(nome, nota))
 ```
    nome nota
 1   Ana  8.5
-3 Carla  9.2
+3 Clara  9.2
 ```
 
 ```r
@@ -640,8 +640,8 @@ alunos
 ```
    nome idade nota curso aprovado
 1   Ana    20  8.5   ADS     TRUE
-2 Bruno    23  6.0    SI    FALSE
-3 Carla    21  9.2   ADS     TRUE
+2 Breno    23  6.0    SI    FALSE
+3 Clara    21  9.2   ADS     TRUE
 4  Davi    25  7.1    CC     TRUE
 ```
 
@@ -653,10 +653,10 @@ alunos[order(alunos$nota, decreasing = TRUE), ]
 **Saída:**
 ```
    nome idade nota curso aprovado
-3 Carla    21  9.2   ADS     TRUE
+3 Clara    21  9.2   ADS     TRUE
 1   Ana    20  8.5   ADS     TRUE
 4  Davi    25  7.1    CC     TRUE
-2 Bruno    23  6.0    SI    FALSE
+2 Breno    23  6.0    SI    FALSE
 ```
 
 ```r
@@ -670,9 +670,9 @@ merge(alunos, cursos, by = "curso")
 ```
   curso  nome idade nota aprovado turno
 1   ADS   Ana    20  8.5     TRUE noite
-2   ADS Carla    21  9.2     TRUE noite
+2   ADS Clara    21  9.2     TRUE noite
 3    CC  Davi    25  7.1     TRUE tarde
-4    SI Bruno    23  6.0    FALSE manhã
+4    SI Breno    23  6.0    FALSE manhã
 ```
 
 ```r

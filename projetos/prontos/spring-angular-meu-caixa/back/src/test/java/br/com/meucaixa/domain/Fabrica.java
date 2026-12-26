@@ -19,8 +19,8 @@ final class Fabrica {
         return new Cliente("Ana Souza", "529.982.247-25", "ana@email.com", HOJE);
     }
 
-    static Cliente bruno() {
-        return new Cliente("Bruno Carvalho", "111.444.777-35", "bruno@email.com", HOJE);
+    static Cliente breno() {
+        return new Cliente("Breno Carvalho", "111.444.777-35", "breno@email.com", HOJE);
     }
 
     static ContaCorrente corrente(Cliente titular, String limite) {

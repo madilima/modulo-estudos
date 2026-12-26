@@ -24,7 +24,7 @@ describe('BancoFalso (as regras do "servidor")', () => {
   }
 
   const ana = () => entrar('ana@helpdesk.test', 'atende123');
-  const bruno = () => entrar('bruno@cliente.test', 'cliente123');
+  const breno = () => entrar('breno@cliente.test', 'cliente123');
 
   describe('login', () => {
     it('devolve token e usuário (sem a senha)', () => {
@@ -54,10 +54,10 @@ describe('BancoFalso (as regras do "servidor")', () => {
 
   describe('listagem', () => {
     it('cliente vê só os próprios chamados; atendente vê todos', () => {
-      const doBruno = requisicao('GET', '/api/chamados', { token: bruno(), params: 'tamanho=50' }).corpo as PaginaChamados;
+      const doBreno = requisicao('GET', '/api/chamados', { token: breno(), params: 'tamanho=50' }).corpo as PaginaChamados;
       const todos = requisicao('GET', '/api/chamados', { token: ana(), params: 'tamanho=50' }).corpo as PaginaChamados;
-      expect(doBruno.total).toBe(6);
-      expect(doBruno.itens.every((c) => c.solicitanteNome === 'Bruno Lima')).toBe(true);
+      expect(doBreno.total).toBe(6);
+      expect(doBreno.itens.every((c) => c.solicitanteNome === 'Breno Lima')).toBe(true);
       expect(todos.total).toBe(12);
     });
 
@@ -79,12 +79,12 @@ describe('BancoFalso (as regras do "servidor")', () => {
   describe('permissões', () => {
     it('404 para chamado inexistente e 403 para chamado de outra pessoa', () => {
       expect(requisicao('GET', '/api/chamados/999', { token: ana() }).status).toBe(404);
-      expect(requisicao('GET', '/api/chamados/2', { token: bruno() }).status).toBe(403); // o #2 é da Carla
-      expect(requisicao('GET', '/api/chamados/1', { token: bruno() }).status).toBe(200);
+      expect(requisicao('GET', '/api/chamados/2', { token: breno() }).status).toBe(403); // o #2 é da Clara
+      expect(requisicao('GET', '/api/chamados/1', { token: breno() }).status).toBe(200);
     });
 
     it('só atendente altera um chamado', () => {
-      expect(requisicao('PATCH', '/api/chamados/1', { token: bruno(), corpo: { status: 'resolvido' } }).status).toBe(403);
+      expect(requisicao('PATCH', '/api/chamados/1', { token: breno(), corpo: { status: 'resolvido' } }).status).toBe(403);
 
       const resposta = requisicao('PATCH', '/api/chamados/1', { token: ana(), corpo: { assumir: true } });
       const chamado = resposta.corpo as Chamado;
@@ -95,24 +95,24 @@ describe('BancoFalso (as regras do "servidor")', () => {
 
   describe('criação e comentários', () => {
     it('valida os campos (422) e cria com status "aberto" (201)', () => {
-      const invalido = requisicao('POST', '/api/chamados', { token: bruno(), corpo: { titulo: 'Oi', descricao: 'curta' } });
+      const invalido = requisicao('POST', '/api/chamados', { token: breno(), corpo: { titulo: 'Oi', descricao: 'curta' } });
       expect(invalido.status).toBe(422);
       expect(Object.keys((invalido.corpo as ErroApi).campos ?? {})).toEqual(['titulo', 'descricao', 'categoria', 'prioridade']);
 
       const criado = requisicao('POST', '/api/chamados', {
-        token: bruno(),
+        token: breno(),
         corpo: { titulo: 'Teclado falhando', descricao: 'Algumas teclas não respondem desde ontem.', categoria: 'hardware', prioridade: 'baixa' },
       });
       expect(criado.status).toBe(201);
-      expect(criado.corpo).toMatchObject({ id: 13, status: 'aberto', solicitanteNome: 'Bruno Lima' });
+      expect(criado.corpo).toMatchObject({ id: 13, status: 'aberto', solicitanteNome: 'Breno Lima' });
     });
 
     it('comentário do cliente devolve o chamado para "em andamento"', () => {
-      const resposta = requisicao('POST', '/api/chamados/5/comentarios', { token: bruno(), corpo: { texto: 'Já limpei as entradas de ar.' } });
+      const resposta = requisicao('POST', '/api/chamados/5/comentarios', { token: breno(), corpo: { texto: 'Já limpei as entradas de ar.' } });
       const chamado = resposta.corpo as Chamado;
       expect(resposta.status).toBe(201);
       expect(chamado.status).toBe('em-andamento');
-      expect(chamado.comentarios.at(-1)?.autorNome).toBe('Bruno Lima');
+      expect(chamado.comentarios.at(-1)?.autorNome).toBe('Breno Lima');
     });
   });
 

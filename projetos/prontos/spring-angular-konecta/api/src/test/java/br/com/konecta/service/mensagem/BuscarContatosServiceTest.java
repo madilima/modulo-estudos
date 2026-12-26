@@ -45,8 +45,8 @@ class BuscarContatosServiceTest {
     void deveBuscarUsuariosPorNomeOuEmailOrdenadosPorNome() {
         Usuario usuario = new Usuario();
         usuario.setId(3L);
-        usuario.setNomeCompleto("Bruno Lima");
-        usuario.setEmail("bruno@konecta.com");
+        usuario.setNomeCompleto("Breno Lima");
+        usuario.setEmail("breno@konecta.com");
 
         when(usuarioAutenticadoService.getId()).thenReturn(1L);
         when(usuarioRepository.buscarPorNomeOuEmail(eq(1L), eq(Role.USER), eq("bru"), any(Pageable.class)))
@@ -55,8 +55,8 @@ class BuscarContatosServiceTest {
         Page<ContatoResponse> pagina = tested.buscar("  bru ", PageRequest.of(0, 10, Sort.by("senha")));
 
         assertEquals(1, pagina.getContent().size());
-        assertEquals("Bruno Lima", pagina.getContent().get(0).getNomeCompleto());
-        assertEquals("bruno@konecta.com", pagina.getContent().get(0).getEmail());
+        assertEquals("Breno Lima", pagina.getContent().get(0).getNomeCompleto());
+        assertEquals("breno@konecta.com", pagina.getContent().get(0).getEmail());
 
         verify(usuarioRepository).buscarPorNomeOuEmail(eq(1L), eq(Role.USER), eq("bru"), pageableCaptor.capture());
         assertEquals(Sort.by("nomeCompleto").and(Sort.by("id")), pageableCaptor.getValue().getSort());

@@ -18,10 +18,10 @@ conexao.executescript(
     );
     INSERT INTO usuario (email, senha_hash, admin) VALUES
       ('ana@exemplo.com', 'hash-da-ana', 1),
-      ('bruno@exemplo.com', 'hash-do-bruno', 0);
+      ('breno@exemplo.com', 'hash-do-breno', 0);
 
     CREATE TABLE conta (id INTEGER PRIMARY KEY, titular TEXT, saldo INTEGER CHECK (saldo >= 0));
-    INSERT INTO conta VALUES (1, 'Ana', 100), (2, 'Bruno', 50);
+    INSERT INTO conta VALUES (1, 'Ana', 100), (2, 'Breno', 50);
     """
 )
 
@@ -51,7 +51,7 @@ def saldos() -> dict[str, int]:
 
 ataque = "qualquer' OR '1'='1"
 
-print("busca normal (inseguro):", [dict(l) for l in buscar_inseguro("bruno@exemplo.com")])
+print("busca normal (inseguro):", [dict(l) for l in buscar_inseguro("breno@exemplo.com")])
 print("ataque (inseguro):")
 print("  devolveu:", [dict(l) for l in buscar_inseguro(ataque)])
 print("ataque (seguro):", [dict(l) for l in buscar_seguro(ataque)])
@@ -59,7 +59,7 @@ print("ataque (seguro):", [dict(l) for l in buscar_seguro(ataque)])
 transferir(1, 2, 30)
 print("depois de transferir 30:", saldos())
 try:
-    transferir(2, 1, 500)  # Bruno não tem 500: o CHECK falha no segundo UPDATE
+    transferir(2, 1, 500)  # Breno não tem 500: o CHECK falha no segundo UPDATE
 except sqlite3.IntegrityError as erro:
     print("transferência recusada:", erro)
 print("saldos intactos:", saldos())

@@ -70,10 +70,10 @@ class MappersTest {
 
     @Test
     void deveConverterUsuarioEmResumo() {
-        UsuarioResumoResponse response = UsuarioMapper.toResumo(usuario(2L, "Bruno Lima"));
+        UsuarioResumoResponse response = UsuarioMapper.toResumo(usuario(2L, "Breno Lima"));
 
         assertEquals(2L, response.getId());
-        assertEquals("Bruno Lima", response.getNomeCompleto());
+        assertEquals("Breno Lima", response.getNomeCompleto());
         assertEquals("aninha", response.getApelido());
     }
 
@@ -163,7 +163,7 @@ class MappersTest {
     void deveConverterSolicitacaoDeAmizade() {
         Amizade amizade = new Amizade();
         amizade.setId(5L);
-        amizade.setSolicitante(usuario(3L, "Carla Dias"));
+        amizade.setSolicitante(usuario(3L, "Clara Dias"));
         amizade.setDataSolicitacao(DATA);
 
         SolicitacaoAmizadeResponse response = AmizadeMapper.toSolicitacaoResponse(amizade);
@@ -221,7 +221,7 @@ class MappersTest {
         Mensagem mensagem = new Mensagem();
         mensagem.setId(5L);
         mensagem.setRemetente(usuario(1L, "Ana Souza"));
-        mensagem.setDestinatario(usuario(2L, "Bruno Lima"));
+        mensagem.setDestinatario(usuario(2L, "Breno Lima"));
         mensagem.setConteudo("Oi!");
         mensagem.setDataEnvio(DATA);
 
@@ -274,7 +274,7 @@ class MappersTest {
     void deveConverterComentarioEmResponse() {
         Comentario comentario = new Comentario();
         comentario.setId(7L);
-        comentario.setAutor(usuario(2L, "Bruno Lima"));
+        comentario.setAutor(usuario(2L, "Breno Lima"));
         comentario.setConteudo("Que legal!");
         comentario.setDataComentario(DATA);
 

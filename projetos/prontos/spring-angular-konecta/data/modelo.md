@@ -93,8 +93,8 @@ Uma única tabela `amizade` guarda a solicitação e o vínculo:
 | E-mail | Senha | Perfil | Observação |
 |---|---|---|---|
 | admin@konecta.com | admin123 | ADMIN | Acesso só à Gestão de Usuários |
-| ana@konecta.com | 123456 | USER | Amiga de Bruno e Carla; 2 solicitações pendentes recebidas |
-| bruno@konecta.com | 123456 | USER | Amigo de Ana e Diego |
-| carla@konecta.com | 123456 | USER | Amiga de Ana |
-| diego@konecta.com | 123456 | USER | Amigo de Bruno |
+| ana@konecta.com | 123456 | USER | Amiga de Breno e Clara; 2 solicitações pendentes recebidas |
+| breno@konecta.com | 123456 | USER | Amigo de Ana e Diogo |
+| clara@konecta.com | 123456 | USER | Amiga de Ana |
+| diogo@konecta.com | 123456 | USER | Amigo de Breno |
 | elisa@konecta.com | 123456 | USER | Sem permissão para postar e comentar (testar 403) |

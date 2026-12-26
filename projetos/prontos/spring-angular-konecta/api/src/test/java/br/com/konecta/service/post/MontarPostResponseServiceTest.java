@@ -35,7 +35,7 @@ class MontarPostResponseServiceTest {
     void deveMontarPostComCurtidasEComentarios() {
         Usuario autor = new Usuario();
         autor.setId(2L);
-        autor.setNomeCompleto("Bruno Lima");
+        autor.setNomeCompleto("Breno Lima");
 
         Post post = new Post();
         post.setId(10L);
@@ -55,7 +55,7 @@ class MontarPostResponseServiceTest {
         PostResponse response = tested.montar(post, 1L);
 
         assertEquals(10L, response.getId());
-        assertEquals("Bruno Lima", response.getAutor().getNomeCompleto());
+        assertEquals("Breno Lima", response.getAutor().getNomeCompleto());
         assertEquals(3L, response.getTotalCurtidas());
         assertTrue(response.isCurtidoPorMim());
         assertEquals(1, response.getComentarios().size());

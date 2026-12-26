@@ -106,7 +106,7 @@ func pacoteSlices() {
 	numeros = slices.Delete(numeros, 1, 3) // remove índices 1 e 2
 	fmt.Println("Delete(1,3) :", numeros)
 
-	alunos := []Aluno{{"Ana", 8.7}, {"Bruno", 6.2}, {"Carla", 9.4}, {"Davi", 6.2}}
+	alunos := []Aluno{{"Ana", 8.7}, {"Breno", 6.2}, {"Clara", 9.4}, {"Davi", 6.2}}
 	// Ordena por média (maior primeiro) e, no empate, por nome.
 	slices.SortFunc(alunos, func(a, b Aluno) int {
 		return cmp.Or(

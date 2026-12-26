@@ -19,9 +19,9 @@
     { "id": 1, "nome": "Ana Paula Souza", "email": "ana.souza@uni.edu.br", "area": "Programação", "cargaMaxima": 16, "habilitacoes": [1, 5, 6, 9] },
     { "id": 2, "nome": "Carlos Eduardo Lima", "email": "carlos.lima@uni.edu.br", "area": "Matemática", "cargaMaxima": 12, "habilitacoes": [2, 3, 13] },
     { "id": 3, "nome": "Beatriz Rocha", "email": "beatriz.rocha@uni.edu.br", "area": "Banco de Dados", "cargaMaxima": 12, "habilitacoes": [1, 7, 12] },
-    { "id": 4, "nome": "Diego Martins", "email": "diego.martins@uni.edu.br", "area": "Infraestrutura", "cargaMaxima": 16, "habilitacoes": [4, 8, 11, 14] },
+    { "id": 4, "nome": "Diogo Martins", "email": "diogo.martins@uni.edu.br", "area": "Infraestrutura", "cargaMaxima": 16, "habilitacoes": [4, 8, 11, 14] },
     { "id": 5, "nome": "Fernanda Alves", "email": "fernanda.alves@uni.edu.br", "area": "Engenharia de Software", "cargaMaxima": 12, "habilitacoes": [6, 9, 10] },
-    { "id": 6, "nome": "Gustavo Nunes", "email": "gustavo.nunes@uni.edu.br", "area": "Inteligência Artificial", "cargaMaxima": 8, "habilitacoes": [2, 5, 13] }
+    { "id": 6, "nome": "Giovani Nunes", "email": "giovani.nunes@uni.edu.br", "area": "Inteligência Artificial", "cargaMaxima": 8, "habilitacoes": [2, 5, 13] }
   ],
   "alunos": [
     { "id": 1, "nome": "Júlia Fernandes", "matricula": "2025100123", "email": "julia.fernandes@aluno.uni.edu.br", "curso": "Ciência da Computação", "concluidas": [1, 2, 4] },

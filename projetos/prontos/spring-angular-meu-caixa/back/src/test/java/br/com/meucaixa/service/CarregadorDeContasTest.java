@@ -31,7 +31,7 @@ class CarregadorDeContasTest {
     @Test
     void travaSempreDoMenorIdParaOMaiorParaEvitarDeadlock() {
         Conta cinco = Dados.corrente(5L, Dados.ana(), "0");
-        Conta dois = Dados.corrente(2L, Dados.bruno(), "0");
+        Conta dois = Dados.corrente(2L, Dados.breno(), "0");
         when(contaRepository.buscarParaAtualizar(5L)).thenReturn(Optional.of(cinco));
         when(contaRepository.buscarParaAtualizar(2L)).thenReturn(Optional.of(dois));
 

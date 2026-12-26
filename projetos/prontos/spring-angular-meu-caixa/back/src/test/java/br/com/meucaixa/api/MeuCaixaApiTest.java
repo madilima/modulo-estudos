@@ -51,7 +51,7 @@ class MeuCaixaApiTest {
 
     @Test
     void clienteNovoAbreContaRecebePixEVeNoExtrato() throws Exception {
-        long clienteId = cadastrarCliente("Diego Lima");
+        long clienteId = cadastrarCliente("Diogo Lima");
         long contaId = abrirConta(clienteId, "CORRENTE", "200.00");
 
         enviar(post("/contas/{id}/depositos", contaId), """
@@ -60,7 +60,7 @@ class MeuCaixaApiTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.saldoApos").value(500.0));
 
-        String chave = "diego" + SEQUENCIA.incrementAndGet() + "@email.com";
+        String chave = "diogo" + SEQUENCIA.incrementAndGet() + "@email.com";
         enviar(post("/pix/chaves"), """
                 {"contaId": %d, "tipo": "EMAIL", "valor": "%s"}
                 """.formatted(contaId, chave.toUpperCase()))
@@ -70,7 +70,7 @@ class MeuCaixaApiTest {
         // Antes de enviar, a Ana confere para quem vai o Pix.
         mockMvc.perform(get("/pix/chaves/consulta").param("chave", chave))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.titularNome").value("Diego Lima"))
+                .andExpect(jsonPath("$.titularNome").value("Diogo Lima"))
                 .andExpect(jsonPath("$.titularCpf", containsString("***.")));
 
         long contaDaAna = contaDoTipo(idDoCliente("ana@email.com"), "CORRENTE");
@@ -79,7 +79,7 @@ class MeuCaixaApiTest {
                 """.formatted(contaDaAna, chave))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.meio").value("PIX"))
-                .andExpect(jsonPath("$.destinoNome").value("Diego Lima"))
+                .andExpect(jsonPath("$.destinoNome").value("Diogo Lima"))
                 .andExpect(jsonPath("$.categoria").value("ALIMENTACAO"));
 
         mockMvc.perform(get("/contas/{id}/extrato", contaId))

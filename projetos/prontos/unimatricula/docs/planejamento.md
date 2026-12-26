@@ -243,7 +243,7 @@ As rotas da secretaria e do aluno são **protegidas**: sem entrar, o usuário vo
 │ │ Tarde [22][32][42][52][62][72]         │ │ Horários  23 (seg noite)│ │
 │ │ Noite [23][33][43][53][63][73]         │ │ Professor —             │ │
 │ ├ 3. Professor ────── [✨ Sugerir] ──────┤ │                         │ │
-│ │ ( ) Gustavo Nunes  4/8 → 8   Disponível│ │ [Cancelar] [Ofertar ✓]  │ │
+│ │ ( ) Giovani Nunes  4/8 → 8   Disponível│ │ [Cancelar] [Ofertar ✓]  │ │
 │ │ ( ) Ana Souza    12/16 → 16  Choque    │ └─────────────────────────┘ │
 │ ├ 4. Sala e vagas ───────────────────────┤                             │
 │ │ Sala [Lab 2    ]   Vagas [30 ]         │                             │
@@ -259,7 +259,7 @@ As rotas da secretaria e do aluno são **protegidas**: sem entrar, o usuário vo
 │ Buscar [          ] Dia [Todos▼] Turno [Todos▼] Mostrar [Todas▼] ☑   │
 │ ┌ INF202 ───────────────┐ ┌ INF301 ───────────────┐ ┌ INF401 ───────┐│
 │ │ Prog. Orientada a Obj.│ │ Programação Front-end │ │ Intelig. Artif.││
-│ │ Fernanda · Lab 3      │ │ Ana · Lab 4           │ │ Gustavo · C303 ││
+│ │ Fernanda · Lab 3      │ │ Ana · Lab 4           │ │ Giovani · C303 ││
 │ │ (43 · Qua · Noite)    │ │ (33 · Ter · Noite)    │ │ (53 · Qui)     ││
 │ │ Pré: ✓ INF101         │ │ Pré: ✗ INF202         │ │ Pré: ✗ INF201  ││
 │ │ Vagas ▓░░░░ 1/30      │ │ Vagas ▓▓▓▓▓ 2/2       │ │ Vagas ░░ 1/30  ││

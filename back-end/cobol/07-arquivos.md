@@ -263,7 +263,7 @@ RELATORIO DE CLIENTES PREMIUM
 CODIGO  NOME                       UF           SALDO  CLIENTE DE
 -----------------------------------------------------------------
 00001   ANA PAULA SOUZA            SP     15,200.00        2019
-00003   CARLA MENDES RIBEIRO       MG     28,900.00        2018
+00003   CLARA MENDES RIBEIRO       MG     28,900.00        2018
 00005   EDUARDA ALVES              SP     10,000.00        2021
 00007   GABRIELA ROCHA             RS     54,300.80        2017
 00009   ISABELA MARTINS            SC     19,999.99        2019
@@ -352,7 +352,7 @@ NOVO SALDO DO CLIENTE 2:     4,450.50
 CLIENTE 4 EXCLUIDO
 
 === 5) LISTAGEM A PARTIR DA CHAVE 3 (START) ===
-00003 CARLA MENDES RIBEIRO      MG
+00003 CLARA MENDES RIBEIRO      MG
 00005 EDUARDA ALVES             SP
 00006 FERNANDO GOMES            BA
 ...

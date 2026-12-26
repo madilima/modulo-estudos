@@ -63,7 +63,7 @@ numeros.removeIf(n -> n % 2 == 0);          // ✅
 ## `Set`
 
 ```java
-var visitantes = new HashSet<>(List.of("ana", "bruno", "ana"));   // 2 elementos
+var visitantes = new HashSet<>(List.of("ana", "breno", "ana"));   // 2 elementos
 new TreeSet<>(List.of("c", "a", "b"));                            // [a, b, c]
 ```
 

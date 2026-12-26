@@ -2,12 +2,13 @@
 // Aqui ficam só as URLs e as buscas; as regras do jogo estão em src/dominio.
 import { buscarJson } from "./http.js";
 
-// Endereços públicos com os JSONs de pistas e personagens.
-export const URL_PISTAS =
-  "https://gustavobuttenbender.github.io/gus.github/corrida-maluca/pistas.json";
+// Arquivos locais com os JSONs de pistas e personagens.
+export const URL_PISTAS = new URL("../../dados/pistas.json", import.meta.url);
 
-export const URL_CORREDORES =
-  "https://gustavobuttenbender.github.io/gus.github/corrida-maluca/personagens.json";
+export const URL_CORREDORES = new URL(
+  "../../dados/personagens.json",
+  import.meta.url
+);
 
 /** Baixa a lista completa de pistas. `opcoes` repassa o fetch usado nos testes. */
 export function obterPistas(opcoes) {

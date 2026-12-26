@@ -104,7 +104,7 @@ String nomes = vendas.stream().map(Venda::vendedor).distinct().collect(Collector
 Saída real do exemplo:
 
 ```
-Total por vendedor: {Ana=12000.00, Bruno=2150.00, Carla=4560.00}
+Total por vendedor: {Ana=12000.00, Breno=2150.00, Clara=4560.00}
 Vendas por região: {Nordeste=2, Sudeste=2, Sul=2}
 Vendas >= R$ 2.000: [Notebook, Monitor, Notebook] | menores: [Mouse, Teclado, Mouse]
 Melhor vendedor: Ana (R$ 12000.00)

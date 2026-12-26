@@ -206,8 +206,8 @@ cursor.execute(
 
 # Vários de uma vez
 clientes = [
-    ("Bruno Lima", "bruno@email.com", "SP"),
-    ("Carla Souza", "carla@email.com", "RJ"),
+    ("Breno Lima", "breno@email.com", "SP"),
+    ("Clara Souza", "clara@email.com", "RJ"),
 ]
 cursor.executemany(
     "INSERT INTO clientes (nome, email, estado) VALUES (?, ?, ?)",

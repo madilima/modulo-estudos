@@ -12,7 +12,7 @@ import java.time.LocalTime;
 import static br.com.meucaixa.domain.Fabrica.AGORA;
 import static br.com.meucaixa.domain.Fabrica.HOJE;
 import static br.com.meucaixa.domain.Fabrica.ana;
-import static br.com.meucaixa.domain.Fabrica.bruno;
+import static br.com.meucaixa.domain.Fabrica.breno;
 import static br.com.meucaixa.domain.Fabrica.corrente;
 import static br.com.meucaixa.domain.Fabrica.poupanca;
 import static br.com.meucaixa.domain.Fabrica.reais;
@@ -77,7 +77,7 @@ class PixTest {
     @Test
     void aNoiteOLimiteEDeMilReaisPorPix() {
         Conta origem = corrente(ana(), "0");
-        Conta destino = corrente(bruno(), "0");
+        Conta destino = corrente(breno(), "0");
         LocalDateTime noite = HOJE.atTime(22, 0);
 
         assertThatCode(() -> RegrasPix.validarEnvio(origem, destino, reais("1000.00"), BigDecimal.ZERO, noite))
@@ -92,7 +92,7 @@ class PixTest {
     @Test
     void limiteDiarioConsideraOQueJaFoiEnviadoHoje() {
         Conta origem = corrente(ana(), "0");
-        Conta destino = corrente(bruno(), "0");
+        Conta destino = corrente(breno(), "0");
 
         assertThatCode(() -> RegrasPix.validarEnvio(origem, destino, reais("1000.00"), reais("4000.00"), AGORA))
                 .doesNotThrowAnyException();

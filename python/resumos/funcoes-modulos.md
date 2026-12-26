@@ -385,10 +385,10 @@ list(filter(lambda x: x % 2 == 0, numeros))# [2, 4, 6]
 ```
 
 ```python
-pessoas = [("Ana", 28), ("Bruno", 22), ("Carla", 35)]
+pessoas = [("Ana", 28), ("Breno", 22), ("Clara", 35)]
 
 sorted(pessoas, key=lambda p: p[1])
-# [('Bruno', 22), ('Ana', 28), ('Carla', 35)] → ordena pela idade
+# [('Breno', 22), ('Ana', 28), ('Clara', 35)] → ordena pela idade
 ```
 
 ```python
@@ -445,7 +445,7 @@ math.pi              # 3.141592653589793
 
 import random
 random.randint(1, 10)                  # inteiro entre 1 e 10
-random.choice(["Ana", "Bruno"])        # escolhe um item
+random.choice(["Ana", "Breno"])        # escolhe um item
 random.sample(range(1, 61), 6)         # 6 números sem repetir
 
 from datetime import datetime
@@ -617,10 +617,10 @@ vendas = [150, 89, 320, 45, 700]
 ### Aplicando métodos e funções
 
 ```python
-nomes = ["  ana ", "BRUNO", "carla"]
-[n.strip().title() for n in nomes]          # ['Ana', 'Bruno', 'Carla']
+nomes = ["  ana ", "BRENO", "clara"]
+[n.strip().title() for n in nomes]          # ['Ana', 'Breno', 'Clara']
 
-[len(n) for n in ["Ana", "Bruno"]]          # [3, 5]
+[len(n) for n in ["Ana", "Breno"]]          # [3, 5]
 ```
 
 ### Comprehension aninhada

@@ -49,9 +49,9 @@ CREATE TABLE funcionario (
 
 INSERT INTO cliente (nome, email, cidade, criado_em) VALUES
   ('Ana Souza',      'ana@exemplo.com',     'Porto Alegre',  '2026-01-10'),
-  ('Bruno Lima',     'bruno@exemplo.com',   'São Leopoldo',  '2026-02-03'),
-  ('Carla Mendes',   'carla@exemplo.com',   'Porto Alegre',  '2026-03-15'),
-  ('Diego Rocha',    'diego@exemplo.com',   NULL,            '2026-05-20'),
+  ('Breno Lima',     'breno@exemplo.com',   'São Leopoldo',  '2026-02-03'),
+  ('Clara Mendes',   'clara@exemplo.com',   'Porto Alegre',  '2026-03-15'),
+  ('Diogo Rocha',    'diogo@exemplo.com',   NULL,            '2026-05-20'),
   ('Elisa Prado',    'elisa@exemplo.com',   'Canoas',        '2026-09-01');
 
 INSERT INTO categoria (nome) VALUES ('Livros'), ('Papelaria'), ('Eletrônicos');

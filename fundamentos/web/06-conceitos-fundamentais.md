@@ -91,8 +91,8 @@ console.log(usuario["email"]);  // "ana@exemplo.com"
 ```javascript
 const usuarios = [
   { id: 1, nome: "Ana", ativo: true },
-  { id: 2, nome: "Bruno", ativo: false },
-  { id: 3, nome: "Carla", ativo: true }
+  { id: 2, nome: "Breno", ativo: false },
+  { id: 3, nome: "Clara", ativo: true }
 ];
 
 // Filtrar só os usuários ativos
