@@ -7,6 +7,8 @@ library(lattice)
 ```
 
 > Resumo da aula "Lattice" da Formação Cientista de Dados (prof. Fernando Amaral). As saídas e os gráficos são **reais**, do R 4.6.2 com `lattice` 0.23. O script completo está em [`exemplos/graficos-lattice.R`](../exemplos/graficos-lattice.R).
+>
+> **Em Python:** as mesmas bases estão nos notebooks de [histograma por grupo](../../python-para-dados/visualizacao/Histograma_por_grupo_seaborn.ipynb) e [dispersão com seaborn](../../python-para-dados/visualizacao/Dispersao_seaborn.ipynb).
 
 ## A fórmula
 

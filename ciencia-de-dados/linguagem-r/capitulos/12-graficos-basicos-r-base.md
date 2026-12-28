@@ -6,7 +6,7 @@ O R já vem com funções de gráfico: `hist()`, `plot()`, `boxplot()`, `barplot
 >
 > **Para praticar:** no jogo [Ateliê R](../../../jogos/atelie-r/README.md), você escreve estes comandos no navegador e vê o gráfico na hora.
 >
-> **Em Python:** as mesmas ideias estão nos notebooks de [histograma](../../python-para-dados/visualizacao/Histograma_matplotlib.ipynb), [densidade](../../python-para-dados/visualizacao/Densidade_seaborn.ipynb), [dispersão com legenda](../../python-para-dados/visualizacao/Dispersao_com_legenda_matplotlib.ipynb) e [divisão da tela](../../python-para-dados/visualizacao/Divisao_da_tela_matplotlib.ipynb).
+> **Em Python:** as mesmas ideias estão nos notebooks de [histograma](../../python-para-dados/visualizacao/Histograma_matplotlib.ipynb), [densidade](../../python-para-dados/visualizacao/Densidade_seaborn.ipynb), [dispersão com legenda](../../python-para-dados/visualizacao/Dispersao_com_legenda_matplotlib.ipynb), [divisão da tela](../../python-para-dados/visualizacao/Divisao_da_tela_matplotlib.ipynb), [boxplot](../../python-para-dados/visualizacao/Boxplot_matplotlib.ipynb) e [barras e pizza](../../python-para-dados/visualizacao/Barras_e_pizza_pandas.ipynb).
 
 ## Os dados
 

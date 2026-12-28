@@ -1,6 +1,6 @@
 # Lista 03: análise exploratória de diárias e PIB (enunciado)
 
-> Roteiro em R: [lista-03-diarias.R](lista-03-diarias.R) · Teoria: [capítulo 7](../capitulos/07-estatistica.md), [capítulo 12](../capitulos/12-graficos-basicos-r-base.md) e [capítulo 13](../capitulos/13-graficos-lattice.md)
+> Roteiro em R: [lista-03-diarias.R](lista-03-diarias.R) · Roteiro em Python: [analise_diarias.py](../../python-para-dados/desafios/diarias-pib/analise_diarias.py) · Teoria: [capítulo 7](../capitulos/07-estatistica.md), [capítulo 12](../capitulos/12-graficos-basicos-r-base.md) e [capítulo 13](../capitulos/13-graficos-lattice.md)
 
 O arquivo `dados.csv` traz o valor empenhado em diárias por municípios gaúchos e o PIB de cada um:
 
@@ -28,6 +28,13 @@ O arquivo `dados.csv` traz o valor empenhado em diárias por municípios gaúcho
 
 ## Como rodar
 
-O `dados.csv` é material do curso e **não está neste repositório**. Copie o arquivo para `dados/dados.csv` e rode o roteiro a partir da pasta `linguagem-r`. Se o R ler tudo em uma coluna só, troque o `sep` no início do script.
+O `dados.csv` é material do curso e **não está neste repositório**. Copie o arquivo para a pasta do roteiro que você vai usar:
+
+| Roteiro | Onde colocar o arquivo | De onde rodar |
+|---------|------------------------|---------------|
+| R | `linguagem-r/dados/dados.csv` | da pasta `linguagem-r` |
+| Python | `python-para-dados/desafios/diarias-pib/dados/dados.csv` | da pasta `diarias-pib` |
+
+Se tudo vier em uma coluna só, troque o `sep` no início do script.
 
 > 📌 Exercício "Faça você mesmo" (R/Python) da Formação Cientista de Dados.

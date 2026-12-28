@@ -17,6 +17,24 @@ Estatística é o conjunto de métodos usados para:
 
 Não é decorar fórmula. É o que separa "acho que melhorou" de "melhorou, e a chance disso ser acaso é pequena".
 
+### As três divisões da estatística
+
+| Divisão | Para que serve | Pergunta típica | Ferramentas |
+|---|---|---|---|
+| **Descritiva** | organizar, demonstrar e resumir dados | "Como foram as vendas do mês?" | média, mediana, desvio padrão, tabelas, gráficos |
+| **Probabilística** | analisar situações sujeitas ao acaso | "Qual a chance de vender mais de 100 unidades amanhã?" | probabilidade, distribuições (Normal, Binomial, Poisson) |
+| **Inferencial** | obter respostas sobre um fenômeno com dados representativos | "O que esta amostra diz sobre todos os clientes?" | intervalo de confiança, teste de hipóteses, valor-p |
+
+As três se completam. Em uma pesquisa com 500 clientes:
+
+1. **Descritiva** → 60% dos 500 disseram que voltariam a comprar. Isso vale só para quem respondeu.
+2. **Probabilística** → outra amostra de 500 daria um número um pouco diferente. A probabilidade diz quanto ele costuma variar por acaso.
+3. **Inferencial** → juntando as duas, dá para estimar que, entre **todos** os clientes, a parte que voltaria fica entre 56% e 64%, com 95% de confiança.
+
+> ⚠️ A palavra-chave da inferência é **representativos**. Se só os clientes satisfeitos responderam, a conta sai certa e a conclusão sai errada, por maior que seja a amostra.
+
+> 📌 As divisões são da aula de introdução à estatística da Formação Cientista de Dados. Na prática: [capítulo 7 da trilha de R](../linguagem-r/capitulos/07-estatistica.md), com a parte descritiva e a inferencial.
+
 ---
 
 ## 2. Nossa mente adora inventar padrões

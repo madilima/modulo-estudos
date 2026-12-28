@@ -402,14 +402,21 @@ Das aulas de [`visualizacao/`](../visualizacao/) e [`tratando-os-dados/`](../tra
 | `plt.scatter()` | espalhar, dispersão | ver a relação entre dois números |
 | `plt.boxplot()` | diagrama de caixa | ver a mediana, os quartis e os outliers |
 | `plt.pie()` | torta, pizza | mostrar as partes de um todo |
+| `.plot.bar()`, `.plot.barh()`, `.plot.pie()` | desenhar barras, barras deitadas, pizza | fazer o gráfico direto de uma tabela do pandas |
 | `plt.imshow()` | *image show*, mostrar imagem | desenhar uma matriz como cores |
 | `.pcolormesh()` | malha de cores | desenhar uma grade colorida |
+| `projection='3d'` | projeção em três dimensões | criar um gráfico com os eixos x, y e z |
+| `.set_zlabel()` | rótulo do eixo z | dar nome ao terceiro eixo |
+| `.view_init()` | ponto de vista inicial | girar o gráfico 3D (`elev` é a altura, `azim` é o giro) |
 | `.bar3d()` | barras em 3D | mostrar barras em três dimensões; difícil de ler |
 | `pd.plotting.scatter_matrix()` | matriz de dispersão | cruzar todas as colunas numéricas |
 | `sns.histplot()`, `sns.distplot()` | histograma do seaborn | ver a distribuição; `distplot` é o nome antigo |
+| `sns.displot()` | gráfico de distribuição | fazer um histograma por grupo, em painéis, com `col` |
 | `sns.kdeplot()` | gráfico de densidade | ver a distribuição como curva suave |
 | `sns.boxplot()`, `sns.barplot()` | caixa, barras | o mesmo, com visual pronto |
 | `sns.scatterplot()` | dispersão | colorir os pontos por categoria com `hue` |
+| `sns.relplot()` | gráfico de relação | fazer um painel de dispersão por grupo, na mesma escala |
+| `sns.catplot()` | gráfico categórico | mostrar números por categoria, como pontos ou caixas |
 | `sns.heatmap()` | mapa de calor | mostrar uma tabela em cores, como a de correlação |
 
 ### Montar a figura
@@ -470,6 +477,15 @@ Das aulas de [`visualizacao/`](../visualizacao/) e [`tratando-os-dados/`](../tra
 | `annot`, `fmt` | anotar, formato | escrever os valores no mapa de calor |
 | `kde` | *kernel density estimate*, estimativa de densidade | desenhar a curva suave sobre o histograma |
 | `bw_adjust` | *bandwidth adjust*, ajuste da largura | deixar a curva de densidade mais detalhada ou mais lisa |
+| `col`, `col_wrap` | coluna, quebra de coluna | criar um painel por categoria, e dizer quantos cabem em cada linha |
+| `jitter` | tremulação | espalhar um pouco os pontos para não ficarem uns sobre os outros |
+| `stat` | estatística | escolher o que a barra do `histplot` mostra: contagem, porcentagem ou densidade |
+| `orientation`, `orient` | orientação | deitar ou levantar o boxplot, no matplotlib e no seaborn; antes, `vert=False` |
+| `showfliers` | mostrar os *outliers* | com `False`, esconder os pontos soltos; eles continuam nos dados |
+| `notch` | entalhe | mostrar o intervalo de confiança da mediana |
+| `patch_artist` | desenhar como área | preencher a caixa do boxplot com cor |
+| `tick_labels` | rótulos das marcas | dar nome a cada caixa do boxplot |
+| `autopct` | porcentagem automática | escrever a porcentagem em cada fatia da pizza |
 | `ha`, `va` | alinhamento horizontal, vertical | posicionar o texto |
 
 ## 7. Testes estatísticos
@@ -603,7 +619,11 @@ Das aulas da pasta [`transformando-dados-em-insights/`](../transformando-dados-e
 | fazer um histograma | `hist(x)` | `plt.hist(x)` |
 | desenhar a densidade | `plot(density(x))` | `sns.kdeplot(x)` |
 | fazer um boxplot | `boxplot(x)` | `plt.boxplot(x)` |
+| um painel por grupo | `xyplot(y ~ x \| grupo, base)` | `sns.relplot(data=base, x='x', y='y', col='grupo')` |
 | fazer dispersão | `plot(x, y)` | `plt.scatter(x, y)` |
+| fazer barras | `barplot(x)` | `x.plot.bar()` |
+| fazer uma pizza | `pie(x)` | `x.plot.pie()` |
+| somar por grupo | `aggregate(count ~ spray, base, sum)` | `base.groupby('spray')['count'].sum()` |
 | dividir a tela | `par(mfrow = c(2, 2))` | `plt.subplots(2, 2)` |
 | escrever o título | `main = "..."` | `plt.title("...")` |
 
