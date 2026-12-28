@@ -1014,6 +1014,18 @@ const topicos = [
         caminho: "ciencia-de-dados/linguagem-r/exercicios/lista-01-basico.R",
         tecnologias: ["R", "RStudio"],
       },
+      {
+        nome: "Catálogo musical (Spotify)",
+        descricao: "Análise exploratória de 600 sucessos de 2010 a 2019: popularidade, duração e energia por gênero e ao longo dos anos.",
+        caminho: "projetos/prontos/r-catalogo-spotify/",
+        tecnologias: ["R", "dplyr", "ggplot2"],
+      },
+      {
+        nome: "Arremessos da NBA",
+        descricao: "De onde, a que distância e contra quem quatro jogadores acertam mais, com mapa da quadra e intervalos de confiança.",
+        caminho: "projetos/prontos/r-arremessos-nba/",
+        tecnologias: ["R", "dplyr", "ggplot2"],
+      },
     ],
     trechos: [
       {
@@ -1302,6 +1314,7 @@ const regras = [
   ["ciencia-de-dados/linguagem-r/capitulos/", "r", "Capítulos"],
   ["ciencia-de-dados/linguagem-r/exercicios/", "r", "Exercícios"],
   ["ciencia-de-dados/linguagem-r/", "r"],
+  ["projetos/prontos/r-", "r", "Projetos"],
   ["ciencia-de-dados/big-data/", "big-data"],
   ["fundamentos/web/", "fundamentos"],
   ["fundamentos/faculdade/", "fundamentos"],

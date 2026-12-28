@@ -64,7 +64,8 @@ modulo-estudos/
 │
 ├── projetos/
 │   ├── prontos/              projetos completos (Angular, React, Next.js, Go, COBOL,
-│   │                         Spring Boot + Angular, portfólios e UniMatrícula);
+│   │                         Spring Boot + Angular, análises em R, portfólios e
+│   │                         UniMatrícula);
 │   │                         cada um com README e, quando
 │   │                         há, um ESTUDO.md (guia de estudo do projeto)
 │   └── exemplos/             projetos de exercício (Java OO, JavaScript, mini-apps,

@@ -5037,6 +5037,30 @@
      ],
      "leitura": null,
      "github": "https://github.com/madilima/modulo-estudos/blob/main/ciencia-de-dados/linguagem-r/exercicios/lista-01-basico.R"
+    },
+    {
+     "nome": "Catálogo musical (Spotify)",
+     "descricao": "Análise exploratória de 600 sucessos de 2010 a 2019: popularidade, duração e energia por gênero e ao longo dos anos.",
+     "caminho": "projetos/prontos/r-catalogo-spotify/",
+     "tecnologias": [
+      "R",
+      "dplyr",
+      "ggplot2"
+     ],
+     "leitura": "projetos-prontos-r-catalogo-spotify-readme",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/prontos/r-catalogo-spotify"
+    },
+    {
+     "nome": "Arremessos da NBA",
+     "descricao": "De onde, a que distância e contra quem quatro jogadores acertam mais, com mapa da quadra e intervalos de confiança.",
+     "caminho": "projetos/prontos/r-arremessos-nba/",
+     "tecnologias": [
+      "R",
+      "dplyr",
+      "ggplot2"
+     ],
+     "leitura": "projetos-prontos-r-arremessos-nba-readme",
+     "github": "https://github.com/madilima/modulo-estudos/tree/main/projetos/prontos/r-arremessos-nba"
     }
    ],
    "numero": "16",
@@ -5250,9 +5274,29 @@
      "palavras": 314,
      "minutos": 2,
      "grupo": "Exercícios"
+    },
+    {
+     "apelido": "projetos-prontos-r-arremessos-nba-readme",
+     "caminho": "projetos/prontos/r-arremessos-nba/README.md",
+     "formato": "markdown",
+     "titulo": "Arremessos da NBA",
+     "resumo": "Análise, em R, de 776 arremessos de quatro jogadores nos playoffs da NBA de 2021: Seth Curry, Chris Paul, Trae Young e Russell Westbrook. De onde cada um acerta mais, a que dist…",
+     "palavras": 1029,
+     "minutos": 5,
+     "grupo": "Projetos"
+    },
+    {
+     "apelido": "projetos-prontos-r-catalogo-spotify-readme",
+     "caminho": "projetos/prontos/r-catalogo-spotify/README.md",
+     "formato": "markdown",
+     "titulo": "Análise de um catálogo musical (Spotify)",
+     "resumo": "Análise exploratória, em R, de cerca de 600 músicas que fizeram sucesso entre 2010 e 2019. O projeto compara popularidade, duração e energia por gênero e mostra como elas mudara…",
+     "palavras": 1172,
+     "minutos": 6,
+     "grupo": "Projetos"
     }
    ],
-   "minutos": 164,
+   "minutos": 175,
    "totalTrechos": 5
   },
   {
