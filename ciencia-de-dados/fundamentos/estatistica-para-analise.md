@@ -1,6 +1,6 @@
 # Por que Precisamos de Estatística
 
-> O que a estatística resolve no dia a dia de quem trabalha com dados, os tipos de variável, o que procurar em uma análise exploratória (EDA) e por que a intuição sozinha erra.
+> O que a estatística resolve no dia a dia de quem trabalha com dados, como tirar uma amostra, os tipos de variável, o que procurar em uma análise exploratória (EDA) e por que a intuição sozinha erra.
 >
 > Depois: [distribuicoes-estatisticas.md](distribuicoes-estatisticas.md) · [hipoteses-formular-testar.md](hipoteses-formular-testar.md)
 
@@ -37,7 +37,42 @@ As três se completam. Em uma pesquisa com 500 clientes:
 
 ---
 
-## 2. Tipos de variável
+## 2. População e amostra
+
+- **População** → todos os elementos que se quer estudar: todos os clientes, todas as músicas do catálogo.
+- **Amostra** → uma parte da população, selecionada com uma técnica que dá a **todos os elementos a mesma chance** de serem escolhidos.
+
+É a chance igual que permite usar a parte para falar do todo. No R, quem sorteia é o `sample()`. Como exemplo, a base do projeto [Catálogo musical (Spotify)](../../projetos/prontos/r-catalogo-spotify/README.md) faz o papel de população: 603 músicas, com energia média de 70,5.
+
+```r
+musicas <- read.csv("dados/spotify_top_music.csv")
+mean(musicas$nrgy)                            # a população inteira
+
+set.seed(42)                                  # repete o mesmo sorteio
+sorteadas <- musicas[sample(nrow(musicas), 60), ]
+mean(sorteadas$nrgy)                          # 60 sorteadas
+
+mean(head(musicas, 60)$nrgy)                  # as 60 primeiras
+```
+
+```
+[1] 70.50415
+[1] 74.13333
+[1] 76.63333
+```
+
+As duas partes têm 60 músicas e nenhuma acerta em cheio, mas os erros são diferentes:
+
+- **Sorteadas** → o erro é **acaso**. Repetindo o sorteio 1.000 vezes, 95% das médias ficam entre 66,7 e 74,3, em volta da média verdadeira.
+- **As 60 primeiras** → o erro é **viés**. O arquivo está em ordem de ano, então só entraram músicas de 2010 e 2011, quando a energia era mais alta. Nenhum dos 1.000 sorteios chegou a 76,6.
+
+> ⚠️ Aumentar a amostra diminui o acaso, mas não corrige o viés. Cuidado com as "amostras" que já vêm prontas: as primeiras linhas do arquivo, quem respondeu à pesquisa, os clientes que ainda não cancelaram.
+
+> 📌 A definição com chances iguais é a da **amostra aleatória simples**. Há outras técnicas, como a **estratificada**, que sorteia dentro de cada grupo (por exemplo, algumas músicas de cada ano) para nenhum ficar de fora.
+
+---
+
+## 3. Tipos de variável
 
 Variável é cada característica registrada nos dados: em uma tabela, cada **coluna**. Saber o tipo dela vem antes de qualquer conta, porque é o tipo que define quais medidas e gráficos fazem sentido.
 
@@ -88,9 +123,11 @@ O projeto [Arremessos da NBA](../../projetos/prontos/r-arremessos-nba/README.md)
 
 ---
 
-## 3. EDA: explorar antes de concluir
+## 4. EDA: explorar antes de concluir
 
 A **análise exploratória de dados** (EDA, de *exploratory data analysis*) busca as informações que estão escondidas nos dados. É a estatística descritiva em ação: primeiro se conhece a base, depois se testa hipótese ou se cria modelo.
+
+A EDA faz parte do pipeline de **qualquer** análise de dados, mesmo que informal. Abrir a tabela, olhar as primeiras linhas, rodar um `summary()` e estranhar um valor já é EDA. Fazer de propósito, com uma lista do que procurar, só evita esquecer alguma coisa.
 
 São seis coisas para procurar. Os exemplos são do projeto [Catálogo musical (Spotify)](../../projetos/prontos/r-catalogo-spotify/README.md):
 
@@ -105,13 +142,28 @@ São seis coisas para procurar. Os exemplos são do projeto [Catálogo musical (
 
 **Tendência ou padrão?** Tendência é a direção ao longo do **tempo**. Padrão é qualquer regularidade: entre grupos, por dia da semana, por faixa de valor.
 
-> ⚠️ A EDA **levanta** hipóteses, não as confirma. Uma relação encontrada nela ainda pode ser acaso ou efeito de um terceiro fator, e é disso que trata a próxima seção.
+> ⚠️ A EDA **levanta** hipóteses, não as confirma. Uma relação encontrada nela ainda pode ser acaso ou efeito de um terceiro fator, e é disso que trata a seção 5.
 
 Para praticar: [quiz de EDA e SQL](../sql-para-dados/quiz_eda_sql.md) e [lista 03 de R](../linguagem-r/exercicios/lista-03-diarias-enunciado.md).
 
+### As áreas da análise de dados
+
+A EDA serve de entrada para todas elas. O que muda é o que se olha primeiro:
+
+| Área | O que olhar na EDA | Onde estudar aqui |
+|---|---|---|
+| **Limpeza e tratamento** | valores ausentes, duplicados e impossíveis | [capítulo 11 de R](../linguagem-r/capitulos/11-limpeza-e-tratamento-de-dados.md) · [tratando os dados em Python](../python-para-dados/resumos/tratando_os_dados.md) |
+| **Estatística I e II** | tipo das variáveis, centro, dispersão e forma da distribuição | [capítulo 7 de R](../linguagem-r/capitulos/07-estatistica.md) · [distribuições](distribuicoes-estatisticas.md) · [hipóteses](hipoteses-formular-testar.md) |
+| **Regressão linear e logística** | relação entre cada variável e a resposta | [linear](../python-para-dados/transformando-dados-em-insights/Regressao_Linear_Pratico.ipynb) · [logística](../python-para-dados/transformando-dados-em-insights/Regressao_Logistica.ipynb) |
+| **Séries temporais** | tendência, sazonalidade e datas faltando | [ARIMA em Python](../python-para-dados/transformando-dados-em-insights/Analise_Temporal_ARIMA.ipynb) |
+| **Machine learning e ANN** (redes neurais artificiais) | equilíbrio entre as classes, escalas diferentes, outliers | [modelos de ML](modelos-machine-learning.md) · [capítulo 8 de R](../linguagem-r/capitulos/08-modelos-tidymodels.md) · [redes neurais](../big-data/big_data_fundamentos.md) |
+| **Visualização, gráficos e dashboards** | qual gráfico responde a cada pergunta | [visualização e dashboards](visualizacao-graficos-dashboards.md) · [`ggplot2`](../linguagem-r/capitulos/06-ggplot2.md) |
+| **Mineração de texto** | palavras mais frequentes, tamanho dos textos | ainda sem material |
+| **Grafos** (redes de conexões) | quantas conexões cada elemento tem, quem ficou isolado | ainda sem material |
+
 ---
 
-## 4. Nossa mente adora inventar padrões
+## 5. Nossa mente adora inventar padrões
 
 O cérebro humano é bom em achar padrão — inclusive onde não existe. Duas frases típicas de reunião:
 
@@ -124,7 +176,7 @@ Nos dois casos, alguém pegou duas coisas que aconteceram juntas e transformou e
 
 ---
 
-## 5. Por que a estatística importa
+## 6. Por que a estatística importa
 
 Porque trabalhar com dados é **lidar com incerteza**:
 
@@ -144,7 +196,7 @@ A estatística é a ferramenta que mede **quanta** incerteza existe e diz se o q
 
 ---
 
-## 6. Onde ela aparece no trabalho de um analista
+## 7. Onde ela aparece no trabalho de um analista
 
 | Situação | O que a estatística entrega |
 |---|---|
@@ -155,7 +207,7 @@ A estatística é a ferramenta que mede **quanta** incerteza existe e diz se o q
 
 ---
 
-## 7. O analista que domina estatística
+## 8. O analista que domina estatística
 
 Não precisa saber tudo de matemática para se destacar. Precisa saber usar o raciocínio:
 
@@ -166,7 +218,7 @@ Não precisa saber tudo de matemática para se destacar. Precisa saber usar o ra
 
 ---
 
-## 8. Conclusão
+## 9. Conclusão
 
 A estatística ajuda a **ver o invisível**:
 
