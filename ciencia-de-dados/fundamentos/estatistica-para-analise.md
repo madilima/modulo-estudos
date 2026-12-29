@@ -37,16 +37,25 @@ As três se completam. Em uma pesquisa com 500 clientes:
 
 ---
 
-## 2. População e amostra
+## 2. População, amostra e censo
 
-- **População** → todos os elementos que se quer estudar: todos os clientes, todas as músicas do catálogo.
-- **Amostra** → uma parte da população, selecionada com uma técnica que dá a **todos os elementos a mesma chance** de serem escolhidos.
+| Conceito | O que é | Exemplo em uma loja |
+|---|---|---|
+| **População** | o alvo do estudo: todos os elementos sobre os quais se quer concluir algo | todos os clientes |
+| **Amostra** | um subconjunto da população | 500 clientes sorteados |
+| **Censo** | a pesquisa feita com **toda** a população | perguntar a cada um dos clientes |
 
-É a chance igual que permite usar a parte para falar do todo. No R, quem sorteia é o `sample()`. Como exemplo, a base do projeto [Catálogo musical (Spotify)](../../projetos/prontos/r-catalogo-spotify/README.md) faz o papel de população: 603 músicas, com energia média de 70,5.
+**Censo ou amostra?** O censo não tem erro de amostragem, porque não há sorteio: todos entram. Em troca, é caro e demorado, e às vezes impossível: para saber quanto dura uma lâmpada, é preciso usá-la até queimar, e um censo queimaria a produção inteira. Ele compensa quando a população é pequena ou quando os dados de todos já estão no banco.
+
+> 📌 População não é só de pessoas. Podem ser pedidos, peças de uma fábrica ou músicas, e quem define é a pergunta: "nossos clientes" e "clientes que compraram em 2026" são populações diferentes.
+
+### Como escolher a amostra
+
+Qualquer parte da população é uma amostra, mas nem toda amostra serve para falar do todo. Para isso, ela é selecionada com uma técnica que dá a **todos os elementos a mesma chance** de serem escolhidos. No R, quem sorteia é o `sample()`. Como exemplo, a base do projeto [Catálogo musical (Spotify)](../../projetos/prontos/r-catalogo-spotify/README.md) faz o papel de população: 603 músicas, com energia média de 70,5.
 
 ```r
 musicas <- read.csv("dados/spotify_top_music.csv")
-mean(musicas$nrgy)                            # a população inteira
+mean(musicas$nrgy)                            # a população inteira (censo)
 
 set.seed(42)                                  # repete o mesmo sorteio
 sorteadas <- musicas[sample(nrow(musicas), 60), ]
