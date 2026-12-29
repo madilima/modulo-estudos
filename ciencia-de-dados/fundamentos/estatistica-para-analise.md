@@ -1,6 +1,6 @@
 # Por que Precisamos de Estatística
 
-> O que a estatística resolve no dia a dia de quem trabalha com dados, por que a intuição sozinha erra e onde ela aparece no trabalho de um analista.
+> O que a estatística resolve no dia a dia de quem trabalha com dados, os tipos de variável, o que procurar em uma análise exploratória (EDA) e por que a intuição sozinha erra.
 >
 > Depois: [distribuicoes-estatisticas.md](distribuicoes-estatisticas.md) · [hipoteses-formular-testar.md](hipoteses-formular-testar.md)
 
@@ -37,7 +37,81 @@ As três se completam. Em uma pesquisa com 500 clientes:
 
 ---
 
-## 2. Nossa mente adora inventar padrões
+## 2. Tipos de variável
+
+Variável é cada característica registrada nos dados: em uma tabela, cada **coluna**. Saber o tipo dela vem antes de qualquer conta, porque é o tipo que define quais medidas e gráficos fazem sentido.
+
+| Tipo | Subtipo | Como reconhecer | Exemplos |
+|---|---|---|---|
+| **Quantitativa** (numérica) | **Contínua** | você **mede**; entre dois valores sempre cabe outro | distância de um arremesso (23,75 pés), duração de uma música, salário |
+| | **Discreta** | você **conta**; os valores vão aos saltos | músicas por artista, pedidos por dia, número de filhos |
+| **Qualitativa** (categórica) | **Nominal** | as categorias **não** têm ordem | gênero musical, nome do jogador, estado |
+| | **Ordinal** | as categorias **têm** ordem | faixa de distância (0–4, 5–9, 10–14), escolaridade, grau de satisfação |
+
+> ⚠️ **Nem todo número é quantitativo.** CEP, CPF e número da camisa são nominais: a média das camisas 3, 11 e 30 dá 14,7, e isso não quer dizer nada. Na dúvida, pergunte se faz sentido somar ou tirar a média.
+
+> 📌 Discreta quer dizer **contável**, não necessariamente inteira. O tamanho de calçado (36, 36,5, 37) tem casa decimal e é discreto.
+
+### O que muda na prática
+
+| Tipo | Como resumir | Gráficos |
+|---|---|---|
+| **Contínua** | média, mediana, desvio padrão, quartis | histograma, boxplot, dispersão |
+| **Discreta** | as mesmas, e a contagem de cada valor | barras, histograma |
+| **Nominal** | contagem, porcentagem e moda | barras, da maior para a menor |
+| **Ordinal** | as da nominal, e a mediana | barras, **na ordem das categorias** |
+
+O erro mais comum é tratar uma ordinal como texto. O R ordena o texto em ordem alfabética, e "10–14" passa na frente de "5–9":
+
+```r
+f <- c("5–9", "0–4", "10–14", "0–4")
+sort(f)
+```
+
+```
+[1] "0–4"   "0–4"   "10–14" "5–9"
+```
+
+Com `factor()`, a ordem certa vai junto com o dado, e os gráficos também a respeitam:
+
+```r
+faixa <- factor(f, levels = c("0–4", "5–9", "10–14"), ordered = TRUE)
+sort(faixa)
+```
+
+```
+[1] 0–4   0–4   5–9   10–14
+Levels: 0–4 < 5–9 < 10–14
+```
+
+O projeto [Arremessos da NBA](../../projetos/prontos/r-arremessos-nba/README.md) mostra esse erro em um gráfico real e como corrigir.
+
+---
+
+## 3. EDA: explorar antes de concluir
+
+A **análise exploratória de dados** (EDA, de *exploratory data analysis*) busca as informações que estão escondidas nos dados. É a estatística descritiva em ação: primeiro se conhece a base, depois se testa hipótese ou se cria modelo.
+
+São seis coisas para procurar. Os exemplos são do projeto [Catálogo musical (Spotify)](../../projetos/prontos/r-catalogo-spotify/README.md):
+
+| O que procurar | Pergunta | Como ver | O que apareceu no projeto |
+|---|---|---|---|
+| **Variação** | Os valores são parecidos ou muito diferentes? | desvio padrão, quartis, boxplot | A energia varia muito mais em soul, rock e indie (metade das músicas entre 34,5 e 80,5) do que no dance pop (entre 64 e 83) |
+| **Anomalias** | Algum valor foge do esperado? | mínimo e máximo, boxplot, filtros | Uma música com 0 bpm e energia 0: era dado ausente disfarçado de zero |
+| **Distribuição** | Onde os valores se concentram? | histograma, densidade, quartis | Metade das músicas dura entre 3,4 e 4 minutos; poucas passam de 5 |
+| **Tendências** | O que muda com o tempo? | gráfico de linha | A energia mediana caiu de 82 (2010) para 68 (2019) |
+| **Padrões** | O que se repete entre os grupos? | comparação por grupo, painéis | A queda da energia aparece nas cinco famílias de gênero comparadas |
+| **Relações** | Duas variáveis andam juntas? | dispersão, correlação | Músicas com mais energia são mais altas (correlação de 0,67) e menos acústicas (−0,57) |
+
+**Tendência ou padrão?** Tendência é a direção ao longo do **tempo**. Padrão é qualquer regularidade: entre grupos, por dia da semana, por faixa de valor.
+
+> ⚠️ A EDA **levanta** hipóteses, não as confirma. Uma relação encontrada nela ainda pode ser acaso ou efeito de um terceiro fator, e é disso que trata a próxima seção.
+
+Para praticar: [quiz de EDA e SQL](../sql-para-dados/quiz_eda_sql.md) e [lista 03 de R](../linguagem-r/exercicios/lista-03-diarias-enunciado.md).
+
+---
+
+## 4. Nossa mente adora inventar padrões
 
 O cérebro humano é bom em achar padrão — inclusive onde não existe. Duas frases típicas de reunião:
 
@@ -50,7 +124,7 @@ Nos dois casos, alguém pegou duas coisas que aconteceram juntas e transformou e
 
 ---
 
-## 3. Por que a estatística importa
+## 5. Por que a estatística importa
 
 Porque trabalhar com dados é **lidar com incerteza**:
 
@@ -70,7 +144,7 @@ A estatística é a ferramenta que mede **quanta** incerteza existe e diz se o q
 
 ---
 
-## 4. Onde ela aparece no trabalho de um analista
+## 6. Onde ela aparece no trabalho de um analista
 
 | Situação | O que a estatística entrega |
 |---|---|
@@ -81,7 +155,7 @@ A estatística é a ferramenta que mede **quanta** incerteza existe e diz se o q
 
 ---
 
-## 5. O analista que domina estatística
+## 7. O analista que domina estatística
 
 Não precisa saber tudo de matemática para se destacar. Precisa saber usar o raciocínio:
 
@@ -92,7 +166,7 @@ Não precisa saber tudo de matemática para se destacar. Precisa saber usar o ra
 
 ---
 
-## 6. Conclusão
+## 8. Conclusão
 
 A estatística ajuda a **ver o invisível**:
 

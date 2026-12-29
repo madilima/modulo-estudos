@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-28",
+ "geradoEm": "2026-12-29",
  "perfil": {
   "nome": "Maria Pereira",
   "nomeCompleto": "Maria Eduarda Lima Pereira",
@@ -4882,8 +4882,8 @@
      "formato": "markdown",
      "titulo": "Por que Precisamos de Estatística",
      "resumo": "Estatística é o conjunto de métodos usados para:",
-     "palavras": 870,
-     "minutos": 4,
+     "palavras": 1571,
+     "minutos": 8,
      "grupo": "Resumos"
     },
     {
@@ -4997,7 +4997,7 @@
      "grupo": "Questões e revisão"
     }
    ],
-   "minutos": 142,
+   "minutos": 146,
    "totalTrechos": 0
   },
   {
