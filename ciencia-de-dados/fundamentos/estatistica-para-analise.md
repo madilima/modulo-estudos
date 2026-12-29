@@ -73,7 +73,7 @@ mean(head(musicas, 60)$nrgy)                  # as 60 primeiras
 As duas partes têm 60 músicas e nenhuma acerta em cheio, mas os erros são diferentes:
 
 - **Sorteadas** → o erro é **acaso**. Repetindo o sorteio 1.000 vezes, 95% das médias ficam entre 66,7 e 74,3, em volta da média verdadeira.
-- **As 60 primeiras** → o erro é **viés**. O arquivo está em ordem de ano, então só entraram músicas de 2010 e 2011, quando a energia era mais alta. Nenhum dos 1.000 sorteios chegou a 76,6.
+- **As 60 primeiras** → o erro é **viés**. O arquivo está em ordem de ano, então só entraram músicas de 2010 e 2011, quando a energia era mais alta. Quase nenhum dos 1.000 sorteios chega a 76,6.
 
 > ⚠️ Aumentar a amostra diminui o acaso, mas não corrige o viés. Cuidado com as "amostras" que já vêm prontas: as primeiras linhas do arquivo, quem respondeu à pesquisa, os clientes que ainda não cancelaram.
 
