@@ -53,7 +53,6 @@ const FRASES: Record<string, Record<IdiomaTraduzido, string>> = {
   'Snippets & Exemplos': { en: 'Snippets & Examples', es: 'Snippets y ejemplos' },
   'Playground Interativo': { en: 'Interactive Playground', es: 'Playground interactivo' },
   'Laboratório JS': { en: 'JS Lab', es: 'Laboratorio JS' },
-  'Bônus: Idiomas': { en: 'Bonus: Languages', es: 'Extra: Idiomas' },
   'Sequência de estudo': { en: 'Study streak', es: 'Racha de estudio' },
   'Buscar textos, trechos, demos…': { en: 'Search texts, snippets, demos…', es: 'Buscar textos, fragmentos, demos…' },
 
@@ -66,8 +65,6 @@ const FRASES: Record<string, Record<IdiomaTraduzido, string>> = {
   'interativo': { en: 'interactive', es: 'interactivo' },
   'Meu': { en: 'My', es: 'Mi' },
   'estudo': { en: 'study', es: 'estudio' },
-  'Bônus:': { en: 'Bonus:', es: 'Extra:' },
-  'idiomas': { en: 'languages', es: 'idiomas' },
   'Laboratório de': { en: 'Lab:', es: 'Laboratorio de' },
   'O que vamos estudar hoje,': { en: 'What are we studying today,', es: '¿Qué vamos a estudiar hoy,' },
   'dev?': { en: 'dev?', es: 'dev?' },
@@ -229,13 +226,6 @@ const FRASES: Record<string, Record<IdiomaTraduzido, string>> = {
   'Portfólio': { en: 'Portfolio', es: 'Portafolio' },
   '© # Maria Eduarda Lima Pereira · feito em Angular': { en: '© # Maria Eduarda Lima Pereira · made with Angular', es: '© # Maria Eduarda Lima Pereira · hecho con Angular' },
 
-  // Idiomas
-  '● Bônus · além da programação': { en: '● Bonus · beyond programming', es: '● Extra · más allá de la programación' },
-  'Neste bônus': { en: 'In this bonus', es: 'En este extra' },
-  'Jogar o quiz': { en: 'Play the quiz', es: 'Jugar al quiz' },
-  '¡Olé! Quiz de espanhol': { en: '¡Olé! Spanish quiz', es: '¡Olé! Quiz de español' },
-  'Hello, World! Quiz de inglês': { en: 'Hello, World! English quiz', es: 'Hello, World! Quiz de inglés' },
-
   // Títulos de textos e cabeçalhos de tabela
   'Marco': { en: 'Milestone', es: 'Hito' },
   '#. Unions e narrowing': { en: '#. Unions and narrowing', es: '#. Unions y narrowing' },
@@ -251,7 +241,7 @@ const CORRECOES: Record<IdiomaTraduzido, [RegExp, string][]> = {
     [/Pitón/g, 'Python'],
     [/Mecanografiado/g, 'TypeScript'],
     [/Siguiente\.js/g, 'Next.js'],
-    // Só onde não há dúvida: "ir" também é verbo, inclusive nas aulas de espanhol.
+    // Só onde não há dúvida: "ir" também é verbo.
     [/\bIr(?= es difícil| \d)/g, 'Go'],
     [/Reaccionar(?! (?:a|al|ante)\b)/g, 'React'],
     [/Flexbox Meow/g, 'Flexbox Miau'],

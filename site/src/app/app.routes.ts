@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { PaginaIdiomas } from './paginas/idiomas';
 import { PaginaInicio } from './paginas/inicio';
 import { PaginaJogar } from './paginas/jogar';
 import { PaginaLaboratorio } from './paginas/laboratorio';
@@ -20,7 +19,6 @@ export const routes: Routes = [
   { path: 'snippets', component: PaginaSnippets },
   { path: 'playground', component: PaginaPlayground },
   { path: 'laboratorio', component: PaginaLaboratorio },
-  { path: 'idiomas', component: PaginaIdiomas },
   { path: 'meu-estudo', component: PaginaMeuEstudo },
   { path: 'trilha/:trilha', component: PaginaTrilha },
   { path: 'leitura/:apelido', component: PaginaLeitura },

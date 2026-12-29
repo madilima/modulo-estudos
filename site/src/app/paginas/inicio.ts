@@ -105,7 +105,7 @@ export class PaginaInicio {
       },
       {
         rotulo: 'Trilhas',
-        numero: this.indice.topicos.filter((topico) => topico.area !== 'idiomas').length,
+        numero: this.indice.topicos.length,
         texto: 'Do HTML ao COBOL, passando por ciência de dados',
         icone: 'trilha',
         cor: 'lilas',
@@ -137,13 +137,11 @@ export class PaginaInicio {
 
   protected readonly areaAtiva = signal('todas');
   protected readonly gruposAbertos = signal<ReadonlySet<string>>(new Set());
-  // Os idiomas têm página própria (Bônus: Idiomas), então ficam fora desta lista.
-  private readonly trilhas = this.indice.topicos.filter((topico) => topico.area !== 'idiomas');
+  private readonly trilhas = this.indice.topicos;
   protected readonly totalTrilhas = this.trilhas.length;
 
   /** Cada área com as suas trilhas, na ordem do índice; áreas vazias somem. */
   private readonly grupos = this.indice.areas
-    .filter((area) => area.id !== 'idiomas')
     .map((area) => ({ ...area, trilhas: this.trilhas.filter((topico) => topico.area === area.id) }))
     .filter((grupo) => grupo.trilhas.length > 0);
 

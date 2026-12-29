@@ -76,7 +76,6 @@ modulo-estudos/
 │                             Café com Bug (Java), Adivinhe o número,
 │                             Terras Intermédias
 ├── animacoes/                as animações em CSS/canvas do playground
-├── idiomas/espanhol/
 └── arquivo/                  versões antigas, guardadas só para consulta
 ```
 

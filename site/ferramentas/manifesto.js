@@ -29,9 +29,6 @@ const areas = [
   { id: "dados", titulo: "Ciência de dados" },
   { id: "fundamentos", titulo: "Fundamentos" },
   { id: "extras", titulo: "Projetos & extras" },
-  // Fica fora da lista de trilhas da página inicial: tem página própria
-  // no menu lateral, "Bônus: Idiomas".
-  { id: "idiomas", titulo: "Bônus: Idiomas" },
 ];
 
 // ---------------------------------------------------------------------------
@@ -1255,47 +1252,6 @@ const topicos = [
     ],
     trechos: [],
   },
-
-  {
-    id: "espanhol",
-    titulo: "Espanhol",
-    sigla: "ES",
-    area: "idiomas",
-    subtitulo: "Gramática do A1 ao B1",
-    descricao:
-      "Resumos feitos a partir das fichas de aula, com exemplos extras, dicas para quem fala português, exercícios com gabarito e um quiz para praticar.",
-    destaques: ["Artigos", "Presente", "Reflexivos", "Gustar", "Passados", "Futuro", "Condicional", "Quiz"],
-    projetos: [
-      {
-        nome: "¡Olé! Quiz de espanhol (jogo)",
-        descricao: "107 perguntas de múltipla escolha em 14 temas, com explicação da regra a cada resposta e rodada só com os erros.",
-        caminho: "jogos/quiz-espanhol/",
-        tecnologias: ["HTML", "CSS", "JavaScript"],
-        demo: "quiz-espanhol",
-      },
-    ],
-    trechos: [],
-  },
-  {
-    id: "ingles",
-    titulo: "Inglês",
-    sigla: "EN",
-    area: "idiomas",
-    subtitulo: "Do básico ao inglês técnico",
-    descricao:
-      "Gramática do A1 ao B1 com exemplos, dicas para quem fala português e exercícios com gabarito, terminando no inglês do dia a dia de quem programa: documentação, erros, commits, pull requests e reuniões.",
-    destaques: ["To be", "Presente", "Passado", "Futuro", "Modais", "Present perfect", "Condicionais", "Inglês técnico", "Quiz"],
-    projetos: [
-      {
-        nome: "Hello, World! Quiz de inglês (jogo)",
-        descricao: "164 perguntas de múltipla escolha em 22 temas, do to be ao inglês técnico, com explicação da regra a cada resposta e rodada só com os erros.",
-        caminho: "jogos/quiz-ingles/",
-        tecnologias: ["HTML", "CSS", "JavaScript"],
-        demo: "quiz-ingles",
-      },
-    ],
-    trechos: [],
-  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -1325,8 +1281,6 @@ const regras = [
   ["jogos/miau-py/", "python", "Miau.py (jogo)"],
   ["jogos/atelie-r/", "r", "Ateliê R (jogo)"],
   ["jogos/cafe-com-bug/", "java", "Café com Bug (jogo)"],
-  ["jogos/quiz-espanhol/", "espanhol", "Quiz (jogo)"],
-  ["jogos/quiz-ingles/", "ingles", "Quiz (jogo)"],
   ["front-end/javascript/", "javascript"],
   ["projetos/exemplos/javascript/", "javascript", "Projetos"],
   ["front-end/typescript/", "typescript"],
@@ -1352,13 +1306,6 @@ const regras = [
   ["projetos/prontos/spring-angular-konecta/", "spring-angular", "Konecta", 13],
   ["projetos/prontos/portfolio/", "projetos", "Caderno & portfólio"],
   ["projetos/prontos/unimatricula/", "projetos", "UniMatrícula"],
-  ["idiomas/espanhol/", "espanhol"],
-  // Inglês: uma pasta por nível, na ordem de estudo; o README fica na Visão geral.
-  ["idiomas/ingles/basico/", "ingles", "Básico (A1)", 10],
-  ["idiomas/ingles/pre-intermediario/", "ingles", "Pré-intermediário (A2)", 11],
-  ["idiomas/ingles/intermediario/", "ingles", "Intermediário (B1)", 12],
-  ["idiomas/ingles/tecnico/", "ingles", "Inglês técnico", 13],
-  ["idiomas/ingles/", "ingles"],
 ];
 
 // Pastas que nunca são lidas. `arquivo/` guarda versões antigas (indexá-las
@@ -1578,40 +1525,6 @@ const demos = [
     ],
     leitura: "jogos/cafe-com-bug/README.md",
     progresso: { chave: "cafe-com-bug:v1", total: 30 },
-  },
-  {
-    id: "quiz-espanhol",
-    titulo: "¡Olé! Quiz de espanhol",
-    categoria: "jogo",
-    descricao:
-      "107 perguntas para praticar espanhol: artigos, presente, reflexivos, gustar, os passados, futuro, condicional e falsos amigos.",
-    caminho: "jogos/quiz-espanhol/index.html",
-    tecnologias: ["Espanhol", "JavaScript"],
-    comoUsar: [
-      "Marque os temas e escolha 10, 20 ou todas as perguntas.",
-      "Responda com o mouse ou com as teclas 1 a 4; Enter passa para a próxima.",
-      "Cada resposta mostra a regra; no fim dá para refazer só os erros.",
-      "As perguntas que você ainda não acertou entram primeiro; o progresso fica salvo no navegador.",
-    ],
-    leitura: "jogos/quiz-espanhol/README.md",
-    progresso: { chave: "quiz-espanhol:v1", total: 107 },
-  },
-  {
-    id: "quiz-ingles",
-    titulo: "Hello, World! Quiz de inglês",
-    categoria: "jogo",
-    descricao:
-      "164 perguntas para praticar inglês do básico ao técnico: to be, tempos verbais, modais, condicionais, voz passiva, phrasal verbs, documentação, commits e reuniões.",
-    caminho: "jogos/quiz-ingles/index.html",
-    tecnologias: ["Inglês", "JavaScript"],
-    comoUsar: [
-      "Marque os temas e escolha 10, 20 ou todas as perguntas.",
-      "Responda com o mouse ou com as teclas 1 a 4; Enter passa para a próxima.",
-      "Cada resposta mostra a regra; no fim dá para refazer só os erros.",
-      "As perguntas que você ainda não acertou entram primeiro; o progresso fica salvo no navegador.",
-    ],
-    leitura: "jogos/quiz-ingles/README.md",
-    progresso: { chave: "quiz-ingles:v1", total: 164 },
   },
 
   // ----- animações e experiências -----
